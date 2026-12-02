@@ -1,0 +1,2545 @@
+{
+  "id": "2872-020f36f267478f09e3a920b8a819677ce7ae08ed2dc03a2d2464277d3a393fd0",
+  "code": "2872",
+  "companyName": "株式会社セイヒョー",
+  "announcementDate": "2027-01-08",
+  "target": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "asOf": "2026-12-02T13:48:36+09:00",
+  "version": "2872-generation-92dabd4652104a18 · 020f36f2",
+  "savedAt": "2026-12-02T17:53:15+09:00",
+  "quality": "検証未了",
+  "reviewExecuted": false,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": true,
+  "revenue": 1083.9999999999998,
+  "operatingProfit": -78.24000000000001,
+  "revenueYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "markdown": "# 2872 株式会社セイヒョー｜2027-02-28期 Q3単独\n品質状態：**検証未了**。情報基準日時：2026-12-02T13:48:36+09:00。単位：百万円。\n数値検査と経済的な予測妥当性は別です。not_independently_verified\n\n| 指標 | 弱気 | 中心 | 強気 |\n|---|---:|---:|---:|\n| 売上高 | 952.45 | 1,084.00 | 1,215.55 |\n| 営業利益 | -154.75 | -78.24 | 8.80 |\n| 経常利益 | 未算定 | 未算定 | 未算定 |\n| 純利益 | 未算定 | 未算定 | 未算定 |\n\n| 比較 | 指標 | 増減額 | 伸長率 | 注記 |\n|---|---|---:|---:|---|\n| YoY | 売上高 | 未算定 | 未算定 | 比較値なし |\n| YoY | 営業利益 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 売上高 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 営業利益 | 未算定 | 未算定 | 比較値なし |\n\n## 会社予想\n保存資料で最後に確認できる会社予想は中間決算時点の通期据え置き。下期の販売・生産・費用見通しは精査中。通期予想から中間実績を引いた下期全体の必要売上は2,129.28、営業利益は-13.75であり、Q3単独の会社予想ではない。期後の修正予想は使用していない。\n\n## 市場コンセンサス\n未確認。提示資料に公表市場コンセンサスは含まれていない。\n\n## 独自予測・差引推計の区分\n部門別の直近実績、秋季の季節性、富山工場の稼働段階を基準に売上を積み上げ、過去の四半期採算と直近の費用増を根拠とする粗利率・販管費の条件付き範囲から営業利益を計算した。数量×単価の完全積上げではなく、確信度は低い。会社予想の四等分や会社予想との差引きを独自予測として採用していない。営業外損益・税負担の合理的範囲は特定できず経常利益と純利益はnull。\n\n## 条件付き予測\n中心ケースの売上は1,084.00、営業利益は-78.24。富山工場とOEMが前年秋季からの増収を支える一方、夏季ピーク後の固定費吸収低下と保管・人件費負担により営業赤字を見込む。弱気は売上952.45、営業利益-154.75、強気は売上1,215.55、営業利益8.80。これらは出荷・採算・在庫消化条件を組み合わせた感応度であり、統計的な予測区間ではない。\n\n## 比較と反証条件\n前年同Qは売上790.94、営業利益-83.13、前Qは売上2,413.85、営業利益159.36。OEM出荷の後ずれや在庫保管期間の長期化が中心ケースの下振れ要因となる。OEM稼働と在庫消化が同時に改善すれば上振れる。売上比較の数量・単価別寄与は識別できず、ブリッジに未説明残差を残した。\n\n## 重複計上の回避\n前年の工場立ち上げ費用の非反復は粗利率に含め、独立した増益項目として追加していない。当期Q1の設備除却は特別損失であり、営業利益予測に加算・減算していない。中期計画のフル稼働や将来生産能力を対象四半期の確定能力として扱っていない。\n\n## 増減要因の接続\n\n### bear / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | 161.51 | 予測は部門別に積み上げたが、前年同Qの部門表には年度表示の疑義があり採用しない。増収差を数量・価格・新工場寄与へ検証可能に分解できず、全差額を残差とする。 |\n\n### bear / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | -1,461.40 | 夏季ピーク後の減収が主要機序。ただし季節性、OEM製造時期、価格・構成の寄与額は特定できないため全差額を経済要因未分解の残差とする。 |\n\n### bear / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上・構成・製造採算の合成効果 | 22.97 | 前年比較基準は営業利益と販管費の和で整合させた粗利益相当額。個別の材料費や稼働効果の識別ではない。 |\n| 販管費変化 | -94.59 | 在庫保管・人件費負担が残る条件。 |\n| 残差（none） | 0.00 | 条件付き損益モデル上は一致。粗利益相当額を使うため開示粗利益との端数差を因果効果として扱わない。 |\n\n### bear / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 季節減収・製造採算の合成効果 | -429.48 | 夏季から秋季への売上減と低稼働を粗利益仮定に反映。 |\n| 販管費変化 | 115.36 | 運搬量減少を見込むが在庫保管負担は残す。 |\n| 残差（none） | 0.00 | モデル上の損益項目分解。個別費目の寄与額は未識別。 |\n\n### base / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | 293.06 | 富山工場とOEMの寄与を想定するが前年部門表の年度表示に疑義がある。数量・価格・工場別の寄与を特定できず全差額を残差とする。 |\n\n### base / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | -1,329.85 | 夏季需要の剥落とOEMの製造時期変化の金額分離ができないため、差額全体を未分解残差とする。 |\n\n### base / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上・構成・製造採算の合成効果 | 79.48 | 富山工場の出荷寄与と立ち上げ費用非反復を粗利率へ包含。 |\n| 販管費変化 | -74.59 | 直近の前年比費用増を参考に、保管・人件費負担を残す。 |\n| 残差（none） | 0.00 | 損益項目として一致するが、粗利益差の数量・単価・材料費別の因果分解は未実施。 |\n\n### base / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 季節減収・製造採算の合成効果 | -372.96 | 夏季ピーク後の減収と固定費吸収低下を反映。 |\n| 販管費変化 | 135.36 | 運搬費減少を見込む一方、外部保管費と人件費を残す。 |\n| 残差（none） | 0.00 | 条件付きモデルの損益項目分解として一致。 |\n\n### bull / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | 424.61 | OEM出荷と新商品・保管需要の寄与を仮定するが、前年部門表の疑義と物量・単価の非開示から寄与額を識別できない。全差額を残差とする。 |\n\n### bull / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | -1,198.30 | 秋季の売上維持率改善を仮定するが、夏季需要減と新規出荷の寄与額を分離できないため全差額を残差とする。 |\n\n### bull / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上・構成・製造採算の合成効果 | 146.52 | OEM稼働改善、立ち上げ費用非反復、製造効率改善を粗利率へ包含。 |\n| 販管費変化 | -54.59 | 在庫保管改善を見込むが前年より費用負担は重い。 |\n| 残差（none） | 0.00 | モデル上の損益項目分解。各施策の効果額を確認したものではない。 |\n\n### bull / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 季節減収・製造採算の合成効果 | -305.92 | 秋季減収をOEM稼働と採算改善で一部緩和する条件。 |\n| 販管費変化 | 155.36 | 夏季比の運搬量減少と保管期間短縮を仮定。 |\n| 残差（none） | 0.00 | 条件付き損益モデル上は一致。 |\n\n## エラー・未解決事項\n- S01以降から基準日時までの重要開示・会社予想修正の原文は未確認。guidance_recordsのlatest_confirmedは提示された保存資料内での最新確認を意味する。\n- S07 PDF page 3の営業利益見出しは純利益とみられる数値を記載し、同ページ表・S05損益計算書と矛盾する。損益実績はS05を採用。\n- S07 PDF page 7とS10 PDF page 7には繁忙期の説明に矛盾がある。季節性はS01 PDF page 4およびS02 PDF page 7の夏季Q2集中の記載を採用。\n- S07 PDF pages 4-5の部門表は最終列の年度表示が重複し、OEM割合の定義にも疑義があるため前年Q3の部門別確定値として採用しない。S08 PDF page 5にも年度表示の不整合がある。\n- S12 PDF page 6の営業利益増減図は、S09の精密な損益計算書と終点が一致しない。一時費用の存在と非反復説明のみ参照し、図の差額を丸め差として処理しない。\n- ブリッジの営業利益は損益項目別のモデル分解であり、原材料・数量・稼働の個別因果効果を確認したものではない。比較用粗利益相当額は営業利益と販管費から構成した。\n- 増減要因の合計不一致: base/qoq/operating_profit\n- 増減要因の合計不一致: base/qoq/revenue\n- 増減要因の合計不一致: base/yoy/operating_profit\n- 増減要因の合計不一致: base/yoy/revenue\n- 増減要因の合計不一致: bear/qoq/operating_profit\n- 増減要因の合計不一致: bear/qoq/revenue\n- 増減要因の合計不一致: bear/yoy/operating_profit\n- 増減要因の合計不一致: bear/yoy/revenue\n- 増減要因の合計不一致: bull/qoq/operating_profit\n- 増減要因の合計不一致: bull/qoq/revenue\n- 増減要因の合計不一致: bull/yoy/operating_profit\n- 増減要因の合計不一致: bull/yoy/revenue\n- 売上の部門係数、全社粗利率、販管費は保存資料に基づく広い条件付き仮定。数量・価格・稼働率・費目を独立に積み上げるだけの情報はなく、特に営業利益の不確実性が大きい。\n- 富山工場資産の取得原価配分確定前後を明示した注記は提示資料にない。前年Q3はS05当初公表版として保存し、後年の会計版に更新済みとは主張しない。S05・S06には修正再表示なしと記載され、両者の累計差引きを採用した。\n- 対象実績が公表済みであることは提示資料から確認されない。ただし基準日時までの開示一覧原文がないため、target_already_announced=falseは提示資料の範囲に限定する。\n- 指定発表予定日2027-01-08を裏付ける保存原文はなく、announcement_dateはnull。対象期間は2027年2月期Q3単独とした。\n- 提示された各資料はtruncated=false。原文未確認とした事項は省略箇所の補完ではなく、保存対象外の開示や資料中で定義が確認できない事項である。\n- 直前累計不足: 2025-11-30\n- 直前累計不足: 2026-08-31\n- 経常利益は借入残高の季節変動と営業外収益の発生時期、純利益は税効果と特別損益の範囲が定まらないため予測をnullとした。\n- 資料確認未了: already_announced\n- 資料確認未了: subsequent_disclosures\n\n## 条件・不確実性\n- OEMの受注残、四半期別製造数量・出荷時期、工場別売上は提示資料で非開示。\n- base_gm: 前年秋季の低採算と当期春季の採算の間に14%を置く。富山工場立ち上げ費用の非反復とOEM出荷による固定費吸収を見込むが、材料・包材・人件費上昇を残す。部門利益率の開示はないため全社混合粗利率による条件付き推計。\n- base_ice_factor: 富山工場と共創型OEMの寄与で前年の全社季節比率より秋季売上の維持率が高まると仮定し、当期Q1アイス部門の70%とする。夏季のかき氷需要拡大をそのまま秋季へ延長せず、OEM寄与はこの係数に包含する。\n- base_sga: 当期Q1の前年同期比販管費増加は77.491。前年秋季販管費155.409に近い増加幅を残し、夏季比の運搬量減少を反映した230を仮定。四半期別運搬保管費は非開示であり費目別確定積上げではない。\n- base_storage_factor: 受託数量増加が継続する条件でQ1比20%増。中間期の増収説明と直近Q2の水準を参考に置く。\n- base_sweets_factor: 価格改定後の需要低迷が続き、秋季売上はQ1の60%と仮定。冬季収益強化の中期施策を当四半期の確定効果として加算しない。\n- base_trade_factor: 観光向け業務用商品の好調と直接取引移行を相殺し、春季Q1並みの売上を仮定。\n- bear_gm: 前年Q3の粗利率は約9%、当期Q1は約19%、Q2単独は約22%。弱気は低稼働と原材料・包材高、在庫負担が続き、前年秋季に近い10%とする。前年の一時費用減少と当期の固定費増を別途足さず、粗利率へ包含。\n- bear_ice_factor: 当期Q1アイス部門を基準に秋季の売上水準を60%とする。前年の全社Q3売上はQ1の約59%で、秋季需要の弱さが確認できる。一方、当期は富山工場の本格稼働後であるため前年の立ち上げ期を直接延長しない。OEM製造時期が後ずれする弱気条件。全社の季節比率は参考であり部門の実績比率ではない。\n- bear_sga: 前年秋季販管費155.409と当期Q1販管費290.121を参照。秋季の運搬量減少でQ1より減るが、滞留在庫保管費と人件費上昇が残る条件として250を置く。利益から逆算していない。\n- bear_storage_factor: 冷凍品保管需要は強いがスペース制約が残る条件。Q1比10%増で、直近Q2の表示値差による66程度と近い水準。\n- bear_sweets_factor: 笹だんごの価格改定後の需要低迷を重視。直近Q2単独の部門売上は中間期とQ1の表示値差で82程度であり、秋季をそれより弱いQ1比55%とする。\n- bear_trade_factor: 観光向け需要よりメーカー直接取引への移行が強く出る場合として、春季Q1売上を5%下回る水準を置く。\n- bull_gm: OEMの稼働改善と購買・製造ロス対策が進む条件。秋季の需要減を残し当期Q1粗利率をやや下回る18%とする。中計の最終年度フル稼働を当期実績とは扱わない。\n- bull_ice_factor: OEM出荷の順調な実現とMarone新商品の寄与を仮定し、当期Q1アイス部門の80%とする。夏季以外の需要開拓は計画段階を含むためQ1売上を上回る設定にはしない。\n- bull_sga: 在庫消化に伴う外部保管期間短縮と物流効率改善を仮定。ただし前年秋季を上回る費用負担を残し210とする。売上増で運搬費も増えるため費用削減の実現が必要な強気条件。\n- bull_storage_factor: 保管スペースの運用改善と受託増を仮定しQ1比30%増。倉庫能力増設の確認値ではない。\n- bull_sweets_factor: 冷凍和菓子の販売強化が一部寄与する条件でQ1比65%。直近Q2の表示値差による売上水準を下回る範囲にとどめる。\n- bull_trade_factor: 観光向け需要の寄与が続く場合としてQ1比5%上振れ。中間期の前年同期比増収率に近い幅を感応度として用い、実績とは扱わない。\n- 前年の富山工場一時費用のQ3配分と費用区分は非開示。\n- 商品別の販売数量・平均単価、製品構成別利益率は提示資料で非開示。\n- 当期Q3の在庫消化、外部倉庫保管期間、材料・包材単価は未確認。\n- 部門別利益は単一セグメントのため提示資料で非開示。\n\n## 根拠・保存記録\n- S01 [2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/116Q2_tanshin.pdf) / 公表 2026-10-14 / retrieved / SHA-256 `1b94a2cd3ade7da0702bd79743f94c2baa00785b8da971957f7b4488a518bcf0`\n- S02 [2027年2月期 第2四半期決算説明資料](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/116Q2_financialresultsexplanation.pdf) / 公表 2026-10-14 / retrieved / SHA-256 `d4d50539b0256001008b165c635b67b7550c753f4bf3ae8de3747e9c3d58cac5`\n- S03 [2027年2月期 第1四半期決算短信〔日本基準〕（非連結）](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/116Q1_tanshin.pdf) / 公表 2026-07-14 / retrieved / SHA-256 `e721a291af86c9d9a1fb45cb34b17fc0f0ba42f5a8bd96bb38eac42b4ec93d68`\n- S04 [2027年2月期 第1四半期決算説明資料](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/116Q1_financialresultsexplanation.pdf) / 公表 2026-07-14 / retrieved / SHA-256 `538a4ba7d0ab77a837f7b0452591b6dc209ae3b4aaaa7a899b44fc96d424d184`\n- S05 [2026年2月期 第3四半期決算短信〔日本基準〕（非連結）](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/01/115Q3_tanshin.pdf) / 公表 2026-01-09 / retrieved / SHA-256 `d98322aa3d6d7a4d294de382306cb474e5c06777653b2d64d58e7323854a8802`\n- S06 [2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2025/10/115Q2_tanshin.pdf) / 公表 2025-10-14 / retrieved / SHA-256 `cf958a00fea3ca399e82f6a1f8be80934ed0bcadf704a0272bfa9d332823c37f`\n- S07 [2026年2月期 第3四半期決算説明資料](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/01/115Q3_financialresultsexplanation.pdf) / 公表 2026-01-09 / retrieved / SHA-256 `9383f784b1f43a37802ef163ce8556509c0f82bd7fcc674a36bfb7a4a4af4137`\n- S08 [2026年2月期 第2四半期決算説明資料](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2025/10/115Q2_financialresultsexplanation.pdf) / 公表 2025-10-14 / retrieved / SHA-256 `37fa0dbb0ef67aedc8325d2e1beccb586f1da876d16c6fa57f30140b7e779d7b`\n- S09 [2026年2月期 決算短信〔日本基準〕（非連結）（2027年2月期会社予想を含む）](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/115Q4_tanshin.pdf) / 公表 2026-04-10 / retrieved / SHA-256 `b4bcaab5387824b60caa967d9bd4f2d7cac0095ad9592a86ad77a71537c607d8`\n- S10 [2026年2月期 通期決算説明資料](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/115Q4_financialresultsexplanation.pdf) / 公表 2026-04-10 / retrieved / SHA-256 `df600482b96a38613df09e2edccd3d1ead1a5aa9fb697a2ebc7dd744e65e13b5`\n- S11 [第2四半期（中間期）業績予想と実績との差異に関するお知らせ](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/20261014_gyousekiyosousai.pdf) / 公表 2026-10-14 / retrieved / SHA-256 `96187a68199a855a716bd0e7cddb3e113061a77b169c9b1ed2329a13460c994b`\n- S12 [新中期経営計画「ONE SEIHYO, BEYOND LIMITS」策定に関するお知らせ](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/20260417_chukikeieikeikaku.pdf) / 公表 2026-04-17 / retrieved / SHA-256 `01bfc97912f2f8f20f0ec0d5db0cf85e5170fa230fa15f608a9c5abcfca4c231`\n- S13 [特別損失（固定資産除却損）の計上に関するお知らせ](https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/20260714_tokubetstsonshitsukeijou.pdf) / 公表 2026-07-14 / retrieved / SHA-256 `a00bafe7cb2d70f8d455eaa05388af9dbbcb6a719b37c686c386bea66bf3eb2f`\n\n## 対象日照合（経済的品質と別管理）\n- 公式発表日未確認\n- 資料確認未了: schedule\n- 決算予定日の根拠未確認\n",
+  "reviewMarkdown": "独立レビューは未作成です。",
+  "result": {
+    "schema_version": "1.0",
+    "code": "2872",
+    "company_name": "株式会社セイヒョー",
+    "announcement_date": "2027-01-08",
+    "target_period": "2027-02-28期 Q3単独",
+    "period": {
+      "fiscal_year_end": "2027-02-28",
+      "quarter": 3,
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "accounting_basis": "日本基準",
+      "scope": "単体",
+      "unit": "百万円"
+    },
+    "requested_as_of": "2026-12-02T13:48:36+09:00",
+    "source_as_of": "2026-12-02T13:48:36+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "検証未了",
+    "scenarios": {
+      "bear": {
+        "revenue": 952.4499999999999,
+        "operating_profit": -154.755,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "base": {
+        "revenue": 1083.9999999999998,
+        "operating_profit": -78.24000000000001,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "bull": {
+        "revenue": 1215.5500000000002,
+        "operating_profit": 8.799000000000035,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "py_h1_rev": 3097.776,
+      "py_h1_op": 188.231,
+      "py_h1_sga": 505.495,
+      "py_q3c_rev": 3888.714,
+      "py_q3c_op": 105.097,
+      "py_q3c_sga": 660.904,
+      "cy_q1_rev": 1456.867,
+      "cy_q1_op": -19.609,
+      "cy_q1_sga": 290.121,
+      "cy_h1_rev": 3870.716,
+      "cy_h1_op": 139.753,
+      "cy_h1_sga": 655.479,
+      "q1_ice": 1118.0,
+      "q1_trade": 161.0,
+      "q1_sweets": 118.0,
+      "q1_storage": 58.0,
+      "guide_rev": 6000.0,
+      "guide_op": 126.0,
+      "guide_ord": 126.0,
+      "guide_net": 95.0,
+      "bear_ice_factor": 0.6,
+      "base_ice_factor": 0.7,
+      "bull_ice_factor": 0.8,
+      "bear_trade_factor": 0.95,
+      "base_trade_factor": 1.0,
+      "bull_trade_factor": 1.05,
+      "bear_sweets_factor": 0.55,
+      "base_sweets_factor": 0.6,
+      "bull_sweets_factor": 0.65,
+      "bear_storage_factor": 1.1,
+      "base_storage_factor": 1.2,
+      "bull_storage_factor": 1.3,
+      "bear_gm": 0.1,
+      "base_gm": 0.14,
+      "bull_gm": 0.18,
+      "bear_sga": 250.0,
+      "base_sga": 230.0,
+      "bull_sga": 210.0,
+      "py_q3_rev": 790.9380000000001,
+      "py_q3_op": -83.134,
+      "py_q3_sga": 155.409,
+      "py_q3_gp_bridge": 72.27499999999999,
+      "cy_q2_rev": 2413.849,
+      "cy_q2_op": 159.362,
+      "cy_q2_sga": 365.35800000000006,
+      "cy_q2_gp_bridge": 524.72,
+      "guidance_h2_rev": 2129.284,
+      "guidance_h2_op": -13.752999999999986,
+      "bear_ice": 670.8,
+      "bear_trade": 152.95,
+      "bear_sweets": 64.9,
+      "bear_storage": 63.800000000000004,
+      "bear_revenue": 952.4499999999999,
+      "bear_gp": 95.245,
+      "bear_op": -154.755,
+      "base_ice": 782.5999999999999,
+      "base_trade": 161.0,
+      "base_sweets": 70.8,
+      "base_storage": 69.6,
+      "base_revenue": 1083.9999999999998,
+      "base_gp": 151.76,
+      "base_op": -78.24000000000001,
+      "bull_ice": 894.4000000000001,
+      "bull_trade": 169.05,
+      "bull_sweets": 76.7,
+      "bull_storage": 75.4,
+      "bull_revenue": 1215.5500000000002,
+      "bull_gp": 218.79900000000004,
+      "bull_op": 8.799000000000035
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 1,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S03"
+        ],
+        "locator": "PDF page 7、前第1四半期累計期間",
+        "period_end": "2025-05-31",
+        "period_start": "2025-03-01",
+        "method": "1Q累計",
+        "revenue": 1338.04,
+        "operating_profit": 47.105,
+        "ordinary_profit": 57.965,
+        "net_profit": 38.487
+      },
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S06",
+          "S01"
+        ],
+        "locator": "S06 PDF pages 2,8; S01 PDF page 8",
+        "period_end": "2025-08-31",
+        "period_start": "2025-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 3,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S05"
+        ],
+        "locator": "PDF pages 2,8",
+        "period_end": "2025-11-30",
+        "period_start": "2025-09-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 1,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S03"
+        ],
+        "locator": "PDF pages 2,7",
+        "period_end": "2026-05-31",
+        "period_start": "2026-03-01",
+        "method": "1Q累計",
+        "revenue": 1456.867,
+        "operating_profit": -19.609,
+        "ordinary_profit": -20.763,
+        "net_profit": -38.892
+      },
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF pages 2,8",
+        "period_end": "2026-08-31",
+        "period_start": "2026-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    ],
+    "bridges": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "comparison_ref": "py_q3_rev",
+        "components": [],
+        "residual": 161.51199999999983,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "予測は部門別に積み上げたが、前年同Qの部門表には年度表示の疑義があり採用しない。増収差を数量・価格・新工場寄与へ検証可能に分解できず、全差額を残差とする。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "comparison_ref": "cy_q2_rev",
+        "components": [],
+        "residual": -1461.3990000000003,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "夏季ピーク後の減収が主要機序。ただし季節性、OEM製造時期、価格・構成の寄与額は特定できないため全差額を経済要因未分解の残差とする。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "comparison_ref": "py_q3_op",
+        "components": [
+          {
+            "label": "売上・構成・製造採算の合成効果",
+            "formula": "bear_gp-py_q3_gp_bridge",
+            "reason": "前年比較基準は営業利益と販管費の和で整合させた粗利益相当額。個別の材料費や稼働効果の識別ではない。",
+            "amount": 22.970000000000013
+          },
+          {
+            "label": "販管費変化",
+            "formula": "py_q3_sga-bear_sga",
+            "reason": "在庫保管・人件費負担が残る条件。",
+            "amount": -94.59100000000001
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "条件付き損益モデル上は一致。粗利益相当額を使うため開示粗利益との端数差を因果効果として扱わない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "comparison_ref": "cy_q2_op",
+        "components": [
+          {
+            "label": "季節減収・製造採算の合成効果",
+            "formula": "bear_gp-cy_q2_gp_bridge",
+            "reason": "夏季から秋季への売上減と低稼働を粗利益仮定に反映。",
+            "amount": -429.475
+          },
+          {
+            "label": "販管費変化",
+            "formula": "cy_q2_sga-bear_sga",
+            "reason": "運搬量減少を見込むが在庫保管負担は残す。",
+            "amount": 115.35800000000006
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の損益項目分解。個別費目の寄与額は未識別。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "comparison_ref": "py_q3_rev",
+        "components": [],
+        "residual": 293.06199999999967,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "富山工場とOEMの寄与を想定するが前年部門表の年度表示に疑義がある。数量・価格・工場別の寄与を特定できず全差額を残差とする。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "comparison_ref": "cy_q2_rev",
+        "components": [],
+        "residual": -1329.8490000000004,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "夏季需要の剥落とOEMの製造時期変化の金額分離ができないため、差額全体を未分解残差とする。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "comparison_ref": "py_q3_op",
+        "components": [
+          {
+            "label": "売上・構成・製造採算の合成効果",
+            "formula": "base_gp-py_q3_gp_bridge",
+            "reason": "富山工場の出荷寄与と立ち上げ費用非反復を粗利率へ包含。",
+            "amount": 79.485
+          },
+          {
+            "label": "販管費変化",
+            "formula": "py_q3_sga-base_sga",
+            "reason": "直近の前年比費用増を参考に、保管・人件費負担を残す。",
+            "amount": -74.59100000000001
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "損益項目として一致するが、粗利益差の数量・単価・材料費別の因果分解は未実施。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "comparison_ref": "cy_q2_op",
+        "components": [
+          {
+            "label": "季節減収・製造採算の合成効果",
+            "formula": "base_gp-cy_q2_gp_bridge",
+            "reason": "夏季ピーク後の減収と固定費吸収低下を反映。",
+            "amount": -372.96000000000004
+          },
+          {
+            "label": "販管費変化",
+            "formula": "cy_q2_sga-base_sga",
+            "reason": "運搬費減少を見込む一方、外部保管費と人件費を残す。",
+            "amount": 135.35800000000006
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "条件付きモデルの損益項目分解として一致。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "comparison_ref": "py_q3_rev",
+        "components": [],
+        "residual": 424.6120000000001,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "OEM出荷と新商品・保管需要の寄与を仮定するが、前年部門表の疑義と物量・単価の非開示から寄与額を識別できない。全差額を残差とする。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "comparison_ref": "cy_q2_rev",
+        "components": [],
+        "residual": -1198.299,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "秋季の売上維持率改善を仮定するが、夏季需要減と新規出荷の寄与額を分離できないため全差額を残差とする。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "comparison_ref": "py_q3_op",
+        "components": [
+          {
+            "label": "売上・構成・製造採算の合成効果",
+            "formula": "bull_gp-py_q3_gp_bridge",
+            "reason": "OEM稼働改善、立ち上げ費用非反復、製造効率改善を粗利率へ包含。",
+            "amount": 146.52400000000006
+          },
+          {
+            "label": "販管費変化",
+            "formula": "py_q3_sga-bull_sga",
+            "reason": "在庫保管改善を見込むが前年より費用負担は重い。",
+            "amount": -54.59100000000001
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の損益項目分解。各施策の効果額を確認したものではない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "comparison_ref": "cy_q2_op",
+        "components": [
+          {
+            "label": "季節減収・製造採算の合成効果",
+            "formula": "bull_gp-cy_q2_gp_bridge",
+            "reason": "秋季減収をOEM稼働と採算改善で一部緩和する条件。",
+            "amount": -305.921
+          },
+          {
+            "label": "販管費変化",
+            "formula": "cy_q2_sga-bull_sga",
+            "reason": "夏季比の運搬量減少と保管期間短縮を仮定。",
+            "amount": 155.35800000000006
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "条件付き損益モデル上は一致。"
+      }
+    ],
+    "issues": [
+      "S01以降から基準日時までの重要開示・会社予想修正の原文は未確認。guidance_recordsのlatest_confirmedは提示された保存資料内での最新確認を意味する。",
+      "S07 PDF page 3の営業利益見出しは純利益とみられる数値を記載し、同ページ表・S05損益計算書と矛盾する。損益実績はS05を採用。",
+      "S07 PDF page 7とS10 PDF page 7には繁忙期の説明に矛盾がある。季節性はS01 PDF page 4およびS02 PDF page 7の夏季Q2集中の記載を採用。",
+      "S07 PDF pages 4-5の部門表は最終列の年度表示が重複し、OEM割合の定義にも疑義があるため前年Q3の部門別確定値として採用しない。S08 PDF page 5にも年度表示の不整合がある。",
+      "S12 PDF page 6の営業利益増減図は、S09の精密な損益計算書と終点が一致しない。一時費用の存在と非反復説明のみ参照し、図の差額を丸め差として処理しない。",
+      "ブリッジの営業利益は損益項目別のモデル分解であり、原材料・数量・稼働の個別因果効果を確認したものではない。比較用粗利益相当額は営業利益と販管費から構成した。",
+      "増減要因の合計不一致: base/qoq/operating_profit",
+      "増減要因の合計不一致: base/qoq/revenue",
+      "増減要因の合計不一致: base/yoy/operating_profit",
+      "増減要因の合計不一致: base/yoy/revenue",
+      "増減要因の合計不一致: bear/qoq/operating_profit",
+      "増減要因の合計不一致: bear/qoq/revenue",
+      "増減要因の合計不一致: bear/yoy/operating_profit",
+      "増減要因の合計不一致: bear/yoy/revenue",
+      "増減要因の合計不一致: bull/qoq/operating_profit",
+      "増減要因の合計不一致: bull/qoq/revenue",
+      "増減要因の合計不一致: bull/yoy/operating_profit",
+      "増減要因の合計不一致: bull/yoy/revenue",
+      "売上の部門係数、全社粗利率、販管費は保存資料に基づく広い条件付き仮定。数量・価格・稼働率・費目を独立に積み上げるだけの情報はなく、特に営業利益の不確実性が大きい。",
+      "富山工場資産の取得原価配分確定前後を明示した注記は提示資料にない。前年Q3はS05当初公表版として保存し、後年の会計版に更新済みとは主張しない。S05・S06には修正再表示なしと記載され、両者の累計差引きを採用した。",
+      "対象実績が公表済みであることは提示資料から確認されない。ただし基準日時までの開示一覧原文がないため、target_already_announced=falseは提示資料の範囲に限定する。",
+      "指定発表予定日2027-01-08を裏付ける保存原文はなく、announcement_dateはnull。対象期間は2027年2月期Q3単独とした。",
+      "提示された各資料はtruncated=false。原文未確認とした事項は省略箇所の補完ではなく、保存対象外の開示や資料中で定義が確認できない事項である。",
+      "直前累計不足: 2025-11-30",
+      "直前累計不足: 2026-08-31",
+      "経常利益は借入残高の季節変動と営業外収益の発生時期、純利益は税効果と特別損益の範囲が定まらないため予測をnullとした。",
+      "資料確認未了: already_announced",
+      "資料確認未了: subsequent_disclosures"
+    ],
+    "schedule_warnings": [
+      "公式発表日未確認",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 0,
+        "residual": 161.51199999999983,
+        "residual_type": "economic_unexplained",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "予測は部門別に積み上げたが、前年同Qの部門表には年度表示の疑義があり採用しない。増収差を数量・価格・新工場寄与へ検証可能に分解できず、全差額を残差とする。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 0,
+        "residual": -1461.3990000000003,
+        "residual_type": "economic_unexplained",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "夏季ピーク後の減収が主要機序。ただし季節性、OEM製造時期、価格・構成の寄与額は特定できないため全差額を経済要因未分解の残差とする。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -71.621,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "条件付き損益モデル上は一致。粗利益相当額を使うため開示粗利益との端数差を因果効果として扱わない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -314.11699999999996,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の損益項目分解。個別費目の寄与額は未識別。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 0,
+        "residual": 293.06199999999967,
+        "residual_type": "economic_unexplained",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "富山工場とOEMの寄与を想定するが前年部門表の年度表示に疑義がある。数量・価格・工場別の寄与を特定できず全差額を残差とする。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 0,
+        "residual": -1329.8490000000004,
+        "residual_type": "economic_unexplained",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "夏季需要の剥落とOEMの製造時期変化の金額分離ができないため、差額全体を未分解残差とする。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 4.893999999999991,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "損益項目として一致するが、粗利益差の数量・単価・材料費別の因果分解は未実施。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -237.60199999999998,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "条件付きモデルの損益項目分解として一致。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 0,
+        "residual": 424.6120000000001,
+        "residual_type": "economic_unexplained",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "OEM出荷と新商品・保管需要の寄与を仮定するが、前年部門表の疑義と物量・単価の非開示から寄与額を識別できない。全差額を残差とする。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 0,
+        "residual": -1198.299,
+        "residual_type": "economic_unexplained",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "秋季の売上維持率改善を仮定するが、夏季需要減と新規出荷の寄与額を分離できないため全差額を残差とする。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 91.93300000000005,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の損益項目分解。各施策の効果額を確認したものではない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -150.56299999999993,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "条件付き損益モデル上は一致。"
+      }
+    ],
+    "conditions": [
+      "OEMの受注残、四半期別製造数量・出荷時期、工場別売上は提示資料で非開示。",
+      "base_gm: 前年秋季の低採算と当期春季の採算の間に14%を置く。富山工場立ち上げ費用の非反復とOEM出荷による固定費吸収を見込むが、材料・包材・人件費上昇を残す。部門利益率の開示はないため全社混合粗利率による条件付き推計。",
+      "base_ice_factor: 富山工場と共創型OEMの寄与で前年の全社季節比率より秋季売上の維持率が高まると仮定し、当期Q1アイス部門の70%とする。夏季のかき氷需要拡大をそのまま秋季へ延長せず、OEM寄与はこの係数に包含する。",
+      "base_sga: 当期Q1の前年同期比販管費増加は77.491。前年秋季販管費155.409に近い増加幅を残し、夏季比の運搬量減少を反映した230を仮定。四半期別運搬保管費は非開示であり費目別確定積上げではない。",
+      "base_storage_factor: 受託数量増加が継続する条件でQ1比20%増。中間期の増収説明と直近Q2の水準を参考に置く。",
+      "base_sweets_factor: 価格改定後の需要低迷が続き、秋季売上はQ1の60%と仮定。冬季収益強化の中期施策を当四半期の確定効果として加算しない。",
+      "base_trade_factor: 観光向け業務用商品の好調と直接取引移行を相殺し、春季Q1並みの売上を仮定。",
+      "bear_gm: 前年Q3の粗利率は約9%、当期Q1は約19%、Q2単独は約22%。弱気は低稼働と原材料・包材高、在庫負担が続き、前年秋季に近い10%とする。前年の一時費用減少と当期の固定費増を別途足さず、粗利率へ包含。",
+      "bear_ice_factor: 当期Q1アイス部門を基準に秋季の売上水準を60%とする。前年の全社Q3売上はQ1の約59%で、秋季需要の弱さが確認できる。一方、当期は富山工場の本格稼働後であるため前年の立ち上げ期を直接延長しない。OEM製造時期が後ずれする弱気条件。全社の季節比率は参考であり部門の実績比率ではない。",
+      "bear_sga: 前年秋季販管費155.409と当期Q1販管費290.121を参照。秋季の運搬量減少でQ1より減るが、滞留在庫保管費と人件費上昇が残る条件として250を置く。利益から逆算していない。",
+      "bear_storage_factor: 冷凍品保管需要は強いがスペース制約が残る条件。Q1比10%増で、直近Q2の表示値差による66程度と近い水準。",
+      "bear_sweets_factor: 笹だんごの価格改定後の需要低迷を重視。直近Q2単独の部門売上は中間期とQ1の表示値差で82程度であり、秋季をそれより弱いQ1比55%とする。",
+      "bear_trade_factor: 観光向け需要よりメーカー直接取引への移行が強く出る場合として、春季Q1売上を5%下回る水準を置く。",
+      "bull_gm: OEMの稼働改善と購買・製造ロス対策が進む条件。秋季の需要減を残し当期Q1粗利率をやや下回る18%とする。中計の最終年度フル稼働を当期実績とは扱わない。",
+      "bull_ice_factor: OEM出荷の順調な実現とMarone新商品の寄与を仮定し、当期Q1アイス部門の80%とする。夏季以外の需要開拓は計画段階を含むためQ1売上を上回る設定にはしない。",
+      "bull_sga: 在庫消化に伴う外部保管期間短縮と物流効率改善を仮定。ただし前年秋季を上回る費用負担を残し210とする。売上増で運搬費も増えるため費用削減の実現が必要な強気条件。",
+      "bull_storage_factor: 保管スペースの運用改善と受託増を仮定しQ1比30%増。倉庫能力増設の確認値ではない。",
+      "bull_sweets_factor: 冷凍和菓子の販売強化が一部寄与する条件でQ1比65%。直近Q2の表示値差による売上水準を下回る範囲にとどめる。",
+      "bull_trade_factor: 観光向け需要の寄与が続く場合としてQ1比5%上振れ。中間期の前年同期比増収率に近い幅を感応度として用い、実績とは扱わない。",
+      "前年の富山工場一時費用のQ3配分と費用区分は非開示。",
+      "商品別の販売数量・平均単価、製品構成別利益率は提示資料で非開示。",
+      "当期Q3の在庫消化、外部倉庫保管期間、材料・包材単価は未確認。",
+      "部門別利益は単一セグメントのため提示資料で非開示。"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "title": "2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/116Q2_tanshin.pdf",
+        "published_at": "2026-10-14",
+        "category": "latest_results",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/116Q2_tanshin.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S01.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S01.txt",
+        "sha256": "1b94a2cd3ade7da0702bd79743f94c2baa00785b8da971957f7b4488a518bcf0",
+        "text_sha256": "51c3b2d4004fa54742b37cdda6821f4a97b64515f8e7289cd6fd735fde0ed893",
+        "retrieved_at": "2026-12-02T17:39:15+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 8423,
+        "parser_version": 2
+      },
+      {
+        "id": "S02",
+        "title": "2027年2月期 第2四半期決算説明資料",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/116Q2_financialresultsexplanation.pdf",
+        "published_at": "2026-10-14",
+        "category": "presentation",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/116Q2_financialresultsexplanation.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S02.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S02.txt",
+        "sha256": "d4d50539b0256001008b165c635b67b7550c753f4bf3ae8de3747e9c3d58cac5",
+        "text_sha256": "d195e9388a6cf743c116d09a68a181e5f4071e943ba4b9591800c2d0a43c2634",
+        "retrieved_at": "2026-12-02T17:39:15+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 6961,
+        "parser_version": 2
+      },
+      {
+        "id": "S03",
+        "title": "2027年2月期 第1四半期決算短信〔日本基準〕（非連結）",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/116Q1_tanshin.pdf",
+        "published_at": "2026-07-14",
+        "category": "historical",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/116Q1_tanshin.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S03.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S03.txt",
+        "sha256": "e721a291af86c9d9a1fb45cb34b17fc0f0ba42f5a8bd96bb38eac42b4ec93d68",
+        "text_sha256": "cfd63732c563fa71bacdd81301586ec900d418da7066b4c5759b736dbea58ac7",
+        "retrieved_at": "2026-12-02T17:39:16+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 7350,
+        "parser_version": 2
+      },
+      {
+        "id": "S04",
+        "title": "2027年2月期 第1四半期決算説明資料",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/116Q1_financialresultsexplanation.pdf",
+        "published_at": "2026-07-14",
+        "category": "presentation",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/116Q1_financialresultsexplanation.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S04.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S04.txt",
+        "sha256": "538a4ba7d0ab77a837f7b0452591b6dc209ae3b4aaaa7a899b44fc96d424d184",
+        "text_sha256": "7d4518e34c2fe9d7bd303d4cf82fb7b9a9e4b98408f494aebf1cc0aca7a09d0a",
+        "retrieved_at": "2026-12-02T17:39:16+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 6203,
+        "parser_version": 2
+      },
+      {
+        "id": "S05",
+        "title": "2026年2月期 第3四半期決算短信〔日本基準〕（非連結）",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/01/115Q3_tanshin.pdf",
+        "published_at": "2026-01-09",
+        "category": "historical",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/01/115Q3_tanshin.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S05.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S05.txt",
+        "sha256": "d98322aa3d6d7a4d294de382306cb474e5c06777653b2d64d58e7323854a8802",
+        "text_sha256": "d904e6ece88013d7c31d49cfe35da40cc7652d47b9b4da6c914d650e7301ec0c",
+        "retrieved_at": "2026-12-02T17:39:16+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 7162,
+        "parser_version": 2
+      },
+      {
+        "id": "S06",
+        "title": "2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2025/10/115Q2_tanshin.pdf",
+        "published_at": "2025-10-14",
+        "category": "historical",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2025/10/115Q2_tanshin.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S06.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S06.txt",
+        "sha256": "cf958a00fea3ca399e82f6a1f8be80934ed0bcadf704a0272bfa9d332823c37f",
+        "text_sha256": "10b6f2f0c1136364f993d267c413798db67b2fd3bbc1ddf818430d43c0bd02fe",
+        "retrieved_at": "2026-12-02T17:39:17+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 8924,
+        "parser_version": 2
+      },
+      {
+        "id": "S07",
+        "title": "2026年2月期 第3四半期決算説明資料",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/01/115Q3_financialresultsexplanation.pdf",
+        "published_at": "2026-01-09",
+        "category": "presentation",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/01/115Q3_financialresultsexplanation.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S07.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S07.txt",
+        "sha256": "9383f784b1f43a37802ef163ce8556509c0f82bd7fcc674a36bfb7a4a4af4137",
+        "text_sha256": "d620534763a9a8065aa6cb877f48bc137e782f6f18ba6803fc58b7c9d21c61ef",
+        "retrieved_at": "2026-12-02T17:39:17+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 6786,
+        "parser_version": 2
+      },
+      {
+        "id": "S08",
+        "title": "2026年2月期 第2四半期決算説明資料",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2025/10/115Q2_financialresultsexplanation.pdf",
+        "published_at": "2025-10-14",
+        "category": "presentation",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2025/10/115Q2_financialresultsexplanation.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S08.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S08.txt",
+        "sha256": "37fa0dbb0ef67aedc8325d2e1beccb586f1da876d16c6fa57f30140b7e779d7b",
+        "text_sha256": "0f85ca998b8f4ba668e4ec4b148d736d94f007d5ad2d9e034f177a03f70863a1",
+        "retrieved_at": "2026-12-02T17:39:18+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 6856,
+        "parser_version": 2
+      },
+      {
+        "id": "S09",
+        "title": "2026年2月期 決算短信〔日本基準〕（非連結）（2027年2月期会社予想を含む）",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/115Q4_tanshin.pdf",
+        "published_at": "2026-04-10",
+        "category": "guidance",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/115Q4_tanshin.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S09.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S09.txt",
+        "sha256": "b4bcaab5387824b60caa967d9bd4f2d7cac0095ad9592a86ad77a71537c607d8",
+        "text_sha256": "251da947e67957c2a24c40322c247ab14ba7476ff42c0482708fac4f27ebef5e",
+        "retrieved_at": "2026-12-02T17:39:18+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 16204,
+        "parser_version": 2
+      },
+      {
+        "id": "S10",
+        "title": "2026年2月期 通期決算説明資料",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/115Q4_financialresultsexplanation.pdf",
+        "published_at": "2026-04-10",
+        "category": "presentation",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/115Q4_financialresultsexplanation.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S10.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S10.txt",
+        "sha256": "df600482b96a38613df09e2edccd3d1ead1a5aa9fb697a2ebc7dd744e65e13b5",
+        "text_sha256": "825899762d325f0554059660d92a5febad9c478b949064258029887fbf8166e6",
+        "retrieved_at": "2026-12-02T17:39:19+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 5798,
+        "parser_version": 2
+      },
+      {
+        "id": "S11",
+        "title": "第2四半期（中間期）業績予想と実績との差異に関するお知らせ",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/20261014_gyousekiyosousai.pdf",
+        "published_at": "2026-10-14",
+        "category": "guidance",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/10/20261014_gyousekiyosousai.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S11.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S11.txt",
+        "sha256": "96187a68199a855a716bd0e7cddb3e113061a77b169c9b1ed2329a13460c994b",
+        "text_sha256": "941f3bb185b2054ac05ff762695fc54eed089a39d65ee53bfdc86e6bebc77cf4",
+        "retrieved_at": "2026-12-02T17:39:19+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 1317,
+        "parser_version": 2
+      },
+      {
+        "id": "S12",
+        "title": "新中期経営計画「ONE SEIHYO, BEYOND LIMITS」策定に関するお知らせ",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/20260417_chukikeieikeikaku.pdf",
+        "published_at": "2026-04-17",
+        "category": "guidance",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/04/20260417_chukikeieikeikaku.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S12.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S12.txt",
+        "sha256": "01bfc97912f2f8f20f0ec0d5db0cf85e5170fa230fa15f608a9c5abcfca4c231",
+        "text_sha256": "68f65e18b5577313c764bd90c4e38b3a9d97bce71ed3fd29d00bbe2dea9ddeda",
+        "retrieved_at": "2026-12-02T17:39:19+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 7346,
+        "parser_version": 2
+      },
+      {
+        "id": "S13",
+        "title": "特別損失（固定資産除却損）の計上に関するお知らせ",
+        "url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/20260714_tokubetstsonshitsukeijou.pdf",
+        "published_at": "2026-07-14",
+        "category": "other",
+        "final_url": "https://www.seihyo.co.jp/corporate/wp-content/uploads/sites/2/2026/07/20260714_tokubetstsonshitsukeijou.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S13.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\2872\\sources\\S13.txt",
+        "sha256": "a00bafe7cb2d70f8d455eaa05388af9dbbcb6a719b37c686c386bea66bf3eb2f",
+        "text_sha256": "8dbb9a2380e728d80fd4f700e59e972fe9cf614a549451e128547dfb98c5892b",
+        "retrieved_at": "2026-12-02T17:39:19+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 470,
+        "parser_version": 2
+      }
+    ],
+    "model": {
+      "schema_version": "2.0",
+      "code": "2872",
+      "announcement_date": null,
+      "period": {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円"
+      },
+      "inputs": [
+        {
+          "id": "py_h1_rev",
+          "value": 3097.776,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S06"
+          ],
+          "locator": "PDF page 8、当中間会計期間"
+        },
+        {
+          "id": "py_h1_op",
+          "value": 188.231,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S06"
+          ],
+          "locator": "PDF page 8、当中間会計期間"
+        },
+        {
+          "id": "py_h1_sga",
+          "value": 505.495,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S06"
+          ],
+          "locator": "PDF page 8、当中間会計期間"
+        },
+        {
+          "id": "py_q3c_rev",
+          "value": 3888.714,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 8、当第3四半期累計期間"
+        },
+        {
+          "id": "py_q3c_op",
+          "value": 105.097,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 8、当第3四半期累計期間"
+        },
+        {
+          "id": "py_q3c_sga",
+          "value": 660.904,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 8、当第3四半期累計期間"
+        },
+        {
+          "id": "cy_q1_rev",
+          "value": 1456.867,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 7、当第1四半期累計期間"
+        },
+        {
+          "id": "cy_q1_op",
+          "value": -19.609,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 7、当第1四半期累計期間"
+        },
+        {
+          "id": "cy_q1_sga",
+          "value": 290.121,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 7、当第1四半期累計期間"
+        },
+        {
+          "id": "cy_h1_rev",
+          "value": 3870.716,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8、当中間会計期間"
+        },
+        {
+          "id": "cy_h1_op",
+          "value": 139.753,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8、当中間会計期間"
+        },
+        {
+          "id": "cy_h1_sga",
+          "value": 655.479,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8、当中間会計期間"
+        },
+        {
+          "id": "q1_ice",
+          "value": 1118,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 4、アイスクリーム部門"
+        },
+        {
+          "id": "q1_trade",
+          "value": 161,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 5、仕入販売部門"
+        },
+        {
+          "id": "q1_sweets",
+          "value": 118,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 5、和菓子部門"
+        },
+        {
+          "id": "q1_storage",
+          "value": 58,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 5、物流保管部門"
+        },
+        {
+          "id": "guide_rev",
+          "value": 6000,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期業績予想"
+        },
+        {
+          "id": "guide_op",
+          "value": 126,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期業績予想"
+        },
+        {
+          "id": "guide_ord",
+          "value": 126,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期業績予想"
+        },
+        {
+          "id": "guide_net",
+          "value": 95,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期業績予想"
+        },
+        {
+          "id": "bear_ice_factor",
+          "value": 0.6,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S05",
+            "S10"
+          ],
+          "locator": "S02 PDF pages 5,7; S04 PDF page 4; S05 PDF page 4; S10 PDF page 3",
+          "rationale": "当期Q1アイス部門を基準に秋季の売上水準を60%とする。前年の全社Q3売上はQ1の約59%で、秋季需要の弱さが確認できる。一方、当期は富山工場の本格稼働後であるため前年の立ち上げ期を直接延長しない。OEM製造時期が後ずれする弱気条件。全社の季節比率は参考であり部門の実績比率ではない。",
+          "sensitivity": "係数0.1の変化で売上111.8、粗利率10%固定なら営業利益11.18変化。",
+          "material": true
+        },
+        {
+          "id": "base_ice_factor",
+          "value": 0.7,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S10"
+          ],
+          "locator": "S02 PDF pages 5,7,8; S04 PDF page 4; S10 PDF page 3",
+          "rationale": "富山工場と共創型OEMの寄与で前年の全社季節比率より秋季売上の維持率が高まると仮定し、当期Q1アイス部門の70%とする。夏季のかき氷需要拡大をそのまま秋季へ延長せず、OEM寄与はこの係数に包含する。",
+          "sensitivity": "係数0.1の変化で売上111.8、粗利率14%固定なら営業利益15.652変化。",
+          "material": true
+        },
+        {
+          "id": "bull_ice_factor",
+          "value": 0.8,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04"
+          ],
+          "locator": "S02 PDF pages 5,8,15; S04 PDF page 4",
+          "rationale": "OEM出荷の順調な実現とMarone新商品の寄与を仮定し、当期Q1アイス部門の80%とする。夏季以外の需要開拓は計画段階を含むためQ1売上を上回る設定にはしない。",
+          "sensitivity": "係数0.1の変化で売上111.8、粗利率18%固定なら営業利益20.124変化。",
+          "material": true
+        },
+        {
+          "id": "bear_trade_factor",
+          "value": 0.95,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5",
+          "rationale": "観光向け需要よりメーカー直接取引への移行が強く出る場合として、春季Q1売上を5%下回る水準を置く。",
+          "sensitivity": "係数0.05で売上8.05変化。"
+        },
+        {
+          "id": "base_trade_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5",
+          "rationale": "観光向け業務用商品の好調と直接取引移行を相殺し、春季Q1並みの売上を仮定。",
+          "sensitivity": "係数0.05で売上8.05変化。"
+        },
+        {
+          "id": "bull_trade_factor",
+          "value": 1.05,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5",
+          "rationale": "観光向け需要の寄与が続く場合としてQ1比5%上振れ。中間期の前年同期比増収率に近い幅を感応度として用い、実績とは扱わない。",
+          "sensitivity": "係数0.05で売上8.05変化。"
+        },
+        {
+          "id": "bear_sweets_factor",
+          "value": 0.55,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S09"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5; S09 PDF page 5",
+          "rationale": "笹だんごの価格改定後の需要低迷を重視。直近Q2単独の部門売上は中間期とQ1の表示値差で82程度であり、秋季をそれより弱いQ1比55%とする。",
+          "sensitivity": "係数0.05で売上5.9変化。"
+        },
+        {
+          "id": "base_sweets_factor",
+          "value": 0.6,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S09"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5; S09 PDF page 5",
+          "rationale": "価格改定後の需要低迷が続き、秋季売上はQ1の60%と仮定。冬季収益強化の中期施策を当四半期の確定効果として加算しない。",
+          "sensitivity": "係数0.05で売上5.9変化。"
+        },
+        {
+          "id": "bull_sweets_factor",
+          "value": 0.65,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04"
+          ],
+          "locator": "S02 PDF pages 6,9; S04 PDF page 5",
+          "rationale": "冷凍和菓子の販売強化が一部寄与する条件でQ1比65%。直近Q2の表示値差による売上水準を下回る範囲にとどめる。",
+          "sensitivity": "係数0.05で売上5.9変化。"
+        },
+        {
+          "id": "bear_storage_factor",
+          "value": 1.1,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S09"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5; S09 PDF page 5",
+          "rationale": "冷凍品保管需要は強いがスペース制約が残る条件。Q1比10%増で、直近Q2の表示値差による66程度と近い水準。",
+          "sensitivity": "係数0.1で売上5.8変化。"
+        },
+        {
+          "id": "base_storage_factor",
+          "value": 1.2,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5",
+          "rationale": "受託数量増加が継続する条件でQ1比20%増。中間期の増収説明と直近Q2の水準を参考に置く。",
+          "sensitivity": "係数0.1で売上5.8変化。"
+        },
+        {
+          "id": "bull_storage_factor",
+          "value": 1.3,
+          "kind": "assumption",
+          "unit": "倍",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S09"
+          ],
+          "locator": "S02 PDF page 6; S04 PDF page 5; S09 PDF page 5",
+          "rationale": "保管スペースの運用改善と受託増を仮定しQ1比30%増。倉庫能力増設の確認値ではない。",
+          "sensitivity": "係数0.1で売上5.8変化。"
+        },
+        {
+          "id": "bear_gm",
+          "value": 0.1,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF pages 4,8; S03 PDF page 7; S05 PDF page 8; S06 PDF page 8",
+          "rationale": "前年Q3の粗利率は約9%、当期Q1は約19%、Q2単独は約22%。弱気は低稼働と原材料・包材高、在庫負担が続き、前年秋季に近い10%とする。前年の一時費用減少と当期の固定費増を別途足さず、粗利率へ包含。",
+          "sensitivity": "粗利率1ポイント変化で当該シナリオ売上の1%だけ営業利益が変化。",
+          "material": true
+        },
+        {
+          "id": "base_gm",
+          "value": 0.14,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S05",
+            "S06",
+            "S12"
+          ],
+          "locator": "S01 PDF pages 4,8; S03 PDF page 7; S05 PDF page 8; S06 PDF page 8; S12 PDF page 6",
+          "rationale": "前年秋季の低採算と当期春季の採算の間に14%を置く。富山工場立ち上げ費用の非反復とOEM出荷による固定費吸収を見込むが、材料・包材・人件費上昇を残す。部門利益率の開示はないため全社混合粗利率による条件付き推計。",
+          "sensitivity": "粗利率1ポイント変化で当該シナリオ売上の1%だけ営業利益が変化。",
+          "material": true
+        },
+        {
+          "id": "bull_gm",
+          "value": 0.18,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S12"
+          ],
+          "locator": "S01 PDF pages 4,8; S03 PDF page 7; S12 PDF pages 6,11",
+          "rationale": "OEMの稼働改善と購買・製造ロス対策が進む条件。秋季の需要減を残し当期Q1粗利率をやや下回る18%とする。中計の最終年度フル稼働を当期実績とは扱わない。",
+          "sensitivity": "粗利率1ポイント変化で当該シナリオ売上の1%だけ営業利益が変化。",
+          "material": true
+        },
+        {
+          "id": "bear_sga",
+          "value": 250,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF pages 4,8; S03 PDF page 7; S05 PDF page 8; S06 PDF page 8",
+          "rationale": "前年秋季販管費155.409と当期Q1販管費290.121を参照。秋季の運搬量減少でQ1より減るが、滞留在庫保管費と人件費上昇が残る条件として250を置く。利益から逆算していない。",
+          "sensitivity": "販管費10増加で営業利益10減少。",
+          "material": true
+        },
+        {
+          "id": "base_sga",
+          "value": 230,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF pages 4,8; S03 PDF page 7; S05 PDF page 8; S06 PDF page 8",
+          "rationale": "当期Q1の前年同期比販管費増加は77.491。前年秋季販管費155.409に近い増加幅を残し、夏季比の運搬量減少を反映した230を仮定。四半期別運搬保管費は非開示であり費目別確定積上げではない。",
+          "sensitivity": "販管費10増加で営業利益10減少。",
+          "material": true
+        },
+        {
+          "id": "bull_sga",
+          "value": 210,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF pages 4,8; S03 PDF page 7; S05 PDF page 8; S06 PDF page 8",
+          "rationale": "在庫消化に伴う外部保管期間短縮と物流効率改善を仮定。ただし前年秋季を上回る費用負担を残し210とする。売上増で運搬費も増えるため費用削減の実現が必要な強気条件。",
+          "sensitivity": "販管費10増加で営業利益10減少。",
+          "material": true
+        }
+      ],
+      "calculations": [
+        {
+          "id": "py_q3_rev",
+          "formula": "py_q3c_rev-py_h1_rev"
+        },
+        {
+          "id": "py_q3_op",
+          "formula": "py_q3c_op-py_h1_op"
+        },
+        {
+          "id": "py_q3_sga",
+          "formula": "py_q3c_sga-py_h1_sga"
+        },
+        {
+          "id": "py_q3_gp_bridge",
+          "formula": "py_q3_op+py_q3_sga"
+        },
+        {
+          "id": "cy_q2_rev",
+          "formula": "cy_h1_rev-cy_q1_rev"
+        },
+        {
+          "id": "cy_q2_op",
+          "formula": "cy_h1_op-cy_q1_op"
+        },
+        {
+          "id": "cy_q2_sga",
+          "formula": "cy_h1_sga-cy_q1_sga"
+        },
+        {
+          "id": "cy_q2_gp_bridge",
+          "formula": "cy_q2_op+cy_q2_sga"
+        },
+        {
+          "id": "guidance_h2_rev",
+          "formula": "guide_rev-cy_h1_rev"
+        },
+        {
+          "id": "guidance_h2_op",
+          "formula": "guide_op-cy_h1_op"
+        },
+        {
+          "id": "bear_ice",
+          "formula": "q1_ice*bear_ice_factor"
+        },
+        {
+          "id": "bear_trade",
+          "formula": "q1_trade*bear_trade_factor"
+        },
+        {
+          "id": "bear_sweets",
+          "formula": "q1_sweets*bear_sweets_factor"
+        },
+        {
+          "id": "bear_storage",
+          "formula": "q1_storage*bear_storage_factor"
+        },
+        {
+          "id": "bear_revenue",
+          "formula": "bear_ice+bear_trade+bear_sweets+bear_storage"
+        },
+        {
+          "id": "bear_gp",
+          "formula": "bear_revenue*bear_gm"
+        },
+        {
+          "id": "bear_op",
+          "formula": "bear_gp-bear_sga"
+        },
+        {
+          "id": "base_ice",
+          "formula": "q1_ice*base_ice_factor"
+        },
+        {
+          "id": "base_trade",
+          "formula": "q1_trade*base_trade_factor"
+        },
+        {
+          "id": "base_sweets",
+          "formula": "q1_sweets*base_sweets_factor"
+        },
+        {
+          "id": "base_storage",
+          "formula": "q1_storage*base_storage_factor"
+        },
+        {
+          "id": "base_revenue",
+          "formula": "base_ice+base_trade+base_sweets+base_storage"
+        },
+        {
+          "id": "base_gp",
+          "formula": "base_revenue*base_gm"
+        },
+        {
+          "id": "base_op",
+          "formula": "base_gp-base_sga"
+        },
+        {
+          "id": "bull_ice",
+          "formula": "q1_ice*bull_ice_factor"
+        },
+        {
+          "id": "bull_trade",
+          "formula": "q1_trade*bull_trade_factor"
+        },
+        {
+          "id": "bull_sweets",
+          "formula": "q1_sweets*bull_sweets_factor"
+        },
+        {
+          "id": "bull_storage",
+          "formula": "q1_storage*bull_storage_factor"
+        },
+        {
+          "id": "bull_revenue",
+          "formula": "bull_ice+bull_trade+bull_sweets+bull_storage"
+        },
+        {
+          "id": "bull_gp",
+          "formula": "bull_revenue*bull_gm"
+        },
+        {
+          "id": "bull_op",
+          "formula": "bull_gp-bull_sga"
+        }
+      ],
+      "scenarios": {
+        "bear": {
+          "revenue": "bear_revenue",
+          "operating_profit": "bear_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "アイスクリーム部門",
+              "revenue": "bear_ice"
+            },
+            {
+              "name": "仕入販売部門",
+              "revenue": "bear_trade"
+            },
+            {
+              "name": "和菓子部門",
+              "revenue": "bear_sweets"
+            },
+            {
+              "name": "物流保管部門",
+              "revenue": "bear_storage"
+            }
+          ]
+        },
+        "base": {
+          "revenue": "base_revenue",
+          "operating_profit": "base_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "アイスクリーム部門",
+              "revenue": "base_ice"
+            },
+            {
+              "name": "仕入販売部門",
+              "revenue": "base_trade"
+            },
+            {
+              "name": "和菓子部門",
+              "revenue": "base_sweets"
+            },
+            {
+              "name": "物流保管部門",
+              "revenue": "base_storage"
+            }
+          ]
+        },
+        "bull": {
+          "revenue": "bull_revenue",
+          "operating_profit": "bull_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "アイスクリーム部門",
+              "revenue": "bull_ice"
+            },
+            {
+              "name": "仕入販売部門",
+              "revenue": "bull_trade"
+            },
+            {
+              "name": "和菓子部門",
+              "revenue": "bull_sweets"
+            },
+            {
+              "name": "物流保管部門",
+              "revenue": "bull_storage"
+            }
+          ]
+        }
+      },
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 1,
+          "period_start": "2025-03-01",
+          "period_end": "2025-05-31",
+          "revenue": 1338.04,
+          "operating_profit": 47.105,
+          "ordinary_profit": 57.965,
+          "net_profit": 38.487,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S03前年比較欄。S06中間期との照合に影響する修正再表示は提示資料に記載なし",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 7、前第1四半期累計期間"
+        },
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 2,
+          "period_start": "2025-03-01",
+          "period_end": "2025-08-31",
+          "revenue": 3097.776,
+          "operating_profit": 188.231,
+          "ordinary_profit": 202.632,
+          "net_profit": 133.146,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S06公表版。富山工場取得前。S01前年比較欄も同値",
+          "source_ids": [
+            "S06",
+            "S01"
+          ],
+          "locator": "S06 PDF pages 2,8; S01 PDF page 8"
+        },
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 3,
+          "period_start": "2025-03-01",
+          "period_end": "2025-11-30",
+          "revenue": 3888.714,
+          "operating_profit": 105.097,
+          "ordinary_profit": 121.218,
+          "net_profit": 75.464,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S05当初公表版。会計方針変更・修正再表示なし。富山工場資産の取得原価配分確定状況の明記なし",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 2,8"
+        },
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 1,
+          "period_start": "2026-03-01",
+          "period_end": "2026-05-31",
+          "revenue": 1456.867,
+          "operating_profit": -19.609,
+          "ordinary_profit": -20.763,
+          "net_profit": -38.892,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S03公表版。会計方針変更・修正再表示なし。S01との会計版変更の記載なし",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF pages 2,7"
+        },
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 2,
+          "period_start": "2026-03-01",
+          "period_end": "2026-08-31",
+          "revenue": 3870.716,
+          "operating_profit": 139.753,
+          "ordinary_profit": 141.892,
+          "net_profit": 80.38,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S01公表版。会計方針変更・修正再表示なし。S03との会計版変更の記載なし",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 2,8"
+        }
+      ],
+      "quarterly_historicals": [],
+      "drivers": [
+        {
+          "name": "富山工場・OEMの秋季出荷",
+          "mechanism": "前年は工場取得・試運転期で、本格稼働は前年Q4から。当期は供給能力が増えているが、OEMの四半期別製造時期で売上が変動する。工場寄与はアイス部門の売上維持係数に包含。",
+          "source_ids": [
+            "S02",
+            "S04",
+            "S10"
+          ],
+          "locator": "S02 PDF page 5; S04 PDF page 4; S10 PDF page 3",
+          "calculation_ids": [
+            "bear_ice",
+            "base_ice",
+            "bull_ice"
+          ],
+          "not_quantified_reason": "数量、単価、工場別売上、受注残は提示資料で非開示。物量と価格の独立推計はできない。"
+        },
+        {
+          "name": "夏季偏重と商品構成",
+          "mechanism": "夏季ピーク後は氷菓の売上が減る。Marone、OEM、物流保管の寄与が季節性を緩和する条件を置く。",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF pages 5-9,15",
+          "calculation_ids": [
+            "base_revenue"
+          ],
+          "not_quantified_reason": "新商品別の販売実績、秋季の気温・出荷実績は未確認。"
+        },
+        {
+          "name": "製造採算と在庫保管負担",
+          "mechanism": "原材料・包材・人件費高と低稼働が粗利率を圧迫し、在庫滞留は外部保管費を増加させる。富山工場立ち上げ費用の非反復は粗利率の範囲に包含し別途加算しない。",
+          "source_ids": [
+            "S01",
+            "S11",
+            "S12"
+          ],
+          "locator": "S01 PDF page 4; S11 PDF page 1; S12 PDF page 6",
+          "calculation_ids": [
+            "bear_op",
+            "base_op",
+            "bull_op"
+          ],
+          "not_quantified_reason": "前年の一時費用のQ3配分と原価・販管費区分、当期四半期別の費目明細は非開示。"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "comparison_ref": "py_q3_rev",
+          "components": [],
+          "residual": "bear_revenue-py_q3_rev",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "予測は部門別に積み上げたが、前年同Qの部門表には年度表示の疑義があり採用しない。増収差を数量・価格・新工場寄与へ検証可能に分解できず、全差額を残差とする。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "comparison_ref": "cy_q2_rev",
+          "components": [],
+          "residual": "bear_revenue-cy_q2_rev",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "夏季ピーク後の減収が主要機序。ただし季節性、OEM製造時期、価格・構成の寄与額は特定できないため全差額を経済要因未分解の残差とする。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "comparison_ref": "py_q3_op",
+          "components": [
+            {
+              "label": "売上・構成・製造採算の合成効果",
+              "formula": "bear_gp-py_q3_gp_bridge",
+              "reason": "前年比較基準は営業利益と販管費の和で整合させた粗利益相当額。個別の材料費や稼働効果の識別ではない。"
+            },
+            {
+              "label": "販管費変化",
+              "formula": "py_q3_sga-bear_sga",
+              "reason": "在庫保管・人件費負担が残る条件。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "条件付き損益モデル上は一致。粗利益相当額を使うため開示粗利益との端数差を因果効果として扱わない。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "comparison_ref": "cy_q2_op",
+          "components": [
+            {
+              "label": "季節減収・製造採算の合成効果",
+              "formula": "bear_gp-cy_q2_gp_bridge",
+              "reason": "夏季から秋季への売上減と低稼働を粗利益仮定に反映。"
+            },
+            {
+              "label": "販管費変化",
+              "formula": "cy_q2_sga-bear_sga",
+              "reason": "運搬量減少を見込むが在庫保管負担は残す。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の損益項目分解。個別費目の寄与額は未識別。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "comparison_ref": "py_q3_rev",
+          "components": [],
+          "residual": "base_revenue-py_q3_rev",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "富山工場とOEMの寄与を想定するが前年部門表の年度表示に疑義がある。数量・価格・工場別の寄与を特定できず全差額を残差とする。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "comparison_ref": "cy_q2_rev",
+          "components": [],
+          "residual": "base_revenue-cy_q2_rev",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "夏季需要の剥落とOEMの製造時期変化の金額分離ができないため、差額全体を未分解残差とする。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "comparison_ref": "py_q3_op",
+          "components": [
+            {
+              "label": "売上・構成・製造採算の合成効果",
+              "formula": "base_gp-py_q3_gp_bridge",
+              "reason": "富山工場の出荷寄与と立ち上げ費用非反復を粗利率へ包含。"
+            },
+            {
+              "label": "販管費変化",
+              "formula": "py_q3_sga-base_sga",
+              "reason": "直近の前年比費用増を参考に、保管・人件費負担を残す。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "損益項目として一致するが、粗利益差の数量・単価・材料費別の因果分解は未実施。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "comparison_ref": "cy_q2_op",
+          "components": [
+            {
+              "label": "季節減収・製造採算の合成効果",
+              "formula": "base_gp-cy_q2_gp_bridge",
+              "reason": "夏季ピーク後の減収と固定費吸収低下を反映。"
+            },
+            {
+              "label": "販管費変化",
+              "formula": "cy_q2_sga-base_sga",
+              "reason": "運搬費減少を見込む一方、外部保管費と人件費を残す。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "条件付きモデルの損益項目分解として一致。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "comparison_ref": "py_q3_rev",
+          "components": [],
+          "residual": "bull_revenue-py_q3_rev",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "OEM出荷と新商品・保管需要の寄与を仮定するが、前年部門表の疑義と物量・単価の非開示から寄与額を識別できない。全差額を残差とする。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "comparison_ref": "cy_q2_rev",
+          "components": [],
+          "residual": "bull_revenue-cy_q2_rev",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "秋季の売上維持率改善を仮定するが、夏季需要減と新規出荷の寄与額を分離できないため全差額を残差とする。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "comparison_ref": "py_q3_op",
+          "components": [
+            {
+              "label": "売上・構成・製造採算の合成効果",
+              "formula": "bull_gp-py_q3_gp_bridge",
+              "reason": "OEM稼働改善、立ち上げ費用非反復、製造効率改善を粗利率へ包含。"
+            },
+            {
+              "label": "販管費変化",
+              "formula": "py_q3_sga-bull_sga",
+              "reason": "在庫保管改善を見込むが前年より費用負担は重い。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の損益項目分解。各施策の効果額を確認したものではない。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "comparison_ref": "cy_q2_op",
+          "components": [
+            {
+              "label": "季節減収・製造採算の合成効果",
+              "formula": "bull_gp-cy_q2_gp_bridge",
+              "reason": "秋季減収をOEM稼働と採算改善で一部緩和する条件。"
+            },
+            {
+              "label": "販管費変化",
+              "formula": "cy_q2_sga-bull_sga",
+              "reason": "夏季比の運搬量減少と保管期間短縮を仮定。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "条件付き損益モデル上は一致。"
+        }
+      ],
+      "guidance_records": [
+        {
+          "id": "fy_guidance_revenue",
+          "metric": "revenue",
+          "value_ref": "guide_rev",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5、通期予想据え置き"
+        },
+        {
+          "id": "fy_guidance_operating_profit",
+          "metric": "operating_profit",
+          "value_ref": "guide_op",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5、通期予想据え置き"
+        },
+        {
+          "id": "fy_guidance_ordinary_profit",
+          "metric": "ordinary_profit",
+          "value_ref": "guide_ord",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5、通期予想据え置き"
+        },
+        {
+          "id": "fy_guidance_net_profit",
+          "metric": "net_profit",
+          "value_ref": "guide_net",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5、通期予想据え置き"
+        }
+      ],
+      "company_guidance": "保存資料で最後に確認できる会社予想は中間決算時点の通期据え置き。下期の販売・生産・費用見通しは精査中。通期予想から中間実績を引いた下期全体の必要売上は{{value:guidance_h2_rev}}、営業利益は{{value:guidance_h2_op}}であり、Q3単独の会社予想ではない。期後の修正予想は使用していない。",
+      "consensus": "未確認。提示資料に公表市場コンセンサスは含まれていない。",
+      "independent_forecast": "部門別の直近実績、秋季の季節性、富山工場の稼働段階を基準に売上を積み上げ、過去の四半期採算と直近の費用増を根拠とする粗利率・販管費の条件付き範囲から営業利益を計算した。数量×単価の完全積上げではなく、確信度は低い。会社予想の四等分や会社予想との差引きを独自予測として採用していない。営業外損益・税負担の合理的範囲は特定できず経常利益と純利益はnull。",
+      "narrative": [
+        {
+          "heading": "条件付き予測",
+          "text": "中心ケースの売上は{{value:base_revenue}}、営業利益は{{value:base_op}}。富山工場とOEMが前年秋季からの増収を支える一方、夏季ピーク後の固定費吸収低下と保管・人件費負担により営業赤字を見込む。弱気は売上{{value:bear_revenue}}、営業利益{{value:bear_op}}、強気は売上{{value:bull_revenue}}、営業利益{{value:bull_op}}。これらは出荷・採算・在庫消化条件を組み合わせた感応度であり、統計的な予測区間ではない。"
+        },
+        {
+          "heading": "比較と反証条件",
+          "text": "前年同Qは売上{{value:py_q3_rev}}、営業利益{{value:py_q3_op}}、前Qは売上{{value:cy_q2_rev}}、営業利益{{value:cy_q2_op}}。OEM出荷の後ずれや在庫保管期間の長期化が中心ケースの下振れ要因となる。OEM稼働と在庫消化が同時に改善すれば上振れる。売上比較の数量・単価別寄与は識別できず、ブリッジに未説明残差を残した。"
+        },
+        {
+          "heading": "重複計上の回避",
+          "text": "前年の工場立ち上げ費用の非反復は粗利率に含め、独立した増益項目として追加していない。当期Q1の設備除却は特別損失であり、営業利益予測に加算・減算していない。中期計画のフル稼働や将来生産能力を対象四半期の確定能力として扱っていない。"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "reviewed",
+        "company_guidance": "reviewed",
+        "historical": "reviewed",
+        "segments_kpi": "reviewed",
+        "subsequent_disclosures": "unknown",
+        "already_announced": "unknown"
+      },
+      "target_already_announced": false,
+      "conditional_unknowns": [
+        "OEMの受注残、四半期別製造数量・出荷時期、工場別売上は提示資料で非開示。",
+        "商品別の販売数量・平均単価、製品構成別利益率は提示資料で非開示。",
+        "当期Q3の在庫消化、外部倉庫保管期間、材料・包材単価は未確認。",
+        "前年の富山工場一時費用のQ3配分と費用区分は非開示。",
+        "部門別利益は単一セグメントのため提示資料で非開示。"
+      ],
+      "material_unresolved": [
+        "指定発表予定日2027-01-08を裏付ける保存原文はなく、announcement_dateはnull。対象期間は2027年2月期Q3単独とした。",
+        "対象実績が公表済みであることは提示資料から確認されない。ただし基準日時までの開示一覧原文がないため、target_already_announced=falseは提示資料の範囲に限定する。",
+        "S07 PDF page 3の営業利益見出しは純利益とみられる数値を記載し、同ページ表・S05損益計算書と矛盾する。損益実績はS05を採用。",
+        "S07 PDF pages 4-5の部門表は最終列の年度表示が重複し、OEM割合の定義にも疑義があるため前年Q3の部門別確定値として採用しない。S08 PDF page 5にも年度表示の不整合がある。",
+        "S07 PDF page 7とS10 PDF page 7には繁忙期の説明に矛盾がある。季節性はS01 PDF page 4およびS02 PDF page 7の夏季Q2集中の記載を採用。",
+        "S12 PDF page 6の営業利益増減図は、S09の精密な損益計算書と終点が一致しない。一時費用の存在と非反復説明のみ参照し、図の差額を丸め差として処理しない。",
+        "富山工場資産の取得原価配分確定前後を明示した注記は提示資料にない。前年Q3はS05当初公表版として保存し、後年の会計版に更新済みとは主張しない。S05・S06には修正再表示なしと記載され、両者の累計差引きを採用した。",
+        "売上の部門係数、全社粗利率、販管費は保存資料に基づく広い条件付き仮定。数量・価格・稼働率・費目を独立に積み上げるだけの情報はなく、特に営業利益の不確実性が大きい。",
+        "ブリッジの営業利益は損益項目別のモデル分解であり、原材料・数量・稼働の個別因果効果を確認したものではない。比較用粗利益相当額は営業利益と販管費から構成した。",
+        "経常利益は借入残高の季節変動と営業外収益の発生時期、純利益は税効果と特別損益の範囲が定まらないため予測をnullとした。",
+        "S01以降から基準日時までの重要開示・会社予想修正の原文は未確認。guidance_recordsのlatest_confirmedは提示された保存資料内での最新確認を意味する。",
+        "提示された各資料はtruncated=false。原文未確認とした事項は省略箇所の補完ではなく、保存対象外の開示や資料中で定義が確認できない事項である。"
+      ],
+      "_truncated_source_ids": []
+    },
+    "machine_passed": false,
+    "economic_review": "not_independently_verified"
+  },
+  "review": {},
+  "issues": [
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "S01以降から基準日時までの重要開示・会社予想修正の原文は未確認。guidance_recordsのlatest_confirmedは提示された保存資料内での最新確認を意味する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "S07 PDF page 3の営業利益見出しは純利益とみられる数値を記載し、同ページ表・S05損益計算書と矛盾する。損益実績はS05を採用。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "S07 PDF page 7とS10 PDF page 7には繁忙期の説明に矛盾がある。季節性はS01 PDF page 4およびS02 PDF page 7の夏季Q2集中の記載を採用。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "S07 PDF pages 4-5の部門表は最終列の年度表示が重複し、OEM割合の定義にも疑義があるため前年Q3の部門別確定値として採用しない。S08 PDF page 5にも年度表示の不整合がある。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "S12 PDF page 6の営業利益増減図は、S09の精密な損益計算書と終点が一致しない。一時費用の存在と非反復説明のみ参照し、図の差額を丸め差として処理しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "ブリッジの営業利益は損益項目別のモデル分解であり、原材料・数量・稼働の個別因果効果を確認したものではない。比較用粗利益相当額は営業利益と販管費から構成した。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "売上の部門係数、全社粗利率、販管費は保存資料に基づく広い条件付き仮定。数量・価格・稼働率・費目を独立に積み上げるだけの情報はなく、特に営業利益の不確実性が大きい。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "富山工場資産の取得原価配分確定前後を明示した注記は提示資料にない。前年Q3はS05当初公表版として保存し、後年の会計版に更新済みとは主張しない。S05・S06には修正再表示なしと記載され、両者の累計差引きを採用した。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "対象実績が公表済みであることは提示資料から確認されない。ただし基準日時までの開示一覧原文がないため、target_already_announced=falseは提示資料の範囲に限定する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "指定発表予定日2027-01-08を裏付ける保存原文はなく、announcement_dateはnull。対象期間は2027年2月期Q3単独とした。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "提示された各資料はtruncated=false。原文未確認とした事項は省略箇所の補完ではなく、保存対象外の開示や資料中で定義が確認できない事項である。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "直前累計不足: 2025-11-30",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "直前累計不足: 2026-08-31",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "経常利益は借入残高の季節変動と営業外収益の発生時期、純利益は税効果と特別損益の範囲が定まらないため予測をnullとした。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "資料確認未了: already_announced",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "issue",
+      "message": "資料確認未了: subsequent_disclosures",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "OEMの受注残、四半期別製造数量・出荷時期、工場別売上は提示資料で非開示。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "base_gm: 前年秋季の低採算と当期春季の採算の間に14%を置く。富山工場立ち上げ費用の非反復とOEM出荷による固定費吸収を見込むが、材料・包材・人件費上昇を残す。部門利益率の開示はないため全社混合粗利率による条件付き推計。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "base_ice_factor: 富山工場と共創型OEMの寄与で前年の全社季節比率より秋季売上の維持率が高まると仮定し、当期Q1アイス部門の70%とする。夏季のかき氷需要拡大をそのまま秋季へ延長せず、OEM寄与はこの係数に包含する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "base_sga: 当期Q1の前年同期比販管費増加は77.491。前年秋季販管費155.409に近い増加幅を残し、夏季比の運搬量減少を反映した230を仮定。四半期別運搬保管費は非開示であり費目別確定積上げではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "base_storage_factor: 受託数量増加が継続する条件でQ1比20%増。中間期の増収説明と直近Q2の水準を参考に置く。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "base_sweets_factor: 価格改定後の需要低迷が続き、秋季売上はQ1の60%と仮定。冬季収益強化の中期施策を当四半期の確定効果として加算しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "base_trade_factor: 観光向け業務用商品の好調と直接取引移行を相殺し、春季Q1並みの売上を仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bear_gm: 前年Q3の粗利率は約9%、当期Q1は約19%、Q2単独は約22%。弱気は低稼働と原材料・包材高、在庫負担が続き、前年秋季に近い10%とする。前年の一時費用減少と当期の固定費増を別途足さず、粗利率へ包含。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bear_ice_factor: 当期Q1アイス部門を基準に秋季の売上水準を60%とする。前年の全社Q3売上はQ1の約59%で、秋季需要の弱さが確認できる。一方、当期は富山工場の本格稼働後であるため前年の立ち上げ期を直接延長しない。OEM製造時期が後ずれする弱気条件。全社の季節比率は参考であり部門の実績比率ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bear_sga: 前年秋季販管費155.409と当期Q1販管費290.121を参照。秋季の運搬量減少でQ1より減るが、滞留在庫保管費と人件費上昇が残る条件として250を置く。利益から逆算していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bear_storage_factor: 冷凍品保管需要は強いがスペース制約が残る条件。Q1比10%増で、直近Q2の表示値差による66程度と近い水準。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bear_sweets_factor: 笹だんごの価格改定後の需要低迷を重視。直近Q2単独の部門売上は中間期とQ1の表示値差で82程度であり、秋季をそれより弱いQ1比55%とする。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bear_trade_factor: 観光向け需要よりメーカー直接取引への移行が強く出る場合として、春季Q1売上を5%下回る水準を置く。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bull_gm: OEMの稼働改善と購買・製造ロス対策が進む条件。秋季の需要減を残し当期Q1粗利率をやや下回る18%とする。中計の最終年度フル稼働を当期実績とは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bull_ice_factor: OEM出荷の順調な実現とMarone新商品の寄与を仮定し、当期Q1アイス部門の80%とする。夏季以外の需要開拓は計画段階を含むためQ1売上を上回る設定にはしない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bull_sga: 在庫消化に伴う外部保管期間短縮と物流効率改善を仮定。ただし前年秋季を上回る費用負担を残し210とする。売上増で運搬費も増えるため費用削減の実現が必要な強気条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bull_storage_factor: 保管スペースの運用改善と受託増を仮定しQ1比30%増。倉庫能力増設の確認値ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bull_sweets_factor: 冷凍和菓子の販売強化が一部寄与する条件でQ1比65%。直近Q2の表示値差による売上水準を下回る範囲にとどめる。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "bull_trade_factor: 観光向け需要の寄与が続く場合としてQ1比5%上振れ。中間期の前年同期比増収率に近い幅を感応度として用い、実績とは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "前年の富山工場一時費用のQ3配分と費用区分は非開示。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "商品別の販売数量・平均単価、製品構成別利益率は提示資料で非開示。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "当期Q3の在庫消化、外部倉庫保管期間、材料・包材単価は未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "2872",
+      "company_name": "株式会社セイヒョー",
+      "kind": "condition",
+      "message": "部門別利益は単一セグメントのため提示資料で非開示。",
+      "quality": "検証未了"
+    }
+  ],
+  "assumptions": [],
+  "guidance": [],
+  "scheduleCheck": null,
+  "sourceHashes": {
+    "companies/2872/result.json": "92dabd4652104a18cae13bea5d3816ada1b1118be0a73e90b30f9dfc41f1d034",
+    "reports/2872.md": "3268d38d9a670a75e7d1e776e907bc0f76f07d31f27626189d3d541e4169a7f5"
+  }
+}
