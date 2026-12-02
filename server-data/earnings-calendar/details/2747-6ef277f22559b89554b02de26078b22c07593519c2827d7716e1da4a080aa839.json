@@ -1,0 +1,1360 @@
+{
+  "id": "2747-6ef277f22559b89554b02de26078b22c07593519c2827d7716e1da4a080aa839",
+  "code": "2747",
+  "companyName": "北雄ラッキー株式会社",
+  "announcementDate": "2027-01-12",
+  "target": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "asOf": "2026-12-02T13:48:36+09:00",
+  "version": "2747-generation-8f5c2bf62058fe84 · 6ef277f2",
+  "savedAt": "2026-12-02T20:07:01+09:00",
+  "quality": "保留",
+  "reviewExecuted": false,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": true,
+  "revenue": null,
+  "operatingProfit": null,
+  "revenueYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "markdown": "# 2747 北雄ラッキー株式会社｜2027-02-28期 Q3単独\n品質状態：**保留**。情報基準日時：2026-12-02T13:48:36+09:00。単位：百万円。\n数値検査と経済的な予測妥当性は別です。not_independently_verified\n\n| 指標 | 弱気 | 中心 | 強気 |\n|---|---:|---:|---:|\n| 売上高 | 未算定 | 未算定 | 未算定 |\n| 営業利益 | 未算定 | 未算定 | 未算定 |\n| 経常利益 | 未算定 | 未算定 | 未算定 |\n| 純利益 | 未算定 | 未算定 | 未算定 |\n\n| 比較 | 指標 | 増減額 | 伸長率 | 注記 |\n|---|---|---:|---:|---|\n| YoY | 売上高 | 未算定 | 未算定 | 比較値なし |\n| YoY | 営業利益 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 売上高 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 営業利益 | 未算定 | 未算定 | 比較値なし |\n\n## 会社予想\n保存原文で確認できる最新の通期会社予想はS06の修正予想で、S05にも同額が掲載されている。guidance_recordsのlatest_confirmedは提示原文内での確認を意味する。通期予想から中間実績を控除した計算値は下期全体の必要額であり、会社公表の第3四半期単独予想でも独自予測でもない。\n\n## 市場コンセンサス\n未確認。提示された保存原文に市場コンセンサスの掲載はない。\n\n## 独自予測・差引推計の区分\n対象四半期単独の売上高・営業利益・経常利益・純利益はいずれもnull。商品別構成、客数・客単価、費用の方向性は確認できるが、原文未添付の四半期実績と秋季・年末の季節配分が欠けているため、対象四半期の絶対額について根拠ある弱気・中心・強気の範囲を設定できない。中間実績の単純半分や通期会社予想の四等分で補完せず、scenariosは空とした。\n\n## 対象と予測可能範囲\n対象は秋季の第3四半期単独である。保存原文から事業ドライバーは把握できるが、秋季の売上水準と費用季節性を裏付ける四半期原文が欠ける。会社の下期必要額を対象四半期の予測に置き換えることはできない。\n\n## 確認できた収益変動\n中間累計の売上前年差は-145.16、営業利益前年差は-49.77。客数の減少と季節商品の弱さが売上を抑え、商品構成と採算の変化も粗利益を圧迫した。売上総利益前年差は-50.39である。\n\n## 費用の評価\n中間累計の水道光熱費前年差は-58.01、償却費前年差は28.54、販管費全体の前年差は-1.62。人員効率化による支えはあるが、秋季にも同じ費用削減が続くとは確認できない。中間実績に含まれる費用下振れを将来効果として重複加算していない。\n\n## 会社予想との関係\n通期会社予想から中間実績を差し引いた下期必要額は、売上高18,861.77、営業利益172.74、経常利益141.85、純利益85.50。これは下期全体の差引計算であり、年末商戦を含む第4四半期との配分は未確定である。\n\n## エラー・未解決事項\n- S01、S02、S03、S04は資料一覧に存在するがdocumentsに保存原文が添付されていない。特に当期第1四半期累計と前年第3四半期累計を取得できず、前四半期単独・前年同四半期単独を計算できない。非開示ではなく原本未確認である。\n- S05 PDF page 3とS10 PDF page 3では前年中間の生鮮食料品・一般食料品の内訳が異なる。分類変更か誤記かを説明する原文がなく、会計組替えと認定していない。\n- S05 PDF page 3の当期中間経常損失はS08 PDF page 16およびS07 PDF page 1と不一致。確定実績は千円単位のS08を採用した。S05の値を丸め差として処理していない。\n- S05・S10 PDF page 6の前年中間販管費合計はS08 PDF page 16の前年比較値と不一致。S08を採用し、補足資料の費用分類をそのまま積上げ基準には使用していない。\n- S09に資産除去債務の見積り変更があるが、四半期帰属は未確認。前年四半期比較に変更効果を任意配賦していない。\n- target_already_announced=falseは提示された調査条件を保持したものであり、保存原文だけで未発表を網羅的に確認したことを意味しない。\n- 予測不足: base\n- 予測不足: bear\n- 予測不足: bull\n- 入力予定日2027-01-12を裏付ける会社・取引所原文が提示されていないため、announcement_dateはnullとした。\n- 全12本のブリッジは比較基準実績と予測値の不足により未算定。null残差はゼロを意味せず、差額全体が未解明であることを示す。\n- 同一会計・連結範囲の比較四半期不足: yoy\n- 増減要因エラー: Finite number required\n- 売上・営業利益のYoY/QnQ増減説明不足\n- 対象四半期の金利負担、特別損益、税額の合理的な範囲も不足しており、経常利益・純利益予測はnullとした。\n- 提示されたdocumentsはtruncated=falseだが、資料一覧の全原文が揃っているわけではない。S05・S11の実際の公開時点と差し替え履歴、最新発表後の追加開示の網羅性は未確認。\n- 既存店指標の会計処理に関する注記はS05とS10・S11で相違がある。会計売上高に対する客数・客単価の厳密な接続は未確認。\n- 直前累計不足: 2026-08-31\n- 確認済み中間累計と通期だけでは秋季四半期と年末商戦を含む四半期の売上・費用配分を特定できない。客数・客単価の変動幅だけを設定しても対象四半期の基準売上がないため、絶対額の条件付きシナリオを裏付けられない。\n- 累計実績は確認済みのものだけを保存した。第1四半期・第3四半期の未確認累計や直接四半期実績は創作していない。通期実績から第4四半期単独への差引計算も行っていない。\n- 資料確認未了: already_announced\n- 資料確認未了: historical\n- 資料確認未了: subsequent_disclosures\n\n## 条件・不確実性\n- 単一セグメントのためセグメント別業績は省略されている。商品別売上・粗利益率はセグメント利益ではない。\n- 対象四半期の労働時間・賃率・賞与費用・光熱使用量・単価は提示原文にない。\n- 対象四半期の客数・客単価・商品別粗利益率は提示原文にない。非開示と断定せず、原本未確認として扱う。\n- 生鮮・デリカセンターの稼働率と効率化効果の金額は提示原文に記載がない。\n\n## 根拠・保存記録\n- S01 [2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261009_2.pdf) / 公表 2026-10-09 / unavailable / SHA-256 `なし`\n- S02 [2027年2月期 第1四半期決算短信〔日本基準〕（非連結）](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260710.pdf) / 公表 2026-07-10 / unavailable / SHA-256 `なし`\n- S03 [2026年2月期 第3四半期決算短信〔日本基準〕（非連結）](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260109_2.pdf) / 公表 2026-01-09 / unavailable / SHA-256 `なし`\n- S04 [2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20251010_3.pdf) / 公表 2025-10-10 / unavailable / SHA-256 `なし`\n- S05 [2027年2月期 中間決算補足資料](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261020.pdf) / 公表 2026-10-09 / retrieved / SHA-256 `6b33cda55b397b1fb24d2556f4de84b883c7f17fd7300cf5ad125c159fac7c65`\n- S06 [2027年2月期第2四半期（中間期）及び通期業績予想の修正に関するお知らせ](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260821.pdf) / 公表 2026-08-21 / retrieved / SHA-256 `207be043545fa1e230b2917fc76b8d574f8b0b22bb1da7795496b74c3afc44ea`\n- S07 [2027年2月期第2四半期（中間期）業績予想と実績値との差異に関するお知らせ](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261009_3.pdf) / 公表 2026-10-09 / retrieved / SHA-256 `3df3844bc9afeaa2175b52063af3613f80bfec10b2b83bdabfa7bb291aad02a0`\n- S08 [第57期（2027年2月期）半期報告書](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261013.pdf) / 公表 2026-10-13 / retrieved / SHA-256 `102a3a5f52601375401cf645a5f009ce5e664577e22054fba6097b57f24c9bc8`\n- S09 [2026年2月期 決算短信〔日本基準〕（非連結）](https://www2.jpx.co.jp/disc/27470/140120260409501125.pdf) / 公表 2026-04-10 / retrieved / SHA-256 `2e24951c69397bf5c2303d02dd9337f9a2fdd16ffa09a7c439fc17da7bb0aad3`\n- S10 [2026年2月期 中間決算補足資料](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20251010_2.pdf) / 公表 2025-10-10 / retrieved / SHA-256 `6f25f6e19e224f24364455f150abac565f4ed4f599680379ff83d05c00c35397`\n- S11 [2026年2月期 決算補足資料](https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260519.pdf) / 公表 2026-04-10 / retrieved / SHA-256 `f491e95d3b796c4de5212594375a729921852a30f7c97409484a8f097201842f`\n\n## 対象日照合（経済的品質と別管理）\n- 公式発表日未確認\n- 資料確認未了: schedule\n- 決算予定日の根拠未確認\n",
+  "reviewMarkdown": "独立レビューは未作成です。",
+  "result": {
+    "schema_version": "1.0",
+    "code": "2747",
+    "company_name": "北雄ラッキー株式会社",
+    "announcement_date": "2027-01-12",
+    "target_period": "2027-02-28期 Q3単独",
+    "period": {
+      "fiscal_year_end": "2027-02-28",
+      "quarter": 3,
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "accounting_basis": "日本基準",
+      "scope": "単体",
+      "unit": "百万円"
+    },
+    "requested_as_of": "2026-12-02T13:48:36+09:00",
+    "source_as_of": "2026-12-02T13:48:36+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "保留",
+    "scenarios": {
+      "bear": {
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "base": {
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "bull": {
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "current_h1_revenue": 18338.233,
+      "current_h1_op": 7.256,
+      "current_h1_ordinary": -11.847,
+      "current_h1_net": -33.505,
+      "prior_h1_revenue": 18483.395,
+      "prior_h1_op": 57.029,
+      "current_h1_gross_profit": 4975.28,
+      "prior_h1_gross_profit": 5025.667,
+      "current_h1_rental_income": 123.624,
+      "current_h1_sga": 5091.647,
+      "prior_h1_sga": 5093.271,
+      "current_h1_utilities": 453.446,
+      "prior_h1_utilities": 511.454,
+      "current_h1_depreciation": 328.715,
+      "prior_h1_depreciation": 300.176,
+      "fy_guidance_revenue": 37200.0,
+      "fy_guidance_op": 180.0,
+      "fy_guidance_ordinary": 130.0,
+      "fy_guidance_net": 52.0,
+      "implied_h2_revenue": 18861.767,
+      "implied_h2_op": 172.744,
+      "implied_h2_ordinary": 141.847,
+      "implied_h2_net": 85.505,
+      "h1_revenue_change": -145.16200000000026,
+      "h1_op_change": -49.773,
+      "h1_gross_profit_change": -50.387000000000626,
+      "h1_sga_change": -1.6239999999997963,
+      "h1_utilities_change": -58.00799999999998,
+      "h1_depreciation_change": 28.538999999999987
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S08"
+        ],
+        "locator": "PDF pages 5、16",
+        "period_end": "2026-08-31",
+        "period_start": "2026-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S08"
+        ],
+        "locator": "PDF page 16 前中間会計期間",
+        "period_end": "2025-08-31",
+        "period_start": "2025-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 4,
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円",
+        "source_ids": [
+          "S09"
+        ],
+        "locator": "PDF pages 11、15",
+        "period_end": "2026-02-28",
+        "period_start": "2025-12-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    ],
+    "bridges": [],
+    "issues": [
+      "S01、S02、S03、S04は資料一覧に存在するがdocumentsに保存原文が添付されていない。特に当期第1四半期累計と前年第3四半期累計を取得できず、前四半期単独・前年同四半期単独を計算できない。非開示ではなく原本未確認である。",
+      "S05 PDF page 3とS10 PDF page 3では前年中間の生鮮食料品・一般食料品の内訳が異なる。分類変更か誤記かを説明する原文がなく、会計組替えと認定していない。",
+      "S05 PDF page 3の当期中間経常損失はS08 PDF page 16およびS07 PDF page 1と不一致。確定実績は千円単位のS08を採用した。S05の値を丸め差として処理していない。",
+      "S05・S10 PDF page 6の前年中間販管費合計はS08 PDF page 16の前年比較値と不一致。S08を採用し、補足資料の費用分類をそのまま積上げ基準には使用していない。",
+      "S09に資産除去債務の見積り変更があるが、四半期帰属は未確認。前年四半期比較に変更効果を任意配賦していない。",
+      "target_already_announced=falseは提示された調査条件を保持したものであり、保存原文だけで未発表を網羅的に確認したことを意味しない。",
+      "予測不足: base",
+      "予測不足: bear",
+      "予測不足: bull",
+      "入力予定日2027-01-12を裏付ける会社・取引所原文が提示されていないため、announcement_dateはnullとした。",
+      "全12本のブリッジは比較基準実績と予測値の不足により未算定。null残差はゼロを意味せず、差額全体が未解明であることを示す。",
+      "同一会計・連結範囲の比較四半期不足: yoy",
+      "増減要因エラー: Finite number required",
+      "売上・営業利益のYoY/QnQ増減説明不足",
+      "対象四半期の金利負担、特別損益、税額の合理的な範囲も不足しており、経常利益・純利益予測はnullとした。",
+      "提示されたdocumentsはtruncated=falseだが、資料一覧の全原文が揃っているわけではない。S05・S11の実際の公開時点と差し替え履歴、最新発表後の追加開示の網羅性は未確認。",
+      "既存店指標の会計処理に関する注記はS05とS10・S11で相違がある。会計売上高に対する客数・客単価の厳密な接続は未確認。",
+      "直前累計不足: 2026-08-31",
+      "確認済み中間累計と通期だけでは秋季四半期と年末商戦を含む四半期の売上・費用配分を特定できない。客数・客単価の変動幅だけを設定しても対象四半期の基準売上がないため、絶対額の条件付きシナリオを裏付けられない。",
+      "累計実績は確認済みのものだけを保存した。第1四半期・第3四半期の未確認累計や直接四半期実績は創作していない。通期実績から第4四半期単独への差引計算も行っていない。",
+      "資料確認未了: already_announced",
+      "資料確認未了: historical",
+      "資料確認未了: subsequent_disclosures"
+    ],
+    "schedule_warnings": [
+      "公式発表日未確認",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [],
+    "conditions": [
+      "単一セグメントのためセグメント別業績は省略されている。商品別売上・粗利益率はセグメント利益ではない。",
+      "対象四半期の労働時間・賃率・賞与費用・光熱使用量・単価は提示原文にない。",
+      "対象四半期の客数・客単価・商品別粗利益率は提示原文にない。非開示と断定せず、原本未確認として扱う。",
+      "生鮮・デリカセンターの稼働率と効率化効果の金額は提示原文に記載がない。"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "title": "2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261009_2.pdf",
+        "published_at": "2026-10-09",
+        "category": "latest_results",
+        "status": "unavailable",
+        "error": "[Errno 11001] getaddrinfo failed",
+        "retrieved_at": "2026-12-02T20:03:47+09:00"
+      },
+      {
+        "id": "S02",
+        "title": "2027年2月期 第1四半期決算短信〔日本基準〕（非連結）",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260710.pdf",
+        "published_at": "2026-07-10",
+        "category": "historical",
+        "status": "unavailable",
+        "error": "[Errno 11001] getaddrinfo failed",
+        "retrieved_at": "2026-12-02T20:03:58+09:00"
+      },
+      {
+        "id": "S03",
+        "title": "2026年2月期 第3四半期決算短信〔日本基準〕（非連結）",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260109_2.pdf",
+        "published_at": "2026-01-09",
+        "category": "historical",
+        "status": "unavailable",
+        "error": "[Errno 11001] getaddrinfo failed",
+        "retrieved_at": "2026-12-02T20:04:09+09:00"
+      },
+      {
+        "id": "S04",
+        "title": "2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（非連結）",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20251010_3.pdf",
+        "published_at": "2025-10-10",
+        "category": "historical",
+        "status": "unavailable",
+        "error": "[Errno 11001] getaddrinfo failed",
+        "retrieved_at": "2026-12-02T20:04:20+09:00"
+      },
+      {
+        "id": "S05",
+        "title": "2027年2月期 中間決算補足資料",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261020.pdf",
+        "published_at": "2026-10-09",
+        "category": "presentation",
+        "final_url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261020.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S05.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S05.txt",
+        "sha256": "6b33cda55b397b1fb24d2556f4de84b883c7f17fd7300cf5ad125c159fac7c65",
+        "text_sha256": "b0fa21f7303c975e518d602d79d79ff1249c4a34bd70673f8efffba0c84bbaa2",
+        "retrieved_at": "2026-12-02T20:04:22+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 5149,
+        "parser_version": 2
+      },
+      {
+        "id": "S06",
+        "title": "2027年2月期第2四半期（中間期）及び通期業績予想の修正に関するお知らせ",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260821.pdf",
+        "published_at": "2026-08-21",
+        "category": "guidance",
+        "final_url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260821.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S06.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S06.txt",
+        "sha256": "207be043545fa1e230b2917fc76b8d574f8b0b22bb1da7795496b74c3afc44ea",
+        "text_sha256": "5b03816a7c76226c2e7d2e64e09fb7aa4cc6eae22614d68e65174717f4ace4de",
+        "retrieved_at": "2026-12-02T20:04:22+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 1418,
+        "parser_version": 2
+      },
+      {
+        "id": "S07",
+        "title": "2027年2月期第2四半期（中間期）業績予想と実績値との差異に関するお知らせ",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261009_3.pdf",
+        "published_at": "2026-10-09",
+        "category": "guidance",
+        "final_url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261009_3.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S07.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S07.txt",
+        "sha256": "3df3844bc9afeaa2175b52063af3613f80bfec10b2b83bdabfa7bb291aad02a0",
+        "text_sha256": "19a7c8456d8db5a4799435a7532e906438522dfc6f3c2243eb58a32158405a6a",
+        "retrieved_at": "2026-12-02T20:04:23+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 806,
+        "parser_version": 2
+      },
+      {
+        "id": "S08",
+        "title": "第57期（2027年2月期）半期報告書",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261013.pdf",
+        "published_at": "2026-10-13",
+        "category": "other",
+        "final_url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20261013.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S08.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S08.txt",
+        "sha256": "102a3a5f52601375401cf645a5f009ce5e664577e22054fba6097b57f24c9bc8",
+        "text_sha256": "d4304a128e58f7861f3e66c9bb37447def4dc74ccbe452db20929b6477dcf416",
+        "retrieved_at": "2026-12-02T20:04:25+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 16959,
+        "parser_version": 2
+      },
+      {
+        "id": "S09",
+        "title": "2026年2月期 決算短信〔日本基準〕（非連結）",
+        "url": "https://www2.jpx.co.jp/disc/27470/140120260409501125.pdf",
+        "published_at": "2026-04-10",
+        "category": "historical",
+        "final_url": "https://www2.jpx.co.jp/disc/27470/140120260409501125.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S09.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S09.txt",
+        "sha256": "2e24951c69397bf5c2303d02dd9337f9a2fdd16ffa09a7c439fc17da7bb0aad3",
+        "text_sha256": "eaa8629a44bae0106626cded6c45c92162034ff423585607f31e832f5cdd8cfa",
+        "retrieved_at": "2026-12-02T20:04:28+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 15237,
+        "parser_version": 2
+      },
+      {
+        "id": "S10",
+        "title": "2026年2月期 中間決算補足資料",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20251010_2.pdf",
+        "published_at": "2025-10-10",
+        "category": "presentation",
+        "final_url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20251010_2.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S10.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S10.txt",
+        "sha256": "6f25f6e19e224f24364455f150abac565f4ed4f599680379ff83d05c00c35397",
+        "text_sha256": "2fc951b1b71fa882c90e488621e2a44e363036b52f718ea9a0eea1059870bf8a",
+        "retrieved_at": "2026-12-02T20:04:29+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 5451,
+        "parser_version": 2
+      },
+      {
+        "id": "S11",
+        "title": "2026年2月期 決算補足資料",
+        "url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260519.pdf",
+        "published_at": "2026-04-10",
+        "category": "presentation",
+        "final_url": "https://www.hokuyu-lucky.co.jp/system/wp-content/uploads/20260519.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S11.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270112\\companies\\2747\\sources\\S11.txt",
+        "sha256": "f491e95d3b796c4de5212594375a729921852a30f7c97409484a8f097201842f",
+        "text_sha256": "53de64b94d7b888b2d2cc9d8b248fedde4d1bb064854d83d574987bc21ac22be",
+        "retrieved_at": "2026-12-02T20:04:30+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 5113,
+        "parser_version": 2
+      }
+    ],
+    "model": {
+      "schema_version": "2.0",
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "announcement_date": null,
+      "period": {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "accounting_basis": "日本基準",
+        "scope": "単体",
+        "unit": "百万円"
+      },
+      "inputs": [
+        {
+          "id": "current_h1_revenue",
+          "value": 18338.233,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 中間損益計算書、当中間会計期間。千円から百万円に換算"
+        },
+        {
+          "id": "current_h1_op",
+          "value": 7.256,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 中間損益計算書、営業利益"
+        },
+        {
+          "id": "current_h1_ordinary",
+          "value": -11.847,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 中間損益計算書、経常損失"
+        },
+        {
+          "id": "current_h1_net",
+          "value": -33.505,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 中間損益計算書、中間純損失"
+        },
+        {
+          "id": "prior_h1_revenue",
+          "value": 18483.395,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 中間損益計算書、前中間会計期間"
+        },
+        {
+          "id": "prior_h1_op",
+          "value": 57.029,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 中間損益計算書、前中間会計期間の営業利益"
+        },
+        {
+          "id": "current_h1_gross_profit",
+          "value": 4975.28,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 売上総利益"
+        },
+        {
+          "id": "prior_h1_gross_profit",
+          "value": 5025.667,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 前中間会計期間の売上総利益"
+        },
+        {
+          "id": "current_h1_rental_income",
+          "value": 123.624,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 不動産賃貸収入"
+        },
+        {
+          "id": "current_h1_sga",
+          "value": 5091.647,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 販売費及び一般管理費合計"
+        },
+        {
+          "id": "prior_h1_sga",
+          "value": 5093.271,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 前中間会計期間の販売費及び一般管理費合計"
+        },
+        {
+          "id": "current_h1_utilities",
+          "value": 453.446,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 水道光熱費"
+        },
+        {
+          "id": "prior_h1_utilities",
+          "value": 511.454,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 前中間会計期間の水道光熱費"
+        },
+        {
+          "id": "current_h1_depreciation",
+          "value": 328.715,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 減価償却費"
+        },
+        {
+          "id": "prior_h1_depreciation",
+          "value": 300.176,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 前中間会計期間の減価償却費"
+        },
+        {
+          "id": "fy_guidance_revenue",
+          "value": 37200,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期今回修正予想、S05 PDF page 3 業績概要の2027/2予想"
+        },
+        {
+          "id": "fy_guidance_op",
+          "value": 180,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期今回修正予想、S05 PDF page 3 業績概要"
+        },
+        {
+          "id": "fy_guidance_ordinary",
+          "value": 130,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期今回修正予想、S05 PDF page 3 業績概要"
+        },
+        {
+          "id": "fy_guidance_net",
+          "value": 52,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期今回修正予想、S05 PDF page 3 業績概要"
+        }
+      ],
+      "calculations": [
+        {
+          "id": "implied_h2_revenue",
+          "formula": "fy_guidance_revenue-current_h1_revenue"
+        },
+        {
+          "id": "implied_h2_op",
+          "formula": "fy_guidance_op-current_h1_op"
+        },
+        {
+          "id": "implied_h2_ordinary",
+          "formula": "fy_guidance_ordinary-current_h1_ordinary"
+        },
+        {
+          "id": "implied_h2_net",
+          "formula": "fy_guidance_net-current_h1_net"
+        },
+        {
+          "id": "h1_revenue_change",
+          "formula": "current_h1_revenue-prior_h1_revenue"
+        },
+        {
+          "id": "h1_op_change",
+          "formula": "current_h1_op-prior_h1_op"
+        },
+        {
+          "id": "h1_gross_profit_change",
+          "formula": "current_h1_gross_profit-prior_h1_gross_profit"
+        },
+        {
+          "id": "h1_sga_change",
+          "formula": "current_h1_sga-prior_h1_sga"
+        },
+        {
+          "id": "h1_utilities_change",
+          "formula": "current_h1_utilities-prior_h1_utilities"
+        },
+        {
+          "id": "h1_depreciation_change",
+          "formula": "current_h1_depreciation-prior_h1_depreciation"
+        }
+      ],
+      "scenarios": {},
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 2,
+          "period_start": "2026-03-01",
+          "period_end": "2026-08-31",
+          "revenue": 18338.233,
+          "operating_profit": 7.256,
+          "ordinary_profit": -11.847,
+          "net_profit": -33.505,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S08半期報告書の当期表示値。取得原価配分の変更・会計組替えの記載は提示原文に認められない",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF pages 5、16"
+        },
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 2,
+          "period_start": "2025-03-01",
+          "period_end": "2025-08-31",
+          "revenue": 18483.395,
+          "operating_profit": 57.029,
+          "ordinary_profit": 47.391,
+          "net_profit": 22.327,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S08半期報告書の前年比較表示値。S04掲載値との照合は原文未添付のため未実施",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 16 前中間会計期間"
+        },
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 4,
+          "period_start": "2025-03-01",
+          "period_end": "2026-02-28",
+          "revenue": 37199.649,
+          "operating_profit": 229.593,
+          "ordinary_profit": 222.309,
+          "net_profit": 108.349,
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "accounting_version": "S09通期決算短信公表版。資産除去債務の見積り変更を反映。変更の四半期帰属は未確認",
+          "source_ids": [
+            "S09"
+          ],
+          "locator": "PDF pages 11、15"
+        }
+      ],
+      "quarterly_historicals": [],
+      "guidance_records": [
+        {
+          "id": "guidance_fy_revenue",
+          "metric": "revenue",
+          "value_ref": "fy_guidance_revenue",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-08-21",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期修正予想。S05 PDF page 3で同額を確認"
+        },
+        {
+          "id": "guidance_fy_op",
+          "metric": "operating_profit",
+          "value_ref": "fy_guidance_op",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-08-21",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期修正予想。S05 PDF page 3で同額を確認"
+        },
+        {
+          "id": "guidance_fy_ordinary",
+          "metric": "ordinary_profit",
+          "value_ref": "fy_guidance_ordinary",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-08-21",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期修正予想。S05 PDF page 3で同額を確認"
+        },
+        {
+          "id": "guidance_fy_net",
+          "metric": "net_profit",
+          "value_ref": "fy_guidance_net",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "単体",
+          "unit": "百万円",
+          "published_at": "2026-08-21",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S06",
+            "S05"
+          ],
+          "locator": "S06 PDF page 1 通期修正予想。S05 PDF page 3で同額を確認"
+        }
+      ],
+      "drivers": [
+        {
+          "name": "客数減少と客単価上昇",
+          "mechanism": "食品値上げによる客単価上昇に対し、節約志向と買い控えが客数を抑制する。既存店指標は収益認識適用前の売上を基にしており、会計売上への直接乗算には調整が必要",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF pages 3–4、S06 PDF page 2",
+          "calculation_ids": [
+            "h1_revenue_change"
+          ],
+          "not_quantified_reason": "対象四半期の客数・客単価、前年同四半期売上水準、会計売上への調整額が原文未確認"
+        },
+        {
+          "name": "商品構成と粗利益率",
+          "mechanism": "生鮮・一般食品・衣料品・住居品で粗利益率が異なり、季節商品の販売構成と値引きが利益に影響する",
+          "source_ids": [
+            "S05",
+            "S08"
+          ],
+          "locator": "S05 PDF pages 3–4、S08 PDF pages 16、19",
+          "calculation_ids": [
+            "h1_gross_profit_change"
+          ],
+          "not_quantified_reason": "商品別実績は中間累計と通期のみで、秋季四半期の構成を特定できない。過年度の商品区分にも資料間不一致がある"
+        },
+        {
+          "name": "人員効率化と賃金負担",
+          "mechanism": "自動発注、労働時間最適化、生鮮・デリカセンターの集中製造が効率化に寄与する一方、賃金負担が費用を押し上げる。中間期の会社予想超過には人件費を中心とする費用下振れが含まれる",
+          "source_ids": [
+            "S05",
+            "S07",
+            "S08"
+          ],
+          "locator": "S05 PDF page 6、S07 PDF page 1、S08 PDF pages 7、16",
+          "calculation_ids": [
+            "h1_sga_change"
+          ],
+          "not_quantified_reason": "対象四半期の労働時間・賃率・賞与計上と費用下振れの持続性は未確認。中間実績に包含された削減効果を追加加算しない"
+        },
+        {
+          "name": "水道光熱費と償却負担",
+          "mechanism": "中間期は水道光熱費の減少が償却費増加を吸収した。秋季の使用量と設備稼働時期により対象四半期の費用水準は変わる",
+          "source_ids": [
+            "S05",
+            "S08"
+          ],
+          "locator": "S05 PDF page 7、S08 PDF pages 8、16",
+          "calculation_ids": [
+            "h1_utilities_change",
+            "h1_depreciation_change"
+          ],
+          "not_quantified_reason": "四半期別の光熱費、設備稼働・償却開始時期が原文未確認。通期償却計画の均等配分では秋季費用を裏付けられない"
+        },
+        {
+          "name": "店舗網と前年改装の比較影響",
+          "mechanism": "中間期の開閉店はなく、当期は新装・改装投資を予定していない。前年秋の店舗改装は前年同四半期の営業日数や売上構成に影響した可能性がある",
+          "source_ids": [
+            "S05",
+            "S09"
+          ],
+          "locator": "S05 PDF page 5、S09 PDF pages 4、6",
+          "calculation_ids": [],
+          "not_quantified_reason": "前年改装時の休業日数、店舗売上、当期の反動効果は提示原文に金額開示がない"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年第3四半期単独売上と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年第3四半期単独営業利益と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "当期第2四半期単独売上と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "当期第2四半期単独営業利益と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年第3四半期単独売上と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年第3四半期単独営業利益と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "当期第2四半期単独売上と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "当期第2四半期単独営業利益と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年第3四半期単独売上と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年第3四半期単独営業利益と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "当期第2四半期単独売上と対象予測が未確定のため、差額全体が未算定"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "当期第2四半期単独営業利益と対象予測が未確定のため、差額全体が未算定"
+        }
+      ],
+      "company_guidance": "保存原文で確認できる最新の通期会社予想はS06の修正予想で、S05にも同額が掲載されている。guidance_recordsのlatest_confirmedは提示原文内での確認を意味する。通期予想から中間実績を控除した計算値は下期全体の必要額であり、会社公表の第3四半期単独予想でも独自予測でもない。",
+      "consensus": "未確認。提示された保存原文に市場コンセンサスの掲載はない。",
+      "independent_forecast": "対象四半期単独の売上高・営業利益・経常利益・純利益はいずれもnull。商品別構成、客数・客単価、費用の方向性は確認できるが、原文未添付の四半期実績と秋季・年末の季節配分が欠けているため、対象四半期の絶対額について根拠ある弱気・中心・強気の範囲を設定できない。中間実績の単純半分や通期会社予想の四等分で補完せず、scenariosは空とした。",
+      "narrative": [
+        {
+          "heading": "対象と予測可能範囲",
+          "text": "対象は秋季の第3四半期単独である。保存原文から事業ドライバーは把握できるが、秋季の売上水準と費用季節性を裏付ける四半期原文が欠ける。会社の下期必要額を対象四半期の予測に置き換えることはできない。"
+        },
+        {
+          "heading": "確認できた収益変動",
+          "text": "中間累計の売上前年差は{{value:h1_revenue_change}}、営業利益前年差は{{value:h1_op_change}}。客数の減少と季節商品の弱さが売上を抑え、商品構成と採算の変化も粗利益を圧迫した。売上総利益前年差は{{value:h1_gross_profit_change}}である。"
+        },
+        {
+          "heading": "費用の評価",
+          "text": "中間累計の水道光熱費前年差は{{value:h1_utilities_change}}、償却費前年差は{{value:h1_depreciation_change}}、販管費全体の前年差は{{value:h1_sga_change}}。人員効率化による支えはあるが、秋季にも同じ費用削減が続くとは確認できない。中間実績に含まれる費用下振れを将来効果として重複加算していない。"
+        },
+        {
+          "heading": "会社予想との関係",
+          "text": "通期会社予想から中間実績を差し引いた下期必要額は、売上高{{value:implied_h2_revenue}}、営業利益{{value:implied_h2_op}}、経常利益{{value:implied_h2_ordinary}}、純利益{{value:implied_h2_net}}。これは下期全体の差引計算であり、年末商戦を含む第4四半期との配分は未確定である。"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "reviewed",
+        "company_guidance": "reviewed",
+        "historical": "partial",
+        "segments_kpi": "reviewed",
+        "subsequent_disclosures": "unknown",
+        "already_announced": "unknown"
+      },
+      "target_already_announced": false,
+      "conditional_unknowns": [
+        "対象四半期の客数・客単価・商品別粗利益率は提示原文にない。非開示と断定せず、原本未確認として扱う。",
+        "対象四半期の労働時間・賃率・賞与費用・光熱使用量・単価は提示原文にない。",
+        "生鮮・デリカセンターの稼働率と効率化効果の金額は提示原文に記載がない。",
+        "単一セグメントのためセグメント別業績は省略されている。商品別売上・粗利益率はセグメント利益ではない。"
+      ],
+      "material_unresolved": [
+        "入力予定日2027-01-12を裏付ける会社・取引所原文が提示されていないため、announcement_dateはnullとした。",
+        "S01、S02、S03、S04は資料一覧に存在するがdocumentsに保存原文が添付されていない。特に当期第1四半期累計と前年第3四半期累計を取得できず、前四半期単独・前年同四半期単独を計算できない。非開示ではなく原本未確認である。",
+        "確認済み中間累計と通期だけでは秋季四半期と年末商戦を含む四半期の売上・費用配分を特定できない。客数・客単価の変動幅だけを設定しても対象四半期の基準売上がないため、絶対額の条件付きシナリオを裏付けられない。",
+        "累計実績は確認済みのものだけを保存した。第1四半期・第3四半期の未確認累計や直接四半期実績は創作していない。通期実績から第4四半期単独への差引計算も行っていない。",
+        "S05 PDF page 3の当期中間経常損失はS08 PDF page 16およびS07 PDF page 1と不一致。確定実績は千円単位のS08を採用した。S05の値を丸め差として処理していない。",
+        "S05・S10 PDF page 6の前年中間販管費合計はS08 PDF page 16の前年比較値と不一致。S08を採用し、補足資料の費用分類をそのまま積上げ基準には使用していない。",
+        "S05 PDF page 3とS10 PDF page 3では前年中間の生鮮食料品・一般食料品の内訳が異なる。分類変更か誤記かを説明する原文がなく、会計組替えと認定していない。",
+        "既存店指標の会計処理に関する注記はS05とS10・S11で相違がある。会計売上高に対する客数・客単価の厳密な接続は未確認。",
+        "S09に資産除去債務の見積り変更があるが、四半期帰属は未確認。前年四半期比較に変更効果を任意配賦していない。",
+        "対象四半期の金利負担、特別損益、税額の合理的な範囲も不足しており、経常利益・純利益予測はnullとした。",
+        "全12本のブリッジは比較基準実績と予測値の不足により未算定。null残差はゼロを意味せず、差額全体が未解明であることを示す。",
+        "提示されたdocumentsはtruncated=falseだが、資料一覧の全原文が揃っているわけではない。S05・S11の実際の公開時点と差し替え履歴、最新発表後の追加開示の網羅性は未確認。",
+        "target_already_announced=falseは提示された調査条件を保持したものであり、保存原文だけで未発表を網羅的に確認したことを意味しない。"
+      ],
+      "_truncated_source_ids": []
+    },
+    "machine_passed": false,
+    "economic_review": "not_independently_verified"
+  },
+  "review": {},
+  "issues": [
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "S01、S02、S03、S04は資料一覧に存在するがdocumentsに保存原文が添付されていない。特に当期第1四半期累計と前年第3四半期累計を取得できず、前四半期単独・前年同四半期単独を計算できない。非開示ではなく原本未確認である。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "S05 PDF page 3とS10 PDF page 3では前年中間の生鮮食料品・一般食料品の内訳が異なる。分類変更か誤記かを説明する原文がなく、会計組替えと認定していない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "S05 PDF page 3の当期中間経常損失はS08 PDF page 16およびS07 PDF page 1と不一致。確定実績は千円単位のS08を採用した。S05の値を丸め差として処理していない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "S05・S10 PDF page 6の前年中間販管費合計はS08 PDF page 16の前年比較値と不一致。S08を採用し、補足資料の費用分類をそのまま積上げ基準には使用していない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "S09に資産除去債務の見積り変更があるが、四半期帰属は未確認。前年四半期比較に変更効果を任意配賦していない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "target_already_announced=falseは提示された調査条件を保持したものであり、保存原文だけで未発表を網羅的に確認したことを意味しない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "予測不足: base",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "予測不足: bear",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "予測不足: bull",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "入力予定日2027-01-12を裏付ける会社・取引所原文が提示されていないため、announcement_dateはnullとした。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "全12本のブリッジは比較基準実績と予測値の不足により未算定。null残差はゼロを意味せず、差額全体が未解明であることを示す。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "同一会計・連結範囲の比較四半期不足: yoy",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "増減要因エラー: Finite number required",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "売上・営業利益のYoY/QnQ増減説明不足",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "対象四半期の金利負担、特別損益、税額の合理的な範囲も不足しており、経常利益・純利益予測はnullとした。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "提示されたdocumentsはtruncated=falseだが、資料一覧の全原文が揃っているわけではない。S05・S11の実際の公開時点と差し替え履歴、最新発表後の追加開示の網羅性は未確認。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "既存店指標の会計処理に関する注記はS05とS10・S11で相違がある。会計売上高に対する客数・客単価の厳密な接続は未確認。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "直前累計不足: 2026-08-31",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "確認済み中間累計と通期だけでは秋季四半期と年末商戦を含む四半期の売上・費用配分を特定できない。客数・客単価の変動幅だけを設定しても対象四半期の基準売上がないため、絶対額の条件付きシナリオを裏付けられない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "累計実績は確認済みのものだけを保存した。第1四半期・第3四半期の未確認累計や直接四半期実績は創作していない。通期実績から第4四半期単独への差引計算も行っていない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "資料確認未了: already_announced",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "資料確認未了: historical",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "issue",
+      "message": "資料確認未了: subsequent_disclosures",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "condition",
+      "message": "単一セグメントのためセグメント別業績は省略されている。商品別売上・粗利益率はセグメント利益ではない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "condition",
+      "message": "対象四半期の労働時間・賃率・賞与費用・光熱使用量・単価は提示原文にない。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "condition",
+      "message": "対象四半期の客数・客単価・商品別粗利益率は提示原文にない。非開示と断定せず、原本未確認として扱う。",
+      "quality": "保留"
+    },
+    {
+      "code": "2747",
+      "company_name": "北雄ラッキー株式会社",
+      "kind": "condition",
+      "message": "生鮮・デリカセンターの稼働率と効率化効果の金額は提示原文に記載がない。",
+      "quality": "保留"
+    }
+  ],
+  "assumptions": [],
+  "guidance": [],
+  "scheduleCheck": null,
+  "sourceHashes": {
+    "companies/2747/result.json": "8f5c2bf62058fe84fc3890fb3033407da32845cbbc4789b8a1dc10173d853514",
+    "reports/2747.md": "e18db8cc669a268a86ef28bf8d547111e486ef7c486ec10fd1c038eaa4a96484"
+  }
+}
