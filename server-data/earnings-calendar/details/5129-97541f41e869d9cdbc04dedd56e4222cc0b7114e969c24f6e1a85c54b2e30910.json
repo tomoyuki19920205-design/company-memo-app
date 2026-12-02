@@ -1,0 +1,3289 @@
+{
+  "id": "5129-97541f41e869d9cdbc04dedd56e4222cc0b7114e969c24f6e1a85c54b2e30910",
+  "code": "5129",
+  "companyName": "株式会社ＦＩＸＥＲ",
+  "announcementDate": "2027-01-08",
+  "target": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "asOf": "2026-12-02T13:48:36+09:00",
+  "version": "5129-generation-086bd3dd97a67d11 · 97541f41",
+  "savedAt": "2026-12-02T18:53:57+09:00",
+  "quality": "検証未了",
+  "reviewExecuted": false,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": true,
+  "revenue": 834.0,
+  "operatingProfit": -341.5,
+  "revenueYoY": {
+    "rate": 0.05569620253164557,
+    "label": "+5.6%",
+    "tone": "positive",
+    "note": ""
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "赤縮",
+    "tone": "positive",
+    "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+  },
+  "markdown": "# 5129 株式会社ＦＩＸＥＲ｜2027-08-31期 Q1単独\n品質状態：**検証未了**。情報基準日時：2026-12-02T13:48:36+09:00。単位：百万円。\n数値検査と経済的な予測妥当性は別です。not_independently_verified\n\n| 指標 | 弱気 | 中心 | 強気 |\n|---|---:|---:|---:|\n| 売上高 | 702.00 | 834.00 | 937.00 |\n| 営業利益 | -466.32 | -341.50 | -223.92 |\n| 経常利益 | 未算定 | 未算定 | 未算定 |\n| 純利益 | 未算定 | 未算定 | 未算定 |\n\n| 比較 | 指標 | 増減額 | 伸長率 | 注記 |\n|---|---|---:|---:|---|\n| YoY | 売上高 | 44.00 | 5.57% |  |\n| YoY | 営業利益 | 317.50 | 未算定 | 比較利益がゼロ以下のため伸長率非表示。増減額を参照 |\n| QnQ | 売上高 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 営業利益 | 未算定 | 未算定 | 比較値なし |\n\n## 会社予想\nS04の四半期見通しとS05の再掲に、対象第1四半期単独の連結売上高・営業損益計画がある。discoveryの『独立した第1四半期会社予想は未確認』という記載を保存原文で更新した。これらは会社計画であり、対象四半期実績や期後修正ではない。通期予想と対象四半期計画はguidance_recordsに区分して保存した。\n\n## 市場コンセンサス\n未確認。提示された保存原文に対象四半期の市場コンセンサスはない。\n\n## 独自予測・差引推計の区分\n連結サービス別の前四半期差引実績を起点に、既存契約・案件検収・ソブリンAIの台数と単価を条件付きで積み上げた。営業利益は人件費、家賃、委託、広告、前四半期残余費用と追加仕入の感応度から計算した。会社の利益計画から費用を逆算していない。前四半期の残余費用の算出に実績売上と実績営業利益を用いるが、予測利益に合わせる調整ではない。会社予想の四等分、通期単体計画と連結実績の直接加算、期後修正差引は行っていない。営業利益は特に機器原価率と残余費用削減の条件に依存する低確度の感応度予測であり、確率区間ではない。\n\n## 対象四半期の条件付き予測\n中心ケースは売上高834.00、営業損益-341.50。弱気は売上高702.00・営業損益-466.32、強気は売上高937.00・営業損益-223.92。営業体制の整備と導入事例増加を評価する一方、販売計画を裏付ける検収実績は未確認であり、急拡大を確定視しない。\n\n## 会社計画との違い\n会社の対象四半期計画は売上高951.00、営業損益-190.00。独自中心ケースとの差は売上高-117.00、営業損益-151.50となる。人件費は対象四半期の会社計画を採用するが、売上構成とその他費用は独自条件で組み立てている。\n\n## 利益改善の条件\n前年同期からの人員体制縮小が損失縮小を支える。前四半期との比較では、機器販売の検収増と社内利用費・委託費の見直しが必要となる。翌春予定の拠点削減は対象四半期に前倒しせず、配置転換を追加の人件費削減として重複計上しない。\n\n## 検証上の制約\n新規Azure案件、追加アプリ、販売パートナー拡大は進捗を示すが、当四半期売上への換算に必要な契約金額・検収条件が不足する。既存の売上仮定に含め、別枠の増収にはしていない。前年同期のサービス別売上に不整合があるため、前年比の構成要因を捏造せず残差に残した。\n\n## 増減要因の接続\n\n### bear / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | -88.00 | 前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。 |\n\n### base / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | 44.00 | 前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。 |\n\n### bull / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 残差（economic_unexplained） | 147.00 | 前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。 |\n\n### bear / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 人件費削減 | 174.00 | 原価と販管費を合わせた人件費比較。 |\n| 残差（economic_unexplained） | 18.68 | 売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。 |\n\n### base / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 人件費削減 | 190.00 | 原価と販管費を合わせた人件費比較。 |\n| 残差（economic_unexplained） | 127.50 | 売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。 |\n\n### bull / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 人件費削減 | 200.00 | 原価と販管費を合わせた人件費比較。 |\n| 残差（economic_unexplained） | 235.08 | 売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。 |\n\n### bear / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| プロジェクト検収・稼働 | -39.00 | 案件遅延を仮定。 |\n| リセール利用量 | -28.00 | 主要顧客の利用縮小を仮定。 |\n| マネージド | 0.00 | 継続契約維持を仮定。 |\n| SaaS | -5.00 | 解約影響を仮定。 |\n| ソブリンAI | 8.00 | 検収台数と単価の仮定。 |\n| その他・未配賦 | 0.00 | 差引残額を維持。 |\n| 残差（none） | 0.00 | モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。 |\n\n### base / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| プロジェクト検収・稼働 | 1.00 | 前四半期並みを仮定。 |\n| リセール利用量 | 0.00 | 継続契約維持を仮定。 |\n| マネージド | 8.00 | 小規模追加開発を仮定。 |\n| SaaS | 0.00 | 解約と医療利用増の相殺を仮定。 |\n| ソブリンAI | 59.00 | 検収台数と単価の仮定。 |\n| その他・未配賦 | 0.00 | 差引残額を維持。 |\n| 残差（none） | 0.00 | モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。 |\n\n### bull / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| プロジェクト検収・稼働 | 21.00 | 検収と有償稼働の増加を仮定。 |\n| リセール利用量 | 12.00 | アップセルを仮定。 |\n| マネージド | 18.00 | 保守・追加開発回復を仮定。 |\n| SaaS | 10.00 | 医療サービス稼働増を仮定。 |\n| ソブリンAI | 110.00 | 検収台数と単価の仮定。 |\n| その他・未配賦 | 0.00 | 差引残額を維持。 |\n| 残差（none） | 0.00 | モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。 |\n\n### bear / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上構成変化と対応仕入 | -43.32 | サービス別売上差からリセール・ソブリンAIの追加原価を控除。 |\n| 人件費 | 0.00 | 原価・販管費合計。 |\n| 家賃 | 0.00 | 翌春の削減を含めない。 |\n| 委託・外注 | 0.00 | 前四半期水準を維持。 |\n| 広告費 | -5.00 | 集客施策増加。 |\n| その他費用見直し | 20.00 | 仕入増減と重複しない限定的削減仮定。 |\n| 残差（none） | 0.00 | モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。 |\n\n### base / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上構成変化と対応仕入 | 38.50 | サービス別売上差からリセール・ソブリンAIの追加原価を控除。 |\n| 人件費 | 16.00 | 対象四半期の会社人件費計画を条件として採用。 |\n| 家賃 | 0.00 | 翌春の削減を含めない。 |\n| 委託・外注 | 7.00 | 契約見直し・内製化を仮定。 |\n| 広告費 | -5.00 | 集客施策増加。 |\n| その他費用見直し | 40.00 | 仕入増減と重複しない削減仮定。 |\n| 残差（none） | 0.00 | モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。 |\n\n### bull / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上構成変化と対応仕入 | 116.08 | サービス別売上差からリセール・ソブリンAIの追加原価を控除。 |\n| 人件費 | 26.00 | 人員減少の全期間寄与を仮定。 |\n| 家賃 | 0.00 | 翌春の削減を含めない。 |\n| 委託・外注 | 17.00 | 契約見直し・内製化の進展を仮定。 |\n| 広告費 | -5.00 | 集客施策増加。 |\n| その他費用見直し | 60.00 | 仕入増減と重複しない削減仮定。 |\n| 残差（none） | 0.00 | モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。 |\n\n## エラー・未解決事項\n- S01とS03の表示累計値から計算した前四半期売上はS04 PDF page 7の直接表示値と一致しない。比較基準は全シナリオで累計差引に統一。百万円未満切捨ての表示差が考えられるが、未表示原数値は確認できず補正していない。\n- S01～S11は添付テキスト上truncated=falseだが、元PDFの画像・図表配置を直接確認していない。S05が参照する有価証券報告書本体は未添付であり未確認。非開示とは区別する。\n- S02 PDF page 4のサービス別売上合計は連結売上高と整合しない。S07の売上グラフも抽出テキストだけでは系列対応を確定できないため、前年同期のサービス別基準値として採用していない。\n- S04 PDF page 10の費用四半期表示値と通期表示値には合計不一致がある。前四半期費用は同ページの直接開示値を使い、残余費用は連結総費用との差として保持する。未表示原数値や科目別残余内訳は未確認。\n- S04 PDF page 30とS05 PDF page 19のサービス別将来計画は単体。連結の過去サービス別実績と直接接続せず、JVと内部取引消去も独自モデルへ追加していない。\n- S05 PDF page 35のサービス別粗利益率は3カ年平均であり、当四半期採算ではない。費用区分見直しとサービス構成変化もあるため、サービス別営業利益を作成していない。\n- S05 PDF page 5では商社案件について本文が受注、表が最終調整中と記載しており整合しない。商社案件の確定受注・対象期売上は認定しない。\n- ソブリンAIのPoC・追加アプリ・ソフトウェア単独提供の対象四半期売上は定量化できない。台数モデルへの重複加算を避けており、大口検収がある場合には予測を上回り得る。\n- 入力予定日の2027年1月8日は会社・取引所の具体的な根拠が保存原文にないため、announcement_dateはnull。S12～S14は資料一覧と探索要約のみで本文未添付。\n- 前四半期残余費用には仕入・クラウド費・その他経費と表示端数が含まれる。独自モデルはその一部を維持し差分を仮定するため、完全な費目別積上げではない。\n- 増減要因の合計不一致: base/qoq/operating_profit\n- 増減要因の合計不一致: base/qoq/revenue\n- 増減要因の合計不一致: bear/qoq/operating_profit\n- 増減要因の合計不一致: bear/qoq/revenue\n- 増減要因の合計不一致: bull/qoq/operating_profit\n- 増減要因の合計不一致: bull/qoq/revenue\n- 対象四半期末時点の計画再掲は実績確定を意味しない。保存原文内では対象四半期の決算発表・実績開示は確認できない。\n- 直前累計不足: 2026-08-31\n- 経常利益・親会社株主帰属純利益は、資金調達条件、営業外損益、税負担、非支配株主損益、減損等の対象期根拠が不足するためnull。\n\n## 条件・不確実性\n- base_labor: 会社の第1四半期人件費計画を独自モデルの条件として採用。実績確定とは扱わない。\n- base_managed: 継続契約と小規模なエンハンス開発の増加を想定。\n- base_other_saving: クラウド利用適正化と報酬・手数料等の見直しが進む仮定。年度全体の削減計画を均等配分せず、前四半期の残余費用に対する限定的な削減を置く。\n- base_outsource: 内製化・契約見直しが緩やかに進み、前四半期から小幅削減する仮定。\n- base_project: 前四半期とおおむね同水準の案件稼働・検収を仮定。Azure受注は既存案件の入替を支える定性材料とし、別途上積みしない。\n- base_resale: 継続契約を根拠に前四半期差引実績を維持する条件付き仮定。通期単体計画の均等配分ではない。\n- base_saas: 解約と医療サービスの増加が相殺し、前四半期差引実績を維持する。JV売上を別加算しない。\n- base_sovereign_cost_ratio: 追加原価率50%を条件として置く。機器仕入と導入費を含み、固定人件費は別建て。実際の原価率を推定できたという意味ではない。\n- base_units: 営業体制再編と導入事例増加を反映する一方、会社説明の月間定価換算台数を四半期を通じて達成するほどの検収は置かない。確認済み受注残ではない。\n- bear_labor: 削減が遅れて前四半期の人件費が続く仮定。原価と販管費の合計で扱う。\n- bear_managed: 継続契約により前四半期の差引実績を維持する。\n- bear_other_saving: 残余費用に含まれる社内クラウド、採用、報酬・手数料等の削減が限定的に進む仮定。人件費・家賃・外注費・広告費と仕入増減は含めない。\n- bear_outsource: 原価・販管費を合わせた前四半期水準を維持し、委託削減の遅れを想定。\n- bear_project: 前四半期の連結サービス別差引実績を起点に、公共案件の検収遅延と有償稼働の縮小を想定。新規Azure案件の金額は加算しない。\n- bear_resale: 前四半期の実績に対し主要顧客の利用量縮小を想定。従量課金と顧客集中を反映する。\n- bear_saas: クラウド版の解約とオンプレミスへの移行による前四半期比減収を仮定。医療JVを含む連結サービス区分。\n- bear_sovereign_cost_ratio: 機器・ソフトウェア一体販売の増収に対する追加原価率を60%とする条件。会社は高粗利モデルと説明するが、率の実績は非開示のため検証可能な感応度条件として置く。\n- bear_units: 前期の販売立上げ遅延が続く場合を想定し、四半期検収を会社説明の月間定価換算台数程度にとどめる。導入発表を検収台数とはみなさない。\n- bull_labor: 期末人員減少が全期間に効き、会社の第1四半期計画を小幅に下回る費用を仮定。\n- bull_managed: 前年度の累計実績の水準内で保守・追加開発が回復する仮定。\n- bull_other_saving: 社内利用費と報酬・手数料等の見直しが前倒しで進む条件。前四半期の残余費用全額を変動費とは扱わない。\n- bull_outsource: 委託契約見直しが進む条件。ただし事業拡大に必要な追加委託が発生すれば達成できない。\n- bull_project: 前四半期をやや上回る検収と有償稼働を想定。商社・自治体案件が確定受注済みとは扱わない。\n- bull_resale: 既存顧客のアップセルが継続し、前四半期を小幅に上回る仮定。\n- bull_saas: 医療サービスの稼働増がクラウド版解約を上回る仮定。過去累計の売上水準を大幅に超える成長は置かない。\n- bull_sovereign_cost_ratio: 直販主体でソフトウェアの付加価値を確保できる場合の追加原価率40%を条件として置く。\n- bull_units: 代理店と直販の稼働が進み、会社説明の定価換算ペースをやや上回る検収を仮定。統計的な上限ではない。\n- realized_price: 直販・代理店価格の違いを踏まえ、定価から約11%の平均値引きを仮定。実現単価の開示はなく、価格感応度を伴う条件である。\n- resale_incremental_cost_ratio: 過去平均粗利率を参考に、リセール増減に対応する仕入の限界費用率を91%と仮定。歴史的粗利率を当期実績とは扱わない。\n- その他費用の削減額は仮定であり、クラウド利用料、報酬、手数料等の対象四半期実績は未確認。\n- ソブリンAIの追加原価率は未確認。仮定した原価率の範囲は会社開示の実績レンジではなく、機器・ソフトウェア一体販売に対する感応度条件である。\n- 対象期のソブリンAI受注・検収台数、直販・代理店構成、実現単価は保存原文に数値がない。\n- 既存サービスの追加稼働を人件費と委託費の仮定内で処理できることを条件とする。追加要員が必要なら利益は下振れる。\n- 資金確保と仕入条件調整が販売・導入を阻害しないことを条件とする。協議成立は確認できない。\n- 金額が明示的に非開示のAzure案件について、受注を売上計上と同一視していない。\n\n## 根拠・保存記録\n- S01 [2026年8月期 決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/51290/140120261014550696.pdf) / 公表 2026-10-14 / retrieved / SHA-256 `61372100c7f5144c6e54011f837fad0617bb9a2ff04e2b578171b49a276b624b`\n- S02 [2026年8月期 第1四半期決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/51290/140120260109531833.pdf) / 公表 2026-01-09 / retrieved / SHA-256 `45da7957405cc8cc7ba944c6a0838ee5743bdffd155cf103d1198a111a478cc5`\n- S03 [2026年8月期 第3四半期決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/51290/140120260710591006.pdf) / 公表 2026-07-10 / retrieved / SHA-256 `f08a514a8f317baa68b33d4bb9ba3943747a1a837dbe826051c6d25757e2a20d`\n- S04 [2026年8月期 決算説明資料（2027年8月期通期業績見通しを含む）](https://www2.jpx.co.jp/disc/51290/140120261014550763.pdf) / 公表 2026-10-14 / retrieved / SHA-256 `85af4a33896278cc5f91adf01827f806f8fb4b33f6ed1d00e45f951e6fb8a285`\n- S05 [事業計画及び成長可能性に関する説明資料](https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261130/20261130588242.pdf) / 公表 2026-11-30 / retrieved / SHA-256 `81f640a2d77772f5b98afa055c0e96f834ef3c9030c01af5573de17620b24b22`\n- S06 [2026年8月期 第3四半期決算説明資料（主要KPI・よくあるご質問を含む）](https://www2.jpx.co.jp/disc/51290/140120260710591600.pdf) / 公表 2026-07-10 / retrieved / SHA-256 `44be9f4718f2d38736428c2a7157789710ec57db2e9f137d5997e00754da82ef`\n- S07 [（訂正）2026年8月期第1四半期決算説明資料の一部訂正について（訂正後資料添付）](https://www2.jpx.co.jp/disc/51290/140120260113532428.pdf) / 公表 2026-01-13 / retrieved / SHA-256 `c7dcf1c343c62e054bb142c76527935bd2934e5ffe3e87b0bb73b267f9d597ca`\n- S08 [第三者割当により発行された第3回乃至第5回新株予約権（行使価額修正条項付）の取得及び消却並びに資金使途の変更に関するお知らせ](https://www2.jpx.co.jp/disc/51290/140120260910534202.pdf) / 公表 2026-09-10 / retrieved / SHA-256 `8e410333e0b8e652b54cccc3f330166e04f3222db663b71839bb775f4168fdc1`\n- S09 [シャドーAIのリスクを抑制し、製造現場のDXを加速。アイテックがオンプレミス型生成AI「Sovereign GaiXer」を導入](https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261120/20261120583991.pdf) / 公表 2026-11-20 / retrieved / SHA-256 `97aa0d557b5529fb3b8b39b7b2c65164467f769b6561606d6e546ae2c8269314`\n- S10 [FIXER、議事録作成アプリ「GaiXerScribe」を提供開始～NVIDIA Nemotron 3 Diarizationを活用し、話者付き文字起こしと議事録作成を支援～](https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261118/20261118582927.pdf) / 公表 2026-11-18 / retrieved / SHA-256 `d6ec9aee695784ebe681cc759898fbff5f63ebd03bc381bc74dd44073c5523f7`\n- S11 [FIXER、NVIDIA Partner NetworkにSolution Advisorとして参画](https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573368.pdf) / 公表 2026-11-11 / retrieved / SHA-256 `d51427c1c6471b682d26b06d93852028506f75048662a33323e73353e80b9619`\n- S12 [株式基本情報](https://fixer.co.jp/ir/stock/) / 公表  / unavailable / SHA-256 `なし`\n- S13 [IRカレンダー](https://fixer.co.jp/ir/calendar/) / 公表  / unavailable / SHA-256 `なし`\n- S14 [FAQ（上場市場・証券コード・決算発表時期）](https://fixer.co.jp/ir/faq/) / 公表  / unavailable / SHA-256 `なし`\n\n## 対象日照合（経済的品質と別管理）\n- 公式発表日未確認\n- 資料確認未了: schedule\n- 決算予定日の根拠未確認\n",
+  "reviewMarkdown": "独立レビューは未作成です。",
+  "result": {
+    "schema_version": "1.0",
+    "code": "5129",
+    "company_name": "株式会社ＦＩＸＥＲ",
+    "announcement_date": "2027-01-08",
+    "target_period": "2027-08-31期 Q1単独",
+    "period": {
+      "fiscal_year_end": "2027-08-31",
+      "quarter": 1,
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円"
+    },
+    "requested_as_of": "2026-12-02T13:48:36+09:00",
+    "source_as_of": "2026-12-02T13:48:36+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "検証未了",
+    "scenarios": {
+      "bear": {
+        "revenue": 702.0,
+        "operating_profit": -466.31999999999994,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "base": {
+        "revenue": 834.0,
+        "operating_profit": -341.5,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "bull": {
+        "revenue": 937.0,
+        "operating_profit": -223.92000000000007,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": 44.0,
+          "rate": 0.05569620253164557,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 317.5,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "fy_revenue": 3122.0,
+      "fy_op": -2316.0,
+      "q3cum_revenue": 2356.0,
+      "q3cum_op": -1878.0,
+      "prior_revenue": 790.0,
+      "prior_op": -659.0,
+      "prior_labor": 590.0,
+      "fy_project": 683.0,
+      "fy_resale": 1555.0,
+      "fy_managed": 610.0,
+      "fy_saas": 235.0,
+      "fy_sovereign": 31.0,
+      "q3cum_project": 504.0,
+      "q3cum_resale": 1167.0,
+      "q3cum_managed": 478.0,
+      "q3cum_saas": 195.0,
+      "q3cum_sovereign": 5.0,
+      "q4_labor": 416.0,
+      "q4_rent": 121.0,
+      "q4_outsource_sga": 51.0,
+      "q4_outsource_cogs": 31.0,
+      "q4_ad": 10.0,
+      "list_price": 3.8064,
+      "guide_fy_revenue": 3381.0,
+      "guide_fy_op": -510.0,
+      "guide_fy_ordinary": -505.0,
+      "guide_fy_net": -542.0,
+      "guide_q1_revenue": 951.0,
+      "guide_q1_op": -190.0,
+      "guide_q1_labor": 400.0,
+      "bear_project": 140.0,
+      "base_project": 180.0,
+      "bull_project": 200.0,
+      "bear_resale": 360.0,
+      "base_resale": 388.0,
+      "bull_resale": 400.0,
+      "bear_managed": 132.0,
+      "base_managed": 140.0,
+      "bull_managed": 150.0,
+      "bear_saas": 35.0,
+      "base_saas": 40.0,
+      "bull_saas": 50.0,
+      "bear_units": 10.0,
+      "base_units": 25.0,
+      "bull_units": 40.0,
+      "realized_price": 3.4,
+      "bear_labor": 416.0,
+      "base_labor": 400.0,
+      "bull_labor": 390.0,
+      "forecast_rent": 121.0,
+      "bear_outsource": 82.0,
+      "base_outsource": 75.0,
+      "bull_outsource": 65.0,
+      "forecast_ad": 15.0,
+      "resale_incremental_cost_ratio": 0.91,
+      "bear_sovereign_cost_ratio": 0.6,
+      "base_sovereign_cost_ratio": 0.5,
+      "bull_sovereign_cost_ratio": 0.4,
+      "bear_other_saving": 20.0,
+      "base_other_saving": 40.0,
+      "bull_other_saving": 60.0,
+      "other_revenue": 1.0,
+      "q4_revenue": 766.0,
+      "q4_op": -438.0,
+      "q4_project": 179.0,
+      "q4_resale": 388.0,
+      "q4_managed": 132.0,
+      "q4_saas": 40.0,
+      "q4_sovereign": 26.0,
+      "q4_other_revenue": 1.0,
+      "q4_outsource": 82.0,
+      "q4_total_cost": 1204.0,
+      "q4_other_cost": 575.0,
+      "bear_sovereign": 34.0,
+      "base_sovereign": 85.0,
+      "bull_sovereign": 136.0,
+      "bear_revenue": 702.0,
+      "base_revenue": 834.0,
+      "bull_revenue": 937.0,
+      "bear_resale_cost_change": -25.48,
+      "base_resale_cost_change": 0.0,
+      "bull_resale_cost_change": 10.92,
+      "bear_sovereign_cost_change": 4.8,
+      "base_sovereign_cost_change": 29.5,
+      "bull_sovereign_cost_change": 44.0,
+      "bear_other_cost": 534.3199999999999,
+      "base_other_cost": 564.5,
+      "bull_other_cost": 569.92,
+      "bear_total_cost": 1168.32,
+      "base_total_cost": 1175.5,
+      "bull_total_cost": 1160.92,
+      "bear_op": -466.31999999999994,
+      "base_op": -341.5,
+      "bull_op": -223.92000000000007,
+      "bear_yoy_revenue_residual": -88.0,
+      "base_yoy_revenue_residual": 44.0,
+      "bull_yoy_revenue_residual": 147.0,
+      "bear_yoy_op_residual": 18.680000000000064,
+      "base_yoy_op_residual": 127.5,
+      "bull_yoy_op_residual": 235.07999999999993,
+      "base_vs_guidance_revenue": -117.0,
+      "base_vs_guidance_op": -151.5,
+      "guide_q1_revenue_display": 951.0,
+      "guide_q1_op_display": -190.0
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2026-08-31",
+        "quarter": 1,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S02"
+        ],
+        "locator": "PDF pages 1, 6",
+        "period_end": "2025-11-30",
+        "period_start": "2025-09-01",
+        "method": "1Q累計",
+        "revenue": 790.0,
+        "operating_profit": -659.0,
+        "ordinary_profit": -659.0,
+        "net_profit": -647.0
+      },
+      {
+        "fiscal_year_end": "2026-08-31",
+        "quarter": 3,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S03"
+        ],
+        "locator": "PDF pages 1, 2, 4, 7",
+        "period_end": "2026-05-31",
+        "period_start": "2026-03-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-08-31",
+        "quarter": 4,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF pages 1, 2, 4, 8",
+        "period_end": "2026-08-31",
+        "period_start": "2026-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    ],
+    "bridges": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "prior_revenue",
+        "forecast_ref": "bear_revenue",
+        "components": [],
+        "residual": -88.0,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "prior_revenue",
+        "forecast_ref": "base_revenue",
+        "components": [],
+        "residual": 44.0,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "prior_revenue",
+        "forecast_ref": "bull_revenue",
+        "components": [],
+        "residual": 147.0,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "prior_op",
+        "forecast_ref": "bear_op",
+        "components": [
+          {
+            "label": "人件費削減",
+            "formula": "prior_labor-bear_labor",
+            "reason": "原価と販管費を合わせた人件費比較。",
+            "amount": 174.0
+          }
+        ],
+        "residual": 18.680000000000064,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "prior_op",
+        "forecast_ref": "base_op",
+        "components": [
+          {
+            "label": "人件費削減",
+            "formula": "prior_labor-base_labor",
+            "reason": "原価と販管費を合わせた人件費比較。",
+            "amount": 190.0
+          }
+        ],
+        "residual": 127.5,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "prior_op",
+        "forecast_ref": "bull_op",
+        "components": [
+          {
+            "label": "人件費削減",
+            "formula": "prior_labor-bull_labor",
+            "reason": "原価と販管費を合わせた人件費比較。",
+            "amount": 200.0
+          }
+        ],
+        "residual": 235.07999999999993,
+        "residual_type": "economic_unexplained",
+        "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "q4_revenue",
+        "forecast_ref": "bear_revenue",
+        "components": [
+          {
+            "label": "プロジェクト検収・稼働",
+            "formula": "bear_project-q4_project",
+            "reason": "案件遅延を仮定。",
+            "amount": -39.0
+          },
+          {
+            "label": "リセール利用量",
+            "formula": "bear_resale-q4_resale",
+            "reason": "主要顧客の利用縮小を仮定。",
+            "amount": -28.0
+          },
+          {
+            "label": "マネージド",
+            "formula": "bear_managed-q4_managed",
+            "reason": "継続契約維持を仮定。",
+            "amount": 0.0
+          },
+          {
+            "label": "SaaS",
+            "formula": "bear_saas-q4_saas",
+            "reason": "解約影響を仮定。",
+            "amount": -5.0
+          },
+          {
+            "label": "ソブリンAI",
+            "formula": "bear_sovereign-q4_sovereign",
+            "reason": "検収台数と単価の仮定。",
+            "amount": 8.0
+          },
+          {
+            "label": "その他・未配賦",
+            "formula": "other_revenue-q4_other_revenue",
+            "reason": "差引残額を維持。",
+            "amount": 0.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "q4_revenue",
+        "forecast_ref": "base_revenue",
+        "components": [
+          {
+            "label": "プロジェクト検収・稼働",
+            "formula": "base_project-q4_project",
+            "reason": "前四半期並みを仮定。",
+            "amount": 1.0
+          },
+          {
+            "label": "リセール利用量",
+            "formula": "base_resale-q4_resale",
+            "reason": "継続契約維持を仮定。",
+            "amount": 0.0
+          },
+          {
+            "label": "マネージド",
+            "formula": "base_managed-q4_managed",
+            "reason": "小規模追加開発を仮定。",
+            "amount": 8.0
+          },
+          {
+            "label": "SaaS",
+            "formula": "base_saas-q4_saas",
+            "reason": "解約と医療利用増の相殺を仮定。",
+            "amount": 0.0
+          },
+          {
+            "label": "ソブリンAI",
+            "formula": "base_sovereign-q4_sovereign",
+            "reason": "検収台数と単価の仮定。",
+            "amount": 59.0
+          },
+          {
+            "label": "その他・未配賦",
+            "formula": "other_revenue-q4_other_revenue",
+            "reason": "差引残額を維持。",
+            "amount": 0.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "q4_revenue",
+        "forecast_ref": "bull_revenue",
+        "components": [
+          {
+            "label": "プロジェクト検収・稼働",
+            "formula": "bull_project-q4_project",
+            "reason": "検収と有償稼働の増加を仮定。",
+            "amount": 21.0
+          },
+          {
+            "label": "リセール利用量",
+            "formula": "bull_resale-q4_resale",
+            "reason": "アップセルを仮定。",
+            "amount": 12.0
+          },
+          {
+            "label": "マネージド",
+            "formula": "bull_managed-q4_managed",
+            "reason": "保守・追加開発回復を仮定。",
+            "amount": 18.0
+          },
+          {
+            "label": "SaaS",
+            "formula": "bull_saas-q4_saas",
+            "reason": "医療サービス稼働増を仮定。",
+            "amount": 10.0
+          },
+          {
+            "label": "ソブリンAI",
+            "formula": "bull_sovereign-q4_sovereign",
+            "reason": "検収台数と単価の仮定。",
+            "amount": 110.0
+          },
+          {
+            "label": "その他・未配賦",
+            "formula": "other_revenue-q4_other_revenue",
+            "reason": "差引残額を維持。",
+            "amount": 0.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "q4_op",
+        "forecast_ref": "bear_op",
+        "components": [
+          {
+            "label": "売上構成変化と対応仕入",
+            "formula": "bear_revenue-q4_revenue-bear_resale_cost_change-bear_sovereign_cost_change",
+            "reason": "サービス別売上差からリセール・ソブリンAIの追加原価を控除。",
+            "amount": -43.31999999999999
+          },
+          {
+            "label": "人件費",
+            "formula": "q4_labor-bear_labor",
+            "reason": "原価・販管費合計。",
+            "amount": 0.0
+          },
+          {
+            "label": "家賃",
+            "formula": "q4_rent-forecast_rent",
+            "reason": "翌春の削減を含めない。",
+            "amount": 0.0
+          },
+          {
+            "label": "委託・外注",
+            "formula": "q4_outsource-bear_outsource",
+            "reason": "前四半期水準を維持。",
+            "amount": 0.0
+          },
+          {
+            "label": "広告費",
+            "formula": "q4_ad-forecast_ad",
+            "reason": "集客施策増加。",
+            "amount": -5.0
+          },
+          {
+            "label": "その他費用見直し",
+            "formula": "bear_other_saving",
+            "reason": "仕入増減と重複しない限定的削減仮定。",
+            "amount": 20.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "q4_op",
+        "forecast_ref": "base_op",
+        "components": [
+          {
+            "label": "売上構成変化と対応仕入",
+            "formula": "base_revenue-q4_revenue-base_resale_cost_change-base_sovereign_cost_change",
+            "reason": "サービス別売上差からリセール・ソブリンAIの追加原価を控除。",
+            "amount": 38.5
+          },
+          {
+            "label": "人件費",
+            "formula": "q4_labor-base_labor",
+            "reason": "対象四半期の会社人件費計画を条件として採用。",
+            "amount": 16.0
+          },
+          {
+            "label": "家賃",
+            "formula": "q4_rent-forecast_rent",
+            "reason": "翌春の削減を含めない。",
+            "amount": 0.0
+          },
+          {
+            "label": "委託・外注",
+            "formula": "q4_outsource-base_outsource",
+            "reason": "契約見直し・内製化を仮定。",
+            "amount": 7.0
+          },
+          {
+            "label": "広告費",
+            "formula": "q4_ad-forecast_ad",
+            "reason": "集客施策増加。",
+            "amount": -5.0
+          },
+          {
+            "label": "その他費用見直し",
+            "formula": "base_other_saving",
+            "reason": "仕入増減と重複しない削減仮定。",
+            "amount": 40.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "q4_op",
+        "forecast_ref": "bull_op",
+        "components": [
+          {
+            "label": "売上構成変化と対応仕入",
+            "formula": "bull_revenue-q4_revenue-bull_resale_cost_change-bull_sovereign_cost_change",
+            "reason": "サービス別売上差からリセール・ソブリンAIの追加原価を控除。",
+            "amount": 116.08000000000001
+          },
+          {
+            "label": "人件費",
+            "formula": "q4_labor-bull_labor",
+            "reason": "人員減少の全期間寄与を仮定。",
+            "amount": 26.0
+          },
+          {
+            "label": "家賃",
+            "formula": "q4_rent-forecast_rent",
+            "reason": "翌春の削減を含めない。",
+            "amount": 0.0
+          },
+          {
+            "label": "委託・外注",
+            "formula": "q4_outsource-bull_outsource",
+            "reason": "契約見直し・内製化の進展を仮定。",
+            "amount": 17.0
+          },
+          {
+            "label": "広告費",
+            "formula": "q4_ad-forecast_ad",
+            "reason": "集客施策増加。",
+            "amount": -5.0
+          },
+          {
+            "label": "その他費用見直し",
+            "formula": "bull_other_saving",
+            "reason": "仕入増減と重複しない削減仮定。",
+            "amount": 60.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+      }
+    ],
+    "issues": [
+      "S01とS03の表示累計値から計算した前四半期売上はS04 PDF page 7の直接表示値と一致しない。比較基準は全シナリオで累計差引に統一。百万円未満切捨ての表示差が考えられるが、未表示原数値は確認できず補正していない。",
+      "S01～S11は添付テキスト上truncated=falseだが、元PDFの画像・図表配置を直接確認していない。S05が参照する有価証券報告書本体は未添付であり未確認。非開示とは区別する。",
+      "S02 PDF page 4のサービス別売上合計は連結売上高と整合しない。S07の売上グラフも抽出テキストだけでは系列対応を確定できないため、前年同期のサービス別基準値として採用していない。",
+      "S04 PDF page 10の費用四半期表示値と通期表示値には合計不一致がある。前四半期費用は同ページの直接開示値を使い、残余費用は連結総費用との差として保持する。未表示原数値や科目別残余内訳は未確認。",
+      "S04 PDF page 30とS05 PDF page 19のサービス別将来計画は単体。連結の過去サービス別実績と直接接続せず、JVと内部取引消去も独自モデルへ追加していない。",
+      "S05 PDF page 35のサービス別粗利益率は3カ年平均であり、当四半期採算ではない。費用区分見直しとサービス構成変化もあるため、サービス別営業利益を作成していない。",
+      "S05 PDF page 5では商社案件について本文が受注、表が最終調整中と記載しており整合しない。商社案件の確定受注・対象期売上は認定しない。",
+      "ソブリンAIのPoC・追加アプリ・ソフトウェア単独提供の対象四半期売上は定量化できない。台数モデルへの重複加算を避けており、大口検収がある場合には予測を上回り得る。",
+      "入力予定日の2027年1月8日は会社・取引所の具体的な根拠が保存原文にないため、announcement_dateはnull。S12～S14は資料一覧と探索要約のみで本文未添付。",
+      "前四半期残余費用には仕入・クラウド費・その他経費と表示端数が含まれる。独自モデルはその一部を維持し差分を仮定するため、完全な費目別積上げではない。",
+      "増減要因の合計不一致: base/qoq/operating_profit",
+      "増減要因の合計不一致: base/qoq/revenue",
+      "増減要因の合計不一致: bear/qoq/operating_profit",
+      "増減要因の合計不一致: bear/qoq/revenue",
+      "増減要因の合計不一致: bull/qoq/operating_profit",
+      "増減要因の合計不一致: bull/qoq/revenue",
+      "対象四半期末時点の計画再掲は実績確定を意味しない。保存原文内では対象四半期の決算発表・実績開示は確認できない。",
+      "直前累計不足: 2026-08-31",
+      "経常利益・親会社株主帰属純利益は、資金調達条件、営業外損益、税負担、非支配株主損益、減損等の対象期根拠が不足するためnull。"
+    ],
+    "schedule_warnings": [
+      "公式発表日未確認",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": -88.0,
+            "rate": -0.11139240506329114,
+            "note": ""
+          },
+          "operating_profit": {
+            "amount": 192.68000000000006,
+            "rate": null,
+            "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": 44.0,
+            "rate": 0.05569620253164557,
+            "note": ""
+          },
+          "operating_profit": {
+            "amount": 317.5,
+            "rate": null,
+            "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": 147.0,
+            "rate": 0.1860759493670886,
+            "note": ""
+          },
+          "operating_profit": {
+            "amount": 435.0799999999999,
+            "rate": null,
+            "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": -88.0,
+        "explained_sum": 0,
+        "residual": -88.0,
+        "residual_type": "economic_unexplained",
+        "difference": 0.0,
+        "status": "passed",
+        "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": 44.0,
+        "explained_sum": 0,
+        "residual": 44.0,
+        "residual_type": "economic_unexplained",
+        "difference": 0.0,
+        "status": "passed",
+        "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": 147.0,
+        "explained_sum": 0,
+        "residual": 147.0,
+        "residual_type": "economic_unexplained",
+        "difference": 0.0,
+        "status": "passed",
+        "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": 192.68000000000006,
+        "explained_sum": 174.0,
+        "residual": 18.680000000000064,
+        "residual_type": "economic_unexplained",
+        "difference": 0.0,
+        "status": "passed",
+        "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": 317.5,
+        "explained_sum": 190.0,
+        "residual": 127.5,
+        "residual_type": "economic_unexplained",
+        "difference": 0.0,
+        "status": "passed",
+        "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": 435.0799999999999,
+        "explained_sum": 200.0,
+        "residual": 235.07999999999993,
+        "residual_type": "economic_unexplained",
+        "difference": 0.0,
+        "status": "passed",
+        "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -64.0,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 68.0,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 171.0,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -28.319999999999993,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 96.5,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 214.08,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+      }
+    ],
+    "conditions": [
+      "base_labor: 会社の第1四半期人件費計画を独自モデルの条件として採用。実績確定とは扱わない。",
+      "base_managed: 継続契約と小規模なエンハンス開発の増加を想定。",
+      "base_other_saving: クラウド利用適正化と報酬・手数料等の見直しが進む仮定。年度全体の削減計画を均等配分せず、前四半期の残余費用に対する限定的な削減を置く。",
+      "base_outsource: 内製化・契約見直しが緩やかに進み、前四半期から小幅削減する仮定。",
+      "base_project: 前四半期とおおむね同水準の案件稼働・検収を仮定。Azure受注は既存案件の入替を支える定性材料とし、別途上積みしない。",
+      "base_resale: 継続契約を根拠に前四半期差引実績を維持する条件付き仮定。通期単体計画の均等配分ではない。",
+      "base_saas: 解約と医療サービスの増加が相殺し、前四半期差引実績を維持する。JV売上を別加算しない。",
+      "base_sovereign_cost_ratio: 追加原価率50%を条件として置く。機器仕入と導入費を含み、固定人件費は別建て。実際の原価率を推定できたという意味ではない。",
+      "base_units: 営業体制再編と導入事例増加を反映する一方、会社説明の月間定価換算台数を四半期を通じて達成するほどの検収は置かない。確認済み受注残ではない。",
+      "bear_labor: 削減が遅れて前四半期の人件費が続く仮定。原価と販管費の合計で扱う。",
+      "bear_managed: 継続契約により前四半期の差引実績を維持する。",
+      "bear_other_saving: 残余費用に含まれる社内クラウド、採用、報酬・手数料等の削減が限定的に進む仮定。人件費・家賃・外注費・広告費と仕入増減は含めない。",
+      "bear_outsource: 原価・販管費を合わせた前四半期水準を維持し、委託削減の遅れを想定。",
+      "bear_project: 前四半期の連結サービス別差引実績を起点に、公共案件の検収遅延と有償稼働の縮小を想定。新規Azure案件の金額は加算しない。",
+      "bear_resale: 前四半期の実績に対し主要顧客の利用量縮小を想定。従量課金と顧客集中を反映する。",
+      "bear_saas: クラウド版の解約とオンプレミスへの移行による前四半期比減収を仮定。医療JVを含む連結サービス区分。",
+      "bear_sovereign_cost_ratio: 機器・ソフトウェア一体販売の増収に対する追加原価率を60%とする条件。会社は高粗利モデルと説明するが、率の実績は非開示のため検証可能な感応度条件として置く。",
+      "bear_units: 前期の販売立上げ遅延が続く場合を想定し、四半期検収を会社説明の月間定価換算台数程度にとどめる。導入発表を検収台数とはみなさない。",
+      "bull_labor: 期末人員減少が全期間に効き、会社の第1四半期計画を小幅に下回る費用を仮定。",
+      "bull_managed: 前年度の累計実績の水準内で保守・追加開発が回復する仮定。",
+      "bull_other_saving: 社内利用費と報酬・手数料等の見直しが前倒しで進む条件。前四半期の残余費用全額を変動費とは扱わない。",
+      "bull_outsource: 委託契約見直しが進む条件。ただし事業拡大に必要な追加委託が発生すれば達成できない。",
+      "bull_project: 前四半期をやや上回る検収と有償稼働を想定。商社・自治体案件が確定受注済みとは扱わない。",
+      "bull_resale: 既存顧客のアップセルが継続し、前四半期を小幅に上回る仮定。",
+      "bull_saas: 医療サービスの稼働増がクラウド版解約を上回る仮定。過去累計の売上水準を大幅に超える成長は置かない。",
+      "bull_sovereign_cost_ratio: 直販主体でソフトウェアの付加価値を確保できる場合の追加原価率40%を条件として置く。",
+      "bull_units: 代理店と直販の稼働が進み、会社説明の定価換算ペースをやや上回る検収を仮定。統計的な上限ではない。",
+      "realized_price: 直販・代理店価格の違いを踏まえ、定価から約11%の平均値引きを仮定。実現単価の開示はなく、価格感応度を伴う条件である。",
+      "resale_incremental_cost_ratio: 過去平均粗利率を参考に、リセール増減に対応する仕入の限界費用率を91%と仮定。歴史的粗利率を当期実績とは扱わない。",
+      "その他費用の削減額は仮定であり、クラウド利用料、報酬、手数料等の対象四半期実績は未確認。",
+      "ソブリンAIの追加原価率は未確認。仮定した原価率の範囲は会社開示の実績レンジではなく、機器・ソフトウェア一体販売に対する感応度条件である。",
+      "対象期のソブリンAI受注・検収台数、直販・代理店構成、実現単価は保存原文に数値がない。",
+      "既存サービスの追加稼働を人件費と委託費の仮定内で処理できることを条件とする。追加要員が必要なら利益は下振れる。",
+      "資金確保と仕入条件調整が販売・導入を阻害しないことを条件とする。協議成立は確認できない。",
+      "金額が明示的に非開示のAzure案件について、受注を売上計上と同一視していない。"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "title": "2026年8月期 決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120261014550696.pdf",
+        "published_at": "2026-10-14",
+        "category": "latest_results",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120261014550696.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S01.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S01.txt",
+        "sha256": "61372100c7f5144c6e54011f837fad0617bb9a2ff04e2b578171b49a276b624b",
+        "text_sha256": "8fd3ba91068c87f069e1b10e16edd2b63ca0a3cbe34aa07bed603b1241e9ac1a",
+        "retrieved_at": "2026-12-02T18:40:26+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 18115,
+        "parser_version": 2
+      },
+      {
+        "id": "S02",
+        "title": "2026年8月期 第1四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120260109531833.pdf",
+        "published_at": "2026-01-09",
+        "category": "historical",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120260109531833.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S02.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S02.txt",
+        "sha256": "45da7957405cc8cc7ba944c6a0838ee5743bdffd155cf103d1198a111a478cc5",
+        "text_sha256": "c37fa703b7a3bf72cb03f8df84008017577b5f6fcdc78578199ee8dd650e85b9",
+        "retrieved_at": "2026-12-02T18:40:27+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 6174,
+        "parser_version": 2
+      },
+      {
+        "id": "S03",
+        "title": "2026年8月期 第3四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120260710591006.pdf",
+        "published_at": "2026-07-10",
+        "category": "historical",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120260710591006.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S03.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S03.txt",
+        "sha256": "f08a514a8f317baa68b33d4bb9ba3943747a1a837dbe826051c6d25757e2a20d",
+        "text_sha256": "872afe83ce34c82e9113f63f8be654499767eebeb99bbca98ef4f10b7ae37e50",
+        "retrieved_at": "2026-12-02T18:40:28+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 6865,
+        "parser_version": 2
+      },
+      {
+        "id": "S04",
+        "title": "2026年8月期 決算説明資料（2027年8月期通期業績見通しを含む）",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120261014550763.pdf",
+        "published_at": "2026-10-14",
+        "category": "presentation",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120261014550763.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S04.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S04.txt",
+        "sha256": "85af4a33896278cc5f91adf01827f806f8fb4b33f6ed1d00e45f951e6fb8a285",
+        "text_sha256": "e14f9522ca4644d417152fb9a84c42f6b6491549af4f0f4ca49eada9c1c26ccc",
+        "retrieved_at": "2026-12-02T18:40:29+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 15894,
+        "parser_version": 2
+      },
+      {
+        "id": "S05",
+        "title": "事業計画及び成長可能性に関する説明資料",
+        "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261130/20261130588242.pdf",
+        "published_at": "2026-11-30",
+        "category": "guidance",
+        "final_url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261130/20261130588242.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S05.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S05.txt",
+        "sha256": "81f640a2d77772f5b98afa055c0e96f834ef3c9030c01af5573de17620b24b22",
+        "text_sha256": "0ef278451b8122e32564c208db34e4e6a2f9ecc5b4c4a931edde3b38c950cfba",
+        "retrieved_at": "2026-12-02T18:40:32+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 18138,
+        "parser_version": 2
+      },
+      {
+        "id": "S06",
+        "title": "2026年8月期 第3四半期決算説明資料（主要KPI・よくあるご質問を含む）",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120260710591600.pdf",
+        "published_at": "2026-07-10",
+        "category": "presentation",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120260710591600.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S06.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S06.txt",
+        "sha256": "44be9f4718f2d38736428c2a7157789710ec57db2e9f137d5997e00754da82ef",
+        "text_sha256": "be04a7f91a4f3239e90eba5e73f2342af1b1c8d046f1c81206319328a1540b11",
+        "retrieved_at": "2026-12-02T18:40:34+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 17106,
+        "parser_version": 2
+      },
+      {
+        "id": "S07",
+        "title": "（訂正）2026年8月期第1四半期決算説明資料の一部訂正について（訂正後資料添付）",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120260113532428.pdf",
+        "published_at": "2026-01-13",
+        "category": "presentation",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120260113532428.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S07.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S07.txt",
+        "sha256": "c7dcf1c343c62e054bb142c76527935bd2934e5ffe3e87b0bb73b267f9d597ca",
+        "text_sha256": "a732635ba01ae91757816ab929383183ff7fe1a681af309261d48a7de4212ff0",
+        "retrieved_at": "2026-12-02T18:40:35+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 13414,
+        "parser_version": 2
+      },
+      {
+        "id": "S08",
+        "title": "第三者割当により発行された第3回乃至第5回新株予約権（行使価額修正条項付）の取得及び消却並びに資金使途の変更に関するお知らせ",
+        "url": "https://www2.jpx.co.jp/disc/51290/140120260910534202.pdf",
+        "published_at": "2026-09-10",
+        "category": "other",
+        "final_url": "https://www2.jpx.co.jp/disc/51290/140120260910534202.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S08.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S08.txt",
+        "sha256": "8e410333e0b8e652b54cccc3f330166e04f3222db663b71839bb775f4168fdc1",
+        "text_sha256": "2ac84a10f39fee34c181d69f29728a0446c087939ef47dd9419ee1271faca112",
+        "retrieved_at": "2026-12-02T18:40:36+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 4231,
+        "parser_version": 2
+      },
+      {
+        "id": "S09",
+        "title": "シャドーAIのリスクを抑制し、製造現場のDXを加速。アイテックがオンプレミス型生成AI「Sovereign GaiXer」を導入",
+        "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261120/20261120583991.pdf",
+        "published_at": "2026-11-20",
+        "category": "other",
+        "final_url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261120/20261120583991.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S09.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S09.txt",
+        "sha256": "97aa0d557b5529fb3b8b39b7b2c65164467f769b6561606d6e546ae2c8269314",
+        "text_sha256": "c64f8b33b168b1404331efaf0526ae099954d5086c59815700a209de83e33148",
+        "retrieved_at": "2026-12-02T18:40:37+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 2541,
+        "parser_version": 2
+      },
+      {
+        "id": "S10",
+        "title": "FIXER、議事録作成アプリ「GaiXerScribe」を提供開始～NVIDIA Nemotron 3 Diarizationを活用し、話者付き文字起こしと議事録作成を支援～",
+        "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261118/20261118582927.pdf",
+        "published_at": "2026-11-18",
+        "category": "other",
+        "final_url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261118/20261118582927.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S10.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S10.txt",
+        "sha256": "d6ec9aee695784ebe681cc759898fbff5f63ebd03bc381bc74dd44073c5523f7",
+        "text_sha256": "ba5454cde41589a49b669bf6f54b53da7119924fd6a3c328b316813388d74d57",
+        "retrieved_at": "2026-12-02T18:40:39+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 2998,
+        "parser_version": 2
+      },
+      {
+        "id": "S11",
+        "title": "FIXER、NVIDIA Partner NetworkにSolution Advisorとして参画",
+        "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573368.pdf",
+        "published_at": "2026-11-11",
+        "category": "other",
+        "final_url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111573368.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S11.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\5129\\sources\\S11.txt",
+        "sha256": "d51427c1c6471b682d26b06d93852028506f75048662a33323e73353e80b9619",
+        "text_sha256": "d1e74a55c9e4abdd838d39f6929302fbf15c7a18edef9c3ca5790fbc328c8c85",
+        "retrieved_at": "2026-12-02T18:40:40+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 2468,
+        "parser_version": 2
+      },
+      {
+        "id": "S12",
+        "title": "株式基本情報",
+        "url": "https://fixer.co.jp/ir/stock/",
+        "published_at": "",
+        "category": "identity",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T18:40:40+09:00"
+      },
+      {
+        "id": "S13",
+        "title": "IRカレンダー",
+        "url": "https://fixer.co.jp/ir/calendar/",
+        "published_at": "",
+        "category": "schedule",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T18:40:41+09:00"
+      },
+      {
+        "id": "S14",
+        "title": "FAQ（上場市場・証券コード・決算発表時期）",
+        "url": "https://fixer.co.jp/ir/faq/",
+        "published_at": "",
+        "category": "schedule",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T18:40:41+09:00"
+      }
+    ],
+    "model": {
+      "schema_version": "2.0",
+      "code": "5129",
+      "announcement_date": null,
+      "period": {
+        "fiscal_year_end": "2027-08-31",
+        "quarter": 1,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円"
+      },
+      "inputs": [
+        {
+          "id": "fy_revenue",
+          "value": 3122,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "fy_op",
+          "value": -2316,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "q3cum_revenue",
+          "value": 2356,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "q3cum_op",
+          "value": -1878,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "prior_revenue",
+          "value": 790,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF pages 1, 6"
+        },
+        {
+          "id": "prior_op",
+          "value": -659,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF pages 1, 6"
+        },
+        {
+          "id": "prior_labor",
+          "value": 590,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 10、人件費・原価と販管費の合計"
+        },
+        {
+          "id": "fy_project",
+          "value": 683,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 32、連結サービス別実績"
+        },
+        {
+          "id": "fy_resale",
+          "value": 1555,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 32"
+        },
+        {
+          "id": "fy_managed",
+          "value": 610,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 32"
+        },
+        {
+          "id": "fy_saas",
+          "value": 235,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 32"
+        },
+        {
+          "id": "fy_sovereign",
+          "value": 31,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 32"
+        },
+        {
+          "id": "q3cum_project",
+          "value": 504,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 4"
+        },
+        {
+          "id": "q3cum_resale",
+          "value": 1167,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 4"
+        },
+        {
+          "id": "q3cum_managed",
+          "value": 478,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 4"
+        },
+        {
+          "id": "q3cum_saas",
+          "value": 195,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 4"
+        },
+        {
+          "id": "q3cum_sovereign",
+          "value": 5,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 4"
+        },
+        {
+          "id": "q4_labor",
+          "value": 416,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 10、人件費・原価と販管費の合計"
+        },
+        {
+          "id": "q4_rent",
+          "value": 121,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 10、地代家賃・共益費"
+        },
+        {
+          "id": "q4_outsource_sga",
+          "value": 51,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 10、業務委託人件費（販管費）"
+        },
+        {
+          "id": "q4_outsource_cogs",
+          "value": 31,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 10、外注費（原価）"
+        },
+        {
+          "id": "q4_ad",
+          "value": 10,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 10、広告宣伝費"
+        },
+        {
+          "id": "list_price",
+          "value": 3.8064,
+          "kind": "fact",
+          "unit": "百万円/台",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 8、税別定価を百万円換算"
+        },
+        {
+          "id": "guide_fy_revenue",
+          "value": 3381,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17"
+        },
+        {
+          "id": "guide_fy_op",
+          "value": -510,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17"
+        },
+        {
+          "id": "guide_fy_ordinary",
+          "value": -505,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17"
+        },
+        {
+          "id": "guide_fy_net",
+          "value": -542,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17、親会社株主帰属"
+        },
+        {
+          "id": "guide_q1_revenue",
+          "value": 951,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 34; S05 PDF page 21、連結四半期計画"
+        },
+        {
+          "id": "guide_q1_op",
+          "value": -190,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 34; S05 PDF page 21、連結四半期計画"
+        },
+        {
+          "id": "guide_q1_labor",
+          "value": 400,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 33、四半期別人件費計画"
+        },
+        {
+          "id": "bear_project",
+          "value": 140,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF pages 5, 32",
+          "rationale": "前四半期の連結サービス別差引実績を起点に、公共案件の検収遅延と有償稼働の縮小を想定。新規Azure案件の金額は加算しない。",
+          "sensitivity": "検収額が10増減すると売上は10増減。追加外注費が必要な場合は利益影響が縮小する。",
+          "material": true
+        },
+        {
+          "id": "base_project",
+          "value": 180,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF pages 5, 32",
+          "rationale": "前四半期とおおむね同水準の案件稼働・検収を仮定。Azure受注は既存案件の入替を支える定性材料とし、別途上積みしない。",
+          "sensitivity": "検収額10の期ずれで売上10が移動する。",
+          "material": true
+        },
+        {
+          "id": "bull_project",
+          "value": 200,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF pages 5, 32",
+          "rationale": "前四半期をやや上回る検収と有償稼働を想定。商社・自治体案件が確定受注済みとは扱わない。",
+          "sensitivity": "案件進捗が中心ケースに留まれば売上は20減少。",
+          "material": true
+        },
+        {
+          "id": "bear_resale",
+          "value": 360,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF pages 24, 32",
+          "rationale": "前四半期の実績に対し主要顧客の利用量縮小を想定。従量課金と顧客集中を反映する。",
+          "sensitivity": "売上10の変動に対しモデル上の対応仕入は9.1変動する。",
+          "material": true
+        },
+        {
+          "id": "base_resale",
+          "value": 388,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF page 32",
+          "rationale": "継続契約を根拠に前四半期差引実績を維持する条件付き仮定。通期単体計画の均等配分ではない。",
+          "sensitivity": "主要顧客の利用量変動で売上が10減るとモデル上の営業利益は0.9減少する。",
+          "material": true
+        },
+        {
+          "id": "bull_resale",
+          "value": 400,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 17; S05 PDF page 32",
+          "rationale": "既存顧客のアップセルが継続し、前四半期を小幅に上回る仮定。",
+          "sensitivity": "売上10の増加による営業利益寄与はモデル上0.9。",
+          "material": true
+        },
+        {
+          "id": "bear_managed",
+          "value": 132,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF pages 32, 35",
+          "rationale": "継続契約により前四半期の差引実績を維持する。",
+          "sensitivity": "追加開発・保守契約の計上額10で売上10が変動。労務費は別建て。",
+          "material": true
+        },
+        {
+          "id": "base_managed",
+          "value": 140,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 17; S05 PDF page 35",
+          "rationale": "継続契約と小規模なエンハンス開発の増加を想定。",
+          "sensitivity": "追加案件が発生しなければ前四半期水準に留まり売上が8減少。",
+          "material": true
+        },
+        {
+          "id": "bull_managed",
+          "value": 150,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF pages 32, 35",
+          "rationale": "前年度の累計実績の水準内で保守・追加開発が回復する仮定。",
+          "sensitivity": "中心ケースに留まれば売上10減少。対応要員費は人件費・外注費に含める。",
+          "material": true
+        },
+        {
+          "id": "bear_saas",
+          "value": 35,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 17, 23; S05 PDF page 32",
+          "rationale": "クラウド版の解約とオンプレミスへの移行による前四半期比減収を仮定。医療JVを含む連結サービス区分。",
+          "sensitivity": "契約継続と医療案件の計上で5増減する場合、売上も5増減。",
+          "material": true
+        },
+        {
+          "id": "base_saas",
+          "value": 40,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF page 32",
+          "rationale": "解約と医療サービスの増加が相殺し、前四半期差引実績を維持する。JV売上を別加算しない。",
+          "sensitivity": "契約減少が続けば弱気ケースまで5減収。",
+          "material": true
+        },
+        {
+          "id": "bull_saas",
+          "value": 50,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 17; S05 PDF pages 11, 32",
+          "rationale": "医療サービスの稼働増がクラウド版解約を上回る仮定。過去累計の売上水準を大幅に超える成長は置かない。",
+          "sensitivity": "医療案件が遅延し中心ケースに留まれば10減収。",
+          "material": true
+        },
+        {
+          "id": "bear_units",
+          "value": 10,
+          "kind": "assumption",
+          "unit": "台",
+          "source_ids": [
+            "S04",
+            "S05",
+            "S09"
+          ],
+          "locator": "S04 PDF pages 22, 39; S05 PDF pages 11, 13; S09 PDF page 1",
+          "rationale": "前期の販売立上げ遅延が続く場合を想定し、四半期検収を会社説明の月間定価換算台数程度にとどめる。導入発表を検収台数とはみなさない。",
+          "sensitivity": "検収1台の増減で売上3.4、モデル上の限界利益1.36が増減。",
+          "material": true
+        },
+        {
+          "id": "base_units",
+          "value": 25,
+          "kind": "assumption",
+          "unit": "台",
+          "source_ids": [
+            "S04",
+            "S05",
+            "S09"
+          ],
+          "locator": "S04 PDF pages 16, 39; S05 PDF pages 11, 13; S09 PDF page 1",
+          "rationale": "営業体制再編と導入事例増加を反映する一方、会社説明の月間定価換算台数を四半期を通じて達成するほどの検収は置かない。確認済み受注残ではない。",
+          "sensitivity": "検収5台の期ずれで売上17、モデル上の限界利益8.5が変動。",
+          "material": true
+        },
+        {
+          "id": "bull_units",
+          "value": 40,
+          "kind": "assumption",
+          "unit": "台",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 39; S05 PDF pages 12, 13",
+          "rationale": "代理店と直販の稼働が進み、会社説明の定価換算ペースをやや上回る検収を仮定。統計的な上限ではない。",
+          "sensitivity": "検収5台の期ずれで売上17、モデル上の限界利益10.2が変動。",
+          "material": true
+        },
+        {
+          "id": "realized_price",
+          "value": 3.4,
+          "kind": "assumption",
+          "unit": "百万円/台",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 8, 13",
+          "rationale": "直販・代理店価格の違いを踏まえ、定価から約11%の平均値引きを仮定。実現単価の開示はなく、価格感応度を伴う条件である。",
+          "sensitivity": "単価0.2の変動で売上は弱気2、中心5、強気8変動。費用一定の場合は営業利益も同額変動。",
+          "material": true
+        },
+        {
+          "id": "bear_labor",
+          "value": 416,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 10, 33; S05 PDF page 24",
+          "rationale": "削減が遅れて前四半期の人件費が続く仮定。原価と販管費の合計で扱う。",
+          "sensitivity": "費用10増加ごとに営業利益10減少。",
+          "material": true
+        },
+        {
+          "id": "base_labor",
+          "value": 400,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 33; S05 PDF page 18",
+          "rationale": "会社の第1四半期人件費計画を独自モデルの条件として採用。実績確定とは扱わない。",
+          "sensitivity": "前四半期水準に留まる場合、営業利益は16下振れ。",
+          "material": true
+        },
+        {
+          "id": "bull_labor",
+          "value": 390,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 11, 33; S05 PDF page 18",
+          "rationale": "期末人員減少が全期間に効き、会社の第1四半期計画を小幅に下回る費用を仮定。",
+          "sensitivity": "会社計画どおりなら営業利益は10下振れ。",
+          "material": true
+        },
+        {
+          "id": "forecast_rent",
+          "value": 121,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S04"
+          ],
+          "locator": "S01 PDF page 13; S04 PDF page 10",
+          "rationale": "前四半期水準を維持。四日市の解約効果を追加推定せず、翌年春の名古屋・東京の削減を前倒ししない。",
+          "sensitivity": "実際の費用が5低ければ営業利益は5上振れ。",
+          "material": false
+        },
+        {
+          "id": "bear_outsource",
+          "value": 82,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF pages 10, 32",
+          "rationale": "原価・販管費を合わせた前四半期水準を維持し、委託削減の遅れを想定。",
+          "sensitivity": "委託費10の増減で営業利益が逆方向に10変動。",
+          "material": true
+        },
+        {
+          "id": "base_outsource",
+          "value": 75,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 10, 32; S05 PDF page 18",
+          "rationale": "内製化・契約見直しが緩やかに進み、前四半期から小幅削減する仮定。",
+          "sensitivity": "前四半期水準に留まると営業利益7下振れ。",
+          "material": true
+        },
+        {
+          "id": "bull_outsource",
+          "value": 65,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 10, 32; S05 PDF page 18",
+          "rationale": "委託契約見直しが進む条件。ただし事業拡大に必要な追加委託が発生すれば達成できない。",
+          "sensitivity": "中心ケース水準なら営業利益10下振れ。",
+          "material": true
+        },
+        {
+          "id": "forecast_ad",
+          "value": 15,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF pages 10, 32",
+          "rationale": "営業体制再編と集客施策に伴い、前四半期から広告費を増やす仮定。通期計画の四等分ではない。",
+          "sensitivity": "費用5の増減で営業利益が逆方向に5変動。",
+          "material": false
+        },
+        {
+          "id": "resale_incremental_cost_ratio",
+          "value": 0.91,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 35、リセール粗利益率の3カ年平均",
+          "rationale": "過去平均粗利率を参考に、リセール増減に対応する仕入の限界費用率を91%と仮定。歴史的粗利率を当期実績とは扱わない。",
+          "sensitivity": "費用率が5ポイント動くと、前四半期からのリセール売上変動額の5%だけ営業利益が変動。",
+          "material": true
+        },
+        {
+          "id": "bear_sovereign_cost_ratio",
+          "value": 0.6,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF page 13; S06 PDF page 28",
+          "rationale": "機器・ソフトウェア一体販売の増収に対する追加原価率を60%とする条件。会社は高粗利モデルと説明するが、率の実績は非開示のため検証可能な感応度条件として置く。",
+          "sensitivity": "追加原価率が10ポイント上がると、前四半期からの同事業増収額の10%だけ営業利益が減少。",
+          "material": true
+        },
+        {
+          "id": "base_sovereign_cost_ratio",
+          "value": 0.5,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF page 13; S06 PDF page 28",
+          "rationale": "追加原価率50%を条件として置く。機器仕入と導入費を含み、固定人件費は別建て。実際の原価率を推定できたという意味ではない。",
+          "sensitivity": "追加原価率が10ポイント変わると、同事業の前四半期比増収額の10%だけ営業利益が逆方向に変動。",
+          "material": true
+        },
+        {
+          "id": "bull_sovereign_cost_ratio",
+          "value": 0.4,
+          "kind": "assumption",
+          "unit": "比率",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF page 13; S06 PDF page 28",
+          "rationale": "直販主体でソフトウェアの付加価値を確保できる場合の追加原価率40%を条件として置く。",
+          "sensitivity": "追加原価率が中心ケースと同じなら、同事業の前四半期比増収額の10%だけ営業利益が下振れ。",
+          "material": true
+        },
+        {
+          "id": "bear_other_saving",
+          "value": 20,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 32; S05 PDF page 20",
+          "rationale": "残余費用に含まれる社内クラウド、採用、報酬・手数料等の削減が限定的に進む仮定。人件費・家賃・外注費・広告費と仕入増減は含めない。",
+          "sensitivity": "削減が実現しなければ営業利益20下振れ。",
+          "material": true
+        },
+        {
+          "id": "base_other_saving",
+          "value": 40,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 32; S05 PDF page 20",
+          "rationale": "クラウド利用適正化と報酬・手数料等の見直しが進む仮定。年度全体の削減計画を均等配分せず、前四半期の残余費用に対する限定的な削減を置く。",
+          "sensitivity": "削減幅が弱気ケースに留まると営業利益20下振れ。",
+          "material": true
+        },
+        {
+          "id": "bull_other_saving",
+          "value": 60,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF page 32; S05 PDF page 20",
+          "rationale": "社内利用費と報酬・手数料等の見直しが前倒しで進む条件。前四半期の残余費用全額を変動費とは扱わない。",
+          "sensitivity": "削減幅が中心ケースに留まると営業利益20下振れ。",
+          "material": true
+        },
+        {
+          "id": "other_revenue",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "百万円",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 4; S05 PDF page 32",
+          "rationale": "前四半期の表示値差引で残る未配賦売上を便宜的に維持。独立した事業の確認値ではなく、区分差・端数を含む。",
+          "sensitivity": "実額が5増減すれば連結売上も5増減。",
+          "material": false
+        }
+      ],
+      "calculations": [
+        {
+          "id": "q4_revenue",
+          "formula": "fy_revenue-q3cum_revenue"
+        },
+        {
+          "id": "q4_op",
+          "formula": "fy_op-q3cum_op"
+        },
+        {
+          "id": "q4_project",
+          "formula": "fy_project-q3cum_project"
+        },
+        {
+          "id": "q4_resale",
+          "formula": "fy_resale-q3cum_resale"
+        },
+        {
+          "id": "q4_managed",
+          "formula": "fy_managed-q3cum_managed"
+        },
+        {
+          "id": "q4_saas",
+          "formula": "fy_saas-q3cum_saas"
+        },
+        {
+          "id": "q4_sovereign",
+          "formula": "fy_sovereign-q3cum_sovereign"
+        },
+        {
+          "id": "q4_other_revenue",
+          "formula": "q4_revenue-q4_project-q4_resale-q4_managed-q4_saas-q4_sovereign"
+        },
+        {
+          "id": "q4_outsource",
+          "formula": "q4_outsource_sga+q4_outsource_cogs"
+        },
+        {
+          "id": "q4_total_cost",
+          "formula": "q4_revenue-q4_op"
+        },
+        {
+          "id": "q4_other_cost",
+          "formula": "q4_total_cost-q4_labor-q4_rent-q4_outsource-q4_ad"
+        },
+        {
+          "id": "bear_sovereign",
+          "formula": "bear_units*realized_price"
+        },
+        {
+          "id": "base_sovereign",
+          "formula": "base_units*realized_price"
+        },
+        {
+          "id": "bull_sovereign",
+          "formula": "bull_units*realized_price"
+        },
+        {
+          "id": "bear_revenue",
+          "formula": "bear_project+bear_resale+bear_managed+bear_saas+bear_sovereign+other_revenue"
+        },
+        {
+          "id": "base_revenue",
+          "formula": "base_project+base_resale+base_managed+base_saas+base_sovereign+other_revenue"
+        },
+        {
+          "id": "bull_revenue",
+          "formula": "bull_project+bull_resale+bull_managed+bull_saas+bull_sovereign+other_revenue"
+        },
+        {
+          "id": "bear_resale_cost_change",
+          "formula": "(bear_resale-q4_resale)*resale_incremental_cost_ratio"
+        },
+        {
+          "id": "base_resale_cost_change",
+          "formula": "(base_resale-q4_resale)*resale_incremental_cost_ratio"
+        },
+        {
+          "id": "bull_resale_cost_change",
+          "formula": "(bull_resale-q4_resale)*resale_incremental_cost_ratio"
+        },
+        {
+          "id": "bear_sovereign_cost_change",
+          "formula": "(bear_sovereign-q4_sovereign)*bear_sovereign_cost_ratio"
+        },
+        {
+          "id": "base_sovereign_cost_change",
+          "formula": "(base_sovereign-q4_sovereign)*base_sovereign_cost_ratio"
+        },
+        {
+          "id": "bull_sovereign_cost_change",
+          "formula": "(bull_sovereign-q4_sovereign)*bull_sovereign_cost_ratio"
+        },
+        {
+          "id": "bear_other_cost",
+          "formula": "q4_other_cost-bear_other_saving+bear_resale_cost_change+bear_sovereign_cost_change"
+        },
+        {
+          "id": "base_other_cost",
+          "formula": "q4_other_cost-base_other_saving+base_resale_cost_change+base_sovereign_cost_change"
+        },
+        {
+          "id": "bull_other_cost",
+          "formula": "q4_other_cost-bull_other_saving+bull_resale_cost_change+bull_sovereign_cost_change"
+        },
+        {
+          "id": "bear_total_cost",
+          "formula": "bear_labor+forecast_rent+bear_outsource+forecast_ad+bear_other_cost"
+        },
+        {
+          "id": "base_total_cost",
+          "formula": "base_labor+forecast_rent+base_outsource+forecast_ad+base_other_cost"
+        },
+        {
+          "id": "bull_total_cost",
+          "formula": "bull_labor+forecast_rent+bull_outsource+forecast_ad+bull_other_cost"
+        },
+        {
+          "id": "bear_op",
+          "formula": "bear_revenue-bear_total_cost"
+        },
+        {
+          "id": "base_op",
+          "formula": "base_revenue-base_total_cost"
+        },
+        {
+          "id": "bull_op",
+          "formula": "bull_revenue-bull_total_cost"
+        },
+        {
+          "id": "bear_yoy_revenue_residual",
+          "formula": "bear_revenue-prior_revenue"
+        },
+        {
+          "id": "base_yoy_revenue_residual",
+          "formula": "base_revenue-prior_revenue"
+        },
+        {
+          "id": "bull_yoy_revenue_residual",
+          "formula": "bull_revenue-prior_revenue"
+        },
+        {
+          "id": "bear_yoy_op_residual",
+          "formula": "bear_op-prior_op-(prior_labor-bear_labor)"
+        },
+        {
+          "id": "base_yoy_op_residual",
+          "formula": "base_op-prior_op-(prior_labor-base_labor)"
+        },
+        {
+          "id": "bull_yoy_op_residual",
+          "formula": "bull_op-prior_op-(prior_labor-bull_labor)"
+        },
+        {
+          "id": "base_vs_guidance_revenue",
+          "formula": "base_revenue-guide_q1_revenue"
+        },
+        {
+          "id": "base_vs_guidance_op",
+          "formula": "base_op-guide_q1_op"
+        },
+        {
+          "id": "guide_q1_revenue_display",
+          "formula": "guide_q1_revenue"
+        },
+        {
+          "id": "guide_q1_op_display",
+          "formula": "guide_q1_op"
+        }
+      ],
+      "scenarios": {
+        "bear": {
+          "revenue": "bear_revenue",
+          "operating_profit": "bear_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "プロジェクト型サービス",
+              "revenue": "bear_project"
+            },
+            {
+              "name": "リセール",
+              "revenue": "bear_resale"
+            },
+            {
+              "name": "マネージドサービス",
+              "revenue": "bear_managed"
+            },
+            {
+              "name": "SaaS・医療JVを含む連結区分",
+              "revenue": "bear_saas"
+            },
+            {
+              "name": "Sovereign GaiXer",
+              "revenue": "bear_sovereign"
+            },
+            {
+              "name": "その他・未配賦",
+              "revenue": "other_revenue"
+            }
+          ]
+        },
+        "base": {
+          "revenue": "base_revenue",
+          "operating_profit": "base_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "プロジェクト型サービス",
+              "revenue": "base_project"
+            },
+            {
+              "name": "リセール",
+              "revenue": "base_resale"
+            },
+            {
+              "name": "マネージドサービス",
+              "revenue": "base_managed"
+            },
+            {
+              "name": "SaaS・医療JVを含む連結区分",
+              "revenue": "base_saas"
+            },
+            {
+              "name": "Sovereign GaiXer",
+              "revenue": "base_sovereign"
+            },
+            {
+              "name": "その他・未配賦",
+              "revenue": "other_revenue"
+            }
+          ]
+        },
+        "bull": {
+          "revenue": "bull_revenue",
+          "operating_profit": "bull_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "プロジェクト型サービス",
+              "revenue": "bull_project"
+            },
+            {
+              "name": "リセール",
+              "revenue": "bull_resale"
+            },
+            {
+              "name": "マネージドサービス",
+              "revenue": "bull_managed"
+            },
+            {
+              "name": "SaaS・医療JVを含む連結区分",
+              "revenue": "bull_saas"
+            },
+            {
+              "name": "Sovereign GaiXer",
+              "revenue": "bull_sovereign"
+            },
+            {
+              "name": "その他・未配賦",
+              "revenue": "other_revenue"
+            }
+          ]
+        }
+      },
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2026-08-31",
+          "quarter": 1,
+          "period_start": "2025-09-01",
+          "period_end": "2025-11-30",
+          "revenue": 790,
+          "operating_profit": -659,
+          "ordinary_profit": -659,
+          "net_profit": -647,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "当初開示版・Q3の費用区分見直し前。売上高と営業利益は区分見直しの影響を受けない",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF pages 1, 6"
+        },
+        {
+          "fiscal_year_end": "2026-08-31",
+          "quarter": 3,
+          "period_start": "2025-09-01",
+          "period_end": "2026-05-31",
+          "revenue": 2356,
+          "operating_profit": -1878,
+          "ordinary_profit": -1873,
+          "net_profit": -1842,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "Q3から費用区分見直し適用・修正再表示なし。通期との売上高・営業利益等の累計差引に使用",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF pages 1, 2, 4, 7"
+        },
+        {
+          "fiscal_year_end": "2026-08-31",
+          "quarter": 4,
+          "period_start": "2025-09-01",
+          "period_end": "2026-08-31",
+          "revenue": 3122,
+          "operating_profit": -2316,
+          "ordinary_profit": -2310,
+          "net_profit": -2302,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "Q3から費用区分見直し適用・修正再表示なし。S03と同じ適用開始時点",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1, 2, 4, 8"
+        }
+      ],
+      "quarterly_historicals": [],
+      "guidance_records": [
+        {
+          "id": "g_fy_revenue",
+          "metric": "revenue",
+          "value_ref": "guide_fy_revenue",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17で再掲"
+        },
+        {
+          "id": "g_fy_op",
+          "metric": "operating_profit",
+          "value_ref": "guide_fy_op",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17で再掲"
+        },
+        {
+          "id": "g_fy_ordinary",
+          "metric": "ordinary_profit",
+          "value_ref": "guide_fy_ordinary",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17で再掲"
+        },
+        {
+          "id": "g_fy_net",
+          "metric": "net_profit",
+          "value_ref": "guide_fy_net",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結・親会社株主帰属",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2; S05 PDF page 17で再掲"
+        },
+        {
+          "id": "g_q1_revenue",
+          "metric": "revenue",
+          "value_ref": "guide_q1_revenue",
+          "period_start": "2026-09-01",
+          "period_end": "2026-11-30",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S04",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2の年度定義; S04 PDF page 34の1Q単独計画; S05 PDF page 21で再掲"
+        },
+        {
+          "id": "g_q1_op",
+          "metric": "operating_profit",
+          "value_ref": "guide_q1_op",
+          "period_start": "2026-09-01",
+          "period_end": "2026-11-30",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S04",
+            "S05"
+          ],
+          "locator": "S01 PDF page 2の年度定義; S04 PDF page 34の1Q単独計画; S05 PDF page 21で再掲"
+        },
+        {
+          "id": "g_q1_labor",
+          "metric": "labor_cost",
+          "value_ref": "guide_q1_labor",
+          "period_start": "2026-09-01",
+          "period_end": "2026-11-30",
+          "accounting_basis": "日本基準",
+          "scope": "連結・原価と販管費の人件費合計",
+          "unit": "百万円",
+          "published_at": "2026-10-14",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF pages 32, 33、連結費用計画と四半期別人件費"
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Sovereign GaiXerの検収台数と実現単価",
+          "mechanism": "買い切り型のため、受注や導入発表ではなく検収時期と販売価格が当四半期売上を左右する。既存GPU向けソフトウェアや追加アプリを別途加算しない。",
+          "source_ids": [
+            "S04",
+            "S05",
+            "S09"
+          ],
+          "locator": "S04 PDF page 39; S05 PDF pages 8, 13, 19, 22; S09 PDF page 1",
+          "calculation_ids": [
+            "bear_sovereign",
+            "base_sovereign",
+            "bull_sovereign"
+          ],
+          "not_quantified_reason": "直販・代理店別の確定台数と実現単価は保存原文にないため条件付き仮定。"
+        },
+        {
+          "name": "人員・委託契約の見直し",
+          "mechanism": "原価と販管費を合わせた費用を減らす。配置転換そのものは費用削減として追加計上しない。",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 10, 11, 32, 33; S05 PDF pages 18, 20",
+          "calculation_ids": [
+            "bear_total_cost",
+            "base_total_cost",
+            "bull_total_cost"
+          ],
+          "not_quantified_reason": "対象期末人員と実際の退職・委託解約日が未確認。"
+        },
+        {
+          "name": "既存クラウドの継続契約と案件検収",
+          "mechanism": "リセールは利用量、マネージドは保守契約と追加開発、プロジェクトは稼働・検収で売上が変わる。Azure受注報告を独立した追加売上として重ねない。",
+          "source_ids": [
+            "S04",
+            "S05"
+          ],
+          "locator": "S04 PDF pages 17, 40; S05 PDF pages 5, 24, 35",
+          "calculation_ids": [
+            "bear_revenue",
+            "base_revenue",
+            "bull_revenue"
+          ],
+          "not_quantified_reason": "Azure案件の金額は明示的に非開示。進捗・検収日は保存原文にない。"
+        },
+        {
+          "name": "拠点削減の実施時期",
+          "mechanism": "翌年春に予定する名古屋・東京の賃借区画削減は対象四半期の費用減少に含めない。",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 13; S05 PDF pages 18, 23",
+          "calculation_ids": [
+            "bear_total_cost",
+            "base_total_cost",
+            "bull_total_cost"
+          ],
+          "not_quantified_reason": "四日市の対象四半期追加効果は金額不明のため前四半期水準を維持。"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "prior_revenue",
+          "forecast_ref": "bear_revenue",
+          "components": [],
+          "residual": "bear_yoy_revenue_residual",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "prior_revenue",
+          "forecast_ref": "base_revenue",
+          "components": [],
+          "residual": "base_yoy_revenue_residual",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "prior_revenue",
+          "forecast_ref": "bull_revenue",
+          "components": [],
+          "residual": "bull_yoy_revenue_residual",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "前年同期のサービス別記載は連結合計と整合せず、構成差を信頼できる金額に分解できない。売上差全額を未説明残差とする。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "prior_op",
+          "forecast_ref": "bear_op",
+          "components": [
+            {
+              "label": "人件費削減",
+              "formula": "prior_labor-bear_labor",
+              "reason": "原価と販管費を合わせた人件費比較。"
+            }
+          ],
+          "residual": "bear_yoy_op_residual",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "prior_op",
+          "forecast_ref": "base_op",
+          "components": [
+            {
+              "label": "人件費削減",
+              "formula": "prior_labor-base_labor",
+              "reason": "原価と販管費を合わせた人件費比較。"
+            }
+          ],
+          "residual": "base_yoy_op_residual",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "prior_op",
+          "forecast_ref": "bull_op",
+          "components": [
+            {
+              "label": "人件費削減",
+              "formula": "prior_labor-bull_labor",
+              "reason": "原価と販管費を合わせた人件費比較。"
+            }
+          ],
+          "residual": "bull_yoy_op_residual",
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "売上構成・仕入・クラウド費・その他費用の前年同期からの変化は分解できず残差に残す。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "q4_revenue",
+          "forecast_ref": "bear_revenue",
+          "components": [
+            {
+              "label": "プロジェクト検収・稼働",
+              "formula": "bear_project-q4_project",
+              "reason": "案件遅延を仮定。"
+            },
+            {
+              "label": "リセール利用量",
+              "formula": "bear_resale-q4_resale",
+              "reason": "主要顧客の利用縮小を仮定。"
+            },
+            {
+              "label": "マネージド",
+              "formula": "bear_managed-q4_managed",
+              "reason": "継続契約維持を仮定。"
+            },
+            {
+              "label": "SaaS",
+              "formula": "bear_saas-q4_saas",
+              "reason": "解約影響を仮定。"
+            },
+            {
+              "label": "ソブリンAI",
+              "formula": "bear_sovereign-q4_sovereign",
+              "reason": "検収台数と単価の仮定。"
+            },
+            {
+              "label": "その他・未配賦",
+              "formula": "other_revenue-q4_other_revenue",
+              "reason": "差引残額を維持。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "q4_revenue",
+          "forecast_ref": "base_revenue",
+          "components": [
+            {
+              "label": "プロジェクト検収・稼働",
+              "formula": "base_project-q4_project",
+              "reason": "前四半期並みを仮定。"
+            },
+            {
+              "label": "リセール利用量",
+              "formula": "base_resale-q4_resale",
+              "reason": "継続契約維持を仮定。"
+            },
+            {
+              "label": "マネージド",
+              "formula": "base_managed-q4_managed",
+              "reason": "小規模追加開発を仮定。"
+            },
+            {
+              "label": "SaaS",
+              "formula": "base_saas-q4_saas",
+              "reason": "解約と医療利用増の相殺を仮定。"
+            },
+            {
+              "label": "ソブリンAI",
+              "formula": "base_sovereign-q4_sovereign",
+              "reason": "検収台数と単価の仮定。"
+            },
+            {
+              "label": "その他・未配賦",
+              "formula": "other_revenue-q4_other_revenue",
+              "reason": "差引残額を維持。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "q4_revenue",
+          "forecast_ref": "bull_revenue",
+          "components": [
+            {
+              "label": "プロジェクト検収・稼働",
+              "formula": "bull_project-q4_project",
+              "reason": "検収と有償稼働の増加を仮定。"
+            },
+            {
+              "label": "リセール利用量",
+              "formula": "bull_resale-q4_resale",
+              "reason": "アップセルを仮定。"
+            },
+            {
+              "label": "マネージド",
+              "formula": "bull_managed-q4_managed",
+              "reason": "保守・追加開発回復を仮定。"
+            },
+            {
+              "label": "SaaS",
+              "formula": "bull_saas-q4_saas",
+              "reason": "医療サービス稼働増を仮定。"
+            },
+            {
+              "label": "ソブリンAI",
+              "formula": "bull_sovereign-q4_sovereign",
+              "reason": "検収台数と単価の仮定。"
+            },
+            {
+              "label": "その他・未配賦",
+              "formula": "other_revenue-q4_other_revenue",
+              "reason": "差引残額を維持。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の差額は一致。要因額は確定実績ではなく条件付き仮定。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "q4_op",
+          "forecast_ref": "bear_op",
+          "components": [
+            {
+              "label": "売上構成変化と対応仕入",
+              "formula": "bear_revenue-q4_revenue-bear_resale_cost_change-bear_sovereign_cost_change",
+              "reason": "サービス別売上差からリセール・ソブリンAIの追加原価を控除。"
+            },
+            {
+              "label": "人件費",
+              "formula": "q4_labor-bear_labor",
+              "reason": "原価・販管費合計。"
+            },
+            {
+              "label": "家賃",
+              "formula": "q4_rent-forecast_rent",
+              "reason": "翌春の削減を含めない。"
+            },
+            {
+              "label": "委託・外注",
+              "formula": "q4_outsource-bear_outsource",
+              "reason": "前四半期水準を維持。"
+            },
+            {
+              "label": "広告費",
+              "formula": "q4_ad-forecast_ad",
+              "reason": "集客施策増加。"
+            },
+            {
+              "label": "その他費用見直し",
+              "formula": "bear_other_saving",
+              "reason": "仕入増減と重複しない限定的削減仮定。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "q4_op",
+          "forecast_ref": "base_op",
+          "components": [
+            {
+              "label": "売上構成変化と対応仕入",
+              "formula": "base_revenue-q4_revenue-base_resale_cost_change-base_sovereign_cost_change",
+              "reason": "サービス別売上差からリセール・ソブリンAIの追加原価を控除。"
+            },
+            {
+              "label": "人件費",
+              "formula": "q4_labor-base_labor",
+              "reason": "対象四半期の会社人件費計画を条件として採用。"
+            },
+            {
+              "label": "家賃",
+              "formula": "q4_rent-forecast_rent",
+              "reason": "翌春の削減を含めない。"
+            },
+            {
+              "label": "委託・外注",
+              "formula": "q4_outsource-base_outsource",
+              "reason": "契約見直し・内製化を仮定。"
+            },
+            {
+              "label": "広告費",
+              "formula": "q4_ad-forecast_ad",
+              "reason": "集客施策増加。"
+            },
+            {
+              "label": "その他費用見直し",
+              "formula": "base_other_saving",
+              "reason": "仕入増減と重複しない削減仮定。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "q4_op",
+          "forecast_ref": "bull_op",
+          "components": [
+            {
+              "label": "売上構成変化と対応仕入",
+              "formula": "bull_revenue-q4_revenue-bull_resale_cost_change-bull_sovereign_cost_change",
+              "reason": "サービス別売上差からリセール・ソブリンAIの追加原価を控除。"
+            },
+            {
+              "label": "人件費",
+              "formula": "q4_labor-bull_labor",
+              "reason": "人員減少の全期間寄与を仮定。"
+            },
+            {
+              "label": "家賃",
+              "formula": "q4_rent-forecast_rent",
+              "reason": "翌春の削減を含めない。"
+            },
+            {
+              "label": "委託・外注",
+              "formula": "q4_outsource-bull_outsource",
+              "reason": "契約見直し・内製化の進展を仮定。"
+            },
+            {
+              "label": "広告費",
+              "formula": "q4_ad-forecast_ad",
+              "reason": "集客施策増加。"
+            },
+            {
+              "label": "その他費用見直し",
+              "formula": "bull_other_saving",
+              "reason": "仕入増減と重複しない削減仮定。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "モデル上の差額は一致。前四半期の残余費用を基準にした費用感応度であり、科目別削減実績の確認を意味しない。"
+        }
+      ],
+      "company_guidance": "S04の四半期見通しとS05の再掲に、対象第1四半期単独の連結売上高・営業損益計画がある。discoveryの『独立した第1四半期会社予想は未確認』という記載を保存原文で更新した。これらは会社計画であり、対象四半期実績や期後修正ではない。通期予想と対象四半期計画はguidance_recordsに区分して保存した。",
+      "consensus": "未確認。提示された保存原文に対象四半期の市場コンセンサスはない。",
+      "independent_forecast": "連結サービス別の前四半期差引実績を起点に、既存契約・案件検収・ソブリンAIの台数と単価を条件付きで積み上げた。営業利益は人件費、家賃、委託、広告、前四半期残余費用と追加仕入の感応度から計算した。会社の利益計画から費用を逆算していない。前四半期の残余費用の算出に実績売上と実績営業利益を用いるが、予測利益に合わせる調整ではない。会社予想の四等分、通期単体計画と連結実績の直接加算、期後修正差引は行っていない。営業利益は特に機器原価率と残余費用削減の条件に依存する低確度の感応度予測であり、確率区間ではない。",
+      "narrative": [
+        {
+          "heading": "対象四半期の条件付き予測",
+          "text": "中心ケースは売上高{{value:base_revenue}}、営業損益{{value:base_op}}。弱気は売上高{{value:bear_revenue}}・営業損益{{value:bear_op}}、強気は売上高{{value:bull_revenue}}・営業損益{{value:bull_op}}。営業体制の整備と導入事例増加を評価する一方、販売計画を裏付ける検収実績は未確認であり、急拡大を確定視しない。"
+        },
+        {
+          "heading": "会社計画との違い",
+          "text": "会社の対象四半期計画は売上高{{value:guide_q1_revenue_display}}、営業損益{{value:guide_q1_op_display}}。独自中心ケースとの差は売上高{{value:base_vs_guidance_revenue}}、営業損益{{value:base_vs_guidance_op}}となる。人件費は対象四半期の会社計画を採用するが、売上構成とその他費用は独自条件で組み立てている。"
+        },
+        {
+          "heading": "利益改善の条件",
+          "text": "前年同期からの人員体制縮小が損失縮小を支える。前四半期との比較では、機器販売の検収増と社内利用費・委託費の見直しが必要となる。翌春予定の拠点削減は対象四半期に前倒しせず、配置転換を追加の人件費削減として重複計上しない。"
+        },
+        {
+          "heading": "検証上の制約",
+          "text": "新規Azure案件、追加アプリ、販売パートナー拡大は進捗を示すが、当四半期売上への換算に必要な契約金額・検収条件が不足する。既存の売上仮定に含め、別枠の増収にはしていない。前年同期のサービス別売上に不整合があるため、前年比の構成要因を捏造せず残差に残した。"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "reviewed",
+        "company_guidance": "reviewed",
+        "historical": "reviewed",
+        "segments_kpi": "reviewed",
+        "subsequent_disclosures": "reviewed",
+        "already_announced": "reviewed"
+      },
+      "target_already_announced": false,
+      "conditional_unknowns": [
+        "対象期のソブリンAI受注・検収台数、直販・代理店構成、実現単価は保存原文に数値がない。",
+        "ソブリンAIの追加原価率は未確認。仮定した原価率の範囲は会社開示の実績レンジではなく、機器・ソフトウェア一体販売に対する感応度条件である。",
+        "既存サービスの追加稼働を人件費と委託費の仮定内で処理できることを条件とする。追加要員が必要なら利益は下振れる。",
+        "その他費用の削減額は仮定であり、クラウド利用料、報酬、手数料等の対象四半期実績は未確認。",
+        "金額が明示的に非開示のAzure案件について、受注を売上計上と同一視していない。",
+        "資金確保と仕入条件調整が販売・導入を阻害しないことを条件とする。協議成立は確認できない。"
+      ],
+      "material_unresolved": [
+        "入力予定日の2027年1月8日は会社・取引所の具体的な根拠が保存原文にないため、announcement_dateはnull。S12～S14は資料一覧と探索要約のみで本文未添付。",
+        "S02 PDF page 4のサービス別売上合計は連結売上高と整合しない。S07の売上グラフも抽出テキストだけでは系列対応を確定できないため、前年同期のサービス別基準値として採用していない。",
+        "S01とS03の表示累計値から計算した前四半期売上はS04 PDF page 7の直接表示値と一致しない。比較基準は全シナリオで累計差引に統一。百万円未満切捨ての表示差が考えられるが、未表示原数値は確認できず補正していない。",
+        "S04 PDF page 10の費用四半期表示値と通期表示値には合計不一致がある。前四半期費用は同ページの直接開示値を使い、残余費用は連結総費用との差として保持する。未表示原数値や科目別残余内訳は未確認。",
+        "前四半期残余費用には仕入・クラウド費・その他経費と表示端数が含まれる。独自モデルはその一部を維持し差分を仮定するため、完全な費目別積上げではない。",
+        "S05 PDF page 5では商社案件について本文が受注、表が最終調整中と記載しており整合しない。商社案件の確定受注・対象期売上は認定しない。",
+        "S04 PDF page 30とS05 PDF page 19のサービス別将来計画は単体。連結の過去サービス別実績と直接接続せず、JVと内部取引消去も独自モデルへ追加していない。",
+        "S05 PDF page 35のサービス別粗利益率は3カ年平均であり、当四半期採算ではない。費用区分見直しとサービス構成変化もあるため、サービス別営業利益を作成していない。",
+        "ソブリンAIのPoC・追加アプリ・ソフトウェア単独提供の対象四半期売上は定量化できない。台数モデルへの重複加算を避けており、大口検収がある場合には予測を上回り得る。",
+        "経常利益・親会社株主帰属純利益は、資金調達条件、営業外損益、税負担、非支配株主損益、減損等の対象期根拠が不足するためnull。",
+        "S01～S11は添付テキスト上truncated=falseだが、元PDFの画像・図表配置を直接確認していない。S05が参照する有価証券報告書本体は未添付であり未確認。非開示とは区別する。",
+        "対象四半期末時点の計画再掲は実績確定を意味しない。保存原文内では対象四半期の決算発表・実績開示は確認できない。"
+      ],
+      "_truncated_source_ids": []
+    },
+    "machine_passed": false,
+    "economic_review": "not_independently_verified"
+  },
+  "review": {},
+  "issues": [
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S01とS03の表示累計値から計算した前四半期売上はS04 PDF page 7の直接表示値と一致しない。比較基準は全シナリオで累計差引に統一。百万円未満切捨ての表示差が考えられるが、未表示原数値は確認できず補正していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S01～S11は添付テキスト上truncated=falseだが、元PDFの画像・図表配置を直接確認していない。S05が参照する有価証券報告書本体は未添付であり未確認。非開示とは区別する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S02 PDF page 4のサービス別売上合計は連結売上高と整合しない。S07の売上グラフも抽出テキストだけでは系列対応を確定できないため、前年同期のサービス別基準値として採用していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S04 PDF page 10の費用四半期表示値と通期表示値には合計不一致がある。前四半期費用は同ページの直接開示値を使い、残余費用は連結総費用との差として保持する。未表示原数値や科目別残余内訳は未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S04 PDF page 30とS05 PDF page 19のサービス別将来計画は単体。連結の過去サービス別実績と直接接続せず、JVと内部取引消去も独自モデルへ追加していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S05 PDF page 35のサービス別粗利益率は3カ年平均であり、当四半期採算ではない。費用区分見直しとサービス構成変化もあるため、サービス別営業利益を作成していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "S05 PDF page 5では商社案件について本文が受注、表が最終調整中と記載しており整合しない。商社案件の確定受注・対象期売上は認定しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "ソブリンAIのPoC・追加アプリ・ソフトウェア単独提供の対象四半期売上は定量化できない。台数モデルへの重複加算を避けており、大口検収がある場合には予測を上回り得る。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "入力予定日の2027年1月8日は会社・取引所の具体的な根拠が保存原文にないため、announcement_dateはnull。S12～S14は資料一覧と探索要約のみで本文未添付。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "前四半期残余費用には仕入・クラウド費・その他経費と表示端数が含まれる。独自モデルはその一部を維持し差分を仮定するため、完全な費目別積上げではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "対象四半期末時点の計画再掲は実績確定を意味しない。保存原文内では対象四半期の決算発表・実績開示は確認できない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "直前累計不足: 2026-08-31",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "issue",
+      "message": "経常利益・親会社株主帰属純利益は、資金調達条件、営業外損益、税負担、非支配株主損益、減損等の対象期根拠が不足するためnull。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_labor: 会社の第1四半期人件費計画を独自モデルの条件として採用。実績確定とは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_managed: 継続契約と小規模なエンハンス開発の増加を想定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_other_saving: クラウド利用適正化と報酬・手数料等の見直しが進む仮定。年度全体の削減計画を均等配分せず、前四半期の残余費用に対する限定的な削減を置く。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_outsource: 内製化・契約見直しが緩やかに進み、前四半期から小幅削減する仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_project: 前四半期とおおむね同水準の案件稼働・検収を仮定。Azure受注は既存案件の入替を支える定性材料とし、別途上積みしない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_resale: 継続契約を根拠に前四半期差引実績を維持する条件付き仮定。通期単体計画の均等配分ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_saas: 解約と医療サービスの増加が相殺し、前四半期差引実績を維持する。JV売上を別加算しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_sovereign_cost_ratio: 追加原価率50%を条件として置く。機器仕入と導入費を含み、固定人件費は別建て。実際の原価率を推定できたという意味ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "base_units: 営業体制再編と導入事例増加を反映する一方、会社説明の月間定価換算台数を四半期を通じて達成するほどの検収は置かない。確認済み受注残ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_labor: 削減が遅れて前四半期の人件費が続く仮定。原価と販管費の合計で扱う。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_managed: 継続契約により前四半期の差引実績を維持する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_other_saving: 残余費用に含まれる社内クラウド、採用、報酬・手数料等の削減が限定的に進む仮定。人件費・家賃・外注費・広告費と仕入増減は含めない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_outsource: 原価・販管費を合わせた前四半期水準を維持し、委託削減の遅れを想定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_project: 前四半期の連結サービス別差引実績を起点に、公共案件の検収遅延と有償稼働の縮小を想定。新規Azure案件の金額は加算しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_resale: 前四半期の実績に対し主要顧客の利用量縮小を想定。従量課金と顧客集中を反映する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_saas: クラウド版の解約とオンプレミスへの移行による前四半期比減収を仮定。医療JVを含む連結サービス区分。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_sovereign_cost_ratio: 機器・ソフトウェア一体販売の増収に対する追加原価率を60%とする条件。会社は高粗利モデルと説明するが、率の実績は非開示のため検証可能な感応度条件として置く。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bear_units: 前期の販売立上げ遅延が続く場合を想定し、四半期検収を会社説明の月間定価換算台数程度にとどめる。導入発表を検収台数とはみなさない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_labor: 期末人員減少が全期間に効き、会社の第1四半期計画を小幅に下回る費用を仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_managed: 前年度の累計実績の水準内で保守・追加開発が回復する仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_other_saving: 社内利用費と報酬・手数料等の見直しが前倒しで進む条件。前四半期の残余費用全額を変動費とは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_outsource: 委託契約見直しが進む条件。ただし事業拡大に必要な追加委託が発生すれば達成できない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_project: 前四半期をやや上回る検収と有償稼働を想定。商社・自治体案件が確定受注済みとは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_resale: 既存顧客のアップセルが継続し、前四半期を小幅に上回る仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_saas: 医療サービスの稼働増がクラウド版解約を上回る仮定。過去累計の売上水準を大幅に超える成長は置かない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_sovereign_cost_ratio: 直販主体でソフトウェアの付加価値を確保できる場合の追加原価率40%を条件として置く。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "bull_units: 代理店と直販の稼働が進み、会社説明の定価換算ペースをやや上回る検収を仮定。統計的な上限ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "realized_price: 直販・代理店価格の違いを踏まえ、定価から約11%の平均値引きを仮定。実現単価の開示はなく、価格感応度を伴う条件である。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "resale_incremental_cost_ratio: 過去平均粗利率を参考に、リセール増減に対応する仕入の限界費用率を91%と仮定。歴史的粗利率を当期実績とは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "その他費用の削減額は仮定であり、クラウド利用料、報酬、手数料等の対象四半期実績は未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "ソブリンAIの追加原価率は未確認。仮定した原価率の範囲は会社開示の実績レンジではなく、機器・ソフトウェア一体販売に対する感応度条件である。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "対象期のソブリンAI受注・検収台数、直販・代理店構成、実現単価は保存原文に数値がない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "既存サービスの追加稼働を人件費と委託費の仮定内で処理できることを条件とする。追加要員が必要なら利益は下振れる。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "資金確保と仕入条件調整が販売・導入を阻害しないことを条件とする。協議成立は確認できない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "5129",
+      "company_name": "株式会社ＦＩＸＥＲ",
+      "kind": "condition",
+      "message": "金額が明示的に非開示のAzure案件について、受注を売上計上と同一視していない。",
+      "quality": "検証未了"
+    }
+  ],
+  "assumptions": [],
+  "guidance": [],
+  "scheduleCheck": null,
+  "sourceHashes": {
+    "companies/5129/result.json": "086bd3dd97a67d115700a40cedbc51aa8774b8293f93a10dda015bf7b12952fc",
+    "reports/5129.md": "44ba0916719a84029636b8b517b83a6d395caa5c4c38b490492b728a861522a8"
+  }
+}

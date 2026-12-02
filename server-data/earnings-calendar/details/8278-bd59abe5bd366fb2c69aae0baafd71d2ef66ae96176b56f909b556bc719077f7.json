@@ -1,0 +1,2847 @@
+{
+  "id": "8278-bd59abe5bd366fb2c69aae0baafd71d2ef66ae96176b56f909b556bc719077f7",
+  "code": "8278",
+  "companyName": "株式会社フジ",
+  "announcementDate": "2027-01-08",
+  "target": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "asOf": "2026-12-02T13:48:36+09:00",
+  "version": "8278-generation-f773983bf32f945d · bd59abe5",
+  "savedAt": "2026-12-02T19:15:47+09:00",
+  "quality": "検証未了",
+  "reviewExecuted": false,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": true,
+  "revenue": 194078.4384755,
+  "operatingProfit": 819.3986546645028,
+  "revenueYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "markdown": "# 8278 株式会社フジ｜2027-02-28期 Q3単独\n品質状態：**検証未了**。情報基準日時：2026-12-02T13:48:36+09:00。単位：百万円。\n数値検査と経済的な予測妥当性は別です。not_independently_verified\n\n| 指標 | 弱気 | 中心 | 強気 |\n|---|---:|---:|---:|\n| 売上高 | 192,187.06 | 194,078.44 | 195,969.82 |\n| 営業利益 | -1,047.20 | 819.40 | 2,701.12 |\n| 経常利益 | 未算定 | 未算定 | 未算定 |\n| 純利益 | 未算定 | 未算定 | 未算定 |\n\n| 比較 | 指標 | 増減額 | 伸長率 | 注記 |\n|---|---|---:|---:|---|\n| YoY | 売上高 | 未算定 | 未算定 | 比較値なし |\n| YoY | 営業利益 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 売上高 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 営業利益 | 未算定 | 未算定 | 比較値なし |\n\n## 会社予想\nS01で通期連結予想の据え置きを確認。対象Q3単独予想は提示原文にない。guidance_recordsは保存資料中の最新確認値であり、基準日時までの追加修正の網羅性は未確認。\n\n## 市場コンセンサス\n未確認。提示された保存原文に市場コンセンサスの数値はない。\n\n## 独自予測・差引推計の区分\n前年同Qの連結売上高を数量、価格・構成、店舗稼働へ分けて調整し、営業収入を別建てで推計。商品粗利益と独立設定した販管費から営業利益を算出する条件付き独自予測。通期会社予想の四等分や差引き推計ではない。営業外損益・特別損益・税負担の範囲を十分裏付けられないため経常利益と純利益はnull。\n\n## 対象四半期と中心条件\n対象は秋季の第3四半期単独。中心条件の営業収益は194,078.44、営業利益は819.40。数量の弱さと店舗休業による減収を見込む一方、商品粗利率の維持と費用削減で前年同Qの低採算からの改善を想定する。\n\n## 上下振れの条件\n弱気は営業収益192,187.06、営業利益-1,047.20。数量低迷、粗利改善の後退、費用削減の鈍化を組み合わせる。強気は営業収益195,969.82、営業利益2,701.12。数量回復と商品管理改善、省力化の定着が必要になる。いずれも実績や会社予想ではなく、信頼区間でもない。\n\n## 比較と会社計画\n前年同Qの営業収益は197,385.00、営業利益は311.00。前Qは営業収益200,043.00、営業利益1,900.00。会社の通期計画は営業収益825,000.00、営業利益17,000.00であり、本予測への配賦は行っていない。上期の退職給付制度移行益を対象四半期へ再計上していない。\n\n## 増減要因の接続\n\n### bear / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 数量変化 | -3,802.34 | 比較可能店舗の合成数量仮定 |\n| 価格・構成 | 1,863.15 | 価格と商品構成の合成効果 |\n| 店舗稼働 | -2,822.67 | 閉店・休業・再開の純影響仮定 |\n| 営業収入 | -436.08 | 賃貸・その他営業収入の減少継続 |\n| 残差（none） | 0.00 | 表示値ベースで残差なし。各要因の金額はモデル仮定。 |\n\n### bear / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品売上高 | -7,565.86 | 前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認 |\n| 営業収入 | -291.08 | 賃貸・その他営業収入の推計差 |\n| 残差（rounding） | 1.00 | 前Qの累計差引営業収益と内訳合計の表示単位差。 |\n\n### bear / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品粗利益 | -1,819.34 | 数量・価格・構成と粗利率仮定による差 |\n| 営業収入 | -436.08 | 賃貸・その他営業収入の差 |\n| 販管費 | 896.22 | 省力化等の削減がコスト上昇で弱まる条件 |\n| 残差（rounding） | 1.00 | 前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。 |\n\n### bear / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品粗利益 | -2,866.34 | 前Q実績からの商品売上高と粗利率の変化 |\n| 営業収入 | -291.08 | 賃貸・その他営業収入の推計差 |\n| 販管費 | 210.22 | 前年秋季費用を基準にした独立費用予測との差 |\n| 残差（none） | 0.00 | 表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。 |\n\n### base / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 数量変化 | -1,901.17 | 比較可能店舗の合成数量仮定 |\n| 価格・構成 | 1,882.16 | 価格と商品構成の合成効果 |\n| 店舗稼働 | -2,851.47 | 閉店・休業・再開の純影響仮定 |\n| 営業収入 | -436.08 | 賃貸・その他営業収入の減少継続 |\n| 残差（none） | 0.00 | 表示値ベースで残差なし。各要因の金額はモデル仮定。 |\n\n### base / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品売上高 | -5,674.48 | 前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認 |\n| 営業収入 | -291.08 | 賃貸・その他営業収入の推計差 |\n| 残差（rounding） | 1.00 | 前Qの累計差引営業収益と内訳合計の表示単位差。 |\n\n### base / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品粗利益 | -550.22 | 数量・価格・構成とQ2付近の粗利率維持 |\n| 営業収入 | -436.08 | 賃貸・その他営業収入の差 |\n| 販管費 | 1,493.70 | 人員運用・設備費・一般費の削減継続 |\n| 残差（rounding） | 1.00 | 前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。 |\n\n### base / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品粗利益 | -1,597.22 | 前Q実績からの商品売上高と粗利率の変化 |\n| 営業収入 | -291.08 | 賃貸・その他営業収入の推計差 |\n| 販管費 | 807.70 | 前年秋季費用を基準にした独立費用予測との差 |\n| 残差（none） | 0.00 | 表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。 |\n\n### bull / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 数量変化 | 0.00 | 数量が前年並みまで回復する条件 |\n| 価格・構成 | 1,901.17 | 価格と商品構成の合成効果 |\n| 店舗稼働 | -2,880.27 | 閉店・休業・再開の純影響仮定 |\n| 営業収入 | -436.08 | 賃貸・その他営業収入の減少継続 |\n| 残差（none） | 0.00 | 表示値ベースで残差なし。各要因の金額はモデル仮定。 |\n\n### bull / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品売上高 | -3,783.10 | 前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認 |\n| 営業収入 | -291.08 | 賃貸・その他営業収入の推計差 |\n| 残差（rounding） | 1.00 | 前Qの累計差引営業収益と内訳合計の表示単位差。 |\n\n### bull / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品粗利益 | 734.02 | 数量回復とPB・商品管理による粗利率追加改善 |\n| 営業収入 | -436.08 | 賃貸・その他営業収入の差 |\n| 販管費 | 2,091.18 | Q2で強まった費用削減が継続する条件 |\n| 残差（rounding） | 1.00 | 前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。 |\n\n### bull / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品粗利益 | -312.98 | 前Q実績からの商品売上高と粗利率の変化 |\n| 営業収入 | -291.08 | 賃貸・その他営業収入の推計差 |\n| 販管費 | 1,405.18 | 前年秋季費用を基準にした独立費用予測との差 |\n| 残差（none） | 0.00 | 表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。 |\n\n## エラー・未解決事項\n- S05のトップバリュ過年度売上にはpages 28・31間の不一致があるため、絶対額を予測へ使用していない。\n- S05は保存本文が提示されているため確認対象に含めた。ただしグラフの系列値やS05 page 13の費用削減図表は抽出本文だけでは十分復元できない。\n- S06・S07の客数・客単価表は抽出順が崩れており、指標と数値の対応を確定していない。数量・価格の条件幅は定性的説明と既存店売上動向に基づく仮定。\n- S12～S14は資料一覧にあるがdocuments本文が提示されていない。月次営業速報の9～11月数値、期後の店舗再開・修正開示を原文確認できず、数値を採用していない。非開示と断定しない。\n- ブリッジはモデル内の会計項目差と仮定効果を整合させたもの。粗利益や費用の個別施策への因果分解、季節性との分離まで確認したものではない。\n- 単一セグメントのためセグメント別損益は短信で省略されている。これは原本未確認ではなく、提示短信に省略の記載がある。\n- 単体管理会計の部門別売上高は商品供給の包含範囲等が資料間で異なる。S08・S09とS06の前年比較値を混ぜて部門別単独実績を作成していない。\n- 基準日時までの追加開示の網羅性および対象決算の未発表状態を、提示原文だけで独立に確定することはできない。\n- 増減要因の合計不一致: base/qoq/operating_profit\n- 増減要因の合計不一致: base/qoq/revenue\n- 増減要因の合計不一致: base/yoy/operating_profit\n- 増減要因の合計不一致: base/yoy/revenue\n- 増減要因の合計不一致: bear/qoq/operating_profit\n- 増減要因の合計不一致: bear/qoq/revenue\n- 増減要因の合計不一致: bear/yoy/operating_profit\n- 増減要因の合計不一致: bear/yoy/revenue\n- 増減要因の合計不一致: bull/qoq/operating_profit\n- 増減要因の合計不一致: bull/qoq/revenue\n- 増減要因の合計不一致: bull/yoy/operating_profit\n- 増減要因の合計不一致: bull/yoy/revenue\n- 対象四半期の店舗別稼働日数、売上構成、連結費目別費用、営業外損益、特別損益と税負担は原文未確認。経常利益・純利益の根拠ある幅を設定できない。\n- 直前累計不足: 2025-11-30\n- 直前累計不足: 2026-08-31\n- 資料確認未了: already_announced\n- 資料確認未了: subsequent_disclosures\n\n## 条件・不確実性\n- PB構成やSKU最適化による粗利益効果を個別に分離できず、粗利率仮定に包含した。\n- base_cost_factor: 前年同Q連結販管費から2.5%削減。上期連結削減率とQ1・Q2の実績範囲を参照し、人件費・設備費・一般費の削減継続を置く。単体費用内訳は方向性の根拠に限る。\n- base_margin: 商品粗利率27.9%。連結Q2の累計差引粗利率付近を維持する条件。PB構成改善、SKU最適化、見切り・廃棄削減の効果はこの率に含め、別加算しない。\n- base_volume: 数量1%減を中心条件とする。既存店の弱さが続く一方、生鮮・デリカ、改装店、移動販売の伸長が一部補う。品目別数量は確認できず合成数量で表す。\n- bear_cost_factor: 前年同Q連結販管費から1.5%削減。上期の削減実績より効果が弱まり、賃上げ・物流費・再開店舗費用が省力化と電気代削減を一部相殺する条件。\n- bear_margin: 商品粗利率27.5%。上期連結水準付近に後退し、Q2の改善が十分定着しない条件。仕入価格とEDLP負担を重視する。\n- bear_volume: 前年同Qの商品売上高を基準に、比較可能店舗の客数と買上点数の合成数量が2%減少する条件。S06 page 7の既存店低迷、S05 pages 5・10の米反動減と衣料・酒類不振を反映。連結の数量実績ではない。\n- bull_cost_factor: 前年同Q連結販管費から3.5%削減。Q2で強まった費用削減が継続する上振れ条件。電子棚札・自動発注・共通販促の効果を包含し、個別効果を重ねて足さない。\n- bull_margin: 商品粗利率28.3%。Q2水準からさらに約0.4ポイント改善する条件。Q1からQ2への改善幅以内の追加改善として設定するが、会社公表見込みではない。\n- bull_volume: 数量が前年並みまで戻る条件。農産の回復、生鮮・即食商品と改装店の伸長が、米・衣料・酒類の弱さを相殺する場合に限定する。\n- income_factor: 賃貸収入・その他営業収入は上期連結で前年を約6%下回った。店舗休業等の影響継続を条件に前年同Q営業収入の94%と置く。商品売上高と分けて推計する。\n- price_factor: 販売価格と商品構成の合成効果を1%増とする。仕入価格上昇と付加価値商品の拡販に対し、EDLPと米価格反動が抑制する条件。純粋な値上げ率の実績ではない。\n- store_factor: 閉店・建て替え休業・再開の純影響を商品売上高の1.5%減とする。S05 page 9の上期単体減収影響とS06 page 12の秋の再開計画を規模の目安とし、再開による緩和を仮定。上期単体影響額を連結へ直接加算していない。\n- 数量・価格・構成係数は独自仮定であり、対象四半期の実測値ではない。\n- 秋の建て替え再開が計画どおり実施されたか、保存原文では確認できない。\n- 販管費は連結総額を予測し、単体費目の実績を連結実績として扱っていない。\n\n## 根拠・保存記録\n- S01 [2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/82780/140120261007547428.pdf) / 公表 2026-10-08 / retrieved / SHA-256 `d16a799dcd14deea922d7369dbc638ade222d894660306e0af1dbf86544893c6`\n- S02 [2027年2月期 第1四半期決算短信〔日本基準〕（連結）](https://www.the-fuji.com/company/ir/doc/library/2026/20260709_tanshin_jp.pdf) / 公表 2026-07-09 / retrieved / SHA-256 `5b659f4bffc26de2f58041f2c7489be1c0711c1ef0468024479270cc17de9d70`\n- S03 [2026年2月期 第3四半期決算短信〔日本基準〕（連結）](https://www.the-fuji.com/company/docs/20260108_tanshin_jp.pdf) / 公表 2026-01-08 / retrieved / SHA-256 `b10a7e447581c9f1de536d07a4034a79fd634b3f2f6b3f27ef0537a9e47560ae`\n- S04 [2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）](https://www.the-fuji.com/company/ir/doc/library/2025/20251010_tanshin_jp.pdf) / 公表 2025-10-10 / retrieved / SHA-256 `78b3922c9ce35babf5b865f1dded932c86bf77bbab7c71b9627e840bada91eda`\n- S05 [2027年2月期 第2四半期（中間期）決算説明会資料](https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_setsumei_jp.pdf) / 公表 2026-10-08 / retrieved / SHA-256 `8c6cf8b3d951b759ea05a65d09970a9d104129cebb3c98890086f15bdb886230`\n- S06 [2027年2月期 第2四半期（中間期）決算補足資料](https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_hosoku_jp.pdf) / 公表 2026-10-08 / retrieved / SHA-256 `03ad92b1ad107949ba2b7b5b7e0411aca6980c91d379239addbc20051091f19a`\n- S07 [2027年2月期 第1四半期決算補足資料](https://www.the-fuji.com/company/ir/doc/library/2026/20260709_tanshin_shiryou_jp.pdf) / 公表 2026-07-09 / retrieved / SHA-256 `2e099db6b4e827799f32ab9e62aca013216f0bea580e9e86d2c7699bc6a2c054`\n- S08 [2026年2月期 第3四半期決算補足資料](https://www.the-fuji.com/company/docs/20260108_tanshin_hosoku.pdf) / 公表 2026-01-08 / retrieved / SHA-256 `37771ce0fc1620587f27bb0b049d1d29d72f10b19bc231cdfdbefcd8051831f2`\n- S09 [2026年2月期 第2四半期（中間期）決算補足資料](https://www.the-fuji.com/company/ir/doc/library/2025/20251010_tanshin_shiryou_jp.pdf) / 公表 2025-10-10 / retrieved / SHA-256 `14b1e5839779c9ee19bf72234b034415fff61fab336221a6d1c45f58d4f88852`\n- S10 [2026年2月期 決算短信〔日本基準〕（連結）（2027年2月期会社予想）](https://www.the-fuji.com/company/ir/doc/library/2025/20260407_tanshin_jp.pdf) / 公表 2026-04-07 / retrieved / SHA-256 `5a97d967d8fe9b8466bb5ba3cd89c88e2c4be0060c1ae4f01073880e3a5f3d25`\n- S11 [特別利益の計上に関するお知らせ](https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_information_jp.pdf) / 公表 2026-10-08 / retrieved / SHA-256 `726f1fab3f4fd8f71f76b04d71103f7cf76f37aafbd0b77db796d2b6bc53821c`\n- S12 [2026年度 月次営業速報（月次売上高推移・店舗推移）](https://www.the-fuji.com/company/ir/monthly/) / 公表  / unavailable / SHA-256 `なし`\n- S13 [決算資料・IRカレンダー](https://www.the-fuji.com/company/ir/library/) / 公表  / unavailable / SHA-256 `なし`\n- S14 [2026年 ニュースリリース一覧](https://www.the-fuji.com/company/news/news2026.php) / 公表  / unavailable / SHA-256 `なし`\n\n## 対象日照合（経済的品質と別管理）\n- 指定発表日2027年1月8日の公式根拠は未確認。announcement_dateは依頼条件の日付であり、確定日ではない。\n- 資料確認未了: schedule\n- 決算予定日の根拠未確認\n",
+  "reviewMarkdown": "独立レビューは未作成です。",
+  "result": {
+    "schema_version": "1.0",
+    "code": "8278",
+    "company_name": "株式会社フジ",
+    "announcement_date": "2027-01-08",
+    "target_period": "2027-02-28期 Q3単独",
+    "period": {
+      "fiscal_year_end": "2027-02-28",
+      "quarter": 3,
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "revenue_definition": "営業収益（売上高と営業収入の合計）"
+    },
+    "requested_as_of": "2026-12-02T13:48:36+09:00",
+    "source_as_of": "2026-12-02T13:48:36+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "検証未了",
+    "scenarios": {
+      "bear": {
+        "revenue": 192187.059501,
+        "operating_profit": -1047.1966372249954,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "base": {
+        "revenue": 194078.4384755,
+        "operating_profit": 819.3986546645028,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "bull": {
+        "revenue": 195969.81745000003,
+        "operating_profit": 2701.124978349995,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "py_h1_rev": 408542.0,
+      "py_h1_op": 4501.0,
+      "py_9m_rev": 605927.0,
+      "py_9m_op": 4812.0,
+      "cy_q1_rev": 198026.0,
+      "cy_q1_op": 391.0,
+      "cy_h1_rev": 398069.0,
+      "cy_h1_op": 2291.0,
+      "py_h1_sales": 393276.0,
+      "py_9m_sales": 583393.0,
+      "py_h1_gp": 110024.0,
+      "py_9m_gp": 162816.0,
+      "py_h1_income": 15265.0,
+      "py_9m_income": 22533.0,
+      "py_h1_sga": 120788.0,
+      "py_9m_sga": 180536.0,
+      "cy_q1_sales": 190829.0,
+      "cy_h1_sales": 383750.0,
+      "cy_q1_gp": 51645.0,
+      "cy_h1_gp": 105484.0,
+      "cy_q1_income": 7196.0,
+      "cy_h1_income": 14319.0,
+      "cy_q1_sga": 58450.0,
+      "cy_h1_sga": 117512.0,
+      "guidance_rev": 825000.0,
+      "guidance_op": 17000.0,
+      "guidance_ordinary": 17200.0,
+      "guidance_net": 7000.0,
+      "bear_volume": 0.98,
+      "base_volume": 0.99,
+      "bull_volume": 1.0,
+      "price_factor": 1.01,
+      "store_factor": 0.985,
+      "income_factor": 0.94,
+      "bear_margin": 0.275,
+      "base_margin": 0.279,
+      "bull_margin": 0.283,
+      "bear_cost_factor": 0.985,
+      "base_cost_factor": 0.975,
+      "bull_cost_factor": 0.965,
+      "py_revenue": 197385.0,
+      "py_op": 311.0,
+      "pq_revenue": 200043.0,
+      "pq_op": 1900.0,
+      "py_sales": 190117.0,
+      "py_gp": 52792.0,
+      "py_income": 7268.0,
+      "py_sga": 59748.0,
+      "pq_sales": 192921.0,
+      "pq_gp": 53839.0,
+      "pq_income": 7123.0,
+      "pq_sga": 59062.0,
+      "forecast_income": 6831.919999999999,
+      "bear_sales": 185355.139501,
+      "bear_gp": 50972.663362775005,
+      "bear_sga": 58851.78,
+      "bear_revenue": 192187.059501,
+      "bear_op": -1047.1966372249954,
+      "base_sales": 187246.5184755,
+      "base_gp": 52241.7786546645,
+      "base_sga": 58254.299999999996,
+      "base_revenue": 194078.4384755,
+      "base_op": 819.3986546645028,
+      "bull_sales": 189137.89745000002,
+      "bull_gp": 53526.02497835,
+      "bull_sga": 57656.82,
+      "bull_revenue": 195969.81745000003,
+      "bull_op": 2701.124978349995,
+      "yoy_revenue_residual": 0.0,
+      "qoq_revenue_residual": 1.0,
+      "yoy_op_residual": 1.0,
+      "qoq_op_residual": 0.0,
+      "confirmed_guidance_revenue": 825000.0,
+      "confirmed_guidance_op": 17000.0,
+      "confirmed_guidance_ordinary": 17200.0,
+      "confirmed_guidance_net": 7000.0
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S04",
+          "S01"
+        ],
+        "locator": "両資料PDF pages 1・2",
+        "period_end": "2025-08-31",
+        "period_start": "2025-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 3,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S03"
+        ],
+        "locator": "PDF pages 1・2",
+        "period_end": "2025-11-30",
+        "period_start": "2025-09-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 1,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S02"
+        ],
+        "locator": "PDF pages 1・2",
+        "period_end": "2026-05-31",
+        "period_start": "2026-03-01",
+        "method": "1Q累計",
+        "revenue": 198026.0,
+        "operating_profit": 391.0,
+        "ordinary_profit": 508.0,
+        "net_profit": 66.0
+      },
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF pages 1・2・8",
+        "period_end": "2026-08-31",
+        "period_start": "2026-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    ],
+    "bridges": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "py_revenue",
+        "forecast_ref": "bear_revenue",
+        "components": [
+          {
+            "label": "数量変化",
+            "formula": "py_sales*bear_volume-py_sales",
+            "reason": "比較可能店舗の合成数量仮定",
+            "amount": -3802.3399999999965
+          },
+          {
+            "label": "価格・構成",
+            "formula": "py_sales*bear_volume*price_factor-py_sales*bear_volume",
+            "reason": "価格と商品構成の合成効果",
+            "amount": 1863.1466000000073
+          },
+          {
+            "label": "店舗稼働",
+            "formula": "bear_sales-py_sales*bear_volume*price_factor",
+            "reason": "閉店・休業・再開の純影響仮定",
+            "amount": -2822.667099000013
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-py_income",
+            "reason": "賃貸・その他営業収入の減少継続",
+            "amount": -436.08000000000084
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "pq_revenue",
+        "forecast_ref": "bear_revenue",
+        "components": [
+          {
+            "label": "商品売上高",
+            "formula": "bear_sales-pq_sales",
+            "reason": "前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認",
+            "amount": -7565.860499000002
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-pq_income",
+            "reason": "賃貸・その他営業収入の推計差",
+            "amount": -291.08000000000084
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。",
+        "rounding_evidence": "S01・S02は百万円未満切捨て。S02の売上高と営業収入合計の和が営業収益表示値と一致しない。",
+        "rounding_tolerance": 3,
+        "source_ids": [
+          "S01",
+          "S02"
+        ],
+        "locator": "PDF pages 1・8"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "py_op",
+        "forecast_ref": "bear_op",
+        "components": [
+          {
+            "label": "商品粗利益",
+            "formula": "bear_gp-py_gp",
+            "reason": "数量・価格・構成と粗利率仮定による差",
+            "amount": -1819.3366372249948
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-py_income",
+            "reason": "賃貸・その他営業収入の差",
+            "amount": -436.08000000000084
+          },
+          {
+            "label": "販管費",
+            "formula": "py_sga-bear_sga",
+            "reason": "省力化等の削減がコスト上昇で弱まる条件",
+            "amount": 896.2200000000012
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。",
+        "rounding_evidence": "S03・S04は百万円未満切捨て。S03の営業総利益から販管費を差し引いた表示値と営業利益に表示単位差。",
+        "rounding_tolerance": 3,
+        "source_ids": [
+          "S03",
+          "S04"
+        ],
+        "locator": "S03 PDF pages 1・8、S04 PDF pages 1・9"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "pq_op",
+        "forecast_ref": "bear_op",
+        "components": [
+          {
+            "label": "商品粗利益",
+            "formula": "bear_gp-pq_gp",
+            "reason": "前Q実績からの商品売上高と粗利率の変化",
+            "amount": -2866.336637224995
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-pq_income",
+            "reason": "賃貸・その他営業収入の推計差",
+            "amount": -291.08000000000084
+          },
+          {
+            "label": "販管費",
+            "formula": "pq_sga-bear_sga",
+            "reason": "前年秋季費用を基準にした独立費用予測との差",
+            "amount": 210.22000000000116
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "py_revenue",
+        "forecast_ref": "base_revenue",
+        "components": [
+          {
+            "label": "数量変化",
+            "formula": "py_sales*base_volume-py_sales",
+            "reason": "比較可能店舗の合成数量仮定",
+            "amount": -1901.1700000000128
+          },
+          {
+            "label": "価格・構成",
+            "formula": "py_sales*base_volume*price_factor-py_sales*base_volume",
+            "reason": "価格と商品構成の合成効果",
+            "amount": 1882.15830000001
+          },
+          {
+            "label": "店舗稼働",
+            "formula": "base_sales-py_sales*base_volume*price_factor",
+            "reason": "閉店・休業・再開の純影響仮定",
+            "amount": -2851.4698245000036
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-py_income",
+            "reason": "賃貸・その他営業収入の減少継続",
+            "amount": -436.08000000000084
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "pq_revenue",
+        "forecast_ref": "base_revenue",
+        "components": [
+          {
+            "label": "商品売上高",
+            "formula": "base_sales-pq_sales",
+            "reason": "前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認",
+            "amount": -5674.481524500006
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-pq_income",
+            "reason": "賃貸・その他営業収入の推計差",
+            "amount": -291.08000000000084
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。",
+        "rounding_evidence": "S01・S02は百万円未満切捨て。S02の売上高と営業収入合計の和が営業収益表示値と一致しない。",
+        "rounding_tolerance": 3,
+        "source_ids": [
+          "S01",
+          "S02"
+        ],
+        "locator": "PDF pages 1・8"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "py_op",
+        "forecast_ref": "base_op",
+        "components": [
+          {
+            "label": "商品粗利益",
+            "formula": "base_gp-py_gp",
+            "reason": "数量・価格・構成とQ2付近の粗利率維持",
+            "amount": -550.2213453354998
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-py_income",
+            "reason": "賃貸・その他営業収入の差",
+            "amount": -436.08000000000084
+          },
+          {
+            "label": "販管費",
+            "formula": "py_sga-base_sga",
+            "reason": "人員運用・設備費・一般費の削減継続",
+            "amount": 1493.7000000000044
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。",
+        "rounding_evidence": "S03・S04は百万円未満切捨て。S03の営業総利益から販管費を差し引いた表示値と営業利益に表示単位差。",
+        "rounding_tolerance": 3,
+        "source_ids": [
+          "S03",
+          "S04"
+        ],
+        "locator": "S03 PDF pages 1・8、S04 PDF pages 1・9"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "pq_op",
+        "forecast_ref": "base_op",
+        "components": [
+          {
+            "label": "商品粗利益",
+            "formula": "base_gp-pq_gp",
+            "reason": "前Q実績からの商品売上高と粗利率の変化",
+            "amount": -1597.2213453354998
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-pq_income",
+            "reason": "賃貸・その他営業収入の推計差",
+            "amount": -291.08000000000084
+          },
+          {
+            "label": "販管費",
+            "formula": "pq_sga-base_sga",
+            "reason": "前年秋季費用を基準にした独立費用予測との差",
+            "amount": 807.7000000000044
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "py_revenue",
+        "forecast_ref": "bull_revenue",
+        "components": [
+          {
+            "label": "数量変化",
+            "formula": "py_sales*bull_volume-py_sales",
+            "reason": "数量が前年並みまで回復する条件",
+            "amount": 0.0
+          },
+          {
+            "label": "価格・構成",
+            "formula": "py_sales*bull_volume*price_factor-py_sales*bull_volume",
+            "reason": "価格と商品構成の合成効果",
+            "amount": 1901.1700000000128
+          },
+          {
+            "label": "店舗稼働",
+            "formula": "bull_sales-py_sales*bull_volume*price_factor",
+            "reason": "閉店・休業・再開の純影響仮定",
+            "amount": -2880.272549999994
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-py_income",
+            "reason": "賃貸・その他営業収入の減少継続",
+            "amount": -436.08000000000084
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "pq_revenue",
+        "forecast_ref": "bull_revenue",
+        "components": [
+          {
+            "label": "商品売上高",
+            "formula": "bull_sales-pq_sales",
+            "reason": "前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認",
+            "amount": -3783.1025499999814
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-pq_income",
+            "reason": "賃貸・その他営業収入の推計差",
+            "amount": -291.08000000000084
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。",
+        "rounding_evidence": "S01・S02は百万円未満切捨て。S02の売上高と営業収入合計の和が営業収益表示値と一致しない。",
+        "rounding_tolerance": 3,
+        "source_ids": [
+          "S01",
+          "S02"
+        ],
+        "locator": "PDF pages 1・8"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "py_op",
+        "forecast_ref": "bull_op",
+        "components": [
+          {
+            "label": "商品粗利益",
+            "formula": "bull_gp-py_gp",
+            "reason": "数量回復とPB・商品管理による粗利率追加改善",
+            "amount": 734.0249783499967
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-py_income",
+            "reason": "賃貸・その他営業収入の差",
+            "amount": -436.08000000000084
+          },
+          {
+            "label": "販管費",
+            "formula": "py_sga-bull_sga",
+            "reason": "Q2で強まった費用削減が継続する条件",
+            "amount": 2091.1800000000003
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。",
+        "rounding_evidence": "S03・S04は百万円未満切捨て。S03の営業総利益から販管費を差し引いた表示値と営業利益に表示単位差。",
+        "rounding_tolerance": 3,
+        "source_ids": [
+          "S03",
+          "S04"
+        ],
+        "locator": "S03 PDF pages 1・8、S04 PDF pages 1・9"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "pq_op",
+        "forecast_ref": "bull_op",
+        "components": [
+          {
+            "label": "商品粗利益",
+            "formula": "bull_gp-pq_gp",
+            "reason": "前Q実績からの商品売上高と粗利率の変化",
+            "amount": -312.9750216500033
+          },
+          {
+            "label": "営業収入",
+            "formula": "forecast_income-pq_income",
+            "reason": "賃貸・その他営業収入の推計差",
+            "amount": -291.08000000000084
+          },
+          {
+            "label": "販管費",
+            "formula": "pq_sga-bull_sga",
+            "reason": "前年秋季費用を基準にした独立費用予測との差",
+            "amount": 1405.1800000000003
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+      }
+    ],
+    "issues": [
+      "S05のトップバリュ過年度売上にはpages 28・31間の不一致があるため、絶対額を予測へ使用していない。",
+      "S05は保存本文が提示されているため確認対象に含めた。ただしグラフの系列値やS05 page 13の費用削減図表は抽出本文だけでは十分復元できない。",
+      "S06・S07の客数・客単価表は抽出順が崩れており、指標と数値の対応を確定していない。数量・価格の条件幅は定性的説明と既存店売上動向に基づく仮定。",
+      "S12～S14は資料一覧にあるがdocuments本文が提示されていない。月次営業速報の9～11月数値、期後の店舗再開・修正開示を原文確認できず、数値を採用していない。非開示と断定しない。",
+      "ブリッジはモデル内の会計項目差と仮定効果を整合させたもの。粗利益や費用の個別施策への因果分解、季節性との分離まで確認したものではない。",
+      "単一セグメントのためセグメント別損益は短信で省略されている。これは原本未確認ではなく、提示短信に省略の記載がある。",
+      "単体管理会計の部門別売上高は商品供給の包含範囲等が資料間で異なる。S08・S09とS06の前年比較値を混ぜて部門別単独実績を作成していない。",
+      "基準日時までの追加開示の網羅性および対象決算の未発表状態を、提示原文だけで独立に確定することはできない。",
+      "増減要因の合計不一致: base/qoq/operating_profit",
+      "増減要因の合計不一致: base/qoq/revenue",
+      "増減要因の合計不一致: base/yoy/operating_profit",
+      "増減要因の合計不一致: base/yoy/revenue",
+      "増減要因の合計不一致: bear/qoq/operating_profit",
+      "増減要因の合計不一致: bear/qoq/revenue",
+      "増減要因の合計不一致: bear/yoy/operating_profit",
+      "増減要因の合計不一致: bear/yoy/revenue",
+      "増減要因の合計不一致: bull/qoq/operating_profit",
+      "増減要因の合計不一致: bull/qoq/revenue",
+      "増減要因の合計不一致: bull/yoy/operating_profit",
+      "増減要因の合計不一致: bull/yoy/revenue",
+      "対象四半期の店舗別稼働日数、売上構成、連結費目別費用、営業外損益、特別損益と税負担は原文未確認。経常利益・純利益の根拠ある幅を設定できない。",
+      "直前累計不足: 2025-11-30",
+      "直前累計不足: 2026-08-31",
+      "資料確認未了: already_announced",
+      "資料確認未了: subsequent_disclosures"
+    ],
+    "schedule_warnings": [
+      "指定発表日2027年1月8日の公式根拠は未確認。announcement_dateは依頼条件の日付であり、確定日ではない。",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -5197.940499000003,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -7856.940499000003,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -1359.1966372249944,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -2947.1966372249944,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -3306.561524500007,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -5965.561524500007,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 507.39865466450374,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -1080.6013453354963,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -1415.1825499999823,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -4074.1825499999823,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 2389.124978349996,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 801.1249783499961,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+      }
+    ],
+    "conditions": [
+      "PB構成やSKU最適化による粗利益効果を個別に分離できず、粗利率仮定に包含した。",
+      "base_cost_factor: 前年同Q連結販管費から2.5%削減。上期連結削減率とQ1・Q2の実績範囲を参照し、人件費・設備費・一般費の削減継続を置く。単体費用内訳は方向性の根拠に限る。",
+      "base_margin: 商品粗利率27.9%。連結Q2の累計差引粗利率付近を維持する条件。PB構成改善、SKU最適化、見切り・廃棄削減の効果はこの率に含め、別加算しない。",
+      "base_volume: 数量1%減を中心条件とする。既存店の弱さが続く一方、生鮮・デリカ、改装店、移動販売の伸長が一部補う。品目別数量は確認できず合成数量で表す。",
+      "bear_cost_factor: 前年同Q連結販管費から1.5%削減。上期の削減実績より効果が弱まり、賃上げ・物流費・再開店舗費用が省力化と電気代削減を一部相殺する条件。",
+      "bear_margin: 商品粗利率27.5%。上期連結水準付近に後退し、Q2の改善が十分定着しない条件。仕入価格とEDLP負担を重視する。",
+      "bear_volume: 前年同Qの商品売上高を基準に、比較可能店舗の客数と買上点数の合成数量が2%減少する条件。S06 page 7の既存店低迷、S05 pages 5・10の米反動減と衣料・酒類不振を反映。連結の数量実績ではない。",
+      "bull_cost_factor: 前年同Q連結販管費から3.5%削減。Q2で強まった費用削減が継続する上振れ条件。電子棚札・自動発注・共通販促の効果を包含し、個別効果を重ねて足さない。",
+      "bull_margin: 商品粗利率28.3%。Q2水準からさらに約0.4ポイント改善する条件。Q1からQ2への改善幅以内の追加改善として設定するが、会社公表見込みではない。",
+      "bull_volume: 数量が前年並みまで戻る条件。農産の回復、生鮮・即食商品と改装店の伸長が、米・衣料・酒類の弱さを相殺する場合に限定する。",
+      "income_factor: 賃貸収入・その他営業収入は上期連結で前年を約6%下回った。店舗休業等の影響継続を条件に前年同Q営業収入の94%と置く。商品売上高と分けて推計する。",
+      "price_factor: 販売価格と商品構成の合成効果を1%増とする。仕入価格上昇と付加価値商品の拡販に対し、EDLPと米価格反動が抑制する条件。純粋な値上げ率の実績ではない。",
+      "store_factor: 閉店・建て替え休業・再開の純影響を商品売上高の1.5%減とする。S05 page 9の上期単体減収影響とS06 page 12の秋の再開計画を規模の目安とし、再開による緩和を仮定。上期単体影響額を連結へ直接加算していない。",
+      "数量・価格・構成係数は独自仮定であり、対象四半期の実測値ではない。",
+      "秋の建て替え再開が計画どおり実施されたか、保存原文では確認できない。",
+      "販管費は連結総額を予測し、単体費目の実績を連結実績として扱っていない。"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "title": "2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/82780/140120261007547428.pdf",
+        "published_at": "2026-10-08",
+        "category": "latest_results",
+        "final_url": "https://www2.jpx.co.jp/disc/82780/140120261007547428.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S01.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S01.txt",
+        "sha256": "d16a799dcd14deea922d7369dbc638ade222d894660306e0af1dbf86544893c6",
+        "text_sha256": "267bd881b7b0f903da9c2f0cb64dd3e86f3f422e279404267624f63f0b317cf2",
+        "retrieved_at": "2026-12-02T19:10:56+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 10834,
+        "parser_version": 2
+      },
+      {
+        "id": "S02",
+        "title": "2027年2月期 第1四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2026/20260709_tanshin_jp.pdf",
+        "published_at": "2026-07-09",
+        "category": "historical",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2026/20260709_tanshin_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S02.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S02.txt",
+        "sha256": "5b659f4bffc26de2f58041f2c7489be1c0711c1ef0468024479270cc17de9d70",
+        "text_sha256": "fc6baf8a66934035d55420a8ae4cd010511e605dd8740ffd094f1ccd802f85c0",
+        "retrieved_at": "2026-12-02T19:10:57+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 14993,
+        "parser_version": 2
+      },
+      {
+        "id": "S03",
+        "title": "2026年2月期 第3四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www.the-fuji.com/company/docs/20260108_tanshin_jp.pdf",
+        "published_at": "2026-01-08",
+        "category": "historical",
+        "final_url": "https://www.the-fuji.com/company/docs/20260108_tanshin_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S03.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S03.txt",
+        "sha256": "b10a7e447581c9f1de536d07a4034a79fd634b3f2f6b3f27ef0537a9e47560ae",
+        "text_sha256": "3cfb377af455397066256b3c447ed0598e0e5dfa587233f1481c55d6a45f9ac3",
+        "retrieved_at": "2026-12-02T19:10:59+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 17496,
+        "parser_version": 2
+      },
+      {
+        "id": "S04",
+        "title": "2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2025/20251010_tanshin_jp.pdf",
+        "published_at": "2025-10-10",
+        "category": "historical",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2025/20251010_tanshin_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S04.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S04.txt",
+        "sha256": "78b3922c9ce35babf5b865f1dded932c86bf77bbab7c71b9627e840bada91eda",
+        "text_sha256": "bc59969e0d8a2efe5d9a009c909f9fa41cdcea8cb3956e729525340e2e10fd98",
+        "retrieved_at": "2026-12-02T19:11:00+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 11678,
+        "parser_version": 2
+      },
+      {
+        "id": "S05",
+        "title": "2027年2月期 第2四半期（中間期）決算説明会資料",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_setsumei_jp.pdf",
+        "published_at": "2026-10-08",
+        "category": "presentation",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_setsumei_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S05.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S05.txt",
+        "sha256": "8c6cf8b3d951b759ea05a65d09970a9d104129cebb3c98890086f15bdb886230",
+        "text_sha256": "b2edf13531558950efa5ed489517977cc6838b9d848c2662fbc1e07199907a84",
+        "retrieved_at": "2026-12-02T19:11:02+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 14439,
+        "parser_version": 2
+      },
+      {
+        "id": "S06",
+        "title": "2027年2月期 第2四半期（中間期）決算補足資料",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_hosoku_jp.pdf",
+        "published_at": "2026-10-08",
+        "category": "kpi",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_hosoku_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S06.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S06.txt",
+        "sha256": "03ad92b1ad107949ba2b7b5b7e0411aca6980c91d379239addbc20051091f19a",
+        "text_sha256": "2c3df959adf6c6729e8122ea8be4e8e781cf26235d9e84a3b531b227a819de28",
+        "retrieved_at": "2026-12-02T19:11:02+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 8147,
+        "parser_version": 2
+      },
+      {
+        "id": "S07",
+        "title": "2027年2月期 第1四半期決算補足資料",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2026/20260709_tanshin_shiryou_jp.pdf",
+        "published_at": "2026-07-09",
+        "category": "kpi",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2026/20260709_tanshin_shiryou_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S07.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S07.txt",
+        "sha256": "2e099db6b4e827799f32ab9e62aca013216f0bea580e9e86d2c7699bc6a2c054",
+        "text_sha256": "ea4ddb516f4c0561eab9a464217e7da937271989bb765cbabbd26bb699e7fb81",
+        "retrieved_at": "2026-12-02T19:11:03+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 7124,
+        "parser_version": 2
+      },
+      {
+        "id": "S08",
+        "title": "2026年2月期 第3四半期決算補足資料",
+        "url": "https://www.the-fuji.com/company/docs/20260108_tanshin_hosoku.pdf",
+        "published_at": "2026-01-08",
+        "category": "historical",
+        "final_url": "https://www.the-fuji.com/company/docs/20260108_tanshin_hosoku.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S08.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S08.txt",
+        "sha256": "37771ce0fc1620587f27bb0b049d1d29d72f10b19bc231cdfdbefcd8051831f2",
+        "text_sha256": "f3558e9ddc14c0e491c0492b71cf1869aeea7fbb34bd59b74bca9f300263573d",
+        "retrieved_at": "2026-12-02T19:11:03+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 9555,
+        "parser_version": 2
+      },
+      {
+        "id": "S09",
+        "title": "2026年2月期 第2四半期（中間期）決算補足資料",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2025/20251010_tanshin_shiryou_jp.pdf",
+        "published_at": "2025-10-10",
+        "category": "historical",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2025/20251010_tanshin_shiryou_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S09.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S09.txt",
+        "sha256": "14b1e5839779c9ee19bf72234b034415fff61fab336221a6d1c45f58d4f88852",
+        "text_sha256": "af5d19cbaf851fb9dca149238a6b06e5b181a25c8437dadf2ed8a3ca9aa856f5",
+        "retrieved_at": "2026-12-02T19:11:04+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 8387,
+        "parser_version": 2
+      },
+      {
+        "id": "S10",
+        "title": "2026年2月期 決算短信〔日本基準〕（連結）（2027年2月期会社予想）",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2025/20260407_tanshin_jp.pdf",
+        "published_at": "2026-04-07",
+        "category": "guidance",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2025/20260407_tanshin_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S10.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S10.txt",
+        "sha256": "5a97d967d8fe9b8466bb5ba3cd89c88e2c4be0060c1ae4f01073880e3a5f3d25",
+        "text_sha256": "c37b8dc67b37c4b68ecee43f8075255c1d166386b0ad1508c1ec974bc4ed95e8",
+        "retrieved_at": "2026-12-02T19:11:06+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 27507,
+        "parser_version": 2
+      },
+      {
+        "id": "S11",
+        "title": "特別利益の計上に関するお知らせ",
+        "url": "https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_information_jp.pdf",
+        "published_at": "2026-10-08",
+        "category": "other",
+        "final_url": "https://www.the-fuji.com/company/ir/doc/library/2026/20261008_tanshin_information_jp.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S11.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\runs\\20270108\\companies\\8278\\sources\\S11.txt",
+        "sha256": "726f1fab3f4fd8f71f76b04d71103f7cf76f37aafbd0b77db796d2b6bc53821c",
+        "text_sha256": "45babe90ec824efcea46363e0f0544ec2ca03114410acf5b9574e02ee0097f15",
+        "retrieved_at": "2026-12-02T19:11:06+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 711,
+        "parser_version": 2
+      },
+      {
+        "id": "S12",
+        "title": "2026年度 月次営業速報（月次売上高推移・店舗推移）",
+        "url": "https://www.the-fuji.com/company/ir/monthly/",
+        "published_at": "",
+        "category": "kpi",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T19:11:06+09:00"
+      },
+      {
+        "id": "S13",
+        "title": "決算資料・IRカレンダー",
+        "url": "https://www.the-fuji.com/company/ir/library/",
+        "published_at": "",
+        "category": "schedule",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T19:11:06+09:00"
+      },
+      {
+        "id": "S14",
+        "title": "2026年 ニュースリリース一覧",
+        "url": "https://www.the-fuji.com/company/news/news2026.php",
+        "published_at": "",
+        "category": "other",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T19:11:06+09:00"
+      }
+    ],
+    "model": {
+      "schema_version": "2.0",
+      "code": "8278",
+      "announcement_date": "2027-01-08",
+      "period": {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "revenue_definition": "営業収益（売上高と営業収入の合計）"
+      },
+      "inputs": [
+        {
+          "id": "py_h1_rev",
+          "value": 408542,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_h1_op",
+          "value": 4501,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_9m_rev",
+          "value": 605927,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_9m_op",
+          "value": 4812,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_q1_rev",
+          "value": 198026,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_q1_op",
+          "value": 391,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_h1_rev",
+          "value": 398069,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_h1_op",
+          "value": 2291,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_h1_sales",
+          "value": 393276,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 9 売上高"
+        },
+        {
+          "id": "py_9m_sales",
+          "value": 583393,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8 売上高"
+        },
+        {
+          "id": "py_h1_gp",
+          "value": 110024,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 9 売上総利益"
+        },
+        {
+          "id": "py_9m_gp",
+          "value": 162816,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8 売上総利益"
+        },
+        {
+          "id": "py_h1_income",
+          "value": 15265,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 9 営業収入合計"
+        },
+        {
+          "id": "py_9m_income",
+          "value": 22533,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8 営業収入合計"
+        },
+        {
+          "id": "py_h1_sga",
+          "value": 120788,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 9 販売費及び一般管理費"
+        },
+        {
+          "id": "py_9m_sga",
+          "value": 180536,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8 販売費及び一般管理費"
+        },
+        {
+          "id": "cy_q1_sales",
+          "value": 190829,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8 売上高"
+        },
+        {
+          "id": "cy_h1_sales",
+          "value": 383750,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8 売上高"
+        },
+        {
+          "id": "cy_q1_gp",
+          "value": 51645,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8 売上総利益"
+        },
+        {
+          "id": "cy_h1_gp",
+          "value": 105484,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8 売上総利益"
+        },
+        {
+          "id": "cy_q1_income",
+          "value": 7196,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8 営業収入合計"
+        },
+        {
+          "id": "cy_h1_income",
+          "value": 14319,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8 営業収入合計"
+        },
+        {
+          "id": "cy_q1_sga",
+          "value": 58450,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8 販売費及び一般管理費"
+        },
+        {
+          "id": "cy_h1_sga",
+          "value": 117512,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8 販売費及び一般管理費"
+        },
+        {
+          "id": "guidance_rev",
+          "value": 825000,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 通期連結業績予想、page 5 据え置き確認"
+        },
+        {
+          "id": "guidance_op",
+          "value": 17000,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 通期連結業績予想"
+        },
+        {
+          "id": "guidance_ordinary",
+          "value": 17200,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 通期連結業績予想"
+        },
+        {
+          "id": "guidance_net",
+          "value": 7000,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 通期連結業績予想"
+        },
+        {
+          "id": "bear_volume",
+          "value": 0.98,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "前年同Qの商品売上高を基準に、比較可能店舗の客数と買上点数の合成数量が2%減少する条件。S06 page 7の既存店低迷、S05 pages 5・10の米反動減と衣料・酒類不振を反映。連結の数量実績ではない。",
+          "sensitivity": "数量倍率が0.01上昇すると、売上高はpy_sales×price_factor×store_factor×0.01増加する。",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF pages 5・10、S06 PDF page 7",
+          "material": true
+        },
+        {
+          "id": "base_volume",
+          "value": 0.99,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "数量1%減を中心条件とする。既存店の弱さが続く一方、生鮮・デリカ、改装店、移動販売の伸長が一部補う。品目別数量は確認できず合成数量で表す。",
+          "sensitivity": "数量倍率が0.01変動すると、売上高はpy_sales×price_factor×store_factor×0.01変動する。",
+          "source_ids": [
+            "S01",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF page 4、S05 PDF pages 10・34・35、S06 PDF page 7",
+          "material": true
+        },
+        {
+          "id": "bull_volume",
+          "value": 1.0,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "数量が前年並みまで戻る条件。農産の回復、生鮮・即食商品と改装店の伸長が、米・衣料・酒類の弱さを相殺する場合に限定する。",
+          "sensitivity": "数量が中心条件にとどまれば、売上高はpy_sales×price_factor×store_factor×0.01減少する。",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF pages 10・34、S06 PDF page 7",
+          "material": true
+        },
+        {
+          "id": "price_factor",
+          "value": 1.01,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "販売価格と商品構成の合成効果を1%増とする。仕入価格上昇と付加価値商品の拡販に対し、EDLPと米価格反動が抑制する条件。純粋な値上げ率の実績ではない。",
+          "sensitivity": "倍率が0.01変動すると、各シナリオの売上高はpy_sales×各volume×store_factor×0.01変動する。",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF page 4、S05 PDF pages 10～12",
+          "material": true
+        },
+        {
+          "id": "store_factor",
+          "value": 0.985,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "閉店・建て替え休業・再開の純影響を商品売上高の1.5%減とする。S05 page 9の上期単体減収影響とS06 page 12の秋の再開計画を規模の目安とし、再開による緩和を仮定。上期単体影響額を連結へ直接加算していない。",
+          "sensitivity": "倍率が0.005変動すると、売上高はpy_sales×各volume×price_factor×0.005変動する。再開遅延は下振れ要因。",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF page 9、S06 PDF page 12",
+          "material": true
+        },
+        {
+          "id": "income_factor",
+          "value": 0.94,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "賃貸収入・その他営業収入は上期連結で前年を約6%下回った。店舗休業等の影響継続を条件に前年同Q営業収入の94%と置く。商品売上高と分けて推計する。",
+          "sensitivity": "倍率が0.01変動すると、営業収益・営業利益はそれぞれpy_income×0.01変動する。関連費用変動は別途必要。",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S04"
+          ],
+          "locator": "S01 PDF page 8、S03 PDF page 8、S04 PDF page 9",
+          "material": true
+        },
+        {
+          "id": "bear_margin",
+          "value": 0.275,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "商品粗利率27.5%。上期連結水準付近に後退し、Q2の改善が十分定着しない条件。仕入価格とEDLP負担を重視する。",
+          "sensitivity": "粗利率0.001の変動で営業利益はbear_sales×0.001変動する。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01・S02 PDF page 8、S05 PDF pages 6・11・12",
+          "material": true
+        },
+        {
+          "id": "base_margin",
+          "value": 0.279,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "商品粗利率27.9%。連結Q2の累計差引粗利率付近を維持する条件。PB構成改善、SKU最適化、見切り・廃棄削減の効果はこの率に含め、別加算しない。",
+          "sensitivity": "粗利率0.001の変動で営業利益はbase_sales×0.001変動する。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01・S02 PDF page 8、S05 PDF pages 11・12",
+          "material": true
+        },
+        {
+          "id": "bull_margin",
+          "value": 0.283,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "商品粗利率28.3%。Q2水準からさらに約0.4ポイント改善する条件。Q1からQ2への改善幅以内の追加改善として設定するが、会社公表見込みではない。",
+          "sensitivity": "追加改善が実現しなければ、営業利益はbull_sales×0.004減少する。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01・S02 PDF page 8、S05 PDF pages 11・12",
+          "material": true
+        },
+        {
+          "id": "bear_cost_factor",
+          "value": 0.985,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "前年同Q連結販管費から1.5%削減。上期の削減実績より効果が弱まり、賃上げ・物流費・再開店舗費用が省力化と電気代削減を一部相殺する条件。",
+          "sensitivity": "倍率0.01上昇で営業利益はpy_sga×0.01減少する。",
+          "source_ids": [
+            "S01",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF page 4、S05 PDF page 13、S06 PDF page 4",
+          "material": true
+        },
+        {
+          "id": "base_cost_factor",
+          "value": 0.975,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "前年同Q連結販管費から2.5%削減。上期連結削減率とQ1・Q2の実績範囲を参照し、人件費・設備費・一般費の削減継続を置く。単体費用内訳は方向性の根拠に限る。",
+          "sensitivity": "倍率0.01上昇で営業利益はpy_sga×0.01減少する。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S06",
+            "S07"
+          ],
+          "locator": "S01・S02 PDF page 8、S06・S07 PDF page 4",
+          "material": true
+        },
+        {
+          "id": "bull_cost_factor",
+          "value": 0.965,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "前年同Q連結販管費から3.5%削減。Q2で強まった費用削減が継続する上振れ条件。電子棚札・自動発注・共通販促の効果を包含し、個別効果を重ねて足さない。",
+          "sensitivity": "中心条件まで削減が弱まれば、営業利益はpy_sga×0.01減少する。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01・S02 PDF page 8、S05 PDF pages 38～40",
+          "material": true
+        }
+      ],
+      "calculations": [
+        {
+          "id": "py_revenue",
+          "formula": "py_9m_rev-py_h1_rev"
+        },
+        {
+          "id": "py_op",
+          "formula": "py_9m_op-py_h1_op"
+        },
+        {
+          "id": "pq_revenue",
+          "formula": "cy_h1_rev-cy_q1_rev"
+        },
+        {
+          "id": "pq_op",
+          "formula": "cy_h1_op-cy_q1_op"
+        },
+        {
+          "id": "py_sales",
+          "formula": "py_9m_sales-py_h1_sales"
+        },
+        {
+          "id": "py_gp",
+          "formula": "py_9m_gp-py_h1_gp"
+        },
+        {
+          "id": "py_income",
+          "formula": "py_9m_income-py_h1_income"
+        },
+        {
+          "id": "py_sga",
+          "formula": "py_9m_sga-py_h1_sga"
+        },
+        {
+          "id": "pq_sales",
+          "formula": "cy_h1_sales-cy_q1_sales"
+        },
+        {
+          "id": "pq_gp",
+          "formula": "cy_h1_gp-cy_q1_gp"
+        },
+        {
+          "id": "pq_income",
+          "formula": "cy_h1_income-cy_q1_income"
+        },
+        {
+          "id": "pq_sga",
+          "formula": "cy_h1_sga-cy_q1_sga"
+        },
+        {
+          "id": "forecast_income",
+          "formula": "py_income*income_factor"
+        },
+        {
+          "id": "bear_sales",
+          "formula": "py_sales*bear_volume*price_factor*store_factor"
+        },
+        {
+          "id": "bear_gp",
+          "formula": "bear_sales*bear_margin"
+        },
+        {
+          "id": "bear_sga",
+          "formula": "py_sga*bear_cost_factor"
+        },
+        {
+          "id": "bear_revenue",
+          "formula": "bear_sales+forecast_income"
+        },
+        {
+          "id": "bear_op",
+          "formula": "bear_gp+forecast_income-bear_sga"
+        },
+        {
+          "id": "base_sales",
+          "formula": "py_sales*base_volume*price_factor*store_factor"
+        },
+        {
+          "id": "base_gp",
+          "formula": "base_sales*base_margin"
+        },
+        {
+          "id": "base_sga",
+          "formula": "py_sga*base_cost_factor"
+        },
+        {
+          "id": "base_revenue",
+          "formula": "base_sales+forecast_income"
+        },
+        {
+          "id": "base_op",
+          "formula": "base_gp+forecast_income-base_sga"
+        },
+        {
+          "id": "bull_sales",
+          "formula": "py_sales*bull_volume*price_factor*store_factor"
+        },
+        {
+          "id": "bull_gp",
+          "formula": "bull_sales*bull_margin"
+        },
+        {
+          "id": "bull_sga",
+          "formula": "py_sga*bull_cost_factor"
+        },
+        {
+          "id": "bull_revenue",
+          "formula": "bull_sales+forecast_income"
+        },
+        {
+          "id": "bull_op",
+          "formula": "bull_gp+forecast_income-bull_sga"
+        },
+        {
+          "id": "yoy_revenue_residual",
+          "formula": "py_sales+py_income-py_revenue"
+        },
+        {
+          "id": "qoq_revenue_residual",
+          "formula": "pq_sales+pq_income-pq_revenue"
+        },
+        {
+          "id": "yoy_op_residual",
+          "formula": "py_gp+py_income-py_sga-py_op"
+        },
+        {
+          "id": "qoq_op_residual",
+          "formula": "pq_gp+pq_income-pq_sga-pq_op"
+        },
+        {
+          "id": "confirmed_guidance_revenue",
+          "formula": "guidance_rev"
+        },
+        {
+          "id": "confirmed_guidance_op",
+          "formula": "guidance_op"
+        },
+        {
+          "id": "confirmed_guidance_ordinary",
+          "formula": "guidance_ordinary"
+        },
+        {
+          "id": "confirmed_guidance_net",
+          "formula": "guidance_net"
+        }
+      ],
+      "scenarios": {
+        "bear": {
+          "revenue": "bear_revenue",
+          "operating_profit": "bear_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "商品売上高・サービス売上高",
+              "revenue": "bear_sales"
+            },
+            {
+              "name": "不動産賃貸収入・その他営業収入",
+              "revenue": "forecast_income"
+            }
+          ]
+        },
+        "base": {
+          "revenue": "base_revenue",
+          "operating_profit": "base_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "商品売上高・サービス売上高",
+              "revenue": "base_sales"
+            },
+            {
+              "name": "不動産賃貸収入・その他営業収入",
+              "revenue": "forecast_income"
+            }
+          ]
+        },
+        "bull": {
+          "revenue": "bull_revenue",
+          "operating_profit": "bull_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "商品売上高・サービス売上高",
+              "revenue": "bull_sales"
+            },
+            {
+              "name": "不動産賃貸収入・その他営業収入",
+              "revenue": "forecast_income"
+            }
+          ]
+        }
+      },
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 2,
+          "period_start": "2025-03-01",
+          "period_end": "2025-08-31",
+          "revenue": 408542,
+          "operating_profit": 4501,
+          "ordinary_profit": 5356,
+          "net_profit": 2645,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "公表原数値・会計方針変更および修正再表示なし。S01前年比較欄とも一致",
+          "source_ids": [
+            "S04",
+            "S01"
+          ],
+          "locator": "両資料PDF pages 1・2"
+        },
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 3,
+          "period_start": "2025-03-01",
+          "period_end": "2025-11-30",
+          "revenue": 605927,
+          "operating_profit": 4812,
+          "ordinary_profit": 5968,
+          "net_profit": 3095,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "公表原数値・会計方針変更および修正再表示なし。S04と同一会計版として差引",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF pages 1・2"
+        },
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 1,
+          "period_start": "2026-03-01",
+          "period_end": "2026-05-31",
+          "revenue": 198026,
+          "operating_profit": 391,
+          "ordinary_profit": 508,
+          "net_profit": 66,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "公表原数値・会計方針変更および修正再表示なし",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF pages 1・2"
+        },
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 2,
+          "period_start": "2026-03-01",
+          "period_end": "2026-08-31",
+          "revenue": 398069,
+          "operating_profit": 2291,
+          "ordinary_profit": 2518,
+          "net_profit": 3109,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "公表原数値・会計方針変更および修正再表示なし。S02と同一会計版として差引。退職給付制度移行益は当期取引",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1・2・8"
+        }
+      ],
+      "quarterly_historicals": [],
+      "drivers": [
+        {
+          "name": "客数・購買数量と価格・商品構成",
+          "mechanism": "米特需の反動、酒類・衣料の弱さを、生鮮・即食商品と価格訴求がどこまで補うか。数量と価格・構成を分けた条件付きモデル。",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF pages 10～12、S06 PDF pages 6・7",
+          "calculation_ids": [
+            "bear_sales",
+            "base_sales",
+            "bull_sales"
+          ],
+          "not_quantified_reason": "部門別の連結数量・単価は確認できず、単体管理会計から連結への厳密な対応表もないため合成係数を仮定。"
+        },
+        {
+          "name": "建て替え休業と再開",
+          "mechanism": "売場の稼働減が売上を押し下げ、秋の再開が一部相殺する。改装店の伸長は需要側仮定に含む。",
+          "source_ids": [
+            "S05",
+            "S06"
+          ],
+          "locator": "S05 PDF pages 9・34、S06 PDF page 12",
+          "calculation_ids": [
+            "bear_sales",
+            "base_sales",
+            "bull_sales"
+          ],
+          "not_quantified_reason": "再開実績、稼働日数、店舗別売上を原文で確認できず、店舗ごとの積上げは未実施。"
+        },
+        {
+          "name": "商品粗利率",
+          "mechanism": "PB・自社商品構成、SKU削減、見切り・廃棄抑制が粗利を改善する一方、安さ訴求と仕入価格上昇が圧迫する。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01・S02 PDF page 8、S05 PDF pages 11・12",
+          "calculation_ids": [
+            "bear_gp",
+            "base_gp",
+            "bull_gp"
+          ],
+          "not_quantified_reason": "各施策の個別利益効果は確認できないため、連結商品粗利率へまとめて反映。"
+        },
+        {
+          "name": "販管費と省力化投資",
+          "mechanism": "人員運用、電子棚札、自動発注、電力使用量と修繕管理による削減を、賃上げ・物流費・再開費用と合わせて推計する。",
+          "source_ids": [
+            "S01",
+            "S05",
+            "S06",
+            "S07"
+          ],
+          "locator": "S01 PDF page 4、S05 PDF pages 13・38～40、S06・S07 PDF page 4",
+          "calculation_ids": [
+            "bear_sga",
+            "base_sga",
+            "bull_sga"
+          ],
+          "not_quantified_reason": "連結四半期の費目別内訳が不足。前年同Qの連結費用額を基準に削減幅を独立設定し、利益目標から逆算していない。"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "py_revenue",
+          "forecast_ref": "bear_revenue",
+          "components": [
+            {
+              "label": "数量変化",
+              "formula": "py_sales*bear_volume-py_sales",
+              "reason": "比較可能店舗の合成数量仮定"
+            },
+            {
+              "label": "価格・構成",
+              "formula": "py_sales*bear_volume*price_factor-py_sales*bear_volume",
+              "reason": "価格と商品構成の合成効果"
+            },
+            {
+              "label": "店舗稼働",
+              "formula": "bear_sales-py_sales*bear_volume*price_factor",
+              "reason": "閉店・休業・再開の純影響仮定"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-py_income",
+              "reason": "賃貸・その他営業収入の減少継続"
+            }
+          ],
+          "residual": "yoy_revenue_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "pq_revenue",
+          "forecast_ref": "bear_revenue",
+          "components": [
+            {
+              "label": "商品売上高",
+              "formula": "bear_sales-pq_sales",
+              "reason": "前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-pq_income",
+              "reason": "賃貸・その他営業収入の推計差"
+            }
+          ],
+          "residual": "qoq_revenue_residual",
+          "residual_type": "rounding",
+          "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。",
+          "rounding_evidence": "S01・S02は百万円未満切捨て。S02の売上高と営業収入合計の和が営業収益表示値と一致しない。",
+          "rounding_tolerance": 3,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "locator": "PDF pages 1・8"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "py_op",
+          "forecast_ref": "bear_op",
+          "components": [
+            {
+              "label": "商品粗利益",
+              "formula": "bear_gp-py_gp",
+              "reason": "数量・価格・構成と粗利率仮定による差"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-py_income",
+              "reason": "賃貸・その他営業収入の差"
+            },
+            {
+              "label": "販管費",
+              "formula": "py_sga-bear_sga",
+              "reason": "省力化等の削減がコスト上昇で弱まる条件"
+            }
+          ],
+          "residual": "yoy_op_residual",
+          "residual_type": "rounding",
+          "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。",
+          "rounding_evidence": "S03・S04は百万円未満切捨て。S03の営業総利益から販管費を差し引いた表示値と営業利益に表示単位差。",
+          "rounding_tolerance": 3,
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "S03 PDF pages 1・8、S04 PDF pages 1・9"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "pq_op",
+          "forecast_ref": "bear_op",
+          "components": [
+            {
+              "label": "商品粗利益",
+              "formula": "bear_gp-pq_gp",
+              "reason": "前Q実績からの商品売上高と粗利率の変化"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-pq_income",
+              "reason": "賃貸・その他営業収入の推計差"
+            },
+            {
+              "label": "販管費",
+              "formula": "pq_sga-bear_sga",
+              "reason": "前年秋季費用を基準にした独立費用予測との差"
+            }
+          ],
+          "residual": "qoq_op_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "py_revenue",
+          "forecast_ref": "base_revenue",
+          "components": [
+            {
+              "label": "数量変化",
+              "formula": "py_sales*base_volume-py_sales",
+              "reason": "比較可能店舗の合成数量仮定"
+            },
+            {
+              "label": "価格・構成",
+              "formula": "py_sales*base_volume*price_factor-py_sales*base_volume",
+              "reason": "価格と商品構成の合成効果"
+            },
+            {
+              "label": "店舗稼働",
+              "formula": "base_sales-py_sales*base_volume*price_factor",
+              "reason": "閉店・休業・再開の純影響仮定"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-py_income",
+              "reason": "賃貸・その他営業収入の減少継続"
+            }
+          ],
+          "residual": "yoy_revenue_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "pq_revenue",
+          "forecast_ref": "base_revenue",
+          "components": [
+            {
+              "label": "商品売上高",
+              "formula": "base_sales-pq_sales",
+              "reason": "前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-pq_income",
+              "reason": "賃貸・その他営業収入の推計差"
+            }
+          ],
+          "residual": "qoq_revenue_residual",
+          "residual_type": "rounding",
+          "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。",
+          "rounding_evidence": "S01・S02は百万円未満切捨て。S02の売上高と営業収入合計の和が営業収益表示値と一致しない。",
+          "rounding_tolerance": 3,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "locator": "PDF pages 1・8"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "py_op",
+          "forecast_ref": "base_op",
+          "components": [
+            {
+              "label": "商品粗利益",
+              "formula": "base_gp-py_gp",
+              "reason": "数量・価格・構成とQ2付近の粗利率維持"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-py_income",
+              "reason": "賃貸・その他営業収入の差"
+            },
+            {
+              "label": "販管費",
+              "formula": "py_sga-base_sga",
+              "reason": "人員運用・設備費・一般費の削減継続"
+            }
+          ],
+          "residual": "yoy_op_residual",
+          "residual_type": "rounding",
+          "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。",
+          "rounding_evidence": "S03・S04は百万円未満切捨て。S03の営業総利益から販管費を差し引いた表示値と営業利益に表示単位差。",
+          "rounding_tolerance": 3,
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "S03 PDF pages 1・8、S04 PDF pages 1・9"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "pq_op",
+          "forecast_ref": "base_op",
+          "components": [
+            {
+              "label": "商品粗利益",
+              "formula": "base_gp-pq_gp",
+              "reason": "前Q実績からの商品売上高と粗利率の変化"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-pq_income",
+              "reason": "賃貸・その他営業収入の推計差"
+            },
+            {
+              "label": "販管費",
+              "formula": "pq_sga-base_sga",
+              "reason": "前年秋季費用を基準にした独立費用予測との差"
+            }
+          ],
+          "residual": "qoq_op_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "py_revenue",
+          "forecast_ref": "bull_revenue",
+          "components": [
+            {
+              "label": "数量変化",
+              "formula": "py_sales*bull_volume-py_sales",
+              "reason": "数量が前年並みまで回復する条件"
+            },
+            {
+              "label": "価格・構成",
+              "formula": "py_sales*bull_volume*price_factor-py_sales*bull_volume",
+              "reason": "価格と商品構成の合成効果"
+            },
+            {
+              "label": "店舗稼働",
+              "formula": "bull_sales-py_sales*bull_volume*price_factor",
+              "reason": "閉店・休業・再開の純影響仮定"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-py_income",
+              "reason": "賃貸・その他営業収入の減少継続"
+            }
+          ],
+          "residual": "yoy_revenue_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示値ベースで残差なし。各要因の金額はモデル仮定。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "pq_revenue",
+          "forecast_ref": "bull_revenue",
+          "components": [
+            {
+              "label": "商品売上高",
+              "formula": "bull_sales-pq_sales",
+              "reason": "前年秋季売上を基準とする数量・価格・店舗稼働仮定と前Q実績との差。季節性と施策効果の個別分離は未確認"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-pq_income",
+              "reason": "賃貸・その他営業収入の推計差"
+            }
+          ],
+          "residual": "qoq_revenue_residual",
+          "residual_type": "rounding",
+          "residual_explanation": "前Qの累計差引営業収益と内訳合計の表示単位差。",
+          "rounding_evidence": "S01・S02は百万円未満切捨て。S02の売上高と営業収入合計の和が営業収益表示値と一致しない。",
+          "rounding_tolerance": 3,
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "locator": "PDF pages 1・8"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "py_op",
+          "forecast_ref": "bull_op",
+          "components": [
+            {
+              "label": "商品粗利益",
+              "formula": "bull_gp-py_gp",
+              "reason": "数量回復とPB・商品管理による粗利率追加改善"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-py_income",
+              "reason": "賃貸・その他営業収入の差"
+            },
+            {
+              "label": "販管費",
+              "formula": "py_sga-bull_sga",
+              "reason": "Q2で強まった費用削減が継続する条件"
+            }
+          ],
+          "residual": "yoy_op_residual",
+          "residual_type": "rounding",
+          "residual_explanation": "前年同Qの表示内訳から再構成した利益と公表累計差引利益の差。",
+          "rounding_evidence": "S03・S04は百万円未満切捨て。S03の営業総利益から販管費を差し引いた表示値と営業利益に表示単位差。",
+          "rounding_tolerance": 3,
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "S03 PDF pages 1・8、S04 PDF pages 1・9"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "pq_op",
+          "forecast_ref": "bull_op",
+          "components": [
+            {
+              "label": "商品粗利益",
+              "formula": "bull_gp-pq_gp",
+              "reason": "前Q実績からの商品売上高と粗利率の変化"
+            },
+            {
+              "label": "営業収入",
+              "formula": "forecast_income-pq_income",
+              "reason": "賃貸・その他営業収入の推計差"
+            },
+            {
+              "label": "販管費",
+              "formula": "pq_sga-bull_sga",
+              "reason": "前年秋季費用を基準にした独立費用予測との差"
+            }
+          ],
+          "residual": "qoq_op_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示値ベースで残差なし。費用の季節性と個別施策効果の分離は未確認。"
+        }
+      ],
+      "company_guidance": "S01で通期連結予想の据え置きを確認。対象Q3単独予想は提示原文にない。guidance_recordsは保存資料中の最新確認値であり、基準日時までの追加修正の網羅性は未確認。",
+      "consensus": "未確認。提示された保存原文に市場コンセンサスの数値はない。",
+      "independent_forecast": "前年同Qの連結売上高を数量、価格・構成、店舗稼働へ分けて調整し、営業収入を別建てで推計。商品粗利益と独立設定した販管費から営業利益を算出する条件付き独自予測。通期会社予想の四等分や差引き推計ではない。営業外損益・特別損益・税負担の範囲を十分裏付けられないため経常利益と純利益はnull。",
+      "narrative": [
+        {
+          "heading": "対象四半期と中心条件",
+          "text": "対象は秋季の第3四半期単独。中心条件の営業収益は{{value:base_revenue}}、営業利益は{{value:base_op}}。数量の弱さと店舗休業による減収を見込む一方、商品粗利率の維持と費用削減で前年同Qの低採算からの改善を想定する。",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S04",
+            "S05",
+            "S06"
+          ],
+          "locator": "S01 PDF pages 4・8、S03 PDF page 8、S04 PDF page 9、S05 PDF pages 9～13、S06 PDF page 12"
+        },
+        {
+          "heading": "上下振れの条件",
+          "text": "弱気は営業収益{{value:bear_revenue}}、営業利益{{value:bear_op}}。数量低迷、粗利改善の後退、費用削減の鈍化を組み合わせる。強気は営業収益{{value:bull_revenue}}、営業利益{{value:bull_op}}。数量回復と商品管理改善、省力化の定着が必要になる。いずれも実績や会社予想ではなく、信頼区間でもない。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01・S02 PDF pages 4・8、S05 PDF pages 11～13・38～40"
+        },
+        {
+          "heading": "比較と会社計画",
+          "text": "前年同Qの営業収益は{{value:py_revenue}}、営業利益は{{value:py_op}}。前Qは営業収益{{value:pq_revenue}}、営業利益{{value:pq_op}}。会社の通期計画は営業収益{{value:confirmed_guidance_revenue}}、営業利益{{value:confirmed_guidance_op}}であり、本予測への配賦は行っていない。上期の退職給付制度移行益を対象四半期へ再計上していない。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S11"
+          ],
+          "locator": "S01～S04 PDF page 1、S11 PDF page 1"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "reviewed",
+        "company_guidance": "reviewed",
+        "historical": "reviewed",
+        "segments_kpi": "reviewed",
+        "subsequent_disclosures": "unknown",
+        "already_announced": "unknown"
+      },
+      "target_already_announced": false,
+      "conditional_unknowns": [
+        "数量・価格・構成係数は独自仮定であり、対象四半期の実測値ではない。",
+        "秋の建て替え再開が計画どおり実施されたか、保存原文では確認できない。",
+        "PB構成やSKU最適化による粗利益効果を個別に分離できず、粗利率仮定に包含した。",
+        "販管費は連結総額を予測し、単体費目の実績を連結実績として扱っていない。"
+      ],
+      "material_unresolved": [
+        "指定発表日2027年1月8日の公式根拠は未確認。announcement_dateは依頼条件の日付であり、確定日ではない。",
+        "S12～S14は資料一覧にあるがdocuments本文が提示されていない。月次営業速報の9～11月数値、期後の店舗再開・修正開示を原文確認できず、数値を採用していない。非開示と断定しない。",
+        "S05は保存本文が提示されているため確認対象に含めた。ただしグラフの系列値やS05 page 13の費用削減図表は抽出本文だけでは十分復元できない。",
+        "S06・S07の客数・客単価表は抽出順が崩れており、指標と数値の対応を確定していない。数量・価格の条件幅は定性的説明と既存店売上動向に基づく仮定。",
+        "単体管理会計の部門別売上高は商品供給の包含範囲等が資料間で異なる。S08・S09とS06の前年比較値を混ぜて部門別単独実績を作成していない。",
+        "S05のトップバリュ過年度売上にはpages 28・31間の不一致があるため、絶対額を予測へ使用していない。",
+        "対象四半期の店舗別稼働日数、売上構成、連結費目別費用、営業外損益、特別損益と税負担は原文未確認。経常利益・純利益の根拠ある幅を設定できない。",
+        "単一セグメントのためセグメント別損益は短信で省略されている。これは原本未確認ではなく、提示短信に省略の記載がある。",
+        "ブリッジはモデル内の会計項目差と仮定効果を整合させたもの。粗利益や費用の個別施策への因果分解、季節性との分離まで確認したものではない。",
+        "基準日時までの追加開示の網羅性および対象決算の未発表状態を、提示原文だけで独立に確定することはできない。"
+      ],
+      "guidance_records": [
+        {
+          "id": "fy_guidance_revenue",
+          "metric": "revenue",
+          "value_ref": "guidance_rev",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-08",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 営業収益、page 5 据え置き確認"
+        },
+        {
+          "id": "fy_guidance_op",
+          "metric": "operating_profit",
+          "value_ref": "guidance_op",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-08",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 営業利益、page 5 据え置き確認"
+        },
+        {
+          "id": "fy_guidance_ordinary",
+          "metric": "ordinary_profit",
+          "value_ref": "guidance_ordinary",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-08",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 経常利益、page 5 据え置き確認"
+        },
+        {
+          "id": "fy_guidance_net",
+          "metric": "net_profit",
+          "value_ref": "guidance_net",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-08",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 親会社株主に帰属する当期純利益、page 5 据え置き確認"
+        }
+      ],
+      "_truncated_source_ids": []
+    },
+    "machine_passed": false,
+    "economic_review": "not_independently_verified"
+  },
+  "review": {},
+  "issues": [
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "S05のトップバリュ過年度売上にはpages 28・31間の不一致があるため、絶対額を予測へ使用していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "S05は保存本文が提示されているため確認対象に含めた。ただしグラフの系列値やS05 page 13の費用削減図表は抽出本文だけでは十分復元できない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "S06・S07の客数・客単価表は抽出順が崩れており、指標と数値の対応を確定していない。数量・価格の条件幅は定性的説明と既存店売上動向に基づく仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "S12～S14は資料一覧にあるがdocuments本文が提示されていない。月次営業速報の9～11月数値、期後の店舗再開・修正開示を原文確認できず、数値を採用していない。非開示と断定しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "ブリッジはモデル内の会計項目差と仮定効果を整合させたもの。粗利益や費用の個別施策への因果分解、季節性との分離まで確認したものではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "単一セグメントのためセグメント別損益は短信で省略されている。これは原本未確認ではなく、提示短信に省略の記載がある。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "単体管理会計の部門別売上高は商品供給の包含範囲等が資料間で異なる。S08・S09とS06の前年比較値を混ぜて部門別単独実績を作成していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "基準日時までの追加開示の網羅性および対象決算の未発表状態を、提示原文だけで独立に確定することはできない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "対象四半期の店舗別稼働日数、売上構成、連結費目別費用、営業外損益、特別損益と税負担は原文未確認。経常利益・純利益の根拠ある幅を設定できない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "直前累計不足: 2025-11-30",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "直前累計不足: 2026-08-31",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "資料確認未了: already_announced",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "issue",
+      "message": "資料確認未了: subsequent_disclosures",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "PB構成やSKU最適化による粗利益効果を個別に分離できず、粗利率仮定に包含した。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "base_cost_factor: 前年同Q連結販管費から2.5%削減。上期連結削減率とQ1・Q2の実績範囲を参照し、人件費・設備費・一般費の削減継続を置く。単体費用内訳は方向性の根拠に限る。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "base_margin: 商品粗利率27.9%。連結Q2の累計差引粗利率付近を維持する条件。PB構成改善、SKU最適化、見切り・廃棄削減の効果はこの率に含め、別加算しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "base_volume: 数量1%減を中心条件とする。既存店の弱さが続く一方、生鮮・デリカ、改装店、移動販売の伸長が一部補う。品目別数量は確認できず合成数量で表す。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "bear_cost_factor: 前年同Q連結販管費から1.5%削減。上期の削減実績より効果が弱まり、賃上げ・物流費・再開店舗費用が省力化と電気代削減を一部相殺する条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "bear_margin: 商品粗利率27.5%。上期連結水準付近に後退し、Q2の改善が十分定着しない条件。仕入価格とEDLP負担を重視する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "bear_volume: 前年同Qの商品売上高を基準に、比較可能店舗の客数と買上点数の合成数量が2%減少する条件。S06 page 7の既存店低迷、S05 pages 5・10の米反動減と衣料・酒類不振を反映。連結の数量実績ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "bull_cost_factor: 前年同Q連結販管費から3.5%削減。Q2で強まった費用削減が継続する上振れ条件。電子棚札・自動発注・共通販促の効果を包含し、個別効果を重ねて足さない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "bull_margin: 商品粗利率28.3%。Q2水準からさらに約0.4ポイント改善する条件。Q1からQ2への改善幅以内の追加改善として設定するが、会社公表見込みではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "bull_volume: 数量が前年並みまで戻る条件。農産の回復、生鮮・即食商品と改装店の伸長が、米・衣料・酒類の弱さを相殺する場合に限定する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "income_factor: 賃貸収入・その他営業収入は上期連結で前年を約6%下回った。店舗休業等の影響継続を条件に前年同Q営業収入の94%と置く。商品売上高と分けて推計する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "price_factor: 販売価格と商品構成の合成効果を1%増とする。仕入価格上昇と付加価値商品の拡販に対し、EDLPと米価格反動が抑制する条件。純粋な値上げ率の実績ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "store_factor: 閉店・建て替え休業・再開の純影響を商品売上高の1.5%減とする。S05 page 9の上期単体減収影響とS06 page 12の秋の再開計画を規模の目安とし、再開による緩和を仮定。上期単体影響額を連結へ直接加算していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "数量・価格・構成係数は独自仮定であり、対象四半期の実測値ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "秋の建て替え再開が計画どおり実施されたか、保存原文では確認できない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "8278",
+      "company_name": "株式会社フジ",
+      "kind": "condition",
+      "message": "販管費は連結総額を予測し、単体費目の実績を連結実績として扱っていない。",
+      "quality": "検証未了"
+    }
+  ],
+  "assumptions": [],
+  "guidance": [],
+  "scheduleCheck": null,
+  "sourceHashes": {
+    "companies/8278/result.json": "f773983bf32f945df764b69efe5259fea5109c957d9da22e20117b78eecd8e9a",
+    "reports/8278.md": "27b2724fdbe57302858d69dc2559260c9716dbcb990d02b41b8f42f00be569a4"
+  }
+}
