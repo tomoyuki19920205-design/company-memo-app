@@ -1,0 +1,3373 @@
+{
+  "id": "3050-82c8d3e0c99054730bf9113dcc981cef118fdcc590ec4e5406bf4a533a5f74c7",
+  "code": "3050",
+  "companyName": "ＤＣＭホールディングス株式会社",
+  "announcementDate": "2027-01-08",
+  "target": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "asOf": "2026-12-02T13:48:36+09:00",
+  "version": "3050-generation-aacbcb063b1ef587 · 82c8d3e0",
+  "savedAt": "2026-12-02T14:51:06+09:00",
+  "quality": "検証未了",
+  "reviewExecuted": false,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": true,
+  "revenue": 137915.9032,
+  "operatingProfit": 7029.673313600004,
+  "revenueYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "markdown": "# 3050 ＤＣＭホールディングス株式会社｜2027-02-28期 Q3単独\n品質状態：**検証未了**。情報基準日時：2026-12-02T13:48:36+09:00。単位：百万円。\n数値検査と経済的な予測妥当性は別です。not_independently_verified\n\n| 指標 | 弱気 | 中心 | 強気 |\n|---|---:|---:|---:|\n| 売上高 | 133,981.34 | 137,915.90 | 142,067.74 |\n| 営業利益 | 4,416.49 | 7,029.67 | 9,678.42 |\n| 経常利益 | 未算定 | 未算定 | 未算定 |\n| 純利益 | 未算定 | 未算定 | 未算定 |\n\n| 比較 | 指標 | 増減額 | 伸長率 | 注記 |\n|---|---|---:|---:|---|\n| YoY | 売上高 | 未算定 | 未算定 | 比較値なし |\n| YoY | 営業利益 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 売上高 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 営業利益 | 未算定 | 未算定 | 比較値なし |\n\n## 会社予想\n保存原文で最新確認できる通期予想はS01の据置予想。対象Q3単独予想ではない。通期予想から上期実績を控除した下期残額はcalculationsに区別して保存したが、会社が新たに公表した下期予想ではなく、独自Q3予測にも配賦していない。S07の当初下期予想とも区別する。基準日時点までの追加修正の有無は未確認。\n\n## 市場コンセンサス\n未確認。保存資料に公表市場コンセンサスの数値はない。\n\n## 独自予測・差引推計の区分\n条件付き独自積上げ。前年Q3を季節基準に、HC客数・客単価、新規連結、エンチョー売上、EC外部売上、事業構成別粗利、販管費を順に計算した。営業利益を先に設定せず、会社予想の四等分や一律の前年比延長は行っていない。因果要因の完全分解ではなく、特にリフォーム寄与・EC粗利率・費目別費用は代理変数を含む。経常利益と純利益は営業外損益、特別損益、実効税率の根拠が不足するためnull。\n\n## 条件付き中心予測\n中心ケースは営業収益137,915.90、営業利益7,029.67。既存HCの客数減少が縮小し、客単価上昇が続くことを前提とする。前年Q3に損益未連結だったエンチョーとホームテック等が増収を支える一方、改装・人件費・物流費が増益幅を左右する。\n\n## 採算の分岐\n弱気ケースは営業収益133,981.34、営業利益4,416.49、強気ケースは営業収益142,067.74、営業利益9,678.42。最大の分岐はHC客数、エンチョー改装後の粗利回復、PB構成と費用増のバランスである。各端点は実績や会社予想ではなく、相関する条件をまとめた感応度シナリオである。\n\n## 比較と会社予想\n前年Q3単独は営業収益124,704.00、営業利益5,917.00、前Q単独は営業収益152,405.00、営業利益9,776.00。前Qはエクスプライス等の決算期変更の影響を含むため、通常の季節比較には注意が必要。会社通期予想から上期実績を控除した下期残額は営業収益272,952.00、営業利益10,051.00であり、独自Q3予測とは別の参考値である。\n\n## 増減要因の接続\n\n### bear / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品等売上の変化 | 8,937.34 | 客数・客単価、ホームテック等、エンチョー、EC外部売上の積上げ合計。各寄与の不確実性はinputs参照。 |\n| 不動産賃貸収入 | 339.00 | 直近賃料収入の継続を仮定。 |\n| 残差（rounding） | 1.00 | 前年の売上高累計差と賃貸収入累計差の合計が、営業収益累計差を1上回るための調整。 |\n\n### bear / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上総利益 | 2,801.93 | 売上規模・構成とHC、エンチョー、EC粗利率の合成効果。 |\n| 不動産賃貸収入 | 339.00 | 営業収入の増減。 |\n| 販管費 | -4,642.44 | 賃上げ・物流・設備関連費とエンチョー連結費用。 |\n| 残差（rounding） | 1.00 | 前年の粗利益・賃貸収入・販管費の累計差からの再構成利益が営業利益累計差を1上回る。 |\n\n### bear / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品等売上の変化 | -18,344.66 | 秋冬への季節移行、HC需要・構成、エンチョー、EC売上を含むモデル総差。ECの追加連結月は当期に再計上しない。 |\n| 不動産賃貸収入 | -79.00 | 直近Q2からの賃料収入変化。 |\n| 残差（none） | 0.00 | 金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。 |\n\n### bear / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上総利益 | -5,990.07 | 季節・商品構成・連結期間と粗利率仮定の合成差。 |\n| 不動産賃貸収入 | -79.00 | 賃料収入の増減。 |\n| 販管費 | 709.56 | 前年Q3の季節費用を起点とする予測と、追加連結月を含むQ2費用との差。 |\n| 残差（none） | 0.00 | 金額上の残差なし。個別費目・追加連結月の寄与は未分離。 |\n\n### base / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品等売上の変化 | 12,791.90 | 客数・客単価、ホームテック等、エンチョー、EC外部売上の積上げ合計。 |\n| 不動産賃貸収入 | 419.00 | 直近賃料収入の継続を仮定。 |\n| 残差（rounding） | 1.00 | 前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。 |\n\n### base / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上総利益 | 4,850.75 | 売上規模・構成、PB採算とエンチョー改装回復を粗利率へ反映。 |\n| 不動産賃貸収入 | 419.00 | 営業収入の増減。 |\n| 販管費 | -4,158.08 | エンチョー除き費用増とエンチョー費用の新規寄与。 |\n| 残差（rounding） | 1.00 | 前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。 |\n\n### base / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品等売上の変化 | -14,490.10 | 秋冬への季節移行と事業別売上モデルの合成差。ECの追加連結月を再加算しない。 |\n| 不動産賃貸収入 | 1.00 | 直近Q2の賃料水準を維持。 |\n| 残差（none） | 0.00 | 金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。 |\n\n### base / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上総利益 | -3,941.25 | 季節・商品構成・連結期間と粗利率仮定の合成差。 |\n| 不動産賃貸収入 | 1.00 | 賃料収入の増減。 |\n| 販管費 | 1,193.92 | 前年Q3の季節費用を起点とする予測と報告Q2費用との差。 |\n| 残差（none） | 0.00 | 金額上の残差なし。個別費目・追加連結月の寄与は未分離。 |\n\n### bull / yoy / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品等売上の変化 | 16,873.74 | 客数回復、客単価上昇、新規連結とEC需要の上振れ条件。 |\n| 不動産賃貸収入 | 489.00 | 賃料収入の小幅改善。 |\n| 残差（rounding） | 1.00 | 前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。 |\n\n### bull / yoy / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上総利益 | 6,983.58 | PB・MAXZEN構成改善とエンチョー改装後の採算回復。 |\n| 不動産賃貸収入 | 489.00 | 営業収入の増減。 |\n| 販管費 | -3,712.16 | 業務効率化で費用増を抑える条件。 |\n| 残差（rounding） | 1.00 | 前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。 |\n\n### bull / qoq / 売上高\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 商品等売上の変化 | -10,408.26 | 秋冬需要回復を含む事業別モデル総差。ECの追加連結月を再加算しない。 |\n| 不動産賃貸収入 | 71.00 | 直近Q2からの小幅改善。 |\n| 残差（none） | 0.00 | 金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。 |\n\n### bull / qoq / 営業利益\n| 要因 | 増減額 | 理由 |\n|---|---:|---|\n| 売上総利益 | -1,808.42 | 季節・商品構成・連結期間と採算回復の合成差。 |\n| 不動産賃貸収入 | 71.00 | 賃料収入の増減。 |\n| 販管費 | 1,639.84 | 前年Q3の季節費用を起点とし効率化が継続する予測と報告Q2費用との差。 |\n| 残差（none） | 0.00 | 金額上の残差なし。個別費目・追加連結月の寄与は未分離。 |\n\n## エラー・未解決事項\n- HC既存店の客数・客単価を前年HC売上全体の代理変数として使用するため、ホダカ・ニコット等の構成差による誤差が残る。ホームテック等の増収寄与も上期その他部門増収からの条件付き推計で、識別された実績ではない。\n- S01後から基準日時点までの重要開示・会社予想修正、対象決算の公表有無を網羅確認できない。target_already_announced=falseは提示discoveryに基づき、最新の外部確認ではない。\n- S01～S07の保存テキストにtruncated=trueはない。ただしPDF原画像は今回未確認であり、図表抽出の順序・空白ページ・数値転記の完全性を保証しない。S05 pages 28–30とS07 pages 28–30は保存テキストに内容がない。\n- S03 page 9の包括利益合計と親会社帰属内訳など、保存原文には一致しない数値がある。本予測で当該数値は使用していない。\n- S03で非開示とされたホームテック取得価額はS06で開示済み。これを現在も非開示の変数とは扱わない。予測上不足するのは四半期受注・検収・採算情報である。\n- S05 page 6の直接Q2開示とS01－S02の累計差引には切捨てによる小差がある。比較基準は全シナリオで累計差引へ統一し、直接開示との混在を避けた。\n- S08の売上高等の末尾値は11月実績と解釈せず累計欄として扱う。月次全店にはエンチョーが前年10月から含まれる一方、前年Q3連結損益には同社業績が含まれない。月次全店伸び率を連結売上へ直接適用していない。\n- S08はdocumentsに表を含む保存テキストがある一方、discoveryは検索結果のみ・本文403と記載しており取得経路の説明が一致しない。速報表は仮定の方向・範囲の参考に限定し、確定実績として登録していない。基準日時点の固定版も未確認。\n- ブリッジは商品等売上、粗利益、賃貸収入、販管費のモデル差額を説明する。金額上の未配賦残差は明示した切捨て差以外にないが、季節性、追加連結月、個別費目の因果寄与が完全に識別できたことを意味しない。\n- 商品部門のハウスキーピングとホームファニシングは年度間で組替えられている。前年Q3の2027年2月期区分への組替え値は未確認のため、予測はHC合計を基礎とし、部門別成長率や部門別粗利益を不整合な区分で接続していない。\n- 増減要因の合計不一致: base/qoq/operating_profit\n- 増減要因の合計不一致: base/qoq/revenue\n- 増減要因の合計不一致: base/yoy/operating_profit\n- 増減要因の合計不一致: base/yoy/revenue\n- 増減要因の合計不一致: bear/qoq/operating_profit\n- 増減要因の合計不一致: bear/qoq/revenue\n- 増減要因の合計不一致: bear/yoy/operating_profit\n- 増減要因の合計不一致: bear/yoy/revenue\n- 増減要因の合計不一致: bull/qoq/operating_profit\n- 増減要因の合計不一致: bull/qoq/revenue\n- 増減要因の合計不一致: bull/yoy/operating_profit\n- 増減要因の合計不一致: bull/yoy/revenue\n- 直前累計不足: 2025-11-30\n- 直前累計不足: 2026-08-31\n- 資料確認未了: already_announced\n- 資料確認未了: subsequent_disclosures\n\n## 条件・不確実性\n- ECの外部売上別粗利と内部取引消去の詳細は未確認。\n- base_ec_growth: Q1の外部売上増加とMAXZEN強化を参照して6％増。DCM向け内部供給は外部売上へ再加算しない。\n- base_ec_margin: 上期連結とHC粗利益から示唆される約19％を採用。ECの開示営業利益率を粗利率として転用していない。\n- base_encho_margin: 改装に伴う粗利悪化が部分的に解消。前年通期資料のM&A有無の売上・粗利益差からみた約27.9％を上回るが、完全正常化を断定しない。\n- base_encho_season: エンチョーは上期平均四半期売上と同程度。前年Q3損益には同社が含まれないため、全額を別建てで加算する。\n- base_encho_sga_add: 上期平均四半期費用に小幅の賃上げ・改装費用増を加える。\n- base_hc_margin: エンチョー除きHCの上期粗利率を維持。PB構成改善と仕入・物流コストの綱引きを反映。\n- base_new_hc: ホームテック・純出退店の四半期増収寄与。上期のその他売上増加の約半分を規模の目安とするが、その他部門との完全一致を仮定しない。追加の買収シナジー売上は計上しない。\n- base_sga_factor: 上期エンチョー除き販管費2.1％増を起点に、賃上げと設備稼働を考慮し前年Q3比3％増。ホームテックとECの費用を別加算しない。\n- base_ticket: S05の上期客単価上昇とS08の9月・10月速報を参照し、秋冬構成を含む四半期客単価上昇を3％と仮定。\n- base_traffic: 客数の減少幅縮小を想定。S08の10月客数速報と整合するが、11月実績や月別売上ウエートが未確認のため四半期実績とは扱わない。\n- bear_ec_growth: エクスプライス外部売上。Q1外部売上の前年増加約5％を基準とし、夏のエアコン効果減衰で2％増に抑える。上期7か月連結の増収率は延長しない。\n- bear_ec_margin: 上期連結粗利益からHC売上×開示HC粗利率を控除するとEC等の粗利率は約19％と推定される。内部消去・その他事業の影響を含む概算を踏まえ18％を下限とする。\n- bear_encho_margin: S05 page 5の連結とエンチョー除きの粗利益差を売上差で割った上期水準約25.9％を維持する条件。\n- bear_encho_season: エンチョーの上期平均四半期売上に対して、改装・秋冬需要の弱さによる10％減を仮定。\n- bear_encho_sga_add: 上期エンチョー販管費差額の四半期平均に対し、改装・賃上げ負担が残る追加費用。\n- bear_hc_margin: エンチョー除きHC粗利率の上期実績37.3％に対し、原材料・物流費とリフォーム構成による0.4ポイント悪化。\n- bear_new_hc: ホームテックの新規損益連結と既存HCの純出退店寄与の合計。S01 page 13のその他売上増加は上期で約4700だが全額をホームテックと断定せず、四半期寄与を1800～3000とする。エンチョーは含めない。\n- bear_sga_factor: 前年Q3販管費を季節基準としてエンチョー除き費用を4％増。上期エンチョー除き2.1％増に対して賃上げ・物流・DX費用負担が強い条件。ホームテック、EC、償却費増加も包含。\n- bear_ticket: S08の10月客単価速報を参考にした弱気条件。客単価は純粋な値上げ率ではなく購入点数・商品構成も含む。\n- bear_traffic: 既存HCの客数代理変数。S05 page 8の直近Q2客数減少から改善するが、生活防衛と秋冬需要の弱さが残る条件。S08の9月・10月客数速報は方向確認に限り使用。\n- bull_ec_growth: MAXZEN販売と家電需要が強い条件。上期の7か月連結による見かけの伸びを除いて設定した独自上限。\n- bull_ec_margin: MAXZEN構成改善により上期から小幅改善する条件。\n- bull_encho_margin: 改装影響の縮小と仕入改善が進む条件。S05の連結・エンチョー除き通期計画の差額から示唆される粗利率に近い水準を感応度上限とする。\n- bull_encho_season: 改装後の売場回復と秋冬需要で上期平均を10％上回る条件。\n- bull_encho_sga_add: 改装負担が薄れ、上期平均四半期費用で増収を吸収する条件。\n- bull_hc_margin: PB構成・値入率改善が進み、上期比0.4ポイント改善する条件。PB効果を別の利益項目として追加しない。\n- bull_new_hc: リフォーム検収と新店寄与が上振れる条件。上期その他部門の増収規模を参照した感応度上限であり、受注残による裏付けはない。\n- bull_sga_factor: 業務効率化が機能し、エンチョー除き費用の増加率が上期水準にとどまる条件。\n- bull_ticket: 秋冬の高単価商材構成が改善する条件。9月速報の伸びをそのまま全期間へ延長せず、控えめな上限とする。\n- bull_traffic: 前年の防犯需要反動が薄れ、秋冬商材で客数が小幅増へ転じる上振れ条件。観測済みの四半期客数ではない。\n- half_to_quarter: エンチョーの上期実績を四半期規模へ換算する仮置き。通期会社予想の四等分ではない。売上は別途季節・改装感応度を適用し、費用も独立に見積もる。\n- エンチョーの改装日程、在庫処分損、粗利回復時期は未確認。\n- ホームテックの案件別受注残・検収予定と四半期損益は保存資料から未確認。非開示とまでは断定しない。\n- 対象四半期の11月月次、月別売上ウエート、客数と客単価の通期比較可能範囲は未確認。\n- 販管費の費目別固定費・変動費、設備稼働時期、営業外・特別損益の対象四半期見通しは未確認。\n\n## 根拠・保存記録\n- S01 [2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/30500/140120260929541616.pdf) / 公表 2026-09-29 / retrieved / SHA-256 `ab171254146bd2f26136ea4992e80f4aca317a73de143c517781fdaeb3831f7f`\n- S02 [2027年2月期 第1四半期決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/30500/140120260626581119.pdf) / 公表 2026-06-26 / retrieved / SHA-256 `e7bfb5c0e5d35a6a3fb4d7583a1b8aafb140340c6350a642393a64e7059018d0`\n- S03 [2026年2月期 第3四半期決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/30500/140120251226527269.pdf) / 公表 2025-12-26 / retrieved / SHA-256 `c031f1dc5a75ac8d7924db2f6a8b431d945546be248c098d7940ad307afa7118`\n- S04 [2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）](https://www2.jpx.co.jp/disc/30500/140120250926563064.pdf) / 公表 2025-09-26 / retrieved / SHA-256 `207a327e7dbf7ce59d4948c36024a35b9c3b069bae6cd5999d3b8d1e105c51e0`\n- S05 [2027年2月期 第2四半期 決算補足説明資料](https://www2.jpx.co.jp/disc/30500/140120260929541652.pdf) / 公表 2026-09-29 / retrieved / SHA-256 `539ed813e081b83862f7a192c91331c6dd6796e54fd38483620878a29f22f683`\n- S06 [2026年2月期 決算短信〔日本基準〕（連結）（2027年2月期会社予想掲載）](https://www2.jpx.co.jp/disc/30500/140120260414503594.pdf) / 公表 2026-04-14 / retrieved / SHA-256 `3affd92b5201788ec0e96f06cfe9c30ba5a5426e7205f0c1c43efd85605b62df`\n- S07 [2026年2月期 決算補足説明資料（2027年2月期計画・前提掲載）](https://www2.jpx.co.jp/disc/30500/140120260414503637.pdf) / 公表 2026-04-14 / retrieved / SHA-256 `1d8268da374336f156647330dac616026cb1389014e7a9ba3e5f415d8e3f981c`\n- S08 [月次報告：2026年10月度 月次売上伸び率状況（速報）](https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html) / 公表 2026-11-09 / retrieved / SHA-256 `28d3d344f69b008e82bc10a85c8acf06633307f12abede9c4fd912fa2e4c5aff`\n- S09 [IRカレンダー](https://www.dcm-hldgs.co.jp/grp/ir/ir-calendar/) / 公表  / unavailable / SHA-256 `なし`\n\n## 対象日照合（経済的品質と別管理）\n- 指定発表日2027-01-08は未確認。提示されたdiscoveryではS09検索結果の2026年12月下旬と不一致。S09本文はdocumentsに含まれず、正確な予定日を確定できない。\n- 資料確認未了: schedule\n- 決算予定日の根拠未確認\n",
+  "reviewMarkdown": "独立レビューは未作成です。",
+  "result": {
+    "schema_version": "1.0",
+    "code": "3050",
+    "company_name": "ＤＣＭホールディングス株式会社",
+    "announcement_date": "2027-01-08",
+    "target_period": "2027-02-28期 Q3単独",
+    "period": {
+      "fiscal_year_end": "2027-02-28",
+      "quarter": 3,
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "revenue_definition": "営業収益。商品等の売上高と不動産賃貸収入の合計"
+    },
+    "requested_as_of": "2026-12-02T13:48:36+09:00",
+    "source_as_of": "2026-12-02T13:48:36+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "検証未了",
+    "scenarios": {
+      "bear": {
+        "revenue": 133981.33952,
+        "operating_profit": 4416.487002879992,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "base": {
+        "revenue": 137915.9032,
+        "operating_profit": 7029.673313600004,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "bull": {
+        "revenue": 142067.73919999998,
+        "operating_profit": 9678.423678400002,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "py_h1_revenue": 280329.0,
+      "py_q3c_revenue": 405033.0,
+      "py_h1_op": 20843.0,
+      "py_q3c_op": 26760.0,
+      "cy_q1_revenue": 151943.0,
+      "cy_h1_revenue": 304348.0,
+      "cy_q1_op": 11373.0,
+      "cy_h1_op": 21149.0,
+      "py_h1_sales": 276008.0,
+      "py_q3c_sales": 398552.0,
+      "py_h1_gp": 95531.0,
+      "py_q3c_gp": 137724.0,
+      "py_h1_rent": 4320.0,
+      "py_q3c_rent": 6481.0,
+      "py_h1_sga": 79008.0,
+      "py_q3c_sga": 117444.0,
+      "cy_q1_sales": 149432.0,
+      "cy_h1_sales": 299258.0,
+      "cy_q1_gp": 51541.0,
+      "cy_h1_gp": 102526.0,
+      "cy_q1_rent": 2510.0,
+      "cy_h1_rent": 5089.0,
+      "cy_q1_sga": 42678.0,
+      "cy_h1_sga": 86466.0,
+      "py_h1_hc_sales": 242166.0,
+      "py_q3c_hc_sales": 349878.0,
+      "py_h1_ec_sales": 33707.0,
+      "py_q3c_ec_sales": 48478.0,
+      "py_h1_other_sales": 134.0,
+      "py_q3c_other_sales": 195.0,
+      "cy_h1_ex_encho_sales": 285600.0,
+      "cy_h1_ex_encho_sga": 80656.0,
+      "guidance_revenue": 577300.0,
+      "guidance_op": 31200.0,
+      "guidance_ordinary": 29400.0,
+      "guidance_net": 17400.0,
+      "half_to_quarter": 0.5,
+      "bear_traffic": 0.98,
+      "base_traffic": 0.995,
+      "bull_traffic": 1.01,
+      "bear_ticket": 1.027,
+      "base_ticket": 1.03,
+      "bull_ticket": 1.035,
+      "bear_new_hc": 1800.0,
+      "base_new_hc": 2400.0,
+      "bull_new_hc": 3000.0,
+      "bear_encho_season": 0.9,
+      "base_encho_season": 1.0,
+      "bull_encho_season": 1.1,
+      "bear_ec_growth": 1.02,
+      "base_ec_growth": 1.06,
+      "bull_ec_growth": 1.1,
+      "bear_hc_margin": 0.369,
+      "base_hc_margin": 0.373,
+      "bull_hc_margin": 0.377,
+      "bear_encho_margin": 0.26,
+      "base_encho_margin": 0.29,
+      "bull_encho_margin": 0.31,
+      "bear_ec_margin": 0.18,
+      "base_ec_margin": 0.19,
+      "bull_ec_margin": 0.2,
+      "other_margin": 0.3,
+      "bear_rent": 2500.0,
+      "base_rent": 2580.0,
+      "bull_rent": 2650.0,
+      "bear_sga_factor": 1.04,
+      "base_sga_factor": 1.03,
+      "bull_sga_factor": 1.021,
+      "bear_encho_sga_add": 200.0,
+      "base_encho_sga_add": 100.0,
+      "bull_encho_sga_add": 0.0,
+      "prior_revenue": 124704.0,
+      "prior_op": 5917.0,
+      "prior_sales": 122544.0,
+      "prior_gp": 42193.0,
+      "prior_rent": 2161.0,
+      "prior_sga": 38436.0,
+      "prior_hc_sales": 107712.0,
+      "prior_ec_sales": 14771.0,
+      "prior_other_sales": 61.0,
+      "previous_revenue": 152405.0,
+      "previous_op": 9776.0,
+      "previous_sales": 149826.0,
+      "previous_gp": 50985.0,
+      "previous_rent": 2579.0,
+      "previous_sga": 43788.0,
+      "encho_h1_sales": 13658.0,
+      "encho_quarter_sga": 2905.0,
+      "guidance_h2_revenue_implied": 272952.0,
+      "guidance_h2_op_implied": 10051.0,
+      "bear_hc_sales": 110207.81951999999,
+      "bear_encho_sales": 6146.1,
+      "bear_ec_sales": 15066.42,
+      "bear_sales": 131481.33952,
+      "bear_revenue": 133981.33952,
+      "bear_gp": 44994.927002879995,
+      "bear_sga": 43078.44,
+      "bear_op": 4416.487002879992,
+      "base_hc_sales": 112788.6432,
+      "base_encho_sales": 6829.0,
+      "base_ec_sales": 15657.26,
+      "base_sales": 135335.9032,
+      "base_revenue": 137915.9032,
+      "base_gp": 47043.753313600006,
+      "base_sga": 42594.08,
+      "base_op": 7029.673313600004,
+      "bull_hc_sales": 115596.73919999998,
+      "bull_encho_sales": 7511.900000000001,
+      "bull_ec_sales": 16248.100000000002,
+      "bull_sales": 139417.73919999998,
+      "bull_revenue": 142067.73919999998,
+      "bull_gp": 49176.5796784,
+      "bull_sga": 42148.155999999995,
+      "bull_op": 9678.423678400002
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S04"
+        ],
+        "locator": "PDF pages 1,8,11,14",
+        "period_end": "2025-08-31",
+        "period_start": "2025-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-02-28",
+        "quarter": 3,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S03"
+        ],
+        "locator": "PDF pages 1,8,10,11,17",
+        "period_end": "2025-11-30",
+        "period_start": "2025-09-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 1,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S02",
+          "S06"
+        ],
+        "locator": "S02 PDF pages 1,2,8,12、S06 PDF pages 15–17",
+        "period_end": "2026-05-31",
+        "period_start": "2026-03-01",
+        "method": "1Q累計",
+        "revenue": 151943.0,
+        "operating_profit": 11373.0,
+        "ordinary_profit": 10933.0,
+        "net_profit": 6558.0
+      },
+      {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 2,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S01",
+          "S06"
+        ],
+        "locator": "S01 PDF pages 1,2,8,11,13、S06 PDF pages 15–17",
+        "period_end": "2026-08-31",
+        "period_start": "2026-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    ],
+    "bridges": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "prior_revenue",
+        "forecast_ref": "bear_revenue",
+        "components": [
+          {
+            "label": "商品等売上の変化",
+            "formula": "bear_sales-prior_sales",
+            "reason": "客数・客単価、ホームテック等、エンチョー、EC外部売上の積上げ合計。各寄与の不確実性はinputs参照。",
+            "amount": 8937.339520000009
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bear_rent-prior_rent",
+            "reason": "直近賃料収入の継続を仮定。",
+            "amount": 339.0
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年の売上高累計差と賃貸収入累計差の合計が、営業収益累計差を1上回るための調整。",
+        "rounding_evidence": {
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "各PDF pages 1,8。百万円未満切捨て。"
+        },
+        "rounding_tolerance": 2
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "prior_op",
+        "forecast_ref": "bear_op",
+        "components": [
+          {
+            "label": "売上総利益",
+            "formula": "bear_gp-prior_gp",
+            "reason": "売上規模・構成とHC、エンチョー、EC粗利率の合成効果。",
+            "amount": 2801.9270028799947
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bear_rent-prior_rent",
+            "reason": "営業収入の増減。",
+            "amount": 339.0
+          },
+          {
+            "label": "販管費",
+            "formula": "prior_sga-bear_sga",
+            "reason": "賃上げ・物流・設備関連費とエンチョー連結費用。",
+            "amount": -4642.440000000002
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年の粗利益・賃貸収入・販管費の累計差からの再構成利益が営業利益累計差を1上回る。",
+        "rounding_evidence": {
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "各PDF pages 1,8。百万円未満切捨て。"
+        },
+        "rounding_tolerance": 2
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "previous_revenue",
+        "forecast_ref": "bear_revenue",
+        "components": [
+          {
+            "label": "商品等売上の変化",
+            "formula": "bear_sales-previous_sales",
+            "reason": "秋冬への季節移行、HC需要・構成、エンチョー、EC売上を含むモデル総差。ECの追加連結月は当期に再計上しない。",
+            "amount": -18344.66047999999
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bear_rent-previous_rent",
+            "reason": "直近Q2からの賃料収入変化。",
+            "amount": -79.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "previous_op",
+        "forecast_ref": "bear_op",
+        "components": [
+          {
+            "label": "売上総利益",
+            "formula": "bear_gp-previous_gp",
+            "reason": "季節・商品構成・連結期間と粗利率仮定の合成差。",
+            "amount": -5990.072997120005
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bear_rent-previous_rent",
+            "reason": "賃料収入の増減。",
+            "amount": -79.0
+          },
+          {
+            "label": "販管費",
+            "formula": "previous_sga-bear_sga",
+            "reason": "前年Q3の季節費用を起点とする予測と、追加連結月を含むQ2費用との差。",
+            "amount": 709.5599999999977
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "prior_revenue",
+        "forecast_ref": "base_revenue",
+        "components": [
+          {
+            "label": "商品等売上の変化",
+            "formula": "base_sales-prior_sales",
+            "reason": "客数・客単価、ホームテック等、エンチョー、EC外部売上の積上げ合計。",
+            "amount": 12791.9032
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "base_rent-prior_rent",
+            "reason": "直近賃料収入の継続を仮定。",
+            "amount": 419.0
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。",
+        "rounding_evidence": {
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "各PDF pages 1,8。百万円未満切捨て。"
+        },
+        "rounding_tolerance": 2
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "prior_op",
+        "forecast_ref": "base_op",
+        "components": [
+          {
+            "label": "売上総利益",
+            "formula": "base_gp-prior_gp",
+            "reason": "売上規模・構成、PB採算とエンチョー改装回復を粗利率へ反映。",
+            "amount": 4850.753313600006
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "base_rent-prior_rent",
+            "reason": "営業収入の増減。",
+            "amount": 419.0
+          },
+          {
+            "label": "販管費",
+            "formula": "prior_sga-base_sga",
+            "reason": "エンチョー除き費用増とエンチョー費用の新規寄与。",
+            "amount": -4158.080000000002
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。",
+        "rounding_evidence": {
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "各PDF pages 1,8。百万円未満切捨て。"
+        },
+        "rounding_tolerance": 2
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "previous_revenue",
+        "forecast_ref": "base_revenue",
+        "components": [
+          {
+            "label": "商品等売上の変化",
+            "formula": "base_sales-previous_sales",
+            "reason": "秋冬への季節移行と事業別売上モデルの合成差。ECの追加連結月を再加算しない。",
+            "amount": -14490.0968
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "base_rent-previous_rent",
+            "reason": "直近Q2の賃料水準を維持。",
+            "amount": 1.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "previous_op",
+        "forecast_ref": "base_op",
+        "components": [
+          {
+            "label": "売上総利益",
+            "formula": "base_gp-previous_gp",
+            "reason": "季節・商品構成・連結期間と粗利率仮定の合成差。",
+            "amount": -3941.2466863999944
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "base_rent-previous_rent",
+            "reason": "賃料収入の増減。",
+            "amount": 1.0
+          },
+          {
+            "label": "販管費",
+            "formula": "previous_sga-base_sga",
+            "reason": "前年Q3の季節費用を起点とする予測と報告Q2費用との差。",
+            "amount": 1193.9199999999983
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "baseline_ref": "prior_revenue",
+        "forecast_ref": "bull_revenue",
+        "components": [
+          {
+            "label": "商品等売上の変化",
+            "formula": "bull_sales-prior_sales",
+            "reason": "客数回復、客単価上昇、新規連結とEC需要の上振れ条件。",
+            "amount": 16873.73919999998
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bull_rent-prior_rent",
+            "reason": "賃料収入の小幅改善。",
+            "amount": 489.0
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。",
+        "rounding_evidence": {
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "各PDF pages 1,8。百万円未満切捨て。"
+        },
+        "rounding_tolerance": 2
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "baseline_ref": "prior_op",
+        "forecast_ref": "bull_op",
+        "components": [
+          {
+            "label": "売上総利益",
+            "formula": "bull_gp-prior_gp",
+            "reason": "PB・MAXZEN構成改善とエンチョー改装後の採算回復。",
+            "amount": 6983.579678399998
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bull_rent-prior_rent",
+            "reason": "営業収入の増減。",
+            "amount": 489.0
+          },
+          {
+            "label": "販管費",
+            "formula": "prior_sga-bull_sga",
+            "reason": "業務効率化で費用増を抑える条件。",
+            "amount": -3712.1559999999954
+          }
+        ],
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "residual_explanation": "前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。",
+        "rounding_evidence": {
+          "source_ids": [
+            "S03",
+            "S04"
+          ],
+          "locator": "各PDF pages 1,8。百万円未満切捨て。"
+        },
+        "rounding_tolerance": 2
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "baseline_ref": "previous_revenue",
+        "forecast_ref": "bull_revenue",
+        "components": [
+          {
+            "label": "商品等売上の変化",
+            "formula": "bull_sales-previous_sales",
+            "reason": "秋冬需要回復を含む事業別モデル総差。ECの追加連結月を再加算しない。",
+            "amount": -10408.260800000018
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bull_rent-previous_rent",
+            "reason": "直近Q2からの小幅改善。",
+            "amount": 71.0
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "baseline_ref": "previous_op",
+        "forecast_ref": "bull_op",
+        "components": [
+          {
+            "label": "売上総利益",
+            "formula": "bull_gp-previous_gp",
+            "reason": "季節・商品構成・連結期間と採算回復の合成差。",
+            "amount": -1808.4203216000024
+          },
+          {
+            "label": "不動産賃貸収入",
+            "formula": "bull_rent-previous_rent",
+            "reason": "賃料収入の増減。",
+            "amount": 71.0
+          },
+          {
+            "label": "販管費",
+            "formula": "previous_sga-bull_sga",
+            "reason": "前年Q3の季節費用を起点とし効率化が継続する予測と報告Q2費用との差。",
+            "amount": 1639.8440000000046
+          }
+        ],
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+      }
+    ],
+    "issues": [
+      "HC既存店の客数・客単価を前年HC売上全体の代理変数として使用するため、ホダカ・ニコット等の構成差による誤差が残る。ホームテック等の増収寄与も上期その他部門増収からの条件付き推計で、識別された実績ではない。",
+      "S01後から基準日時点までの重要開示・会社予想修正、対象決算の公表有無を網羅確認できない。target_already_announced=falseは提示discoveryに基づき、最新の外部確認ではない。",
+      "S01～S07の保存テキストにtruncated=trueはない。ただしPDF原画像は今回未確認であり、図表抽出の順序・空白ページ・数値転記の完全性を保証しない。S05 pages 28–30とS07 pages 28–30は保存テキストに内容がない。",
+      "S03 page 9の包括利益合計と親会社帰属内訳など、保存原文には一致しない数値がある。本予測で当該数値は使用していない。",
+      "S03で非開示とされたホームテック取得価額はS06で開示済み。これを現在も非開示の変数とは扱わない。予測上不足するのは四半期受注・検収・採算情報である。",
+      "S05 page 6の直接Q2開示とS01－S02の累計差引には切捨てによる小差がある。比較基準は全シナリオで累計差引へ統一し、直接開示との混在を避けた。",
+      "S08の売上高等の末尾値は11月実績と解釈せず累計欄として扱う。月次全店にはエンチョーが前年10月から含まれる一方、前年Q3連結損益には同社業績が含まれない。月次全店伸び率を連結売上へ直接適用していない。",
+      "S08はdocumentsに表を含む保存テキストがある一方、discoveryは検索結果のみ・本文403と記載しており取得経路の説明が一致しない。速報表は仮定の方向・範囲の参考に限定し、確定実績として登録していない。基準日時点の固定版も未確認。",
+      "ブリッジは商品等売上、粗利益、賃貸収入、販管費のモデル差額を説明する。金額上の未配賦残差は明示した切捨て差以外にないが、季節性、追加連結月、個別費目の因果寄与が完全に識別できたことを意味しない。",
+      "商品部門のハウスキーピングとホームファニシングは年度間で組替えられている。前年Q3の2027年2月期区分への組替え値は未確認のため、予測はHC合計を基礎とし、部門別成長率や部門別粗利益を不整合な区分で接続していない。",
+      "増減要因の合計不一致: base/qoq/operating_profit",
+      "増減要因の合計不一致: base/qoq/revenue",
+      "増減要因の合計不一致: base/yoy/operating_profit",
+      "増減要因の合計不一致: base/yoy/revenue",
+      "増減要因の合計不一致: bear/qoq/operating_profit",
+      "増減要因の合計不一致: bear/qoq/revenue",
+      "増減要因の合計不一致: bear/yoy/operating_profit",
+      "増減要因の合計不一致: bear/yoy/revenue",
+      "増減要因の合計不一致: bull/qoq/operating_profit",
+      "増減要因の合計不一致: bull/qoq/revenue",
+      "増減要因の合計不一致: bull/yoy/operating_profit",
+      "増減要因の合計不一致: bull/yoy/revenue",
+      "直前累計不足: 2025-11-30",
+      "直前累計不足: 2026-08-31",
+      "資料確認未了: already_announced",
+      "資料確認未了: subsequent_disclosures"
+    ],
+    "schedule_warnings": [
+      "指定発表日2027-01-08は未確認。提示されたdiscoveryではS09検索結果の2026年12月下旬と不一致。S09本文はdocumentsに含まれず、正確な予定日を確定できない。",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 9276.339520000009,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年の売上高累計差と賃貸収入累計差の合計が、営業収益累計差を1上回るための調整。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -1501.5129971200076,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年の粗利益・賃貸収入・販管費の累計差からの再構成利益が営業利益累計差を1上回る。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -18423.66047999999,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -5359.512997120008,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 13210.9032,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 1111.673313600004,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -14489.0968,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -2746.326686399996,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": 17362.73919999998,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": 3760.4236784000022,
+        "residual": 1.0,
+        "residual_type": "rounding",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": -10337.260800000018,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": -97.57632159999775,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+      }
+    ],
+    "conditions": [
+      "ECの外部売上別粗利と内部取引消去の詳細は未確認。",
+      "base_ec_growth: Q1の外部売上増加とMAXZEN強化を参照して6％増。DCM向け内部供給は外部売上へ再加算しない。",
+      "base_ec_margin: 上期連結とHC粗利益から示唆される約19％を採用。ECの開示営業利益率を粗利率として転用していない。",
+      "base_encho_margin: 改装に伴う粗利悪化が部分的に解消。前年通期資料のM&A有無の売上・粗利益差からみた約27.9％を上回るが、完全正常化を断定しない。",
+      "base_encho_season: エンチョーは上期平均四半期売上と同程度。前年Q3損益には同社が含まれないため、全額を別建てで加算する。",
+      "base_encho_sga_add: 上期平均四半期費用に小幅の賃上げ・改装費用増を加える。",
+      "base_hc_margin: エンチョー除きHCの上期粗利率を維持。PB構成改善と仕入・物流コストの綱引きを反映。",
+      "base_new_hc: ホームテック・純出退店の四半期増収寄与。上期のその他売上増加の約半分を規模の目安とするが、その他部門との完全一致を仮定しない。追加の買収シナジー売上は計上しない。",
+      "base_sga_factor: 上期エンチョー除き販管費2.1％増を起点に、賃上げと設備稼働を考慮し前年Q3比3％増。ホームテックとECの費用を別加算しない。",
+      "base_ticket: S05の上期客単価上昇とS08の9月・10月速報を参照し、秋冬構成を含む四半期客単価上昇を3％と仮定。",
+      "base_traffic: 客数の減少幅縮小を想定。S08の10月客数速報と整合するが、11月実績や月別売上ウエートが未確認のため四半期実績とは扱わない。",
+      "bear_ec_growth: エクスプライス外部売上。Q1外部売上の前年増加約5％を基準とし、夏のエアコン効果減衰で2％増に抑える。上期7か月連結の増収率は延長しない。",
+      "bear_ec_margin: 上期連結粗利益からHC売上×開示HC粗利率を控除するとEC等の粗利率は約19％と推定される。内部消去・その他事業の影響を含む概算を踏まえ18％を下限とする。",
+      "bear_encho_margin: S05 page 5の連結とエンチョー除きの粗利益差を売上差で割った上期水準約25.9％を維持する条件。",
+      "bear_encho_season: エンチョーの上期平均四半期売上に対して、改装・秋冬需要の弱さによる10％減を仮定。",
+      "bear_encho_sga_add: 上期エンチョー販管費差額の四半期平均に対し、改装・賃上げ負担が残る追加費用。",
+      "bear_hc_margin: エンチョー除きHC粗利率の上期実績37.3％に対し、原材料・物流費とリフォーム構成による0.4ポイント悪化。",
+      "bear_new_hc: ホームテックの新規損益連結と既存HCの純出退店寄与の合計。S01 page 13のその他売上増加は上期で約4700だが全額をホームテックと断定せず、四半期寄与を1800～3000とする。エンチョーは含めない。",
+      "bear_sga_factor: 前年Q3販管費を季節基準としてエンチョー除き費用を4％増。上期エンチョー除き2.1％増に対して賃上げ・物流・DX費用負担が強い条件。ホームテック、EC、償却費増加も包含。",
+      "bear_ticket: S08の10月客単価速報を参考にした弱気条件。客単価は純粋な値上げ率ではなく購入点数・商品構成も含む。",
+      "bear_traffic: 既存HCの客数代理変数。S05 page 8の直近Q2客数減少から改善するが、生活防衛と秋冬需要の弱さが残る条件。S08の9月・10月客数速報は方向確認に限り使用。",
+      "bull_ec_growth: MAXZEN販売と家電需要が強い条件。上期の7か月連結による見かけの伸びを除いて設定した独自上限。",
+      "bull_ec_margin: MAXZEN構成改善により上期から小幅改善する条件。",
+      "bull_encho_margin: 改装影響の縮小と仕入改善が進む条件。S05の連結・エンチョー除き通期計画の差額から示唆される粗利率に近い水準を感応度上限とする。",
+      "bull_encho_season: 改装後の売場回復と秋冬需要で上期平均を10％上回る条件。",
+      "bull_encho_sga_add: 改装負担が薄れ、上期平均四半期費用で増収を吸収する条件。",
+      "bull_hc_margin: PB構成・値入率改善が進み、上期比0.4ポイント改善する条件。PB効果を別の利益項目として追加しない。",
+      "bull_new_hc: リフォーム検収と新店寄与が上振れる条件。上期その他部門の増収規模を参照した感応度上限であり、受注残による裏付けはない。",
+      "bull_sga_factor: 業務効率化が機能し、エンチョー除き費用の増加率が上期水準にとどまる条件。",
+      "bull_ticket: 秋冬の高単価商材構成が改善する条件。9月速報の伸びをそのまま全期間へ延長せず、控えめな上限とする。",
+      "bull_traffic: 前年の防犯需要反動が薄れ、秋冬商材で客数が小幅増へ転じる上振れ条件。観測済みの四半期客数ではない。",
+      "half_to_quarter: エンチョーの上期実績を四半期規模へ換算する仮置き。通期会社予想の四等分ではない。売上は別途季節・改装感応度を適用し、費用も独立に見積もる。",
+      "エンチョーの改装日程、在庫処分損、粗利回復時期は未確認。",
+      "ホームテックの案件別受注残・検収予定と四半期損益は保存資料から未確認。非開示とまでは断定しない。",
+      "対象四半期の11月月次、月別売上ウエート、客数と客単価の通期比較可能範囲は未確認。",
+      "販管費の費目別固定費・変動費、設備稼働時期、営業外・特別損益の対象四半期見通しは未確認。"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "title": "2027年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120260929541616.pdf",
+        "published_at": "2026-09-29",
+        "category": "latest_results",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120260929541616.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S01.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S01.txt",
+        "sha256": "ab171254146bd2f26136ea4992e80f4aca317a73de143c517781fdaeb3831f7f",
+        "text_sha256": "144107c20c670d95d19e8401409bca2806887aea518274daab453ce4d902f989",
+        "retrieved_at": "2026-12-02T14:45:31+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 12971,
+        "parser_version": 2
+      },
+      {
+        "id": "S02",
+        "title": "2027年2月期 第1四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120260626581119.pdf",
+        "published_at": "2026-06-26",
+        "category": "historical",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120260626581119.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S02.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S02.txt",
+        "sha256": "e7bfb5c0e5d35a6a3fb4d7583a1b8aafb140340c6350a642393a64e7059018d0",
+        "text_sha256": "be59f36ee01e19fb191526628632590dd3bd3aedaa126bcf965d8f9c8804ac65",
+        "retrieved_at": "2026-12-02T14:45:32+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 11486,
+        "parser_version": 2
+      },
+      {
+        "id": "S03",
+        "title": "2026年2月期 第3四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120251226527269.pdf",
+        "published_at": "2025-12-26",
+        "category": "historical",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120251226527269.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S03.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S03.txt",
+        "sha256": "c031f1dc5a75ac8d7924db2f6a8b431d945546be248c098d7940ad307afa7118",
+        "text_sha256": "ccb6650a1a72e1f5197ce523112b1bc915486f2678022a0029fd0c6cdd0148f8",
+        "retrieved_at": "2026-12-02T14:45:33+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 16451,
+        "parser_version": 2
+      },
+      {
+        "id": "S04",
+        "title": "2026年2月期 第2四半期（中間期）決算短信〔日本基準〕（連結）",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120250926563064.pdf",
+        "published_at": "2025-09-26",
+        "category": "historical",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120250926563064.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S04.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S04.txt",
+        "sha256": "207a327e7dbf7ce59d4948c36024a35b9c3b069bae6cd5999d3b8d1e105c51e0",
+        "text_sha256": "42bd4e373d7aba1f286fbfd15b140cbef096019a5be409cf7e8cdeaf3abcb119",
+        "retrieved_at": "2026-12-02T14:45:34+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 14255,
+        "parser_version": 2
+      },
+      {
+        "id": "S05",
+        "title": "2027年2月期 第2四半期 決算補足説明資料",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120260929541652.pdf",
+        "published_at": "2026-09-29",
+        "category": "presentation",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120260929541652.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S05.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S05.txt",
+        "sha256": "539ed813e081b83862f7a192c91331c6dd6796e54fd38483620878a29f22f683",
+        "text_sha256": "6cffc47f3dd09ec7d0361c70af5eae45c43deed7de85bc25f800f70e2faba89d",
+        "retrieved_at": "2026-12-02T14:45:35+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 10741,
+        "parser_version": 2
+      },
+      {
+        "id": "S06",
+        "title": "2026年2月期 決算短信〔日本基準〕（連結）（2027年2月期会社予想掲載）",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120260414503594.pdf",
+        "published_at": "2026-04-14",
+        "category": "guidance",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120260414503594.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S06.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S06.txt",
+        "sha256": "3affd92b5201788ec0e96f06cfe9c30ba5a5426e7205f0c1c43efd85605b62df",
+        "text_sha256": "83ee3389bea7f711cbba8832db583ffab2920d06d6482441390ba42e9cf95314",
+        "retrieved_at": "2026-12-02T14:45:36+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 23729,
+        "parser_version": 2
+      },
+      {
+        "id": "S07",
+        "title": "2026年2月期 決算補足説明資料（2027年2月期計画・前提掲載）",
+        "url": "https://www2.jpx.co.jp/disc/30500/140120260414503637.pdf",
+        "published_at": "2026-04-14",
+        "category": "presentation",
+        "final_url": "https://www2.jpx.co.jp/disc/30500/140120260414503637.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S07.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S07.txt",
+        "sha256": "1d8268da374336f156647330dac616026cb1389014e7a9ba3e5f415d8e3f981c",
+        "text_sha256": "81c1fe10b59a119bb3fbb2936fa944501a4cce90af6ee8b8c37365882015e931",
+        "retrieved_at": "2026-12-02T14:45:37+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 11006,
+        "parser_version": 2
+      },
+      {
+        "id": "S08",
+        "title": "月次報告：2026年10月度 月次売上伸び率状況（速報）",
+        "url": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html",
+        "published_at": "2026-11-09",
+        "category": "kpi",
+        "final_url": "https://www.dcm-hldgs.co.jp/grp/ir/performance/monthly-report.html",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S08.html",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\runs\\20270108\\companies\\3050\\sources\\S08.txt",
+        "sha256": "28d3d344f69b008e82bc10a85c8acf06633307f12abede9c4fd912fa2e4c5aff",
+        "text_sha256": "c5508aef50af3dcec0fb9af444fbbccfdad7d881c8a416b9eb5065b4e2dd8bc2",
+        "retrieved_at": "2026-12-02T14:45:37+09:00",
+        "method": "public HTTP GET, no credentials",
+        "characters": 1340,
+        "parser_version": 2
+      },
+      {
+        "id": "S09",
+        "title": "IRカレンダー",
+        "url": "https://www.dcm-hldgs.co.jp/grp/ir/ir-calendar/",
+        "published_at": "",
+        "category": "schedule",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T14:45:37+09:00"
+      }
+    ],
+    "model": {
+      "schema_version": "2.0",
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "announcement_date": "2027-01-08",
+      "announcement_date_status": "unverified",
+      "as_of": "2026-12-02T13:48:36+09:00",
+      "period": {
+        "fiscal_year_end": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "revenue_definition": "営業収益。商品等の売上高と不動産賃貸収入の合計"
+      },
+      "inputs": [
+        {
+          "id": "py_h1_revenue",
+          "value": 280329,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_q3c_revenue",
+          "value": 405033,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_h1_op",
+          "value": 20843,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_q3c_op",
+          "value": 26760,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_q1_revenue",
+          "value": 151943,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_h1_revenue",
+          "value": 304348,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_q1_op",
+          "value": 11373,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "cy_h1_op",
+          "value": 21149,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1"
+        },
+        {
+          "id": "py_h1_sales",
+          "value": 276008,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_q3c_sales",
+          "value": 398552,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_h1_gp",
+          "value": 95531,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_q3c_gp",
+          "value": 137724,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_h1_rent",
+          "value": 4320,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_q3c_rent",
+          "value": 6481,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_h1_sga",
+          "value": 79008,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_q3c_sga",
+          "value": 117444,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_q1_sales",
+          "value": 149432,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_h1_sales",
+          "value": 299258,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_q1_gp",
+          "value": 51541,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_h1_gp",
+          "value": 102526,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_q1_rent",
+          "value": 2510,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_h1_rent",
+          "value": 5089,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_q1_sga",
+          "value": 42678,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S02"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "cy_h1_sga",
+          "value": 86466,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 8"
+        },
+        {
+          "id": "py_h1_hc_sales",
+          "value": 242166,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 14、ホームセンター事業計"
+        },
+        {
+          "id": "py_q3c_hc_sales",
+          "value": 349878,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 17、ホームセンター事業計"
+        },
+        {
+          "id": "py_h1_ec_sales",
+          "value": 33707,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 14"
+        },
+        {
+          "id": "py_q3c_ec_sales",
+          "value": 48478,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 17"
+        },
+        {
+          "id": "py_h1_other_sales",
+          "value": 134,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 14"
+        },
+        {
+          "id": "py_q3c_other_sales",
+          "value": 195,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 17"
+        },
+        {
+          "id": "cy_h1_ex_encho_sales",
+          "value": 285600,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 5、エンチョー除き売上高"
+        },
+        {
+          "id": "cy_h1_ex_encho_sga",
+          "value": 80656,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 5、エンチョー除き販管費"
+        },
+        {
+          "id": "guidance_revenue",
+          "value": 577300,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期連結業績予想"
+        },
+        {
+          "id": "guidance_op",
+          "value": 31200,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期連結業績予想"
+        },
+        {
+          "id": "guidance_ordinary",
+          "value": 29400,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期連結業績予想"
+        },
+        {
+          "id": "guidance_net",
+          "value": 17400,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1、通期連結業績予想"
+        },
+        {
+          "id": "half_to_quarter",
+          "value": 0.5,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "エンチョーの上期実績を四半期規模へ換算する仮置き。通期会社予想の四等分ではない。売上は別途季節・改装感応度を適用し、費用も独立に見積もる。",
+          "sensitivity": "エンチョー売上の季節係数を0.9～1.1とし、上期平均からの乖離を検証する。",
+          "material": true
+        },
+        {
+          "id": "bear_traffic",
+          "value": 0.98,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "既存HCの客数代理変数。S05 page 8の直近Q2客数減少から改善するが、生活防衛と秋冬需要の弱さが残る条件。S08の9月・10月客数速報は方向確認に限り使用。",
+          "sensitivity": "客数倍率が0.01変化すると売上は前年Q3のHC売上×客単価倍率×0.01変動。全HCへの代理適用誤差を含む。",
+          "source_ids": [
+            "S05",
+            "S08"
+          ],
+          "locator": "S05 PDF page 8、S08 既存店客数行",
+          "material": true
+        },
+        {
+          "id": "base_traffic",
+          "value": 0.995,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "客数の減少幅縮小を想定。S08の10月客数速報と整合するが、11月実績や月別売上ウエートが未確認のため四半期実績とは扱わない。",
+          "sensitivity": "客数倍率0.01当たりの売上感応度は前年Q3のHC売上×客単価倍率×0.01。",
+          "source_ids": [
+            "S05",
+            "S08"
+          ],
+          "locator": "S05 PDF page 8、S08 既存店客数行",
+          "material": true
+        },
+        {
+          "id": "bull_traffic",
+          "value": 1.01,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "前年の防犯需要反動が薄れ、秋冬商材で客数が小幅増へ転じる上振れ条件。観測済みの四半期客数ではない。",
+          "sensitivity": "11月需要が回復しなければbaseまたはbearの客数倍率へ低下。",
+          "source_ids": [
+            "S03",
+            "S05",
+            "S08"
+          ],
+          "locator": "S03 PDF page 4、S05 PDF page 8、S08 既存店客数行",
+          "material": true
+        },
+        {
+          "id": "bear_ticket",
+          "value": 1.027,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "S08の10月客単価速報を参考にした弱気条件。客単価は純粋な値上げ率ではなく購入点数・商品構成も含む。",
+          "sensitivity": "倍率0.01変化で前年Q3のHC売上×客数倍率×0.01の売上変動。",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "既存店客単価行",
+          "material": true
+        },
+        {
+          "id": "base_ticket",
+          "value": 1.03,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "S05の上期客単価上昇とS08の9月・10月速報を参照し、秋冬構成を含む四半期客単価上昇を3％と仮定。",
+          "sensitivity": "倍率0.01変化で前年Q3のHC売上×客数倍率×0.01の売上変動。",
+          "source_ids": [
+            "S05",
+            "S08"
+          ],
+          "locator": "S05 PDF page 8、S08 既存店客単価行",
+          "material": true
+        },
+        {
+          "id": "bull_ticket",
+          "value": 1.035,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "秋冬の高単価商材構成が改善する条件。9月速報の伸びをそのまま全期間へ延長せず、控えめな上限とする。",
+          "sensitivity": "高単価商材が伸びなければbase_ticketへ低下。",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "既存店客単価行",
+          "material": true
+        },
+        {
+          "id": "bear_new_hc",
+          "value": 1800,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "ホームテックの新規損益連結と既存HCの純出退店寄与の合計。S01 page 13のその他売上増加は上期で約4700だが全額をホームテックと断定せず、四半期寄与を1800～3000とする。エンチョーは含めない。",
+          "sensitivity": "この寄与が100減れば売上100、粗利益は100×当該シナリオのHC粗利率減少。案件別検収は未確認。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01 PDF page 13、S02 PDF page 4、S05 PDF pages 9,27",
+          "material": true
+        },
+        {
+          "id": "base_new_hc",
+          "value": 2400,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "ホームテック・純出退店の四半期増収寄与。上期のその他売上増加の約半分を規模の目安とするが、その他部門との完全一致を仮定しない。追加の買収シナジー売上は計上しない。",
+          "sensitivity": "検収時期・純出退店寄与でbear_new_hcからbull_new_hcの範囲。費用はエンチョー除き販管費の伸びに包含。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01 PDF page 13、S02 PDF page 4、S05 PDF pages 9,27",
+          "material": true
+        },
+        {
+          "id": "bull_new_hc",
+          "value": 3000,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "リフォーム検収と新店寄与が上振れる条件。上期その他部門の増収規模を参照した感応度上限であり、受注残による裏付けはない。",
+          "sensitivity": "検収が中心想定並みならbase_new_hcへ低下。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01 PDF page 13、S02 PDF page 4、S05 PDF pages 9,27",
+          "material": true
+        },
+        {
+          "id": "bear_encho_season",
+          "value": 0.9,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "エンチョーの上期平均四半期売上に対して、改装・秋冬需要の弱さによる10％減を仮定。",
+          "sensitivity": "係数0.1で上期エンチョー連結売上差額×half_to_quarter×0.1変動。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 5,10,15",
+          "material": true
+        },
+        {
+          "id": "base_encho_season",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "エンチョーは上期平均四半期売上と同程度。前年Q3損益には同社が含まれないため、全額を別建てで加算する。",
+          "sensitivity": "季節性と改装状況で係数0.9～1.1。月次全店伸び率による別加算は行わない。",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 11、S05 PDF page 5",
+          "material": true
+        },
+        {
+          "id": "bull_encho_season",
+          "value": 1.1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "改装後の売場回復と秋冬需要で上期平均を10％上回る条件。",
+          "sensitivity": "改装回復が遅れればbase_encho_seasonまたはbear_encho_seasonを適用。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 5,10,15",
+          "material": true
+        },
+        {
+          "id": "bear_ec_growth",
+          "value": 1.02,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "エクスプライス外部売上。Q1外部売上の前年増加約5％を基準とし、夏のエアコン効果減衰で2％増に抑える。上期7か月連結の増収率は延長しない。",
+          "sensitivity": "倍率0.01で前年Q3外部売上×0.01変動。",
+          "source_ids": [
+            "S02",
+            "S05"
+          ],
+          "locator": "S02 PDF page 11、S05 PDF page 14",
+          "material": true
+        },
+        {
+          "id": "base_ec_growth",
+          "value": 1.06,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "Q1の外部売上増加とMAXZEN強化を参照して6％増。DCM向け内部供給は外部売上へ再加算しない。",
+          "sensitivity": "需要・商品構成により2～10％増の範囲。決算期変更の追加1か月は再加算しない。",
+          "source_ids": [
+            "S02",
+            "S05"
+          ],
+          "locator": "S02 PDF page 11、S05 PDF page 14",
+          "material": true
+        },
+        {
+          "id": "bull_ec_growth",
+          "value": 1.1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "MAXZEN販売と家電需要が強い条件。上期の7か月連結による見かけの伸びを除いて設定した独自上限。",
+          "sensitivity": "夏物需要の反動が大きければbear_ec_growthへ低下。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 14",
+          "material": true
+        },
+        {
+          "id": "bear_hc_margin",
+          "value": 0.369,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "エンチョー除きHC粗利率の上期実績37.3％に対し、原材料・物流費とリフォーム構成による0.4ポイント悪化。",
+          "sensitivity": "粗利率0.001変化で対象HC売上×0.001だけ営業利益が変動。ホームテック等の構成も本率に包含。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 3,10",
+          "material": true
+        },
+        {
+          "id": "base_hc_margin",
+          "value": 0.373,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "エンチョー除きHCの上期粗利率を維持。PB構成改善と仕入・物流コストの綱引きを反映。",
+          "sensitivity": "粗利率0.001変化で対象HC売上×0.001の営業利益変動。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 10,11",
+          "material": true
+        },
+        {
+          "id": "bull_hc_margin",
+          "value": 0.377,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "PB構成・値入率改善が進み、上期比0.4ポイント改善する条件。PB効果を別の利益項目として追加しない。",
+          "sensitivity": "仕入・物流コストの上昇が続けばbase_hc_marginへ低下。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 10,11",
+          "material": true
+        },
+        {
+          "id": "bear_encho_margin",
+          "value": 0.26,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "S05 page 5の連結とエンチョー除きの粗利益差を売上差で割った上期水準約25.9％を維持する条件。",
+          "sensitivity": "粗利率0.01変化でエンチョー売上×0.01の営業利益変動。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 5,10,15",
+          "material": true
+        },
+        {
+          "id": "base_encho_margin",
+          "value": 0.29,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "改装に伴う粗利悪化が部分的に解消。前年通期資料のM&A有無の売上・粗利益差からみた約27.9％を上回るが、完全正常化を断定しない。",
+          "sensitivity": "改装・在庫処分の状況で26～31％。回復を追加の営業利益として二重計上しない。",
+          "source_ids": [
+            "S05",
+            "S07"
+          ],
+          "locator": "S05 PDF pages 5,10、S07 PDF page 5",
+          "material": true
+        },
+        {
+          "id": "bull_encho_margin",
+          "value": 0.31,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "改装影響の縮小と仕入改善が進む条件。S05の連結・エンチョー除き通期計画の差額から示唆される粗利率に近い水準を感応度上限とする。",
+          "sensitivity": "改装影響が残ればbaseまたはbearの粗利率を使用。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 10,21,22",
+          "material": true
+        },
+        {
+          "id": "bear_ec_margin",
+          "value": 0.18,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "上期連結粗利益からHC売上×開示HC粗利率を控除するとEC等の粗利率は約19％と推定される。内部消去・その他事業の影響を含む概算を踏まえ18％を下限とする。",
+          "sensitivity": "粗利率0.01変化でEC外部売上×0.01の営業利益変動。",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF pages 8,13、S05 PDF pages 10,14",
+          "material": true
+        },
+        {
+          "id": "base_ec_margin",
+          "value": 0.19,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "上期連結とHC粗利益から示唆される約19％を採用。ECの開示営業利益率を粗利率として転用していない。",
+          "sensitivity": "MAXZEN構成と値引きで18～20％。連結消去を含む概算誤差が残る。",
+          "source_ids": [
+            "S01",
+            "S05"
+          ],
+          "locator": "S01 PDF pages 8,13、S05 PDF pages 10,14",
+          "material": true
+        },
+        {
+          "id": "bull_ec_margin",
+          "value": 0.2,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "MAXZEN構成改善により上期から小幅改善する条件。",
+          "sensitivity": "価格競争が強ければbaseまたはbearの粗利率を使用。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 14",
+          "material": true
+        },
+        {
+          "id": "other_margin",
+          "value": 0.3,
+          "kind": "assumption",
+          "unit": "比率",
+          "rationale": "その他外部売上は小さく粗利非分離のため30％を仮置き。持株会社の内部収益・利益は使用しない。",
+          "sensitivity": "粗利率を0～100％としても影響は前年Q3その他外部売上の範囲に限られる。",
+          "source_ids": [
+            "S01",
+            "S03",
+            "S04"
+          ],
+          "locator": "S01 PDF page 12、S03 PDF page 14、S04 PDF page 12",
+          "material": false
+        },
+        {
+          "id": "bear_rent",
+          "value": 2500,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "直近Q1・Q2の不動産賃貸収入水準を参照し、低位で維持する条件。エンチョー賃貸収入を含む連結総額。",
+          "sensitivity": "賃貸収入100の変動は営業収益・営業利益に各100影響。関連費用は販管費に包含。",
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "locator": "各PDF page 8",
+          "material": false
+        },
+        {
+          "id": "base_rent",
+          "value": 2580,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "直近Q2累計差引の賃貸収入にほぼ据え置く。",
+          "sensitivity": "入退店・賃料条件により2500～2650。",
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "locator": "各PDF page 8",
+          "material": false
+        },
+        {
+          "id": "bull_rent",
+          "value": 2650,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "直近Q2から小幅改善する上振れ条件。",
+          "sensitivity": "改善がなければbase_rentへ低下。",
+          "source_ids": [
+            "S01",
+            "S02"
+          ],
+          "locator": "各PDF page 8",
+          "material": false
+        },
+        {
+          "id": "bear_sga_factor",
+          "value": 1.04,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "前年Q3販管費を季節基準としてエンチョー除き費用を4％増。上期エンチョー除き2.1％増に対して賃上げ・物流・DX費用負担が強い条件。ホームテック、EC、償却費増加も包含。",
+          "sensitivity": "倍率0.01増加で前年Q3販管費×0.01だけ営業利益減少。利益額から逆算していない。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 3,5,17",
+          "material": true
+        },
+        {
+          "id": "base_sga_factor",
+          "value": 1.03,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "上期エンチョー除き販管費2.1％増を起点に、賃上げと設備稼働を考慮し前年Q3比3％増。ホームテックとECの費用を別加算しない。",
+          "sensitivity": "費用増が2.1～4％なら各シナリオの範囲。償却・のれん償却を追加控除しない。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 3,5,17",
+          "material": true
+        },
+        {
+          "id": "bull_sga_factor",
+          "value": 1.021,
+          "kind": "assumption",
+          "unit": "倍率",
+          "rationale": "業務効率化が機能し、エンチョー除き費用の増加率が上期水準にとどまる条件。",
+          "sensitivity": "固定費抑制が進まなければbase_sga_factorへ上昇。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 3,5",
+          "material": true
+        },
+        {
+          "id": "bear_encho_sga_add",
+          "value": 200,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "上期エンチョー販管費差額の四半期平均に対し、改装・賃上げ負担が残る追加費用。",
+          "sensitivity": "追加費用100増で営業利益100減少。売上・利益の目標値から逆算しない。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 5,15",
+          "material": true
+        },
+        {
+          "id": "base_encho_sga_add",
+          "value": 100,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "上期平均四半期費用に小幅の賃上げ・改装費用増を加える。",
+          "sensitivity": "改装負担・効率化により追加費用は0～200。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 5,15",
+          "material": true
+        },
+        {
+          "id": "bull_encho_sga_add",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "百万円",
+          "rationale": "改装負担が薄れ、上期平均四半期費用で増収を吸収する条件。",
+          "sensitivity": "追加負担が生じればbaseまたはbearの追加費用を適用。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 5,15",
+          "material": true
+        }
+      ],
+      "calculations": [
+        {
+          "id": "prior_revenue",
+          "formula": "py_q3c_revenue-py_h1_revenue"
+        },
+        {
+          "id": "prior_op",
+          "formula": "py_q3c_op-py_h1_op"
+        },
+        {
+          "id": "prior_sales",
+          "formula": "py_q3c_sales-py_h1_sales"
+        },
+        {
+          "id": "prior_gp",
+          "formula": "py_q3c_gp-py_h1_gp"
+        },
+        {
+          "id": "prior_rent",
+          "formula": "py_q3c_rent-py_h1_rent"
+        },
+        {
+          "id": "prior_sga",
+          "formula": "py_q3c_sga-py_h1_sga"
+        },
+        {
+          "id": "prior_hc_sales",
+          "formula": "py_q3c_hc_sales-py_h1_hc_sales"
+        },
+        {
+          "id": "prior_ec_sales",
+          "formula": "py_q3c_ec_sales-py_h1_ec_sales"
+        },
+        {
+          "id": "prior_other_sales",
+          "formula": "py_q3c_other_sales-py_h1_other_sales"
+        },
+        {
+          "id": "previous_revenue",
+          "formula": "cy_h1_revenue-cy_q1_revenue"
+        },
+        {
+          "id": "previous_op",
+          "formula": "cy_h1_op-cy_q1_op"
+        },
+        {
+          "id": "previous_sales",
+          "formula": "cy_h1_sales-cy_q1_sales"
+        },
+        {
+          "id": "previous_gp",
+          "formula": "cy_h1_gp-cy_q1_gp"
+        },
+        {
+          "id": "previous_rent",
+          "formula": "cy_h1_rent-cy_q1_rent"
+        },
+        {
+          "id": "previous_sga",
+          "formula": "cy_h1_sga-cy_q1_sga"
+        },
+        {
+          "id": "encho_h1_sales",
+          "formula": "cy_h1_sales-cy_h1_ex_encho_sales"
+        },
+        {
+          "id": "encho_quarter_sga",
+          "formula": "(cy_h1_sga-cy_h1_ex_encho_sga)*half_to_quarter"
+        },
+        {
+          "id": "guidance_h2_revenue_implied",
+          "formula": "guidance_revenue-cy_h1_revenue"
+        },
+        {
+          "id": "guidance_h2_op_implied",
+          "formula": "guidance_op-cy_h1_op"
+        },
+        {
+          "id": "bear_hc_sales",
+          "formula": "prior_hc_sales*bear_traffic*bear_ticket+bear_new_hc"
+        },
+        {
+          "id": "bear_encho_sales",
+          "formula": "encho_h1_sales*half_to_quarter*bear_encho_season"
+        },
+        {
+          "id": "bear_ec_sales",
+          "formula": "prior_ec_sales*bear_ec_growth"
+        },
+        {
+          "id": "bear_sales",
+          "formula": "bear_hc_sales+bear_encho_sales+bear_ec_sales+prior_other_sales"
+        },
+        {
+          "id": "bear_revenue",
+          "formula": "bear_sales+bear_rent"
+        },
+        {
+          "id": "bear_gp",
+          "formula": "bear_hc_sales*bear_hc_margin+bear_encho_sales*bear_encho_margin+bear_ec_sales*bear_ec_margin+prior_other_sales*other_margin"
+        },
+        {
+          "id": "bear_sga",
+          "formula": "prior_sga*bear_sga_factor+encho_quarter_sga+bear_encho_sga_add"
+        },
+        {
+          "id": "bear_op",
+          "formula": "bear_gp+bear_rent-bear_sga"
+        },
+        {
+          "id": "base_hc_sales",
+          "formula": "prior_hc_sales*base_traffic*base_ticket+base_new_hc"
+        },
+        {
+          "id": "base_encho_sales",
+          "formula": "encho_h1_sales*half_to_quarter*base_encho_season"
+        },
+        {
+          "id": "base_ec_sales",
+          "formula": "prior_ec_sales*base_ec_growth"
+        },
+        {
+          "id": "base_sales",
+          "formula": "base_hc_sales+base_encho_sales+base_ec_sales+prior_other_sales"
+        },
+        {
+          "id": "base_revenue",
+          "formula": "base_sales+base_rent"
+        },
+        {
+          "id": "base_gp",
+          "formula": "base_hc_sales*base_hc_margin+base_encho_sales*base_encho_margin+base_ec_sales*base_ec_margin+prior_other_sales*other_margin"
+        },
+        {
+          "id": "base_sga",
+          "formula": "prior_sga*base_sga_factor+encho_quarter_sga+base_encho_sga_add"
+        },
+        {
+          "id": "base_op",
+          "formula": "base_gp+base_rent-base_sga"
+        },
+        {
+          "id": "bull_hc_sales",
+          "formula": "prior_hc_sales*bull_traffic*bull_ticket+bull_new_hc"
+        },
+        {
+          "id": "bull_encho_sales",
+          "formula": "encho_h1_sales*half_to_quarter*bull_encho_season"
+        },
+        {
+          "id": "bull_ec_sales",
+          "formula": "prior_ec_sales*bull_ec_growth"
+        },
+        {
+          "id": "bull_sales",
+          "formula": "bull_hc_sales+bull_encho_sales+bull_ec_sales+prior_other_sales"
+        },
+        {
+          "id": "bull_revenue",
+          "formula": "bull_sales+bull_rent"
+        },
+        {
+          "id": "bull_gp",
+          "formula": "bull_hc_sales*bull_hc_margin+bull_encho_sales*bull_encho_margin+bull_ec_sales*bull_ec_margin+prior_other_sales*other_margin"
+        },
+        {
+          "id": "bull_sga",
+          "formula": "prior_sga*bull_sga_factor+encho_quarter_sga+bull_encho_sga_add"
+        },
+        {
+          "id": "bull_op",
+          "formula": "bull_gp+bull_rent-bull_sga"
+        }
+      ],
+      "scenarios": {
+        "bear": {
+          "revenue": "bear_revenue",
+          "operating_profit": "bear_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "ホームセンター売上高・エンチョー除き、ホームテック等込み",
+              "revenue": "bear_hc_sales"
+            },
+            {
+              "name": "エンチョー連結売上寄与",
+              "revenue": "bear_encho_sales"
+            },
+            {
+              "name": "エクスプライス外部売上",
+              "revenue": "bear_ec_sales"
+            },
+            {
+              "name": "その他外部売上",
+              "revenue": "prior_other_sales"
+            },
+            {
+              "name": "不動産賃貸収入",
+              "revenue": "bear_rent"
+            }
+          ]
+        },
+        "base": {
+          "revenue": "base_revenue",
+          "operating_profit": "base_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "ホームセンター売上高・エンチョー除き、ホームテック等込み",
+              "revenue": "base_hc_sales"
+            },
+            {
+              "name": "エンチョー連結売上寄与",
+              "revenue": "base_encho_sales"
+            },
+            {
+              "name": "エクスプライス外部売上",
+              "revenue": "base_ec_sales"
+            },
+            {
+              "name": "その他外部売上",
+              "revenue": "prior_other_sales"
+            },
+            {
+              "name": "不動産賃貸収入",
+              "revenue": "base_rent"
+            }
+          ]
+        },
+        "bull": {
+          "revenue": "bull_revenue",
+          "operating_profit": "bull_op",
+          "ordinary_profit": null,
+          "net_profit": null,
+          "revenue_components": [
+            {
+              "name": "ホームセンター売上高・エンチョー除き、ホームテック等込み",
+              "revenue": "bull_hc_sales"
+            },
+            {
+              "name": "エンチョー連結売上寄与",
+              "revenue": "bull_encho_sales"
+            },
+            {
+              "name": "エクスプライス外部売上",
+              "revenue": "bull_ec_sales"
+            },
+            {
+              "name": "その他外部売上",
+              "revenue": "prior_other_sales"
+            },
+            {
+              "name": "不動産賃貸収入",
+              "revenue": "bull_rent"
+            }
+          ]
+        }
+      },
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 2,
+          "period_start": "2025-03-01",
+          "period_end": "2025-08-31",
+          "revenue": 280329,
+          "operating_profit": 20843,
+          "ordinary_profit": 19929,
+          "net_profit": 12136,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "2026年2月期当初公表PL・税会計基準改正適用後。エンチョー取得前。商品部門は2026年2月期区分。",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF pages 1,8,11,14"
+        },
+        {
+          "fiscal_year_end": "2026-02-28",
+          "quarter": 3,
+          "period_start": "2025-03-01",
+          "period_end": "2025-11-30",
+          "revenue": 405033,
+          "operating_profit": 26760,
+          "ordinary_profit": 25436,
+          "net_profit": 15341,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "2026年2月期当初公表PL・税会計基準改正適用後。エンチョーPPA暫定だが取得先損益は未包含。商品部門は2026年2月期区分。",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF pages 1,8,10,11,17",
+          "comparability_note": "S04と当初公表PLの累計差引を使用。エンチョーはBSのみ連結で、PPA暫定状態はこのPL差引に買収先損益を混入させない。"
+        },
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 1,
+          "period_start": "2026-03-01",
+          "period_end": "2026-05-31",
+          "revenue": 151943,
+          "operating_profit": 11373,
+          "ordinary_profit": 10933,
+          "net_profit": 6558,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "2027年2月期当初公表版。S06の取得会計・のれん償却設定後、商品部門組替え後。S02に会計方針変更・修正再表示なし。",
+          "source_ids": [
+            "S02",
+            "S06"
+          ],
+          "locator": "S02 PDF pages 1,2,8,12、S06 PDF pages 15–17"
+        },
+        {
+          "fiscal_year_end": "2027-02-28",
+          "quarter": 2,
+          "period_start": "2026-03-01",
+          "period_end": "2026-08-31",
+          "revenue": 304348,
+          "operating_profit": 21149,
+          "ordinary_profit": 20205,
+          "net_profit": 11598,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "2027年2月期当初公表版。S06の取得会計・のれん償却設定後、商品部門組替え後。S01に会計方針変更・修正再表示なし。",
+          "source_ids": [
+            "S01",
+            "S06"
+          ],
+          "locator": "S01 PDF pages 1,2,8,11,13、S06 PDF pages 15–17",
+          "comparability_note": "S02との差引は報告上のQ2単独。エクスプライス等の決算期変更に伴う追加連結月を含むため、通常の3か月稼働額とは区別する。"
+        }
+      ],
+      "quarterly_historicals": [],
+      "drivers": [
+        {
+          "name": "客数と客単価",
+          "mechanism": "前年Q3のHC売上を季節基準として客数・客単価倍率を掛け、ホームテック等の新規寄与を加える。客単価には価格以外の商品構成・購入点数も含む。",
+          "source_ids": [
+            "S03",
+            "S04",
+            "S05",
+            "S08"
+          ],
+          "locator": "S03 PDF page 17、S04 PDF page 14、S05 PDF page 8、S08 既存店表",
+          "calculation_ids": [
+            "bear_hc_sales",
+            "base_hc_sales",
+            "bull_hc_sales"
+          ],
+          "not_quantified_reason": "SKU別数量・価格、11月月次と月別売上ウエートは未確認。速報を確定実績としてinputsに登録していない。"
+        },
+        {
+          "name": "エンチョーの損益連結と改装",
+          "mechanism": "前年Q3には損益が含まれないため売上を別建て追加。上期の連結有無差額から売上・費用規模を取り、改装後の粗利回復を条件化する。",
+          "source_ids": [
+            "S03",
+            "S05"
+          ],
+          "locator": "S03 PDF page 11、S05 PDF pages 5,10,15",
+          "calculation_ids": [
+            "encho_h1_sales",
+            "encho_quarter_sga",
+            "base_encho_sales",
+            "base_gp",
+            "base_sga"
+          ],
+          "not_quantified_reason": "店舗別改装日程・値下げ損・秋冬の販売構成は未確認。"
+        },
+        {
+          "name": "エクスプライスとMAXZEN",
+          "mechanism": "外部売上と粗利率を分離。内部供給を加算せず、上期に含まれた決算期変更の追加月も再計上しない。",
+          "source_ids": [
+            "S01",
+            "S02",
+            "S05"
+          ],
+          "locator": "S01 PDF pages 11,12、S02 PDF page 11、S05 PDF page 14",
+          "calculation_ids": [
+            "bear_ec_sales",
+            "base_ec_sales",
+            "bull_ec_sales",
+            "base_gp"
+          ],
+          "not_quantified_reason": "月別外部売上・家電別粗利・新旧決算期間の厳密な対応は未確認。"
+        },
+        {
+          "name": "PB構成と仕入・物流コスト",
+          "mechanism": "エンチョー除きHC粗利率を中心に、PB強化による改善とコスト上昇による悪化を感応度化。PB効果を別途利益加算しない。",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 10,11",
+          "calculation_ids": [
+            "bear_gp",
+            "base_gp",
+            "bull_gp"
+          ],
+          "not_quantified_reason": "商品部門組替え後の前年Q3詳細が未確認のため、部門別の厳密なミックス寄与額には分解しない。"
+        },
+        {
+          "name": "販管費、設備稼働、償却",
+          "mechanism": "前年Q3費用の季節水準にエンチョー除きの費用増を適用し、エンチョー費用を加算。人件費・物流・DX・償却・のれん償却はこの費用に包含。",
+          "source_ids": [
+            "S03",
+            "S04",
+            "S05"
+          ],
+          "locator": "S03 PDF page 8、S04 PDF page 8、S05 PDF pages 3,5,17",
+          "calculation_ids": [
+            "bear_sga",
+            "base_sga",
+            "bull_sga"
+          ],
+          "not_quantified_reason": "費目別固定費・変動費と設備の稼働月は未確認。設備投資額をそのまま費用化していない。"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "prior_revenue",
+          "forecast_ref": "bear_revenue",
+          "components": [
+            {
+              "label": "商品等売上の変化",
+              "formula": "bear_sales-prior_sales",
+              "reason": "客数・客単価、ホームテック等、エンチョー、EC外部売上の積上げ合計。各寄与の不確実性はinputs参照。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bear_rent-prior_rent",
+              "reason": "直近賃料収入の継続を仮定。"
+            }
+          ],
+          "residual": 1,
+          "residual_type": "rounding",
+          "residual_explanation": "前年の売上高累計差と賃貸収入累計差の合計が、営業収益累計差を1上回るための調整。",
+          "rounding_evidence": {
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "locator": "各PDF pages 1,8。百万円未満切捨て。"
+          },
+          "rounding_tolerance": 2
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "prior_op",
+          "forecast_ref": "bear_op",
+          "components": [
+            {
+              "label": "売上総利益",
+              "formula": "bear_gp-prior_gp",
+              "reason": "売上規模・構成とHC、エンチョー、EC粗利率の合成効果。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bear_rent-prior_rent",
+              "reason": "営業収入の増減。"
+            },
+            {
+              "label": "販管費",
+              "formula": "prior_sga-bear_sga",
+              "reason": "賃上げ・物流・設備関連費とエンチョー連結費用。"
+            }
+          ],
+          "residual": 1,
+          "residual_type": "rounding",
+          "residual_explanation": "前年の粗利益・賃貸収入・販管費の累計差からの再構成利益が営業利益累計差を1上回る。",
+          "rounding_evidence": {
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "locator": "各PDF pages 1,8。百万円未満切捨て。"
+          },
+          "rounding_tolerance": 2
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "previous_revenue",
+          "forecast_ref": "bear_revenue",
+          "components": [
+            {
+              "label": "商品等売上の変化",
+              "formula": "bear_sales-previous_sales",
+              "reason": "秋冬への季節移行、HC需要・構成、エンチョー、EC売上を含むモデル総差。ECの追加連結月は当期に再計上しない。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bear_rent-previous_rent",
+              "reason": "直近Q2からの賃料収入変化。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "previous_op",
+          "forecast_ref": "bear_op",
+          "components": [
+            {
+              "label": "売上総利益",
+              "formula": "bear_gp-previous_gp",
+              "reason": "季節・商品構成・連結期間と粗利率仮定の合成差。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bear_rent-previous_rent",
+              "reason": "賃料収入の増減。"
+            },
+            {
+              "label": "販管費",
+              "formula": "previous_sga-bear_sga",
+              "reason": "前年Q3の季節費用を起点とする予測と、追加連結月を含むQ2費用との差。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "prior_revenue",
+          "forecast_ref": "base_revenue",
+          "components": [
+            {
+              "label": "商品等売上の変化",
+              "formula": "base_sales-prior_sales",
+              "reason": "客数・客単価、ホームテック等、エンチョー、EC外部売上の積上げ合計。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "base_rent-prior_rent",
+              "reason": "直近賃料収入の継続を仮定。"
+            }
+          ],
+          "residual": 1,
+          "residual_type": "rounding",
+          "residual_explanation": "前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。",
+          "rounding_evidence": {
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "locator": "各PDF pages 1,8。百万円未満切捨て。"
+          },
+          "rounding_tolerance": 2
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "prior_op",
+          "forecast_ref": "base_op",
+          "components": [
+            {
+              "label": "売上総利益",
+              "formula": "base_gp-prior_gp",
+              "reason": "売上規模・構成、PB採算とエンチョー改装回復を粗利率へ反映。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "base_rent-prior_rent",
+              "reason": "営業収入の増減。"
+            },
+            {
+              "label": "販管費",
+              "formula": "prior_sga-base_sga",
+              "reason": "エンチョー除き費用増とエンチョー費用の新規寄与。"
+            }
+          ],
+          "residual": 1,
+          "residual_type": "rounding",
+          "residual_explanation": "前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。",
+          "rounding_evidence": {
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "locator": "各PDF pages 1,8。百万円未満切捨て。"
+          },
+          "rounding_tolerance": 2
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "previous_revenue",
+          "forecast_ref": "base_revenue",
+          "components": [
+            {
+              "label": "商品等売上の変化",
+              "formula": "base_sales-previous_sales",
+              "reason": "秋冬への季節移行と事業別売上モデルの合成差。ECの追加連結月を再加算しない。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "base_rent-previous_rent",
+              "reason": "直近Q2の賃料水準を維持。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "previous_op",
+          "forecast_ref": "base_op",
+          "components": [
+            {
+              "label": "売上総利益",
+              "formula": "base_gp-previous_gp",
+              "reason": "季節・商品構成・連結期間と粗利率仮定の合成差。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "base_rent-previous_rent",
+              "reason": "賃料収入の増減。"
+            },
+            {
+              "label": "販管費",
+              "formula": "previous_sga-base_sga",
+              "reason": "前年Q3の季節費用を起点とする予測と報告Q2費用との差。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "baseline_ref": "prior_revenue",
+          "forecast_ref": "bull_revenue",
+          "components": [
+            {
+              "label": "商品等売上の変化",
+              "formula": "bull_sales-prior_sales",
+              "reason": "客数回復、客単価上昇、新規連結とEC需要の上振れ条件。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bull_rent-prior_rent",
+              "reason": "賃料収入の小幅改善。"
+            }
+          ],
+          "residual": 1,
+          "residual_type": "rounding",
+          "residual_explanation": "前年の商品等売上と賃貸収入の累計差合計と営業収益累計差との切捨て差。",
+          "rounding_evidence": {
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "locator": "各PDF pages 1,8。百万円未満切捨て。"
+          },
+          "rounding_tolerance": 2
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "baseline_ref": "prior_op",
+          "forecast_ref": "bull_op",
+          "components": [
+            {
+              "label": "売上総利益",
+              "formula": "bull_gp-prior_gp",
+              "reason": "PB・MAXZEN構成改善とエンチョー改装後の採算回復。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bull_rent-prior_rent",
+              "reason": "営業収入の増減。"
+            },
+            {
+              "label": "販管費",
+              "formula": "prior_sga-bull_sga",
+              "reason": "業務効率化で費用増を抑える条件。"
+            }
+          ],
+          "residual": 1,
+          "residual_type": "rounding",
+          "residual_explanation": "前年のPL内訳累計差からの再構成利益と営業利益累計差との切捨て差。",
+          "rounding_evidence": {
+            "source_ids": [
+              "S03",
+              "S04"
+            ],
+            "locator": "各PDF pages 1,8。百万円未満切捨て。"
+          },
+          "rounding_tolerance": 2
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "baseline_ref": "previous_revenue",
+          "forecast_ref": "bull_revenue",
+          "components": [
+            {
+              "label": "商品等売上の変化",
+              "formula": "bull_sales-previous_sales",
+              "reason": "秋冬需要回復を含む事業別モデル総差。ECの追加連結月を再加算しない。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bull_rent-previous_rent",
+              "reason": "直近Q2からの小幅改善。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "金額上の残差なし。季節性と追加連結月の個別寄与は分離できていない。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "baseline_ref": "previous_op",
+          "forecast_ref": "bull_op",
+          "components": [
+            {
+              "label": "売上総利益",
+              "formula": "bull_gp-previous_gp",
+              "reason": "季節・商品構成・連結期間と採算回復の合成差。"
+            },
+            {
+              "label": "不動産賃貸収入",
+              "formula": "bull_rent-previous_rent",
+              "reason": "賃料収入の増減。"
+            },
+            {
+              "label": "販管費",
+              "formula": "previous_sga-bull_sga",
+              "reason": "前年Q3の季節費用を起点とし効率化が継続する予測と報告Q2費用との差。"
+            }
+          ],
+          "residual": 0,
+          "residual_type": "none",
+          "residual_explanation": "金額上の残差なし。個別費目・追加連結月の寄与は未分離。"
+        }
+      ],
+      "company_guidance": "保存原文で最新確認できる通期予想はS01の据置予想。対象Q3単独予想ではない。通期予想から上期実績を控除した下期残額はcalculationsに区別して保存したが、会社が新たに公表した下期予想ではなく、独自Q3予測にも配賦していない。S07の当初下期予想とも区別する。基準日時点までの追加修正の有無は未確認。",
+      "consensus": "未確認。保存資料に公表市場コンセンサスの数値はない。",
+      "independent_forecast": "条件付き独自積上げ。前年Q3を季節基準に、HC客数・客単価、新規連結、エンチョー売上、EC外部売上、事業構成別粗利、販管費を順に計算した。営業利益を先に設定せず、会社予想の四等分や一律の前年比延長は行っていない。因果要因の完全分解ではなく、特にリフォーム寄与・EC粗利率・費目別費用は代理変数を含む。経常利益と純利益は営業外損益、特別損益、実効税率の根拠が不足するためnull。",
+      "narrative": [
+        {
+          "heading": "条件付き中心予測",
+          "text": "中心ケースは営業収益{{value:base_revenue}}、営業利益{{value:base_op}}。既存HCの客数減少が縮小し、客単価上昇が続くことを前提とする。前年Q3に損益未連結だったエンチョーとホームテック等が増収を支える一方、改装・人件費・物流費が増益幅を左右する。"
+        },
+        {
+          "heading": "採算の分岐",
+          "text": "弱気ケースは営業収益{{value:bear_revenue}}、営業利益{{value:bear_op}}、強気ケースは営業収益{{value:bull_revenue}}、営業利益{{value:bull_op}}。最大の分岐はHC客数、エンチョー改装後の粗利回復、PB構成と費用増のバランスである。各端点は実績や会社予想ではなく、相関する条件をまとめた感応度シナリオである。"
+        },
+        {
+          "heading": "比較と会社予想",
+          "text": "前年Q3単独は営業収益{{value:prior_revenue}}、営業利益{{value:prior_op}}、前Q単独は営業収益{{value:previous_revenue}}、営業利益{{value:previous_op}}。前Qはエクスプライス等の決算期変更の影響を含むため、通常の季節比較には注意が必要。会社通期予想から上期実績を控除した下期残額は営業収益{{value:guidance_h2_revenue_implied}}、営業利益{{value:guidance_h2_op_implied}}であり、独自Q3予測とは別の参考値である。"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "reviewed",
+        "company_guidance": "reviewed",
+        "historical": "reviewed",
+        "segments_kpi": "reviewed",
+        "subsequent_disclosures": "unknown",
+        "already_announced": "unknown"
+      },
+      "target_already_announced": false,
+      "conditional_unknowns": [
+        "対象四半期の11月月次、月別売上ウエート、客数と客単価の通期比較可能範囲は未確認。",
+        "ホームテックの案件別受注残・検収予定と四半期損益は保存資料から未確認。非開示とまでは断定しない。",
+        "エンチョーの改装日程、在庫処分損、粗利回復時期は未確認。",
+        "ECの外部売上別粗利と内部取引消去の詳細は未確認。",
+        "販管費の費目別固定費・変動費、設備稼働時期、営業外・特別損益の対象四半期見通しは未確認。"
+      ],
+      "material_unresolved": [
+        "指定発表日2027-01-08は未確認。提示されたdiscoveryではS09検索結果の2026年12月下旬と不一致。S09本文はdocumentsに含まれず、正確な予定日を確定できない。",
+        "S08はdocumentsに表を含む保存テキストがある一方、discoveryは検索結果のみ・本文403と記載しており取得経路の説明が一致しない。速報表は仮定の方向・範囲の参考に限定し、確定実績として登録していない。基準日時点の固定版も未確認。",
+        "S08の売上高等の末尾値は11月実績と解釈せず累計欄として扱う。月次全店にはエンチョーが前年10月から含まれる一方、前年Q3連結損益には同社業績が含まれない。月次全店伸び率を連結売上へ直接適用していない。",
+        "S01～S07の保存テキストにtruncated=trueはない。ただしPDF原画像は今回未確認であり、図表抽出の順序・空白ページ・数値転記の完全性を保証しない。S05 pages 28–30とS07 pages 28–30は保存テキストに内容がない。",
+        "S03 page 9の包括利益合計と親会社帰属内訳など、保存原文には一致しない数値がある。本予測で当該数値は使用していない。",
+        "S05 page 6の直接Q2開示とS01－S02の累計差引には切捨てによる小差がある。比較基準は全シナリオで累計差引へ統一し、直接開示との混在を避けた。",
+        "商品部門のハウスキーピングとホームファニシングは年度間で組替えられている。前年Q3の2027年2月期区分への組替え値は未確認のため、予測はHC合計を基礎とし、部門別成長率や部門別粗利益を不整合な区分で接続していない。",
+        "HC既存店の客数・客単価を前年HC売上全体の代理変数として使用するため、ホダカ・ニコット等の構成差による誤差が残る。ホームテック等の増収寄与も上期その他部門増収からの条件付き推計で、識別された実績ではない。",
+        "ブリッジは商品等売上、粗利益、賃貸収入、販管費のモデル差額を説明する。金額上の未配賦残差は明示した切捨て差以外にないが、季節性、追加連結月、個別費目の因果寄与が完全に識別できたことを意味しない。",
+        "S01後から基準日時点までの重要開示・会社予想修正、対象決算の公表有無を網羅確認できない。target_already_announced=falseは提示discoveryに基づき、最新の外部確認ではない。",
+        "S03で非開示とされたホームテック取得価額はS06で開示済み。これを現在も非開示の変数とは扱わない。予測上不足するのは四半期受注・検収・採算情報である。"
+      ],
+      "guidance_records": [
+        {
+          "id": "g_fy_revenue",
+          "metric": "営業収益",
+          "value_ref": "guidance_revenue",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-09-29",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5。4月14日公表予想から変更なし。"
+        },
+        {
+          "id": "g_fy_op",
+          "metric": "営業利益",
+          "value_ref": "guidance_op",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-09-29",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5。4月14日公表予想から変更なし。"
+        },
+        {
+          "id": "g_fy_ordinary",
+          "metric": "経常利益",
+          "value_ref": "guidance_ordinary",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-09-29",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5。4月14日公表予想から変更なし。"
+        },
+        {
+          "id": "g_fy_net",
+          "metric": "親会社株主に帰属する当期純利益",
+          "value_ref": "guidance_net",
+          "period_start": "2026-03-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-09-29",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF pages 1,5。4月14日公表予想から変更なし。"
+        }
+      ],
+      "_truncated_source_ids": []
+    },
+    "machine_passed": false,
+    "economic_review": "not_independently_verified"
+  },
+  "review": {},
+  "issues": [
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "HC既存店の客数・客単価を前年HC売上全体の代理変数として使用するため、ホダカ・ニコット等の構成差による誤差が残る。ホームテック等の増収寄与も上期その他部門増収からの条件付き推計で、識別された実績ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S01後から基準日時点までの重要開示・会社予想修正、対象決算の公表有無を網羅確認できない。target_already_announced=falseは提示discoveryに基づき、最新の外部確認ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S01～S07の保存テキストにtruncated=trueはない。ただしPDF原画像は今回未確認であり、図表抽出の順序・空白ページ・数値転記の完全性を保証しない。S05 pages 28–30とS07 pages 28–30は保存テキストに内容がない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S03 page 9の包括利益合計と親会社帰属内訳など、保存原文には一致しない数値がある。本予測で当該数値は使用していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S03で非開示とされたホームテック取得価額はS06で開示済み。これを現在も非開示の変数とは扱わない。予測上不足するのは四半期受注・検収・採算情報である。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S05 page 6の直接Q2開示とS01－S02の累計差引には切捨てによる小差がある。比較基準は全シナリオで累計差引へ統一し、直接開示との混在を避けた。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S08の売上高等の末尾値は11月実績と解釈せず累計欄として扱う。月次全店にはエンチョーが前年10月から含まれる一方、前年Q3連結損益には同社業績が含まれない。月次全店伸び率を連結売上へ直接適用していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "S08はdocumentsに表を含む保存テキストがある一方、discoveryは検索結果のみ・本文403と記載しており取得経路の説明が一致しない。速報表は仮定の方向・範囲の参考に限定し、確定実績として登録していない。基準日時点の固定版も未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "ブリッジは商品等売上、粗利益、賃貸収入、販管費のモデル差額を説明する。金額上の未配賦残差は明示した切捨て差以外にないが、季節性、追加連結月、個別費目の因果寄与が完全に識別できたことを意味しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "商品部門のハウスキーピングとホームファニシングは年度間で組替えられている。前年Q3の2027年2月期区分への組替え値は未確認のため、予測はHC合計を基礎とし、部門別成長率や部門別粗利益を不整合な区分で接続していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: base/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bear/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/qoq/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/yoy/operating_profit",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "増減要因の合計不一致: bull/yoy/revenue",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "直前累計不足: 2025-11-30",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "直前累計不足: 2026-08-31",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "資料確認未了: already_announced",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "issue",
+      "message": "資料確認未了: subsequent_disclosures",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "ECの外部売上別粗利と内部取引消去の詳細は未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_ec_growth: Q1の外部売上増加とMAXZEN強化を参照して6％増。DCM向け内部供給は外部売上へ再加算しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_ec_margin: 上期連結とHC粗利益から示唆される約19％を採用。ECの開示営業利益率を粗利率として転用していない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_encho_margin: 改装に伴う粗利悪化が部分的に解消。前年通期資料のM&A有無の売上・粗利益差からみた約27.9％を上回るが、完全正常化を断定しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_encho_season: エンチョーは上期平均四半期売上と同程度。前年Q3損益には同社が含まれないため、全額を別建てで加算する。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_encho_sga_add: 上期平均四半期費用に小幅の賃上げ・改装費用増を加える。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_hc_margin: エンチョー除きHCの上期粗利率を維持。PB構成改善と仕入・物流コストの綱引きを反映。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_new_hc: ホームテック・純出退店の四半期増収寄与。上期のその他売上増加の約半分を規模の目安とするが、その他部門との完全一致を仮定しない。追加の買収シナジー売上は計上しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_sga_factor: 上期エンチョー除き販管費2.1％増を起点に、賃上げと設備稼働を考慮し前年Q3比3％増。ホームテックとECの費用を別加算しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_ticket: S05の上期客単価上昇とS08の9月・10月速報を参照し、秋冬構成を含む四半期客単価上昇を3％と仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "base_traffic: 客数の減少幅縮小を想定。S08の10月客数速報と整合するが、11月実績や月別売上ウエートが未確認のため四半期実績とは扱わない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_ec_growth: エクスプライス外部売上。Q1外部売上の前年増加約5％を基準とし、夏のエアコン効果減衰で2％増に抑える。上期7か月連結の増収率は延長しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_ec_margin: 上期連結粗利益からHC売上×開示HC粗利率を控除するとEC等の粗利率は約19％と推定される。内部消去・その他事業の影響を含む概算を踏まえ18％を下限とする。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_encho_margin: S05 page 5の連結とエンチョー除きの粗利益差を売上差で割った上期水準約25.9％を維持する条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_encho_season: エンチョーの上期平均四半期売上に対して、改装・秋冬需要の弱さによる10％減を仮定。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_encho_sga_add: 上期エンチョー販管費差額の四半期平均に対し、改装・賃上げ負担が残る追加費用。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_hc_margin: エンチョー除きHC粗利率の上期実績37.3％に対し、原材料・物流費とリフォーム構成による0.4ポイント悪化。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_new_hc: ホームテックの新規損益連結と既存HCの純出退店寄与の合計。S01 page 13のその他売上増加は上期で約4700だが全額をホームテックと断定せず、四半期寄与を1800～3000とする。エンチョーは含めない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_sga_factor: 前年Q3販管費を季節基準としてエンチョー除き費用を4％増。上期エンチョー除き2.1％増に対して賃上げ・物流・DX費用負担が強い条件。ホームテック、EC、償却費増加も包含。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_ticket: S08の10月客単価速報を参考にした弱気条件。客単価は純粋な値上げ率ではなく購入点数・商品構成も含む。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bear_traffic: 既存HCの客数代理変数。S05 page 8の直近Q2客数減少から改善するが、生活防衛と秋冬需要の弱さが残る条件。S08の9月・10月客数速報は方向確認に限り使用。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_ec_growth: MAXZEN販売と家電需要が強い条件。上期の7か月連結による見かけの伸びを除いて設定した独自上限。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_ec_margin: MAXZEN構成改善により上期から小幅改善する条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_encho_margin: 改装影響の縮小と仕入改善が進む条件。S05の連結・エンチョー除き通期計画の差額から示唆される粗利率に近い水準を感応度上限とする。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_encho_season: 改装後の売場回復と秋冬需要で上期平均を10％上回る条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_encho_sga_add: 改装負担が薄れ、上期平均四半期費用で増収を吸収する条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_hc_margin: PB構成・値入率改善が進み、上期比0.4ポイント改善する条件。PB効果を別の利益項目として追加しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_new_hc: リフォーム検収と新店寄与が上振れる条件。上期その他部門の増収規模を参照した感応度上限であり、受注残による裏付けはない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_sga_factor: 業務効率化が機能し、エンチョー除き費用の増加率が上期水準にとどまる条件。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_ticket: 秋冬の高単価商材構成が改善する条件。9月速報の伸びをそのまま全期間へ延長せず、控えめな上限とする。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "bull_traffic: 前年の防犯需要反動が薄れ、秋冬商材で客数が小幅増へ転じる上振れ条件。観測済みの四半期客数ではない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "half_to_quarter: エンチョーの上期実績を四半期規模へ換算する仮置き。通期会社予想の四等分ではない。売上は別途季節・改装感応度を適用し、費用も独立に見積もる。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "エンチョーの改装日程、在庫処分損、粗利回復時期は未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "ホームテックの案件別受注残・検収予定と四半期損益は保存資料から未確認。非開示とまでは断定しない。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "対象四半期の11月月次、月別売上ウエート、客数と客単価の通期比較可能範囲は未確認。",
+      "quality": "検証未了"
+    },
+    {
+      "code": "3050",
+      "company_name": "ＤＣＭホールディングス株式会社",
+      "kind": "condition",
+      "message": "販管費の費目別固定費・変動費、設備稼働時期、営業外・特別損益の対象四半期見通しは未確認。",
+      "quality": "検証未了"
+    }
+  ],
+  "assumptions": [],
+  "guidance": [],
+  "scheduleCheck": null,
+  "sourceHashes": {
+    "companies/3050/result.json": "aacbcb063b1ef5871d1468425dfe7deed0c8f4dad20ee34175ea616943580ef4",
+    "reports/3050.md": "37e097f954fa1c248f1139478ecbc68c6163fefdfe3ad184f5a2953264bb107d"
+  }
+}
