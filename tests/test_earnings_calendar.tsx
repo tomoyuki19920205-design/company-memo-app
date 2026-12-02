@@ -3,7 +3,7 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import React from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {growth,previousTarget,previousQuarter,latestForecast,sortCalendarRows,resizeCalendar,relevantVersions,yearBefore} from "../lib/earnings-calendar";
+import {growth,previousTarget,previousQuarter,latestForecast,latestReference,sortCalendarRows,resizeCalendar,relevantVersions,yearBefore} from "../lib/earnings-calendar";
 import {transformFinancialRows} from "../lib/financial-transform";
 import EarningsReportMarkdown from "../components/EarningsReportMarkdown";
 import TopNavigation from "../components/TopNavigation";
@@ -46,11 +46,25 @@ test("unsafe units, scopes and absent Q comparisons are never filled",()=>{
   assert.equal(previousQuarter(data.slice(0,2),target,"2026-12-04",null,meta).revenueYoY.label,"—");
   assert.equal(previousQuarter(data,target,"2026-12-04").revenueYoY.label,"—");
 });
+const normalVersion=(id:string,asOf:string,preAnnouncement=true):ForecastVersion=>({id,asOf,savedAt:asOf,valid:true,preAnnouncement,reviewExecuted:true,reviewPassed:true,quality:"条件付き",eligibility:{policyVersion:1,normal:true,structure:true,dataComplete:true,machinePassed:true,reviewPassed:true,reasons:[]},code:"1873",companyName:'試験会社',version:'test',revenue:100,operatingProfit:10,revenueYoY:growth(100,90),profitYoY:growth(10,9),announcementDate:"2026-12-04",target:{fiscalYearEnd:"2027-04-30",quarter:2}});
 test("calendar default version excludes later post-announcement analyses",()=>{
-  const v=(id:string,asOf:string,preAnnouncement=true)=>({id,asOf,savedAt:asOf,valid:true,preAnnouncement,code:"1873",announcementDate:"2026-12-04",target:{fiscalYearEnd:"2027-04-30",quarter:2}} as ForecastVersion);
+  const v=normalVersion;
   const versions=[v("before","2026-11-17T17:09:00+09:00"),v("after","2026-12-05T17:09:00+09:00",false)];
   assert.equal(latestForecast(versions)?.id,"before");assert.equal(latestForecast([versions[1]]),null);
   assert.equal(relevantVersions(versions,"1873","2026-12-05").length,0);
+});
+
+test("missing monthly evidence and unresolved independent review cannot become normal defaults",()=>{
+  const v=normalVersion('reference','2026-12-02T13:48:36+09:00');
+  assert.equal(latestForecast([v])?.id,"reference");
+  assert.equal(latestForecast([{...v,eligibility:{...v.eligibility!,normal:false,dataComplete:false,reasons:['重要月次未反映']}}]),null);
+  assert.equal(latestForecast([{...v,reviewPassed:false}]),null);
+  assert.equal(latestForecast([{...v,quality:'要修正'}]),null);
+  assert.equal(latestForecast([{...v,eligibility:undefined}]),null);
+  const older={...v,id:'older',savedAt:'2026-12-02T10:00:00+09:00'};
+  assert.equal(latestForecast([older,{...v,reviewPassed:false}])?.id,'older');
+  assert.equal(latestForecast([{...older,reviewPassed:false},{...v,reviewPassed:false}]),null);
+  assert.equal(latestReference([{...older,reviewPassed:false},{...v,reviewPassed:false}])?.id,'reference');
 });
 test("reviewed scope change vetoes YoY without replacing the Viewer numbers",()=>{
  const p=previousQuarter(data,{fiscalYearEnd:"2027-07-31",quarter:1},"2026-12-04",null,meta,[

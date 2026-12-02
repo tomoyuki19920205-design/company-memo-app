@@ -34,6 +34,7 @@ export interface ForecastVersion {
   target: TargetQuarter; asOf: string; version: string; savedAt: string;
   quality: string; reviewExecuted: boolean; reviewPassed: boolean;
   valid: boolean; preAnnouncement: boolean;
+  eligibility?: {policyVersion:1;normal:boolean;structure:boolean;dataComplete:boolean;machinePassed:boolean;reviewPassed:boolean;reasons:string[]};
   revenue: number | null; operatingProfit: number | null;
   revenueYoY: Growth; profitYoY: Growth;
 }
@@ -52,5 +53,6 @@ export interface PreviousQuarter {
 }
 export interface CalendarRow extends CalendarSchedule {
   forecast: ForecastVersion | null; previous: PreviousQuarter;
+  referenceCount?: number;
   financialsAvailable: boolean | null; financeError?: string;
 }

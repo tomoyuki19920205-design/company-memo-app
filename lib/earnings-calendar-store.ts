@@ -25,9 +25,15 @@ export async function readSchedules() {
   const [legacy,registry]=await Promise.all([json<CalendarSchedule[]>('schedules.json',[]),readRegistry()]);
   return applyIdentityReviews(mergeSchedules(legacy,registry?.schedules??[]),registry);
 }
-export const readForecastIndex = () => json<ForecastVersion[]>("index.json",[]);
+export async function readForecastIndex() {
+  const [index,assessments]=await Promise.all([json<ForecastVersion[]>("index.json",[]),
+    json<Record<string,ForecastVersion['eligibility']>>("eligibility.json",{})]);
+  return index.map(v=>({...v,eligibility:assessments[v.id]}));
+}
 export const readComparisonContexts = () => json<Record<string,ComparisonContext[]>>("comparison-contexts.json",{});
 export async function readForecast(id:string) {
   if (!/^[0-9][0-9A-Z]{3}-[a-f0-9]{64}$/.test(id)) return null;
-  return json<ForecastDetail|null>(`details/${id}.json`,null);
+  const [detail,assessments]=await Promise.all([json<ForecastDetail|null>(`details/${id}.json`,null),
+    json<Record<string,ForecastVersion['eligibility']>>("eligibility.json",{})]);
+  return detail?{...detail,eligibility:assessments[id]}:null;
 }

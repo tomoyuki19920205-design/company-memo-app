@@ -26,9 +26,18 @@ export function previousTarget(target: TargetQuarter): TargetQuarter {
   return target.quarter === 1 ? {fiscalYearEnd:yearBefore(target.fiscalYearEnd),quarter:4}
     : {...target,quarter:target.quarter-1};
 }
+export function isNormalForecast(v: ForecastVersion) {
+  return v.valid && v.preAnnouncement && v.reviewExecuted === true && v.reviewPassed === true
+    && v.eligibility?.policyVersion === 1 && v.eligibility.normal === true
+    && v.eligibility.structure && v.eligibility.dataComplete && v.eligibility.machinePassed && v.eligibility.reviewPassed
+    && ["検証済み","条件付き"].includes(v.quality);
+}
 export function latestForecast(versions: ForecastVersion[]) {
   // A post-announcement analysis must never silently replace a pre-announcement forecast.
-  return versions.filter(v => v.valid && v.preAnnouncement).sort((a,b) => Date.parse(b.asOf)-Date.parse(a.asOf) || Date.parse(b.savedAt)-Date.parse(a.savedAt) || b.id.localeCompare(a.id))[0] ?? null;
+  return versions.filter(isNormalForecast).sort((a,b) => Date.parse(b.asOf)-Date.parse(a.asOf) || Date.parse(b.savedAt)-Date.parse(a.savedAt) || b.id.localeCompare(a.id))[0] ?? null;
+}
+export function latestReference(versions: ForecastVersion[]) {
+  return versions.filter(v=>v.valid).sort((a,b)=>Date.parse(b.asOf)-Date.parse(a.asOf)||Date.parse(b.savedAt)-Date.parse(a.savedAt)||b.id.localeCompare(a.id))[0]??null;
 }
 export function relevantVersions(versions: ForecastVersion[], code: string, date: string, target?: TargetQuarter | null) {
   return versions.filter(v=>v.code===code && (target ? v.target.fiscalYearEnd===target.fiscalYearEnd && v.target.quarter===target.quarter : v.announcementDate===date))

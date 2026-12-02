@@ -17,6 +17,29 @@ ROOT = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
 CODE = re.compile(r"^[0-9][0-9A-Z]{3}$")
 
+def forecast_eligibility(detail):
+    """Derived adoption policy; never edits an immutable report or review verdict."""
+    result=detail.get('result',{});review=detail.get('review',{});reasons=[]
+    monthly=any(re.search(r'月次|monthly',s.get('title','')+' '+s.get('url',''),re.I) for s in result.get('sources',[]))
+    audit=result.get('monthly_validation',{})
+    data_complete=(not monthly or audit.get('passed') is True)
+    if not data_complete:reasons.append('重要月次の取得・対象月・計算利用の検証未了')
+    machine=result.get('machine_passed') is True
+    if not machine:reasons.append('計算・原資料の検証未通過')
+    critical=[w for w in review.get('warnings',[]) if str(w.get('severity','')).lower() in ('critical','high')]
+    reviewed=review.get('executed') is True and review.get('passed') is True and not critical
+    if not reviewed:reasons.append('独立レビュー未通過または重大な未解決事項あり')
+    structure=detail.get('valid') is True
+    if not structure:reasons.append('形式検査未通過')
+    if result.get('quality') not in ('検証済み','条件付き'):reasons.append('品質状態が通常予測の採用条件を満たしていません')
+    if not detail.get('preAnnouncement'):reasons.append('発表前の予測ではありません')
+    return dict(policyVersion=1,normal=not reasons,structure=structure,dataComplete=data_complete,machinePassed=machine,reviewPassed=reviewed,reasons=reasons)
+
+def refresh_eligibility(store, forecasts):
+    assessments={v['id']:forecast_eligibility(read_json(store/'details'/(v['id']+'.json'))) for v in forecasts}
+    atomic_json(store/'eligibility.json',assessments)
+    return assessments
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -193,6 +216,7 @@ def _import(run, schedule, store):
             receipt["failed"].append({"code": row.get("code"), "stage": "schedule", "reason": str(e)})
     atomic_json(store / "comparison-contexts.json", contexts)
     atomic_json(store / "index.json", sorted(forecasts, key=lambda f: (f["code"], f["asOf"], f["savedAt"], f["id"])))
+    refresh_eligibility(store, forecasts)
     atomic_json(store / "schedules.json", sorted(schedule_map.values(), key=lambda s: (s["date"], s["code"])))
     receipt["scheduleCount"] = len(schedule_map)
     receipt["forecastCount"] = len(forecasts)

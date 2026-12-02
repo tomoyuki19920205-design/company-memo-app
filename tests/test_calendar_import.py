@@ -59,5 +59,19 @@ class ImportTests(unittest.TestCase):
         self.store.mkdir()
         (self.store/"import.lock").write_text("existing")
         with self.assertRaises(FileExistsError):module.import_data(SOURCE,store=self.store)
+    def test_format_valid_and_review_labels_cannot_bypass_missing_monthly_actuals(self):
+        detail=dict(valid=True,preAnnouncement=True,result=dict(quality='条件付き',machine_passed=True,sources=[dict(id='S10',title='月次報告',status='unavailable',published_at='')]),review=dict(executed=True,passed=True,warnings=[]))
+        policy=module.forecast_eligibility(detail)
+        self.assertTrue(policy['structure']);self.assertFalse(policy['dataComplete']);self.assertFalse(policy['normal'])
+        detail['result']['monthly_validation']={'passed':True}
+        self.assertTrue(module.forecast_eligibility(detail)['normal'])
+        detail['review']['warnings']=[dict(severity='Critical',message='未解決の買収費用')]
+        self.assertFalse(module.forecast_eligibility(detail)['normal'])
+    def test_real_yoshinoya_problem_version_remains_immutable_and_reference_only(self):
+        path=ROOT/'server-data/earnings-calendar/details/9861-be5c3d3b6df5070ec6e4f41e2659d448923590d4c44dbf89cceb60eda8ff3188.json'
+        before=path.read_bytes();detail=json.loads(before)
+        policy=module.forecast_eligibility(detail)
+        self.assertTrue(detail['valid']);self.assertFalse(policy['normal']);self.assertFalse(policy['dataComplete'])
+        self.assertEqual(path.read_bytes(),before)
 
 if __name__=="__main__":unittest.main()
