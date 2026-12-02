@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-02T07:08:18.475Z",
+  "updatedAt": "2026-12-02T21:29:43+09:00",
   "period": {
     "from": "2026-11-01",
     "to": "2027-04-30"
@@ -12,17 +12,17 @@
   "stats": {
     "master": 3696,
     "registeredCompanies": 3069,
-    "confirmedCompanies": 3014,
-    "officialIr": 1,
-    "exchange": 3013,
-    "provisional": 55,
-    "unknown": 682,
+    "confirmedCompanies": 3019,
+    "officialIr": 7,
+    "exchange": 3012,
+    "provisional": 50,
+    "unknown": 677,
     "withoutCandidate": 627,
     "failed": 0,
     "checked": 3694,
     "notChecked": 0,
     "changedCompanies": 0,
-    "periodUnverified": 3314,
+    "periodUnverified": 3308,
     "viewerMatches": {
       "matched": 3612,
       "name_mismatch": 84
@@ -59,17 +59,17 @@
     "2026-12-22": 1,
     "2026-12-23": 2,
     "2026-12-24": 3,
-    "2026-12-25": 10,
+    "2026-12-25": 11,
     "2026-12-28": 8,
     "2026-12-29": 1,
     "2027-01-04": 1,
     "2027-01-05": 3,
-    "2027-01-06": 5,
-    "2027-01-07": 16,
-    "2027-01-08": 70,
-    "2027-01-12": 27,
-    "2027-01-13": 52,
-    "2027-01-14": 132,
+    "2027-01-06": 4,
+    "2027-01-07": 17,
+    "2027-01-08": 66,
+    "2027-01-12": 28,
+    "2027-01-13": 53,
+    "2027-01-14": 133,
     "2027-01-15": 4,
     "2027-01-19": 2,
     "2027-01-22": 2,
@@ -176132,6 +176132,132 @@
       "history": []
     },
     {
+      "id": "8233:2027-02-28:Q3",
+      "code": "8233",
+      "companyName": "高島屋",
+      "date": "2026-12-25",
+      "status": "official_ir",
+      "confirmationStatus": "official_ir",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "quarter": 3,
+      "targetConfirmed": true,
+      "periodBasis": "official_ir",
+      "source": "https://www.takashimaya.co.jp/corp/shareholder/",
+      "sourcePublishedAt": null,
+      "checkedAt": "2026-12-02T21:29:12+09:00",
+      "updatedAt": "2026-12-02T21:29:12+09:00",
+      "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+      "announcementTime": "15:30",
+      "actualDate": null,
+      "codeAliases": [],
+      "note": "株予報の上旬推定配置1月6日に対し、公式IRの現行告知で2026年12月25日15:30の発表予定を照合。対象四半期は2027年2月期第3四半期単独のまま変更しない。日程告知の初回掲載時刻は未確認であり、情報基準日時で掲載済みと断定しない。財務・事業の分析材料は2026年12月2日13:48:36以前に公表された保存原本だけを使用する。旧日付で分析が停止した結果は保持する。",
+      "history": [
+        {
+          "changedAt": "2026-12-02T07:08:18.475Z",
+          "before": {
+            "id": "8233:2027-02-28:Q3",
+            "code": "8233",
+            "companyName": "高島屋",
+            "date": "2026-12-25",
+            "announcementTime": null,
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "status": "exchange",
+            "confirmationStatus": "exchange",
+            "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+            "checkedAt": "2026-11-18T00:16:31.431829+00:00",
+            "sourcePublishedAt": null,
+            "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+            "actualDate": null,
+            "codeAliases": [],
+            "sourceHash": "9880459db22f189035bede96f30c5baeeb420680f82420f9f8b7bef786def093",
+            "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+            "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+            "previousRegisteredAt": null,
+            "history": [],
+            "financialLinkStatus": "verified",
+            "financialLinkNote": "企業名と証券コードを照合済み"
+          }
+        },
+        {
+          "changedAt": "2026-12-02T21:29:12+09:00",
+          "before": {
+            "id": "8233:2027-02-28:Q3",
+            "code": "8233",
+            "companyName": "高島屋",
+            "date": "2027-01-06",
+            "status": "provisional",
+            "confirmationStatus": "provisional",
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "source": "https://kabuyoho.jp/calender?lst=20270106&ym=202701&publ=off",
+            "sourcePublishedAt": null,
+            "checkedAt": "2026-12-02T13:59:01+09:00",
+            "updatedAt": "2026-12-02T07:08:18.475Z",
+            "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+            "announcementTime": null,
+            "actualDate": null,
+            "codeAliases": [],
+            "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/06)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
+            "history": [
+              {
+                "changedAt": "2026-12-02T07:08:18.475Z",
+                "before": {
+                  "id": "8233:2027-02-28:Q3",
+                  "code": "8233",
+                  "companyName": "高島屋",
+                  "date": "2026-12-25",
+                  "announcementTime": null,
+                  "target": {
+                    "fiscalYearEnd": "2027-02-28",
+                    "quarter": 3
+                  },
+                  "quarter": 3,
+                  "targetConfirmed": false,
+                  "periodBasis": "fiscal_calendar_unverified",
+                  "status": "exchange",
+                  "confirmationStatus": "exchange",
+                  "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+                  "checkedAt": "2026-11-18T00:16:31.431829+00:00",
+                  "sourcePublishedAt": null,
+                  "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+                  "actualDate": null,
+                  "codeAliases": [],
+                  "sourceHash": "9880459db22f189035bede96f30c5baeeb420680f82420f9f8b7bef786def093",
+                  "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+                  "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+                  "previousRegisteredAt": null,
+                  "history": [],
+                  "financialLinkStatus": "verified",
+                  "financialLinkNote": "企業名と証券コードを照合済み"
+                }
+              }
+            ],
+            "sourceDateLabel": "2027/01/上旬 (前年：2026/01/06)",
+            "sourceCalendarBucket": "2027-01-06",
+            "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
+          }
+        }
+      ],
+      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/06)",
+      "sourceCalendarBucket": "2027-01-06",
+      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation",
+      "sourceKnownAtAnalysisCutoff": null
+    },
+    {
       "id": "192A:2027-05-31:Q2",
       "code": "192A",
       "companyName": "インテグループ",
@@ -176603,67 +176729,6 @@
       "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
     },
     {
-      "id": "8233:2027-02-28:Q3",
-      "code": "8233",
-      "companyName": "高島屋",
-      "date": "2027-01-06",
-      "status": "provisional",
-      "confirmationStatus": "provisional",
-      "target": {
-        "fiscalYearEnd": "2027-02-28",
-        "quarter": 3
-      },
-      "quarter": 3,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "source": "https://kabuyoho.jp/calender?lst=20270106&ym=202701&publ=off",
-      "sourcePublishedAt": null,
-      "checkedAt": "2026-12-02T13:59:01+09:00",
-      "updatedAt": "2026-12-02T07:08:18.475Z",
-      "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
-      "announcementTime": null,
-      "actualDate": null,
-      "codeAliases": [],
-      "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/06)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
-      "history": [
-        {
-          "changedAt": "2026-12-02T07:08:18.475Z",
-          "before": {
-            "id": "8233:2027-02-28:Q3",
-            "code": "8233",
-            "companyName": "高島屋",
-            "date": "2026-12-25",
-            "announcementTime": null,
-            "target": {
-              "fiscalYearEnd": "2027-02-28",
-              "quarter": 3
-            },
-            "quarter": 3,
-            "targetConfirmed": false,
-            "periodBasis": "fiscal_calendar_unverified",
-            "status": "exchange",
-            "confirmationStatus": "exchange",
-            "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
-            "checkedAt": "2026-11-18T00:16:31.431829+00:00",
-            "sourcePublishedAt": null,
-            "updatedAt": "2026-11-18T00:28:31.558908+00:00",
-            "actualDate": null,
-            "codeAliases": [],
-            "sourceHash": "9880459db22f189035bede96f30c5baeeb420680f82420f9f8b7bef786def093",
-            "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
-            "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
-            "previousRegisteredAt": null,
-            "history": [],
-            "financialLinkStatus": "verified",
-            "financialLinkNote": "企業名と証券コードを照合済み"
-          }
-        }
-      ],
-      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/06)",
-      "sourceCalendarBucket": "2027-01-06",
-      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
-    },
-    {
       "id": "9793:2027-02-28:Q3",
       "code": "9793",
       "companyName": "ダイセキ",
@@ -177036,6 +177101,67 @@
       "history": []
     },
     {
+      "id": "kabuyoho-8016-2027-02-28-Q3",
+      "code": "8016",
+      "companyName": "オンワードホールディングス",
+      "date": "2027-01-07",
+      "status": "official_ir",
+      "confirmationStatus": "official_ir",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "quarter": 3,
+      "targetConfirmed": true,
+      "periodBasis": "official_ir",
+      "source": "https://www.onward-hd.co.jp/ir/calendar.html",
+      "sourcePublishedAt": null,
+      "checkedAt": "2026-12-02T21:29:12+09:00",
+      "updatedAt": "2026-12-02T21:29:12+09:00",
+      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+      "announcementTime": null,
+      "actualDate": null,
+      "codeAliases": [],
+      "note": "株予報の前年参考の1月8日配置と、公式IRカレンダーが記載する2027年1月7日の2027年2月期Q3決算発表予定が相違。対象四半期を変えず、公式日程へ訂正して未着手の数値分析と独立レビューを実行する。公式告知の初回掲載時刻は未確認であり、情報基準日時で掲載済みとは断定しない。財務・事業分析には凍結した基準日時以前に公表された保存原本だけを使用し、対象四半期は変更しない。",
+      "history": [
+        {
+          "changedAt": "2026-12-02T21:29:12+09:00",
+          "before": {
+            "id": "kabuyoho-8016-2027-02-28-Q3",
+            "code": "8016",
+            "companyName": "オンワードホールディングス",
+            "date": "2027-01-08",
+            "status": "provisional",
+            "confirmationStatus": "provisional",
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off&sett=&srt=&page=3",
+            "sourcePublishedAt": null,
+            "checkedAt": "2026-12-02T14:00:27+09:00",
+            "updatedAt": "2026-12-02T07:08:18.475Z",
+            "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+            "announcementTime": null,
+            "actualDate": null,
+            "codeAliases": [],
+            "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/08)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
+            "history": [],
+            "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
+            "sourceCalendarBucket": "2027-01-08",
+            "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
+          }
+        }
+      ],
+      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
+      "sourceCalendarBucket": "2027-01-08",
+      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation",
+      "sourceKnownAtAnalysisCutoff": null
+    },
+    {
       "id": "8125:2027-02-28:Q3",
       "code": "8125",
       "companyName": "ワキタ",
@@ -177377,34 +177503,6 @@
         "quarter": 1
       },
       "quarter": 1,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off",
-      "sourcePublishedAt": null,
-      "checkedAt": "2026-12-02T13:59:01+09:00",
-      "updatedAt": "2026-12-02T07:08:18.475Z",
-      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
-      "announcementTime": null,
-      "actualDate": null,
-      "codeAliases": [],
-      "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/09)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
-      "history": [],
-      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/09)",
-      "sourceCalendarBucket": "2027-01-08",
-      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
-    },
-    {
-      "id": "kabuyoho-2769-2027-05-31-Q2",
-      "code": "2769",
-      "companyName": "ヴィレッジヴァンガードコーポレーション",
-      "date": "2027-01-08",
-      "status": "provisional",
-      "confirmationStatus": "provisional",
-      "target": {
-        "fiscalYearEnd": "2027-05-31",
-        "quarter": 2
-      },
-      "quarter": 2,
       "targetConfirmed": false,
       "periodBasis": "fiscal_calendar_unverified",
       "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off",
@@ -178299,34 +178397,6 @@
       "history": []
     },
     {
-      "id": "kabuyoho-4763-2027-02-28-Q3",
-      "code": "4763",
-      "companyName": "クリーク・アンド・リバー社",
-      "date": "2027-01-08",
-      "status": "provisional",
-      "confirmationStatus": "provisional",
-      "target": {
-        "fiscalYearEnd": "2027-02-28",
-        "quarter": 3
-      },
-      "quarter": 3,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off&sett=&srt=&page=2",
-      "sourcePublishedAt": null,
-      "checkedAt": "2026-12-02T14:00:27+09:00",
-      "updatedAt": "2026-12-02T07:08:18.475Z",
-      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
-      "announcementTime": null,
-      "actualDate": null,
-      "codeAliases": [],
-      "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/08)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
-      "history": [],
-      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
-      "sourceCalendarBucket": "2027-01-08",
-      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
-    },
-    {
       "id": "kabuyoho-4829-2027-05-31-Q2",
       "code": "4829",
       "companyName": "日本エンタープライズ",
@@ -178892,34 +178962,6 @@
       "history": []
     },
     {
-      "id": "kabuyoho-8016-2027-02-28-Q3",
-      "code": "8016",
-      "companyName": "オンワードホールディングス",
-      "date": "2027-01-08",
-      "status": "provisional",
-      "confirmationStatus": "provisional",
-      "target": {
-        "fiscalYearEnd": "2027-02-28",
-        "quarter": 3
-      },
-      "quarter": 3,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off&sett=&srt=&page=3",
-      "sourcePublishedAt": null,
-      "checkedAt": "2026-12-02T14:00:27+09:00",
-      "updatedAt": "2026-12-02T07:08:18.475Z",
-      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
-      "announcementTime": null,
-      "actualDate": null,
-      "codeAliases": [],
-      "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/08)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
-      "history": [],
-      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
-      "sourceCalendarBucket": "2027-01-08",
-      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
-    },
-    {
       "id": "kabuyoho-8127-2027-08-31-Q1",
       "code": "8127",
       "companyName": "ヤマトインターナショナル",
@@ -179089,34 +179131,6 @@
       "id": "kabuyoho-8278-2027-02-28-Q3",
       "code": "8278",
       "companyName": "フジ",
-      "date": "2027-01-08",
-      "status": "provisional",
-      "confirmationStatus": "provisional",
-      "target": {
-        "fiscalYearEnd": "2027-02-28",
-        "quarter": 3
-      },
-      "quarter": 3,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off&sett=&srt=&page=3",
-      "sourcePublishedAt": null,
-      "checkedAt": "2026-12-02T14:00:27+09:00",
-      "updatedAt": "2026-12-02T07:08:18.475Z",
-      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
-      "announcementTime": null,
-      "actualDate": null,
-      "codeAliases": [],
-      "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/08)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
-      "history": [],
-      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
-      "sourceCalendarBucket": "2027-01-08",
-      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
-    },
-    {
-      "id": "kabuyoho-8570-2027-02-28-Q3",
-      "code": "8570",
-      "companyName": "イオンフィナンシャルサービス",
       "date": "2027-01-08",
       "status": "provisional",
       "confirmationStatus": "provisional",
@@ -180062,31 +180076,123 @@
       "history": []
     },
     {
+      "id": "kabuyoho-8570-2027-02-28-Q3",
+      "code": "8570",
+      "companyName": "イオンフィナンシャルサービス",
+      "date": "2027-01-12",
+      "status": "official_ir",
+      "confirmationStatus": "official_ir",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "quarter": 3,
+      "targetConfirmed": true,
+      "periodBasis": "official_ir",
+      "source": "https://www.aeonfinancial.co.jp/ir/calendar/",
+      "sourcePublishedAt": null,
+      "checkedAt": "2026-12-02T21:29:12+09:00",
+      "updatedAt": "2026-12-02T21:29:12+09:00",
+      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+      "announcementTime": null,
+      "actualDate": null,
+      "codeAliases": [],
+      "note": "株予報の1月8日推定配置と、公式IRカレンダーに明記された2027年1月12日の2027年2月期Q3決算発表予定が相違。対象四半期を変更せず、公式予定日で未着手の数値分析・独立レビューを再開する。公式告知の初回掲載時刻は未確認であり、情報基準日時で掲載済みとは断定しない。財務・事業分析には凍結した基準日時以前に公表された保存原本だけを使用し、対象四半期は変更しない。",
+      "history": [
+        {
+          "changedAt": "2026-12-02T21:29:12+09:00",
+          "before": {
+            "id": "kabuyoho-8570-2027-02-28-Q3",
+            "code": "8570",
+            "companyName": "イオンフィナンシャルサービス",
+            "date": "2027-01-08",
+            "status": "provisional",
+            "confirmationStatus": "provisional",
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off&sett=&srt=&page=3",
+            "sourcePublishedAt": null,
+            "checkedAt": "2026-12-02T14:00:27+09:00",
+            "updatedAt": "2026-12-02T07:08:18.475Z",
+            "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+            "announcementTime": null,
+            "actualDate": null,
+            "codeAliases": [],
+            "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/08)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
+            "history": [],
+            "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
+            "sourceCalendarBucket": "2027-01-08",
+            "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
+          }
+        }
+      ],
+      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
+      "sourceCalendarBucket": "2027-01-08",
+      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation",
+      "sourceKnownAtAnalysisCutoff": null
+    },
+    {
       "id": "9216:2027-05-31:Q2",
       "code": "9216",
       "companyName": "ビーウィズ",
       "date": "2027-01-12",
-      "announcementTime": null,
+      "announcementTime": "15:30以降",
       "target": {
         "fiscalYearEnd": "2027-05-31",
         "quarter": 2
       },
       "quarter": 2,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "status": "exchange",
-      "confirmationStatus": "exchange",
-      "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
-      "checkedAt": "2026-11-18T00:22:00.058443+00:00",
-      "sourcePublishedAt": null,
-      "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+      "targetConfirmed": true,
+      "periodBasis": "official_ir",
+      "status": "official_ir",
+      "confirmationStatus": "official_ir",
+      "source": "https://www.bewith.net/news_column/topics/20261130.html",
+      "checkedAt": "2026-12-02T21:29:43+09:00",
+      "sourcePublishedAt": "2026-11-30",
+      "updatedAt": "2026-12-02T21:29:43+09:00",
       "actualDate": null,
       "codeAliases": [],
-      "sourceHash": "f7b747e32fedd368e8be3a7afdf9b885b9c10fd20f4a04e4439c016f0808e78e",
-      "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+      "note": "2026年11月30日付の発行会社告知で2027年1月12日15:30以降、2027年5月期第2四半期を照合。既存予測の内容は変更せず出典情報を補完。",
       "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
       "previousRegisteredAt": null,
-      "history": []
+      "history": [
+        {
+          "changedAt": "2026-12-02T21:29:43+09:00",
+          "before": {
+            "id": "9216:2027-05-31:Q2",
+            "code": "9216",
+            "companyName": "ビーウィズ",
+            "date": "2027-01-12",
+            "announcementTime": null,
+            "target": {
+              "fiscalYearEnd": "2027-05-31",
+              "quarter": 2
+            },
+            "quarter": 2,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "status": "exchange",
+            "confirmationStatus": "exchange",
+            "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+            "checkedAt": "2026-11-18T00:22:00.058443+00:00",
+            "sourcePublishedAt": null,
+            "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+            "actualDate": null,
+            "codeAliases": [],
+            "sourceHash": "f7b747e32fedd368e8be3a7afdf9b885b9c10fd20f4a04e4439c016f0808e78e",
+            "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+            "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+            "previousRegisteredAt": null,
+            "history": []
+          }
+        }
+      ],
+      "sourceKnownAtAnalysisCutoff": true
     },
     {
       "id": "9278:2027-05-31:Q2",
@@ -181047,6 +181153,67 @@
       "firstRegisteredAt": "2026-11-17T23:51:51.859560+00:00",
       "previousRegisteredAt": null,
       "history": []
+    },
+    {
+      "id": "kabuyoho-4763-2027-02-28-Q3",
+      "code": "4763",
+      "companyName": "クリーク・アンド・リバー社",
+      "date": "2027-01-13",
+      "status": "official_ir",
+      "confirmationStatus": "official_ir",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "quarter": 3,
+      "targetConfirmed": true,
+      "periodBasis": "official_ir",
+      "source": "https://www.cri.co.jp/news/006616.html",
+      "sourcePublishedAt": "2026-12-01",
+      "checkedAt": "2026-12-02T21:29:12+09:00",
+      "updatedAt": "2026-12-02T21:29:12+09:00",
+      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+      "announcementTime": null,
+      "actualDate": null,
+      "codeAliases": [],
+      "note": "2026年12月1日公表の会社告知で2027年2月期第3四半期決算発表を2027年1月13日と照合したため、株予報の1月8日推定配置を訂正する。元の日程不一致結果を保持し、同じ対象四半期の未実施分析を行う。公式告知の公表日も情報基準日時より前と照合済み。財務・事業分析には凍結した基準日時以前に公表された保存原本だけを使用し、対象四半期は変更しない。",
+      "history": [
+        {
+          "changedAt": "2026-12-02T21:29:12+09:00",
+          "before": {
+            "id": "kabuyoho-4763-2027-02-28-Q3",
+            "code": "4763",
+            "companyName": "クリーク・アンド・リバー社",
+            "date": "2027-01-08",
+            "status": "provisional",
+            "confirmationStatus": "provisional",
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off&sett=&srt=&page=2",
+            "sourcePublishedAt": null,
+            "checkedAt": "2026-12-02T14:00:27+09:00",
+            "updatedAt": "2026-12-02T07:08:18.475Z",
+            "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+            "announcementTime": null,
+            "actualDate": null,
+            "codeAliases": [],
+            "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/08)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
+            "history": [],
+            "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
+            "sourceCalendarBucket": "2027-01-08",
+            "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
+          }
+        }
+      ],
+      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/08)",
+      "sourceCalendarBucket": "2027-01-08",
+      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation",
+      "sourceKnownAtAnalysisCutoff": true
     },
     {
       "id": "4992:2026-11-30:Q4",
@@ -182409,6 +182576,67 @@
           }
         }
       ]
+    },
+    {
+      "id": "kabuyoho-2769-2027-05-31-Q2",
+      "code": "2769",
+      "companyName": "ヴィレッジヴァンガードコーポレーション",
+      "date": "2027-01-14",
+      "status": "official_ir",
+      "confirmationStatus": "official_ir",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2
+      },
+      "quarter": 2,
+      "targetConfirmed": true,
+      "periodBasis": "official_ir",
+      "source": "https://village-v.co.jp/company/ir/schedule/",
+      "sourcePublishedAt": null,
+      "checkedAt": "2026-12-02T21:29:12+09:00",
+      "updatedAt": "2026-12-02T21:29:12+09:00",
+      "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+      "announcementTime": null,
+      "actualDate": null,
+      "codeAliases": [],
+      "note": "会社の公式IRカレンダーで2027年5月期第2四半期決算発表を2027年1月14日と照合したため、株予報による1月8日の推定配置を訂正する。元の対象外結果を保持し、同じ四半期の未実施分析を保存資料から行う。公式告知の初回掲載時刻は未確認であり、情報基準日時で掲載済みとは断定しない。財務・事業分析には凍結した基準日時以前に公表された保存原本だけを使用し、対象四半期は変更しない。",
+      "history": [
+        {
+          "changedAt": "2026-12-02T21:29:12+09:00",
+          "before": {
+            "id": "kabuyoho-2769-2027-05-31-Q2",
+            "code": "2769",
+            "companyName": "ヴィレッジヴァンガードコーポレーション",
+            "date": "2027-01-08",
+            "status": "provisional",
+            "confirmationStatus": "provisional",
+            "target": {
+              "fiscalYearEnd": "2027-05-31",
+              "quarter": 2
+            },
+            "quarter": 2,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "source": "https://kabuyoho.jp/calender?lst=20270108&ym=202701&publ=off",
+            "sourcePublishedAt": null,
+            "checkedAt": "2026-12-02T13:59:01+09:00",
+            "updatedAt": "2026-12-02T07:08:18.475Z",
+            "firstRegisteredAt": "2026-12-02T07:08:18.475Z",
+            "announcementTime": null,
+            "actualDate": null,
+            "codeAliases": [],
+            "note": "株予報の表示は 2027/01/上旬 (前年：2026/01/09)。日付欄は推定配置。発表確定日ではありません。 対象決算年は期末日との暦対応であり、分析時に一次資料で再照合する。",
+            "history": [],
+            "sourceDateLabel": "2027/01/上旬 (前年：2026/01/09)",
+            "sourceCalendarBucket": "2027-01-08",
+            "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation"
+          }
+        }
+      ],
+      "sourceDateLabel": "2027/01/上旬 (前年：2026/01/09)",
+      "sourceCalendarBucket": "2027-01-08",
+      "sourceEvidenceRoot": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-asof20261202-134836\\calendar-reconciliation",
+      "sourceKnownAtAnalysisCutoff": null
     },
     {
       "id": "276A:2027-08-31:Q1",

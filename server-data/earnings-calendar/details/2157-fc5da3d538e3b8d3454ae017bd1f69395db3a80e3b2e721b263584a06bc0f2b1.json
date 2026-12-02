@@ -1,0 +1,2773 @@
+{
+  "id": "2157-fc5da3d538e3b8d3454ae017bd1f69395db3a80e3b2e721b263584a06bc0f2b1",
+  "code": "2157",
+  "companyName": "株式会社コシダカホールディングス",
+  "announcementDate": "2027-01-08",
+  "target": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "asOf": "2026-12-02T13:48:36+09:00",
+  "version": "2157-supplement-review-f1249a4c3194c4d1 · fc5da3d5",
+  "savedAt": "2026-12-02T21:37:07+09:00",
+  "quality": "保留",
+  "reviewExecuted": true,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": true,
+  "revenue": null,
+  "operatingProfit": null,
+  "revenueYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "markdown": "# 2157 株式会社コシダカホールディングス｜2027-08-31期 Q1単独\n品質状態：**保留**。情報基準日時：2026-12-02T13:48:36+09:00。単位：百万円。\n数値検査と経済的な予測妥当性は別です。独立AIレビュー実施。実施と通過は別管理。\n\n| 指標 | 弱気 | 中心 | 強気 |\n|---|---:|---:|---:|\n| 売上高 | 未算定 | 未算定 | 未算定 |\n| 営業利益 | 未算定 | 未算定 | 未算定 |\n| 経常利益 | 未算定 | 未算定 | 未算定 |\n| 純利益 | 未算定 | 未算定 | 未算定 |\n\n| 比較 | 指標 | 増減額 | 伸長率 | 注記 |\n|---|---|---:|---:|---|\n| YoY | 売上高 | 未算定 | 未算定 | 比較値なし |\n| YoY | 営業利益 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 売上高 | 未算定 | 未算定 | 比較値なし |\n| QnQ | 営業利益 | 未算定 | 未算定 | 比較値なし |\n\n## 会社予想\nS01の上期累計・通期予想を保存し、S03の通期予想再掲と照合した。提示資料内にその後の業績予想修正は確認できない。対象第1四半期単独の連結予想数値は確認できず、上期・通期の均等配分は行わない。S03の国内既存店増収前提や子会社計画は会社見通しであり、対象四半期の確定実績ではない。\n\n## 市場コンセンサス\n未確認。提示保存原文に市場コンセンサスの数値、集計主体、集計日、対象期間はない。\n\n## 独自予測・差引推計の区分\n売上高・営業利益・経常利益・親会社株主帰属純利益の独自予測はいずれも保留。確認できる出店計画や客数・客単価の過去推移だけでは、管理KPIから会計売上への接続、取得事業の月別・事業別配分、対象四半期費用の合理的な上下限を設定できない。会社予想差引推計や過去予測の再利用は行っていない。scenariosは空とし、12本の比較枠には未算定の残差を明示した。\n\n## 対象と予測判断\n対象は2027年8月期第1四半期単独。スタンダードの取込期間拡大と前年開設店の稼働は増収要因だが、既存店では客数減少を単価上昇が補う構図が続いていた。定額サービス開始後の需要と売上認識の対応が不足するため、方向性から予測金額へ進める根拠は足りない。\n\n## 利益の注目点\n閑散期は固定費の吸収が難しく、増収がそのまま増益にはならない。賃金・賃料・償却と販促費を、仕入集約や店舗運営改善がどこまで吸収するかが焦点となる。受付省力化を直ちに人件費削減とみなすことや、前年度の資産除去債務見積り変更効果を再計上することはできない。\n\n## 全文補完で確認できたこと\n有価証券報告書は末尾まで提示されており、連結費用内訳、子会社の決算期差、取得原価配分確定、税効果、収益認識と後発事象を確認した。単体財務諸表の利益・費用は連結予測へ転用していない。補完後も、連結の前四半期直接値と対象四半期の売上・費用を結ぶ情報は不足している。\n\n## エラー・未解決事項\n- S01～S11はtruncated=falseで、S08は114ページ末尾まで提示されている。以前の入力が23ページまたは95ページで終了していたという不足は今回には当てはまらない。ただし、グラフ上の数値ラベルやPDF画像そのものは別途確認していない。S03 page 14の予想グラフから数値を推測しない。\n- S03 page 13の既存店客数・客単価は過去の管理指標で、対象四半期の予測範囲を直接裏付けない。S08 page 21の設備完成計画を営業開始実績と同一視せず、過去ルーム数から根拠なく対象期間平均を設定しない。\n- S03 page 20の過年度その他営業利益などに他の財務表と整合しない記載があるため、疑わしい数値は入力しない。S02の訂正とS08 page 87を優先し、訂正された減損配分を営業費用の増減と混同しない。\n- S05とS04は取得原価配分確定前、S08の通期は確定後。確定後の連結1Q・3Q累計への調整額と、連結4Q単独の会社直接開示は提示原文に見当たらない。S08 page 14はカラオケセグメント単独四半期表であり、連結4Q営業利益へ置き換えられない。page 92は半期情報で、連結四半期表ではない。\n- S06 page 7のスタンダード増収寄与は連結の説明値であり、カラオケ外部売上への全額帰属は未確認。S08 pages 7,81にカラオケ・その他の事業が記載されるため、全額をカラオケから控除して戻す方式は採用しない。\n- S08 page 57でマレーシア等の6月決算、重要取引調整、ビジネスサポートの決算期変更による10か月連結を確認した。S03・S06・S07の海外管理KPIと四半期連結取込期間の対応、および決算期変更の四半期損益影響額は提示原文で未確認。\n- S08 page 83は期首に企業結合が完了したと仮定する影響概算額を重要性が乏しいとして記載省略している。これは非開示であり、原本未確認ではない。省略を影響ゼロと解釈しない。\n- S08 pages 57–61で償却方針と通期販管費内訳は確認できる。しかし、設備投資額には敷金・保証金や取得資産が混在し、個別資産の償却開始日・耐用年数も不足するため、単純な投資額比例で四半期償却費を算定できない。\n- S11に料金・無料月・サービス条件はあるが、会員数、通常利用からの置換、契約収益の配分、追加原価は記載されていない。既存店増収と定額会費を重ねて加算しない。\n- 予測不足: base\n- 予測不足: bear\n- 予測不足: bull\n- 前四半期比較は会計版の異なる通期と3Q累計を機械的に差し引かず保留した。売上についても会計版差が無影響であるとの明示的確認なしに同一会計版として登録しない。\n- 増減要因エラー: Finite number required\n- 売上・営業利益のYoY/QnQ増減説明不足\n- 対象実績は提示資料内にない。target_already_announced=falseは提示された対象条件に基づく。S14の一覧本文がないため、基準日時までの公開情報全体について未発表を独自に確認したとは扱わない。\n- 発表予定日2027-01-08は入力条件にあるが、提示原文に公式な裏付けがない。S13は資料一覧のみで保存本文がなく、原本未確認としてannouncement_dateをnullとした。\n- 直前累計不足: 2026-08-31\n- 空のscenariosに対応してbridgesは全12枠を未算定として保存した。予測金額がないため金額算式は作成せず、残差はnullとした。これは差額ゼロ、丸め差、または経済要因の説明完了を意味しない。\n- 経常利益・純利益は営業利益に加え、為替差損益、貸倒、特別損益、税効果の対象期間情報が不足する。S08 pages 80–81の通期実効税負担率には過年度要因があり、そのまま適用しない。\n- 資料確認未了: already_announced\n- 会社予想比較の条件: g_h1_revenue\n- 会社予想比較の条件: g_h1_op\n- 会社予想比較の条件: g_h1_ordinary\n- 会社予想比較の条件: g_h1_net\n- 会社予想比較の条件: g_fy_revenue\n- 会社予想比較の条件: g_fy_op\n- 会社予想比較の条件: g_fy_ordinary\n- 会社予想比較の条件: g_fy_net\n- 独自予測と算式が存在しないため、予測品質は保留。Finite number requiredはnullを数値検証へ渡した処理上の問題であり、経済的誤りやCritical相当の誤計算を立証しない。未算定をゼロで埋めず、検証不能として処理する必要がある。\n- 取得原価配分は1Q暫定のれん3,122.644、3Q暫定2,981.677、通期確定2,877.421と段階的に変化。通期注記の104.256減少だけを前年1Q調整額とすることはできない。償却等の期間別影響を取得し、原値と比較調整後値を別管理する必要がある。\n- 前年1Q外部売上の表示値合計は16,354.193で連結表示16,354.194との差は0.001百万円。原表にも同差があり、表示桁の端数差と整合するため入力修正や経済要因への配賦は不要。ただし詳細端数処理は未確認。これと未定量の取得原価配分調整、予測未作成による未説明経済額を区別すること。現在のnullから残差額やゼロを推定できない。\n- スタンダード588は連結増収説明値、6,834は10か月の単独売上であり、同一定義の外部売上として月割り・セグメント控除できない。うたホも会員数・通常利用の置換・無料月を含む収益配分がなく、料金から増収額は確定できない。\n- ビジネスサポートは前期10か月連結。対象1Qとの月数・費用対応を未確認のまま一般管理費を前年並みとできない。海外KPIにも決算期差と重要取引調整の照合が必要。\n- 会社予想8候補は原文と一致するが全て上期・通期で、対象1Q単独予想ではない。large_gap=falseは乖離が小さいという評価ではなく比較未実施。latest_confirmedは提示資料内の確認範囲に限定すべきである。\n\n## 条件・不確実性\n- スタンダードの月別外部売上と事業別配分が確認できれば、連結期間拡大を他事業と重複せず定量化できる。\n- 国内新店・移転店の実際の開店日、旧店閉鎖日、部屋数と立上がり稼働率が確認できれば、営業能力から売上を積み上げられる。\n- 対象期間の労働時間・賃率、賃料、償却、販促・開店費用の情報が得られれば、利益の条件付きシナリオを作成できる。\n- 既存店KPIと会計売上の対応、コラボの総額・純額、ポイント等の収益繰延が確認できれば、客数・客単価の感応度を会計売上へ接続できる。\n- 海外KPIの集計期間、四半期の連結取込期間と重要取引調整が確認できれば、海外寄与を店舗数と採算で推計できる。\n\n## 根拠・保存記録\n- S01 [2026年8月期 決算短信〔日本基準〕（連結）（2027年8月期会社予想を含む）](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261009548315/pdfFile.pdf) / 公表 2026-10-09 / retrieved / SHA-256 `c2782aeec8b79796353e8f091181e04164959ff582586e557e467b1b33a3cebe`\n- S02 [（訂正・数値データ訂正）「2026年8月期 決算短信〔日本基準〕（連結）」の一部訂正について](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261124585316/pdfFile.pdf) / 公表 2026-11-25 / retrieved / SHA-256 `efde577eb74545fd60c0ad1aaf67da8f317309a12a8491a7e667d5bd74bf01e6`\n- S03 [2026年8月期決算資料の追加について（決算説明会資料）](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261015551945/pdfFile.pdf) / 公表 2026-10-16 / retrieved / SHA-256 `51e8ce65808ce1f43a7a82587b0345701421e03b2b4b63c37a19f8e47467e475`\n- S04 [2026年8月期 第3四半期決算短信〔日本基準〕（連結）](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260709590654/pdfFile.pdf) / 公表 2026-07-10 / retrieved / SHA-256 `fc576e433d0cae833b8e42b4dcef2b0e78aa9f7b43c50060cf67de80022e6168`\n- S05 [2026年8月期 第1四半期決算短信〔日本基準〕（連結）](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260105528858/pdfFile.pdf) / 公表 2026-01-09 / retrieved / SHA-256 `efdd4e78d99636412594b3aa5fab064b28dc3435fb47750f31dea89711714932`\n- S06 [2026年8月期 第1四半期 決算補足説明資料](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260105528901/pdfFile.pdf) / 公表 2026-01-09 / retrieved / SHA-256 `55ead6afd638cb109c29d1c52eb835a5cf1a0d115cd589edd9f22aa31c0561f0`\n- S07 [2026年8月期 第3四半期 決算補足説明資料](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260709590662/pdfFile.pdf) / 公表 2026-07-10 / retrieved / SHA-256 `685b14ebb251b34884164fc8fdcafb4092569dbe061b0ddd84200d20ee9891ec`\n- S08 [有価証券報告書 第57期（2025年9月1日～2026年8月31日）](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261126160600_S100ZK22/pdfFile.pdf) / 公表 2026-11-26 / retrieved / SHA-256 `ddf26da0447c5a80f6c65112fa3b38b7561a005ecb308c5aa686bbc7945d4de6`\n- S09 [公認会計士等の異動に関するお知らせ](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261026555779/pdfFile.pdf) / 公表 2026-10-26 / retrieved / SHA-256 `15cc9af48f9bff690885863c53f7c3a6e74f82a438d863b05ceafa72770f52c8`\n- S10 [受付・会計がスマホひとつで完結する新サービス「まねきGO」開始のお知らせ](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261001543984/pdfFile.pdf) / 公表 2026-10-01 / retrieved / SHA-256 `04f705daf85316a9353935b20825fbc09c22424d11947fb9c1f72f1d963328d1`\n- S11 [定額制サービス「うたホ」開始のお知らせ](https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261001543981/pdfFile.pdf) / 公表 2026-10-01 / retrieved / SHA-256 `742d8a68cd4d4e5f149ff1e36e60970f3c1ab1ca0c2429149b3074ec052354ea`\n- S12 [株式情報 基本情報](https://www.koshidakaholdings.co.jp/ja/ir/stock/basic.html) / 公表  / unavailable / SHA-256 `なし`\n- S13 [IRカレンダー](https://www.koshidakaholdings.co.jp/ja/ir/calendar.html) / 公表  / unavailable / SHA-256 `なし`\n- S14 [IRリリース一覧](https://www.koshidakaholdings.co.jp/ja/ir/news.html) / 公表  / unavailable / SHA-256 `なし`\n\n## 対象日照合（経済的品質と別管理）\n- 公式発表日未確認\n- 資料確認未了: schedule\n\n## 独立レビュー結果\n\n[保留：詳細レビュー](2157_review.md)。元の予測とレビューを別ファイルに保存。\n",
+  "reviewMarkdown": "# 2157 株式会社コシダカホールディングス 独立レビュー\n\n判定：**保留**。AIレビュー実行済み：はい。通過：いいえ。完全検証済み：いいえ。\n基準日時以前の日付を確認できる提示原資料と照合し、入力25件の数値・単位換算に誤りは認めなかった。ただし、独自予測・採用係数・算式がなく、全シナリオの経済的妥当性とYoY/QnQは検証できない。取得原価配分確定前後の比較調整、子会社取込期間、対象四半期の売上・費用情報が必要。数値修正を裏付ける誤りは確認していない。公式発表日の未確認は経済的品質判定から除外した。\n\n## 7項目の検査\n\n| 項目 | 状態 | 確認内容 | 根拠 |\n|---|---|---|---|\n| 1 | passed | 入力25件を該当原文と照合した。S05の前年1Q、S04の3Q累計、S08の通期・費用・のれん・見積り変更効果は千円を1,000で除した値と一致。S06の588、S03の6,834と△129、会社予想8件も一致。累計履歴の経常利益・親会社株主帰属利益も一致。不動産管理は内部売上込み456.527ではなく外部売上334.881を採用している。 | S01, S03, S04, S05, S06, S08 S01 PDF page 1; S03 PDF page 15; S04 PDF page 9; S05 PDF pages 9,12; S06 PDF page 7; S08 PDF pages 51,60,61,82 |\n| 2 | conditional | 対象2026年9～11月は2027年8月期1Qで、日本基準・連結の設定は整合。前年取得事業の取込は11月のみ。S05・S04の暫定取得原価配分とS08の確定配分を区別した点は適切。ただし、確定後の前年1Q・3Q損益への調整額とビジネスサポート決算期変更の四半期影響は未確認。海外管理KPIと連結取込期間も未接続で、比較可能性は未確立。 | S01, S04, S05, S08 S01 PDF page 6; S04 PDF page 14; S05 PDF page 14; S08 PDF pages 57,82 |\n| 3 | unresolved | assumptionsは空でmaterial=trueの登録は0件。採用数値仮定も診断用感応度もなく、assumption_reviewsの対象はない。会社の既存店105%は通期計画の前提であり、対象1Qの係数や合理的な上下限を支持しない。定性的な増収・効率化の説明だけでは予測を検証できない。 | S03 PDF page 26 |\n| 4 | conditional | 提示モデルのcalculationsとscenariosが空で、利益率設定、利益からの費用逆算、通期費用の均等配賦は実装されていない。ただし費用予測そのものが存在せず、妥当な費用積上げを確認したという合格にはできない。通期従業員給与1,634.357は販管費内訳であり、店舗原価を含む総人件費ではない。 | S08 PDF page 61 |\n| 5 | conditional | 予測算式がないため実際の二重加算は認めない。資産除去債務効果498.556は前期通期利益に包含される。スタンダード営業損失△129にはのれん償却が含まれ、別途控除すれば重複となる。前年1Q固定資産売却益980.550、減損とその後の償却減、うたホと既存店増収も別々に整理する必要がある。現状は未計上であり、定量的な重複排除の検証は未了。 | S03, S05, S08, S11 S03 PDF page 15; S05 PDF page 9; S08 PDF pages 60,65; S11 PDF page 3 |\n| 6 | unresolved | bear/base/bull全てで売上高・営業利益・経常利益・純利益が未算定。売上高と営業利益の12比較枠もcomponentsが空、residual=nullであり、説明完了ではない。必要算式は増減額=予測−同一比較基準の単独四半期値、増減率=増減額÷比較値、経済的残差=増減額−会計比較調整−説明済み経済要因−表示丸め差。比較値ゼロ等は率を別扱いとする。会計版の異なる通期−3Qを確定4Qとしない判断は妥当。 | S08 PDF page 82 |\n| 7 | conditional | S08は114ページ末尾まで提示され、本文切断の不足は認めない。必要なのは同じ本文の再取得ではなく、比較会計版の調整額、対象期間の稼働能力・需要・費用と連結売上への接続資料。期首取得仮定の影響額は明示的な開示省略であり、ゼロでも原本未確認でもない。確認済み入力の数値修正は不要。 | S08 PDF pages 21,57,83,114 |\n\n## 会社予想との比較\n\n| 指標・資料ID | 対象Q含意 | AI標準 | 差額 | 確認状態 |\n|---|---:|---:|---:|---|\n| revenue / g_h1_revenue | 未算定 | 未算定 | 未算定 | 対象期間外 / 43,395は2027年8月期上期累計売上予想。2026年10月9日公表を確認。提示資料内では後続改定なしという限定で版を確認し、公開情報全体の最新性は未確認。対象1Qと期間不一致、独自予測もなく乖離評価は適用外。 |\n| operating_profit / g_h1_op | 未算定 | 未算定 | 未算定 | 対象期間外 / 6,002は2027年8月期上期累計営業利益予想。2026年10月9日公表版と一致。提示資料内に後続改定はないが、公開情報全体の最新性は未確認。対象1Qと期間不一致で、季節性を無視した2分の1配賦はできない。 |\n| ordinary_profit / g_h1_ordinary | 未算定 | 未算定 | 未算定 | 対象期間外 / 5,861は2027年8月期上期累計経常利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Q予想ではなく、独自予測がないため数量・価格・費用による乖離分析は適用外。 |\n| net_profit / g_h1_net | 未算定 | 未算定 | 未算定 | 対象期間外 / 3,868は2027年8月期上期累計の親会社株主帰属利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Qとの直接比較や税率逆算には使用できず、乖離評価は適用外。 |\n| revenue / g_fy_revenue | 未算定 | 未算定 | 未算定 | 対象期間外 / 90,358は2026年9月～2027年8月の通期売上予想。10月9日公表、10月16日に同額再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。既存店105%、新店、スタンダード等の通期前提はあるが1Q配分はなく、独自予測との乖離は算定不能。 |\n| operating_profit / g_fy_op | 未算定 | 未算定 | 未算定 | 対象期間外 / 12,604は2027年8月期通期営業利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。セグメント計画はあるが四半期別費用・一時要因の配分がなく、1Qとの直接比較は適用外。 |\n| ordinary_profit / g_fy_ordinary | 未算定 | 未算定 | 未算定 | 対象期間外 / 12,322は2027年8月期通期経常利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、対象期間の営業外損益も未設定のため乖離評価は適用外。 |\n| net_profit / g_fy_net | 未算定 | 未算定 | 未算定 | 対象期間外 / 7,142は2027年8月期通期の親会社株主帰属利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、特別損益・税効果を含む独自予測もなく乖離評価は適用外。 |\n\n## 重要仮定と感応度\n感応度は単独仮定を変化させた場合の営業利益差。機械的な±10%等の変化は根拠ある予測幅を意味しません。\n\n| 優先 | 仮定ID | 採用値 | 利益感応度・最大絶対額 | 相対比 | 裏付け |\n|---:|---|---:|---:|---:|---|\n\n## 予測の修正記録\n標準営業利益：旧 未算定 → 新 未算定 百万円。差 未算定。未算定値はゼロではありません。\n確認できた入力・算式の誤りによる予測修正なし。未検証仮定を恣意的に置き換えていない。\n\n## 警告\n- **Medium** / machine: S01～S11はtruncated=falseで、S08は114ページ末尾まで提示されている。以前の入力が23ページまたは95ページで終了していたという不足は今回には当てはまらない。ただし、グラフ上の数値ラベルやPDF画像そのものは別途確認していない。S03 page 14の予想グラフから数値を推測しない。\n- **Medium** / machine: S03 page 13の既存店客数・客単価は過去の管理指標で、対象四半期の予測範囲を直接裏付けない。S08 page 21の設備完成計画を営業開始実績と同一視せず、過去ルーム数から根拠なく対象期間平均を設定しない。\n- **Medium** / machine: S03 page 20の過年度その他営業利益などに他の財務表と整合しない記載があるため、疑わしい数値は入力しない。S02の訂正とS08 page 87を優先し、訂正された減損配分を営業費用の増減と混同しない。\n- **Medium** / machine: S05とS04は取得原価配分確定前、S08の通期は確定後。確定後の連結1Q・3Q累計への調整額と、連結4Q単独の会社直接開示は提示原文に見当たらない。S08 page 14はカラオケセグメント単独四半期表であり、連結4Q営業利益へ置き換えられない。page 92は半期情報で、連結四半期表ではない。\n- **Medium** / machine: S06 page 7のスタンダード増収寄与は連結の説明値であり、カラオケ外部売上への全額帰属は未確認。S08 pages 7,81にカラオケ・その他の事業が記載されるため、全額をカラオケから控除して戻す方式は採用しない。\n- **Medium** / machine: S08 page 57でマレーシア等の6月決算、重要取引調整、ビジネスサポートの決算期変更による10か月連結を確認した。S03・S06・S07の海外管理KPIと四半期連結取込期間の対応、および決算期変更の四半期損益影響額は提示原文で未確認。\n- **Medium** / machine: S08 page 83は期首に企業結合が完了したと仮定する影響概算額を重要性が乏しいとして記載省略している。これは非開示であり、原本未確認ではない。省略を影響ゼロと解釈しない。\n- **Medium** / machine: S08 pages 57–61で償却方針と通期販管費内訳は確認できる。しかし、設備投資額には敷金・保証金や取得資産が混在し、個別資産の償却開始日・耐用年数も不足するため、単純な投資額比例で四半期償却費を算定できない。\n- **Medium** / machine: S11に料金・無料月・サービス条件はあるが、会員数、通常利用からの置換、契約収益の配分、追加原価は記載されていない。既存店増収と定額会費を重ねて加算しない。\n- **High** / machine: 予測不足: base\n- **High** / machine: 予測不足: bear\n- **High** / machine: 予測不足: bull\n- **Medium** / machine: 前四半期比較は会計版の異なる通期と3Q累計を機械的に差し引かず保留した。売上についても会計版差が無影響であるとの明示的確認なしに同一会計版として登録しない。\n- **Critical** / machine: 増減要因エラー: Finite number required\n- **Medium** / machine: 売上・営業利益のYoY/QnQ増減説明不足\n- **Medium** / machine: 対象実績は提示資料内にない。target_already_announced=falseは提示された対象条件に基づく。S14の一覧本文がないため、基準日時までの公開情報全体について未発表を独自に確認したとは扱わない。\n- **Medium** / machine: 発表予定日2027-01-08は入力条件にあるが、提示原文に公式な裏付けがない。S13は資料一覧のみで保存本文がなく、原本未確認としてannouncement_dateをnullとした。\n- **Medium** / machine: 直前累計不足: 2026-08-31\n- **Medium** / machine: 空のscenariosに対応してbridgesは全12枠を未算定として保存した。予測金額がないため金額算式は作成せず、残差はnullとした。これは差額ゼロ、丸め差、または経済要因の説明完了を意味しない。\n- **Medium** / machine: 経常利益・純利益は営業利益に加え、為替差損益、貸倒、特別損益、税効果の対象期間情報が不足する。S08 pages 80–81の通期実効税負担率には過年度要因があり、そのまま適用しない。\n- **High** / machine: 資料確認未了: already_announced\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_h1_revenue\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_h1_op\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_h1_ordinary\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_h1_net\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_fy_revenue\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_fy_op\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_fy_ordinary\n- **Medium** / guidance_metadata: 会社予想比較の条件: g_fy_net\n- **High** / other: 独自予測と算式が存在しないため、予測品質は保留。Finite number requiredはnullを数値検証へ渡した処理上の問題であり、経済的誤りやCritical相当の誤計算を立証しない。未算定をゼロで埋めず、検証不能として処理する必要がある。\n- **High** / period: 取得原価配分は1Q暫定のれん3,122.644、3Q暫定2,981.677、通期確定2,877.421と段階的に変化。通期注記の104.256減少だけを前年1Q調整額とすることはできない。償却等の期間別影響を取得し、原値と比較調整後値を別管理する必要がある。\n- **Medium** / residual: 前年1Q外部売上の表示値合計は16,354.193で連結表示16,354.194との差は0.001百万円。原表にも同差があり、表示桁の端数差と整合するため入力修正や経済要因への配賦は不要。ただし詳細端数処理は未確認。これと未定量の取得原価配分調整、予測未作成による未説明経済額を区別すること。現在のnullから残差額やゼロを推定できない。\n- **Medium** / assumption: スタンダード588は連結増収説明値、6,834は10か月の単独売上であり、同一定義の外部売上として月割り・セグメント控除できない。うたホも会員数・通常利用の置換・無料月を含む収益配分がなく、料金から増収額は確定できない。\n- **Medium** / period: ビジネスサポートは前期10か月連結。対象1Qとの月数・費用対応を未確認のまま一般管理費を前年並みとできない。海外KPIにも決算期差と重要取引調整の照合が必要。\n- **Low** / guidance: 会社予想8候補は原文と一致するが全て上期・通期で、対象1Q単独予想ではない。large_gap=falseは乖離が小さいという評価ではなく比較未実施。latest_confirmedは提示資料内の確認範囲に限定すべきである。\n\n## 対象日照合（経済的品質と独立）\n{\"input_date\": \"2027-01-08\", \"official_date\": \"\", \"declared_verified\": false, \"verified\": false, \"evidence\": \"https://www.koshidakaholdings.co.jp/ja/ir/calendar.html を確認したが、2027年1月8日の発表予定の記載は確認できない。会社IR・取引所の公開情報で入力予定日を裏付けられないため未確定。\", \"warnings\": [\"公式発表日未確認\", \"資料確認未了: schedule\"]}\n\n## 修正提案・追加資料\nAIの提案は確定修正と区別しています。承認・出典照合を経た corrections.json の変更だけを適用しています。\n[]\n[\n  \"基準日時以前に開示された取得原価配分確定後の前年1Q・3Q連結損益、または期間別調整表。YoY比較基準と4Q単独値を確定するため。\",\n  \"国内店舗の実際の開閉店・移転日、ルーム数、営業日数、立上がり稼働と対象期間の客数・客単価資料。設備完成計画と実績を区別して売上を積み上げるため。\",\n  \"スタンダードの月別・事業別外部売上、内部取引消去、費用とのれん償却の対応表。取込期間拡大と採算改善を重複なく評価するため。\",\n  \"海外管理KPIの集計期間と連結取込期間の対応、重要取引調整、ビジネスサポート決算期変更の四半期別影響資料。\",\n  \"対象期間の労働時間・賃率、賃料改定、稼働資産別償却、広告販促・開店費、営業外損益・特別損益・税効果の根拠資料。\",\n  \"うたホの会員・利用実績、通常利用からの置換、契約収益配分と追加原価、および管理KPIから連結会計売上への調整資料。\",\n  \"対象日照合用として、基準日時点の公式IRカレンダーと開示一覧の保存本文。発表予定日・未発表状態・会社予想の後続改定有無を確認するため。\"\n]\n\n## 保存記録\n[全仮定・警告JSON](../companies/2157/quality_review.json) / [レビュー原回答](../companies/2157/independent_review.json) / [計算検査](../companies/2157/validation.json)\n",
+  "result": {
+    "schema_version": "2.0",
+    "code": "2157",
+    "company_name": "株式会社コシダカホールディングス",
+    "announcement_date": "2027-01-08",
+    "target_period": "2027-08-31期 Q1単独",
+    "period": {
+      "fiscal_year_end": "2027-08-31",
+      "quarter": 1,
+      "start": "2026-09-01",
+      "end": "2026-11-30",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円"
+    },
+    "requested_as_of": "2026-12-02T13:48:36+09:00",
+    "source_as_of": "2026-12-02T13:48:36+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "保留",
+    "scenarios": {
+      "bear": {
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "base": {
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      "bull": {
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "prior_q1_revenue": 16354.194,
+      "prior_q1_op": 292.439,
+      "prior_q1_karaoke_revenue": 15844.551,
+      "prior_q1_property_revenue": 334.881,
+      "prior_q1_other_revenue": 174.761,
+      "standard_prior_q1_contribution": 588.0,
+      "standard_fy_revenue": 6834.0,
+      "standard_fy_op": -129.0,
+      "fy_revenue": 80401.539,
+      "fy_op": 10771.472,
+      "q3_cumulative_revenue": 59354.242,
+      "q3_cumulative_op": 7571.648,
+      "fy_aro_profit_effect": 498.556,
+      "confirmed_goodwill": 2877.421,
+      "fy_sga_salary": 1634.357,
+      "fy_opening_expense": 753.344,
+      "fy_advertising": 854.279,
+      "guidance_h1_revenue": 43395.0,
+      "guidance_h1_op": 6002.0,
+      "guidance_h1_ordinary": 5861.0,
+      "guidance_h1_net": 3868.0,
+      "guidance_fy_revenue": 90358.0,
+      "guidance_fy_op": 12604.0,
+      "guidance_fy_ordinary": 12322.0,
+      "guidance_fy_net": 7142.0
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2026-08-31",
+        "quarter": 1,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S05"
+        ],
+        "locator": "PDF pages 9,12,14–15",
+        "period_end": "2025-11-30",
+        "period_start": "2025-09-01",
+        "method": "1Q累計",
+        "revenue": 16354.194,
+        "operating_profit": 292.439,
+        "ordinary_profit": 338.967,
+        "net_profit": 668.997
+      },
+      {
+        "fiscal_year_end": "2026-08-31",
+        "quarter": 3,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S04"
+        ],
+        "locator": "PDF pages 9,12,14–15",
+        "period_end": "2026-05-31",
+        "period_start": "2026-03-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      },
+      {
+        "fiscal_year_end": "2026-08-31",
+        "quarter": 4,
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S02",
+          "S08"
+        ],
+        "locator": "S02 PDF pages 2–3; S08 PDF pages 51,57,60,82,87",
+        "period_end": "2026-08-31",
+        "period_start": "2026-06-01",
+        "method": "累計−直前累計",
+        "revenue": null,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": null
+      }
+    ],
+    "bridges": [],
+    "issues": [
+      "S01～S11はtruncated=falseで、S08は114ページ末尾まで提示されている。以前の入力が23ページまたは95ページで終了していたという不足は今回には当てはまらない。ただし、グラフ上の数値ラベルやPDF画像そのものは別途確認していない。S03 page 14の予想グラフから数値を推測しない。",
+      "S03 page 13の既存店客数・客単価は過去の管理指標で、対象四半期の予測範囲を直接裏付けない。S08 page 21の設備完成計画を営業開始実績と同一視せず、過去ルーム数から根拠なく対象期間平均を設定しない。",
+      "S03 page 20の過年度その他営業利益などに他の財務表と整合しない記載があるため、疑わしい数値は入力しない。S02の訂正とS08 page 87を優先し、訂正された減損配分を営業費用の増減と混同しない。",
+      "S05とS04は取得原価配分確定前、S08の通期は確定後。確定後の連結1Q・3Q累計への調整額と、連結4Q単独の会社直接開示は提示原文に見当たらない。S08 page 14はカラオケセグメント単独四半期表であり、連結4Q営業利益へ置き換えられない。page 92は半期情報で、連結四半期表ではない。",
+      "S06 page 7のスタンダード増収寄与は連結の説明値であり、カラオケ外部売上への全額帰属は未確認。S08 pages 7,81にカラオケ・その他の事業が記載されるため、全額をカラオケから控除して戻す方式は採用しない。",
+      "S08 page 57でマレーシア等の6月決算、重要取引調整、ビジネスサポートの決算期変更による10か月連結を確認した。S03・S06・S07の海外管理KPIと四半期連結取込期間の対応、および決算期変更の四半期損益影響額は提示原文で未確認。",
+      "S08 page 83は期首に企業結合が完了したと仮定する影響概算額を重要性が乏しいとして記載省略している。これは非開示であり、原本未確認ではない。省略を影響ゼロと解釈しない。",
+      "S08 pages 57–61で償却方針と通期販管費内訳は確認できる。しかし、設備投資額には敷金・保証金や取得資産が混在し、個別資産の償却開始日・耐用年数も不足するため、単純な投資額比例で四半期償却費を算定できない。",
+      "S11に料金・無料月・サービス条件はあるが、会員数、通常利用からの置換、契約収益の配分、追加原価は記載されていない。既存店増収と定額会費を重ねて加算しない。",
+      "予測不足: base",
+      "予測不足: bear",
+      "予測不足: bull",
+      "前四半期比較は会計版の異なる通期と3Q累計を機械的に差し引かず保留した。売上についても会計版差が無影響であるとの明示的確認なしに同一会計版として登録しない。",
+      "増減要因エラー: Finite number required",
+      "売上・営業利益のYoY/QnQ増減説明不足",
+      "対象実績は提示資料内にない。target_already_announced=falseは提示された対象条件に基づく。S14の一覧本文がないため、基準日時までの公開情報全体について未発表を独自に確認したとは扱わない。",
+      "発表予定日2027-01-08は入力条件にあるが、提示原文に公式な裏付けがない。S13は資料一覧のみで保存本文がなく、原本未確認としてannouncement_dateをnullとした。",
+      "直前累計不足: 2026-08-31",
+      "空のscenariosに対応してbridgesは全12枠を未算定として保存した。予測金額がないため金額算式は作成せず、残差はnullとした。これは差額ゼロ、丸め差、または経済要因の説明完了を意味しない。",
+      "経常利益・純利益は営業利益に加え、為替差損益、貸倒、特別損益、税効果の対象期間情報が不足する。S08 pages 80–81の通期実効税負担率には過年度要因があり、そのまま適用しない。",
+      "資料確認未了: already_announced",
+      "会社予想比較の条件: g_h1_revenue",
+      "会社予想比較の条件: g_h1_op",
+      "会社予想比較の条件: g_h1_ordinary",
+      "会社予想比較の条件: g_h1_net",
+      "会社予想比較の条件: g_fy_revenue",
+      "会社予想比較の条件: g_fy_op",
+      "会社予想比較の条件: g_fy_ordinary",
+      "会社予想比較の条件: g_fy_net",
+      "独自予測と算式が存在しないため、予測品質は保留。Finite number requiredはnullを数値検証へ渡した処理上の問題であり、経済的誤りやCritical相当の誤計算を立証しない。未算定をゼロで埋めず、検証不能として処理する必要がある。",
+      "取得原価配分は1Q暫定のれん3,122.644、3Q暫定2,981.677、通期確定2,877.421と段階的に変化。通期注記の104.256減少だけを前年1Q調整額とすることはできない。償却等の期間別影響を取得し、原値と比較調整後値を別管理する必要がある。",
+      "前年1Q外部売上の表示値合計は16,354.193で連結表示16,354.194との差は0.001百万円。原表にも同差があり、表示桁の端数差と整合するため入力修正や経済要因への配賦は不要。ただし詳細端数処理は未確認。これと未定量の取得原価配分調整、予測未作成による未説明経済額を区別すること。現在のnullから残差額やゼロを推定できない。",
+      "スタンダード588は連結増収説明値、6,834は10か月の単独売上であり、同一定義の外部売上として月割り・セグメント控除できない。うたホも会員数・通常利用の置換・無料月を含む収益配分がなく、料金から増収額は確定できない。",
+      "ビジネスサポートは前期10か月連結。対象1Qとの月数・費用対応を未確認のまま一般管理費を前年並みとできない。海外KPIにも決算期差と重要取引調整の照合が必要。",
+      "会社予想8候補は原文と一致するが全て上期・通期で、対象1Q単独予想ではない。large_gap=falseは乖離が小さいという評価ではなく比較未実施。latest_confirmedは提示資料内の確認範囲に限定すべきである。"
+    ],
+    "schedule_warnings": [
+      "公式発表日未確認",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [],
+    "conditions": [
+      "スタンダードの月別外部売上と事業別配分が確認できれば、連結期間拡大を他事業と重複せず定量化できる。",
+      "国内新店・移転店の実際の開店日、旧店閉鎖日、部屋数と立上がり稼働率が確認できれば、営業能力から売上を積み上げられる。",
+      "対象期間の労働時間・賃率、賃料、償却、販促・開店費用の情報が得られれば、利益の条件付きシナリオを作成できる。",
+      "既存店KPIと会計売上の対応、コラボの総額・純額、ポイント等の収益繰延が確認できれば、客数・客単価の感応度を会計売上へ接続できる。",
+      "海外KPIの集計期間、四半期の連結取込期間と重要取引調整が確認できれば、海外寄与を店舗数と採算で推計できる。"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "title": "2026年8月期 決算短信〔日本基準〕（連結）（2027年8月期会社予想を含む）",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261009548315/pdfFile.pdf",
+        "published_at": "2026-10-09",
+        "category": "latest_results",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S01.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S01.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S01.txt",
+        "sha256": "c2782aeec8b79796353e8f091181e04164959ff582586e557e467b1b33a3cebe",
+        "text_sha256": "6127cf8e56be3e026f2206f6f2c197cf35fde9f499ebb517fd9e1f5923595fb5",
+        "retrieved_at": "2026-12-02T21:30:41+09:00",
+        "method": "local saved evidence",
+        "characters": 22683,
+        "parser_version": 2
+      },
+      {
+        "id": "S02",
+        "title": "（訂正・数値データ訂正）「2026年8月期 決算短信〔日本基準〕（連結）」の一部訂正について",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261124585316/pdfFile.pdf",
+        "published_at": "2026-11-25",
+        "category": "latest_results",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S02.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S02.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S02.txt",
+        "sha256": "efde577eb74545fd60c0ad1aaf67da8f317309a12a8491a7e667d5bd74bf01e6",
+        "text_sha256": "42a8025ed511f3c6a0f6ed5ccfb59bcd687dcbcff9d023f0cbdaa24d906b8e79",
+        "retrieved_at": "2026-12-02T21:30:41+09:00",
+        "method": "local saved evidence",
+        "characters": 2944,
+        "parser_version": 2
+      },
+      {
+        "id": "S03",
+        "title": "2026年8月期決算資料の追加について（決算説明会資料）",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261015551945/pdfFile.pdf",
+        "published_at": "2026-10-16",
+        "category": "presentation",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S03.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S03.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S03.txt",
+        "sha256": "51e8ce65808ce1f43a7a82587b0345701421e03b2b4b63c37a19f8e47467e475",
+        "text_sha256": "0f2b7650d0f37e35892ea50aaff61190ca55e7b0e8fdc994b5451a3427660aef",
+        "retrieved_at": "2026-12-02T21:30:42+09:00",
+        "method": "local saved evidence",
+        "characters": 15717,
+        "parser_version": 2
+      },
+      {
+        "id": "S04",
+        "title": "2026年8月期 第3四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260709590654/pdfFile.pdf",
+        "published_at": "2026-07-10",
+        "category": "historical",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S04.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S04.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S04.txt",
+        "sha256": "fc576e433d0cae833b8e42b4dcef2b0e78aa9f7b43c50060cf67de80022e6168",
+        "text_sha256": "479dc77cef9e6945a6a19db5ead35c4934939b26c85274588f7a77d1c06f0770",
+        "retrieved_at": "2026-12-02T21:30:43+09:00",
+        "method": "local saved evidence",
+        "characters": 15392,
+        "parser_version": 2
+      },
+      {
+        "id": "S05",
+        "title": "2026年8月期 第1四半期決算短信〔日本基準〕（連結）",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260105528858/pdfFile.pdf",
+        "published_at": "2026-01-09",
+        "category": "historical",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S05.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S05.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S05.txt",
+        "sha256": "efdd4e78d99636412594b3aa5fab064b28dc3435fb47750f31dea89711714932",
+        "text_sha256": "72a09275fc1da2b2013a9c27a024bfa39cc25049984c7e42694a3b235ee56d85",
+        "retrieved_at": "2026-12-02T21:30:43+09:00",
+        "method": "local saved evidence",
+        "characters": 13981,
+        "parser_version": 2
+      },
+      {
+        "id": "S06",
+        "title": "2026年8月期 第1四半期 決算補足説明資料",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260105528901/pdfFile.pdf",
+        "published_at": "2026-01-09",
+        "category": "presentation",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S06.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S06.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S06.txt",
+        "sha256": "55ead6afd638cb109c29d1c52eb835a5cf1a0d115cd589edd9f22aa31c0561f0",
+        "text_sha256": "340d0982f6b97a3a56bcde170279a829a305efb65c8fc9d1dd600a974ba50399",
+        "retrieved_at": "2026-12-02T21:30:45+09:00",
+        "method": "local saved evidence",
+        "characters": 16508,
+        "parser_version": 2
+      },
+      {
+        "id": "S07",
+        "title": "2026年8月期 第3四半期 決算補足説明資料",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20260709590662/pdfFile.pdf",
+        "published_at": "2026-07-10",
+        "category": "presentation",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S07.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S07.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S07.txt",
+        "sha256": "685b14ebb251b34884164fc8fdcafb4092569dbe061b0ddd84200d20ee9891ec",
+        "text_sha256": "c9d3f4bf524752cfa6dc705c35b94e4eefb83c0bc751d3fc77915ae9d756a2fe",
+        "retrieved_at": "2026-12-02T21:30:46+09:00",
+        "method": "local saved evidence",
+        "characters": 16384,
+        "parser_version": 2
+      },
+      {
+        "id": "S08",
+        "title": "有価証券報告書 第57期（2025年9月1日～2026年8月31日）",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261126160600_S100ZK22/pdfFile.pdf",
+        "published_at": "2026-11-26",
+        "category": "other",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S08.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S08.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S08.txt",
+        "sha256": "ddf26da0447c5a80f6c65112fa3b38b7561a005ecb308c5aa686bbc7945d4de6",
+        "text_sha256": "281f5dbe2a73e3dfd501687b2d674615c128224841ec6b86b74cb749f77345d1",
+        "retrieved_at": "2026-12-02T21:30:51+09:00",
+        "method": "local saved evidence",
+        "characters": 141938,
+        "parser_version": 2
+      },
+      {
+        "id": "S09",
+        "title": "公認会計士等の異動に関するお知らせ",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261026555779/pdfFile.pdf",
+        "published_at": "2026-10-26",
+        "category": "other",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S09.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S09.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S09.txt",
+        "sha256": "15cc9af48f9bff690885863c53f7c3a6e74f82a438d863b05ceafa72770f52c8",
+        "text_sha256": "0d61aa612de574d3b4db5168ad9e5aba106e1b1f7429c1d0317bf2efc5f854f2",
+        "retrieved_at": "2026-12-02T21:30:51+09:00",
+        "method": "local saved evidence",
+        "characters": 1388,
+        "parser_version": 2
+      },
+      {
+        "id": "S10",
+        "title": "受付・会計がスマホひとつで完結する新サービス「まねきGO」開始のお知らせ",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261001543984/pdfFile.pdf",
+        "published_at": "2026-10-01",
+        "category": "other",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S10.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S10.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S10.txt",
+        "sha256": "04f705daf85316a9353935b20825fbc09c22424d11947fb9c1f72f1d963328d1",
+        "text_sha256": "9e434a3cd07d8147d9969f36a679ae031a267034f8d7c44e917b6c681472b924",
+        "retrieved_at": "2026-12-02T21:30:51+09:00",
+        "method": "local saved evidence",
+        "characters": 1520,
+        "parser_version": 2
+      },
+      {
+        "id": "S11",
+        "title": "定額制サービス「うたホ」開始のお知らせ",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news/auto_20261001543981/pdfFile.pdf",
+        "published_at": "2026-10-01",
+        "category": "other",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repair-inputs\\2157\\sources\\S11.pdf",
+        "status": "retrieved",
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S11.pdf",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270105-20270108-kabuyoho-asof20261202-134836\\repairs\\2157-supplement-v1\\companies\\2157\\sources\\S11.txt",
+        "sha256": "742d8a68cd4d4e5f149ff1e36e60970f3c1ab1ca0c2429149b3074ec052354ea",
+        "text_sha256": "e88f8937252e6e3a0784b8f6fbdf4e1de9a93718efdb9589a322ede9c2ed9ade",
+        "retrieved_at": "2026-12-02T21:30:52+09:00",
+        "method": "local saved evidence",
+        "characters": 1868,
+        "parser_version": 2
+      },
+      {
+        "id": "S12",
+        "title": "株式情報 基本情報",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/stock/basic.html",
+        "published_at": "",
+        "category": "identity",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T21:30:52+09:00"
+      },
+      {
+        "id": "S13",
+        "title": "IRカレンダー",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/calendar.html",
+        "published_at": "",
+        "category": "schedule",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T21:30:52+09:00"
+      },
+      {
+        "id": "S14",
+        "title": "IRリリース一覧",
+        "url": "https://www.koshidakaholdings.co.jp/ja/ir/news.html",
+        "published_at": "",
+        "category": "other",
+        "status": "unavailable",
+        "error": "Invalid isoformat string: 'T23:59:59+09:00'",
+        "retrieved_at": "2026-12-02T21:30:52+09:00"
+      }
+    ],
+    "model": {
+      "code": "2157",
+      "announcement_date": null,
+      "period": {
+        "fiscal_year_end": "2027-08-31",
+        "quarter": 1,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円"
+      },
+      "inputs": [
+        {
+          "id": "prior_q1_revenue",
+          "value": 16354.194,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 9 当第1四半期連結累計期間・売上高",
+          "accounting_version": "取得原価配分確定前・2026年1月9日公表版"
+        },
+        {
+          "id": "prior_q1_op",
+          "value": 292.439,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 9 当第1四半期連結累計期間・営業利益",
+          "accounting_version": "取得原価配分確定前・2026年1月9日公表版"
+        },
+        {
+          "id": "prior_q1_karaoke_revenue",
+          "value": 15844.551,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 12 カラオケ・外部顧客への売上高"
+        },
+        {
+          "id": "prior_q1_property_revenue",
+          "value": 334.881,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 12 不動産管理・外部顧客への売上高"
+        },
+        {
+          "id": "prior_q1_other_revenue",
+          "value": 174.761,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF page 12 その他・外部顧客への売上高"
+        },
+        {
+          "id": "standard_prior_q1_contribution",
+          "value": 588,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S06"
+          ],
+          "locator": "PDF page 7 連結営業利益増減要因・主な売上高の増加・スタンダード",
+          "definition": "連結増収要因の表示額。カラオケ外部売上への全額配分は確認できない。"
+        },
+        {
+          "id": "standard_fy_revenue",
+          "value": 6834,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 15 スタンダード単独売上・2025年11月～2026年8月",
+          "definition": "子会社単独の表示額。連結外部売上やカラオケセグメント売上と同一とは扱わない。"
+        },
+        {
+          "id": "standard_fy_op",
+          "value": -129,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S03"
+          ],
+          "locator": "PDF page 15 スタンダード単独営業損失・のれん償却を含む"
+        },
+        {
+          "id": "fy_revenue",
+          "value": 80401.539,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 51 当連結会計年度・売上高",
+          "accounting_version": "取得原価配分確定後・有価証券報告書版"
+        },
+        {
+          "id": "fy_op",
+          "value": 10771.472,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 51 当連結会計年度・営業利益",
+          "accounting_version": "取得原価配分確定後・有価証券報告書版"
+        },
+        {
+          "id": "q3_cumulative_revenue",
+          "value": 59354.242,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 9 当第3四半期連結累計期間・売上高",
+          "accounting_version": "取得原価配分確定前・2026年7月10日公表版"
+        },
+        {
+          "id": "q3_cumulative_op",
+          "value": 7571.648,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF page 9 当第3四半期連結累計期間・営業利益",
+          "accounting_version": "取得原価配分確定前・2026年7月10日公表版"
+        },
+        {
+          "id": "fy_aro_profit_effect",
+          "value": 498.556,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 60 資産除去債務の見積り変更による営業利益等の増加額",
+          "definition": "前年度通期に包含された効果。対象四半期への再加算は行わない。"
+        },
+        {
+          "id": "confirmed_goodwill",
+          "value": 2877.421,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 82 取得原価配分確定後の発生したのれん"
+        },
+        {
+          "id": "fy_sga_salary",
+          "value": 1634.357,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 61 連結販売費及び一般管理費・従業員給与"
+        },
+        {
+          "id": "fy_opening_expense",
+          "value": 753.344,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 61 連結販売費及び一般管理費・開店諸費用"
+        },
+        {
+          "id": "fy_advertising",
+          "value": 854.279,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF page 61 連結販売費及び一般管理費・広告宣伝費"
+        },
+        {
+          "id": "guidance_h1_revenue",
+          "value": 43395,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期連結業績予想・第2四半期累計"
+        },
+        {
+          "id": "guidance_h1_op",
+          "value": 6002,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期連結業績予想・第2四半期累計"
+        },
+        {
+          "id": "guidance_h1_ordinary",
+          "value": 5861,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期連結業績予想・第2四半期累計"
+        },
+        {
+          "id": "guidance_h1_net",
+          "value": 3868,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期連結業績予想・第2四半期累計・親会社株主帰属利益"
+        },
+        {
+          "id": "guidance_fy_revenue",
+          "value": 90358,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想; S03 PDF page 25"
+        },
+        {
+          "id": "guidance_fy_op",
+          "value": 12604,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想; S03 PDF page 25"
+        },
+        {
+          "id": "guidance_fy_ordinary",
+          "value": 12322,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想; S03 PDF page 25"
+        },
+        {
+          "id": "guidance_fy_net",
+          "value": 7142,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想・親会社株主帰属利益; S03 PDF page 25"
+        }
+      ],
+      "calculations": [],
+      "scenarios": {},
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2026-08-31",
+          "quarter": 1,
+          "period_start": "2025-09-01",
+          "period_end": "2025-11-30",
+          "revenue": 16354.194,
+          "operating_profit": 292.439,
+          "ordinary_profit": 338.967,
+          "net_profit": 668.997,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "取得原価配分確定前・2026年1月9日公表版",
+          "source_ids": [
+            "S05"
+          ],
+          "locator": "PDF pages 9,12,14–15"
+        },
+        {
+          "fiscal_year_end": "2026-08-31",
+          "quarter": 3,
+          "period_start": "2025-09-01",
+          "period_end": "2026-05-31",
+          "revenue": 59354.242,
+          "operating_profit": 7571.648,
+          "ordinary_profit": 7755.358,
+          "net_profit": 5531.465,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "取得原価配分確定前・2026年7月10日公表版",
+          "source_ids": [
+            "S04"
+          ],
+          "locator": "PDF pages 9,12,14–15"
+        },
+        {
+          "fiscal_year_end": "2026-08-31",
+          "quarter": 4,
+          "period_start": "2025-09-01",
+          "period_end": "2026-08-31",
+          "revenue": 80401.539,
+          "operating_profit": 10771.472,
+          "ordinary_profit": 11003.161,
+          "net_profit": 6346.361,
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "accounting_version": "取得原価配分確定後・S02訂正反映・資産除去債務見積り変更反映・ビジネスサポート10か月連結・有価証券報告書版",
+          "source_ids": [
+            "S02",
+            "S08"
+          ],
+          "locator": "S02 PDF pages 2–3; S08 PDF pages 51,57,60,82,87"
+        }
+      ],
+      "quarterly_historicals": [],
+      "drivers": [
+        {
+          "name": "国内店舗の営業能力と稼働率",
+          "mechanism": "既存店の客数・客単価に、前年開設店の通期化、対象期間の出退店と営業日数が加わる。新店と既存店の売上基盤を分離する必要がある。",
+          "source_ids": [
+            "S03",
+            "S06",
+            "S08",
+            "S10"
+          ],
+          "locator": "S03 PDF pages 12–16,26,37–38; S06 PDF page 14; S08 PDF page 21; S10 PDF page 2",
+          "calculation_ids": [],
+          "not_quantified_reason": "期末ルーム数と個別設備計画は確認できるが、計画と実際の開店・閉店・移転の対応、対象期間の平均稼働ルーム数、新店の立上がり別生産性を確認できない。まねきGO対象店舗数は総ルーム数ではない。"
+        },
+        {
+          "name": "スタンダードの連結期間拡大と採算改善",
+          "mechanism": "前年同四半期は取得後の11月のみを取り込み、対象四半期は通常の四半期営業期間となる。ブランド変更、仕入集約、家賃交渉は売上構成と費用率を変える。",
+          "source_ids": [
+            "S03",
+            "S05",
+            "S06",
+            "S08"
+          ],
+          "locator": "S03 PDF pages 15,26,39; S05 PDF page 14; S06 PDF page 7; S08 PDF pages 7,81–83",
+          "calculation_ids": [],
+          "not_quantified_reason": "前年11月の全社増収寄与をカラオケだけから控除する根拠はない。承継事業には複合カフェ・飲食店も含まれ、事業別売上、内部取引消去、9～11月の季節配分を確認できない。期首取得を仮定した影響額はS08で記載省略。"
+        },
+        {
+          "name": "海外事業の連結取込期間",
+          "mechanism": "マレーシアの出店は成長要因だが、現地決算日と親会社決算日の差を調整して連結業績に対応させる必要がある。",
+          "source_ids": [
+            "S03",
+            "S06",
+            "S08"
+          ],
+          "locator": "S03 PDF pages 17,43; S06 PDF page 15; S08 PDF pages 56–57",
+          "calculation_ids": [],
+          "not_quantified_reason": "マレーシア等の6月決算と重要取引調整は確認済み。説明資料の海外KPIが現地期間か連結取込期間か明記されず、対象期間の会計売上への対応は未確認。タイ・インドネシア等の非連結売上は加算しない。"
+        },
+        {
+          "name": "定額サービスと受付の省力化",
+          "mechanism": "うたホは来店頻度・継続利用を高める一方、通常室料からの置換と無料利用を伴う。まねきGOは受付工数を接客へ振り向ける施策である。",
+          "source_ids": [
+            "S10",
+            "S11",
+            "S08"
+          ],
+          "locator": "S10 PDF pages 2–3; S11 PDF pages 2–3; S08 PDF pages 58,85",
+          "calculation_ids": [],
+          "not_quantified_reason": "会員数、置換率、追加飲食、無料月を含む収益配分、利用者の人時・原価への影響は提示資料にない。料金だけから増収や人件費削減を計上できない。"
+        },
+        {
+          "name": "人件費・賃料・償却・販促費",
+          "mechanism": "閑散期の固定費負担に、賃金・更新賃料・設備償却・販促費が影響する。取得原価配分確定と前期減損も償却基盤を変える。",
+          "source_ids": [
+            "S03",
+            "S06",
+            "S08"
+          ],
+          "locator": "S03 PDF pages 9,14; S06 PDF page 7; S08 PDF pages 45–46,57–61,64–65,82",
+          "calculation_ids": [],
+          "not_quantified_reason": "通期費用内訳と償却方針は確認済みだが、対象四半期の労働時間・賃率、更新賃料、稼働資産別残存耐用年数、販促支出の範囲を設定できない。通期費用の均等配賦や利益からの費用逆算は採用しない。"
+        },
+        {
+          "name": "不動産・その他事業と全社費用",
+          "mechanism": "新規物件のリーシング、飲食店の通期稼働、温浴撤退、新業態開設と全社管理費が連結利益を左右する。",
+          "source_ids": [
+            "S03",
+            "S05",
+            "S08"
+          ],
+          "locator": "S03 PDF pages 19–20,26; S05 PDF pages 4,12; S08 PDF pages 57,84,87",
+          "calculation_ids": [],
+          "not_quantified_reason": "物件別の外部賃料・入居開始日、飲食店別売上、スタンダードとの事業配分、ビジネスサポート決算期変更による四半期費用差が不足。"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "比較原値はprior_q1_revenue。売上予測を保留したため増減総額と残差は未算定。取得事業の期間拡大、店舗能力、既存店需要の金額配分が不足。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "売上予測を保留。前四半期連結単独値は会計版を統一した累計差引または会社直接開示で確定できず、残差も未算定。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年公表原値はprior_q1_op。取得原価配分確定後への比較調整と対象四半期費用が未定量であり、予測差額・残差は未算定。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "同一会計版の前四半期連結営業利益と対象四半期予測が未確定。季節性、見積り変更、費用変動の残差をゼロとは扱わない。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "比較原値はprior_q1_revenue。売上予測を保留したため増減総額と残差は未算定。取得事業の期間拡大、店舗能力、既存店需要の金額配分が不足。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "売上予測を保留。前四半期連結単独値は会計版を統一した累計差引または会社直接開示で確定できず、残差も未算定。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年公表原値はprior_q1_op。取得原価配分確定後への比較調整と対象四半期費用が未定量であり、予測差額・残差は未算定。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "同一会計版の前四半期連結営業利益と対象四半期予測が未確定。季節性、見積り変更、費用変動の残差をゼロとは扱わない。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "economic_unexplained",
+          "residual_explanation": "比較原値はprior_q1_revenue。売上予測を保留したため増減総額と残差は未算定。取得事業の期間拡大、店舗能力、既存店需要の金額配分が不足。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "売上予測を保留。前四半期連結単独値は会計版を統一した累計差引または会社直接開示で確定できず、残差も未算定。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年公表原値はprior_q1_op。取得原価配分確定後への比較調整と対象四半期費用が未定量であり、予測差額・残差は未算定。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "同一会計版の前四半期連結営業利益と対象四半期予測が未確定。季節性、見積り変更、費用変動の残差をゼロとは扱わない。"
+        }
+      ],
+      "company_guidance": "S01の上期累計・通期予想を保存し、S03の通期予想再掲と照合した。提示資料内にその後の業績予想修正は確認できない。対象第1四半期単独の連結予想数値は確認できず、上期・通期の均等配分は行わない。S03の国内既存店増収前提や子会社計画は会社見通しであり、対象四半期の確定実績ではない。",
+      "consensus": "未確認。提示保存原文に市場コンセンサスの数値、集計主体、集計日、対象期間はない。",
+      "independent_forecast": "売上高・営業利益・経常利益・親会社株主帰属純利益の独自予測はいずれも保留。確認できる出店計画や客数・客単価の過去推移だけでは、管理KPIから会計売上への接続、取得事業の月別・事業別配分、対象四半期費用の合理的な上下限を設定できない。会社予想差引推計や過去予測の再利用は行っていない。scenariosは空とし、12本の比較枠には未算定の残差を明示した。",
+      "narrative": [
+        {
+          "heading": "対象と予測判断",
+          "text": "対象は2027年8月期第1四半期単独。スタンダードの取込期間拡大と前年開設店の稼働は増収要因だが、既存店では客数減少を単価上昇が補う構図が続いていた。定額サービス開始後の需要と売上認識の対応が不足するため、方向性から予測金額へ進める根拠は足りない。",
+          "source_ids": [
+            "S03",
+            "S05",
+            "S11"
+          ],
+          "locator": "S03 PDF pages 13,15–16; S05 PDF page 14; S11 PDF pages 2–3"
+        },
+        {
+          "heading": "利益の注目点",
+          "text": "閑散期は固定費の吸収が難しく、増収がそのまま増益にはならない。賃金・賃料・償却と販促費を、仕入集約や店舗運営改善がどこまで吸収するかが焦点となる。受付省力化を直ちに人件費削減とみなすことや、前年度の資産除去債務見積り変更効果を再計上することはできない。",
+          "source_ids": [
+            "S03",
+            "S08",
+            "S10"
+          ],
+          "locator": "S03 PDF pages 9,14–15; S08 PDF pages 57–61; S10 PDF page 3"
+        },
+        {
+          "heading": "全文補完で確認できたこと",
+          "text": "有価証券報告書は末尾まで提示されており、連結費用内訳、子会社の決算期差、取得原価配分確定、税効果、収益認識と後発事象を確認した。単体財務諸表の利益・費用は連結予測へ転用していない。補完後も、連結の前四半期直接値と対象四半期の売上・費用を結ぶ情報は不足している。",
+          "source_ids": [
+            "S08"
+          ],
+          "locator": "PDF pages 51,56–61,80–85,90–104,108–114"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "reviewed",
+        "company_guidance": "reviewed",
+        "historical": "reviewed",
+        "segments_kpi": "reviewed",
+        "subsequent_disclosures": "reviewed",
+        "already_announced": "unknown"
+      },
+      "target_already_announced": false,
+      "conditional_unknowns": [
+        "国内新店・移転店の実際の開店日、旧店閉鎖日、部屋数と立上がり稼働率が確認できれば、営業能力から売上を積み上げられる。",
+        "既存店KPIと会計売上の対応、コラボの総額・純額、ポイント等の収益繰延が確認できれば、客数・客単価の感応度を会計売上へ接続できる。",
+        "スタンダードの月別外部売上と事業別配分が確認できれば、連結期間拡大を他事業と重複せず定量化できる。",
+        "海外KPIの集計期間、四半期の連結取込期間と重要取引調整が確認できれば、海外寄与を店舗数と採算で推計できる。",
+        "対象期間の労働時間・賃率、賃料、償却、販促・開店費用の情報が得られれば、利益の条件付きシナリオを作成できる。"
+      ],
+      "material_unresolved": [
+        "発表予定日2027-01-08は入力条件にあるが、提示原文に公式な裏付けがない。S13は資料一覧のみで保存本文がなく、原本未確認としてannouncement_dateをnullとした。",
+        "対象実績は提示資料内にない。target_already_announced=falseは提示された対象条件に基づく。S14の一覧本文がないため、基準日時までの公開情報全体について未発表を独自に確認したとは扱わない。",
+        "S01～S11はtruncated=falseで、S08は114ページ末尾まで提示されている。以前の入力が23ページまたは95ページで終了していたという不足は今回には当てはまらない。ただし、グラフ上の数値ラベルやPDF画像そのものは別途確認していない。S03 page 14の予想グラフから数値を推測しない。",
+        "S08 page 57でマレーシア等の6月決算、重要取引調整、ビジネスサポートの決算期変更による10か月連結を確認した。S03・S06・S07の海外管理KPIと四半期連結取込期間の対応、および決算期変更の四半期損益影響額は提示原文で未確認。",
+        "S06 page 7のスタンダード増収寄与は連結の説明値であり、カラオケ外部売上への全額帰属は未確認。S08 pages 7,81にカラオケ・その他の事業が記載されるため、全額をカラオケから控除して戻す方式は採用しない。",
+        "S08 page 83は期首に企業結合が完了したと仮定する影響概算額を重要性が乏しいとして記載省略している。これは非開示であり、原本未確認ではない。省略を影響ゼロと解釈しない。",
+        "S05とS04は取得原価配分確定前、S08の通期は確定後。確定後の連結1Q・3Q累計への調整額と、連結4Q単独の会社直接開示は提示原文に見当たらない。S08 page 14はカラオケセグメント単独四半期表であり、連結4Q営業利益へ置き換えられない。page 92は半期情報で、連結四半期表ではない。",
+        "前四半期比較は会計版の異なる通期と3Q累計を機械的に差し引かず保留した。売上についても会計版差が無影響であるとの明示的確認なしに同一会計版として登録しない。",
+        "S08 pages 57–61で償却方針と通期販管費内訳は確認できる。しかし、設備投資額には敷金・保証金や取得資産が混在し、個別資産の償却開始日・耐用年数も不足するため、単純な投資額比例で四半期償却費を算定できない。",
+        "S03 page 13の既存店客数・客単価は過去の管理指標で、対象四半期の予測範囲を直接裏付けない。S08 page 21の設備完成計画を営業開始実績と同一視せず、過去ルーム数から根拠なく対象期間平均を設定しない。",
+        "S11に料金・無料月・サービス条件はあるが、会員数、通常利用からの置換、契約収益の配分、追加原価は記載されていない。既存店増収と定額会費を重ねて加算しない。",
+        "経常利益・純利益は営業利益に加え、為替差損益、貸倒、特別損益、税効果の対象期間情報が不足する。S08 pages 80–81の通期実効税負担率には過年度要因があり、そのまま適用しない。",
+        "S03 page 20の過年度その他営業利益などに他の財務表と整合しない記載があるため、疑わしい数値は入力しない。S02の訂正とS08 page 87を優先し、訂正された減損配分を営業費用の増減と混同しない。",
+        "空のscenariosに対応してbridgesは全12枠を未算定として保存した。予測金額がないため金額算式は作成せず、残差はnullとした。これは差額ゼロ、丸め差、または経済要因の説明完了を意味しない。"
+      ],
+      "schema_version": "2.0",
+      "guidance_records": [
+        {
+          "id": "g_h1_revenue",
+          "metric": "revenue",
+          "value_ref": "guidance_h1_revenue",
+          "period_start": "2026-09-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期・第2四半期累計予想"
+        },
+        {
+          "id": "g_h1_op",
+          "metric": "operating_profit",
+          "value_ref": "guidance_h1_op",
+          "period_start": "2026-09-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期・第2四半期累計予想"
+        },
+        {
+          "id": "g_h1_ordinary",
+          "metric": "ordinary_profit",
+          "value_ref": "guidance_h1_ordinary",
+          "period_start": "2026-09-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 2027年8月期・第2四半期累計予想"
+        },
+        {
+          "id": "g_h1_net",
+          "metric": "net_profit",
+          "value_ref": "guidance_h1_net",
+          "period_start": "2026-09-01",
+          "period_end": "2027-02-28",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1 第2四半期累計・親会社株主に帰属する当期純利益予想"
+        },
+        {
+          "id": "g_fy_revenue",
+          "metric": "revenue",
+          "value_ref": "guidance_fy_revenue",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲"
+        },
+        {
+          "id": "g_fy_op",
+          "metric": "operating_profit",
+          "value_ref": "guidance_fy_op",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲"
+        },
+        {
+          "id": "g_fy_ordinary",
+          "metric": "ordinary_profit",
+          "value_ref": "guidance_fy_ordinary",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲"
+        },
+        {
+          "id": "g_fy_net",
+          "metric": "net_profit",
+          "value_ref": "guidance_fy_net",
+          "period_start": "2026-09-01",
+          "period_end": "2027-08-31",
+          "accounting_basis": "日本基準",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-10-09",
+          "revision_status": "latest_confirmed",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1 通期・親会社株主に帰属する当期純利益予想; S03 PDF page 25"
+        }
+      ],
+      "_truncated_source_ids": []
+    },
+    "machine_passed": false,
+    "economic_review": "独立AIレビュー実施。実施と通過は別管理。",
+    "old_operating_profit": null,
+    "review_executed": true,
+    "review_passed": false,
+    "review_fully_verified": false,
+    "review_counts": {
+      "Critical": 1,
+      "High": 6,
+      "Medium": 27,
+      "Low": 1
+    },
+    "material_assumption_count": 0,
+    "schedule_check": {
+      "input_date": "2027-01-08",
+      "official_date": "",
+      "declared_verified": false,
+      "verified": false,
+      "evidence": "https://www.koshidakaholdings.co.jp/ja/ir/calendar.html を確認したが、2027年1月8日の発表予定の記載は確認できない。会社IR・取引所の公開情報で入力予定日を裏付けられないため未確定。",
+      "warnings": [
+        "公式発表日未確認",
+        "資料確認未了: schedule"
+      ]
+    },
+    "revision_reason": "確認できた入力・算式の誤りによる予測修正なし。未検証仮定を恣意的に置き換えていない。",
+    "guidance_comparisons": [
+      {
+        "id": "g_h1_revenue",
+        "metric": "revenue",
+        "value_ref": "guidance_h1_revenue",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_revenue",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "43,395は2027年8月期上期累計売上予想。2026年10月9日公表を確認。提示資料内では後続改定なしという限定で版を確認し、公開情報全体の最新性は未確認。対象1Qと期間不一致、独自予測もなく乖離評価は適用外。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_h1_op",
+        "metric": "operating_profit",
+        "value_ref": "guidance_h1_op",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_op",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "6,002は2027年8月期上期累計営業利益予想。2026年10月9日公表版と一致。提示資料内に後続改定はないが、公開情報全体の最新性は未確認。対象1Qと期間不一致で、季節性を無視した2分の1配賦はできない。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_h1_ordinary",
+        "metric": "ordinary_profit",
+        "value_ref": "guidance_h1_ordinary",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_ordinary",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "5,861は2027年8月期上期累計経常利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Q予想ではなく、独自予測がないため数量・価格・費用による乖離分析は適用外。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_h1_net",
+        "metric": "net_profit",
+        "value_ref": "guidance_h1_net",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 第2四半期累計・親会社株主に帰属する当期純利益予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_net",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "3,868は2027年8月期上期累計の親会社株主帰属利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Qとの直接比較や税率逆算には使用できず、乖離評価は適用外。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_revenue",
+        "metric": "revenue",
+        "value_ref": "guidance_fy_revenue",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_revenue",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "90,358は2026年9月～2027年8月の通期売上予想。10月9日公表、10月16日に同額再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。既存店105%、新店、スタンダード等の通期前提はあるが1Q配分はなく、独自予測との乖離は算定不能。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF pages 25–26",
+          "evidence_excerpt": "売上高 80,401 90,358 +9,957 12.4%"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_op",
+        "metric": "operating_profit",
+        "value_ref": "guidance_fy_op",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_op",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "12,604は2027年8月期通期営業利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。セグメント計画はあるが四半期別費用・一時要因の配分がなく、1Qとの直接比較は適用外。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF pages 25–26",
+          "evidence_excerpt": "営業利益 10,771 12,604 +1,833 17.0%"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_ordinary",
+        "metric": "ordinary_profit",
+        "value_ref": "guidance_fy_ordinary",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_ordinary",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "12,322は2027年8月期通期経常利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、対象期間の営業外損益も未設定のため乖離評価は適用外。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF page 25",
+          "evidence_excerpt": "経常利益 11,003 12,322 +1,319 12.0%"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_net",
+        "metric": "net_profit",
+        "value_ref": "guidance_fy_net",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期・親会社株主に帰属する当期純利益予想; S03 PDF page 25",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_net",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "7,142は2027年8月期通期の親会社株主帰属利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、特別損益・税効果を含む独自予測もなく乖離評価は適用外。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF page 25",
+          "evidence_excerpt": "親会社に帰属する当期純利益 6,346 7,142 +796 12.5%"
+        },
+        "citation_verified": true
+      }
+    ],
+    "historical_selections": []
+  },
+  "review": {
+    "executed": true,
+    "reviewer_verdict": "保留",
+    "quality": "保留",
+    "passed": false,
+    "fully_verified": false,
+    "warnings": [
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S01～S11はtruncated=falseで、S08は114ページ末尾まで提示されている。以前の入力が23ページまたは95ページで終了していたという不足は今回には当てはまらない。ただし、グラフ上の数値ラベルやPDF画像そのものは別途確認していない。S03 page 14の予想グラフから数値を推測しない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S03 page 13の既存店客数・客単価は過去の管理指標で、対象四半期の予測範囲を直接裏付けない。S08 page 21の設備完成計画を営業開始実績と同一視せず、過去ルーム数から根拠なく対象期間平均を設定しない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S03 page 20の過年度その他営業利益などに他の財務表と整合しない記載があるため、疑わしい数値は入力しない。S02の訂正とS08 page 87を優先し、訂正された減損配分を営業費用の増減と混同しない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S05とS04は取得原価配分確定前、S08の通期は確定後。確定後の連結1Q・3Q累計への調整額と、連結4Q単独の会社直接開示は提示原文に見当たらない。S08 page 14はカラオケセグメント単独四半期表であり、連結4Q営業利益へ置き換えられない。page 92は半期情報で、連結四半期表ではない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S06 page 7のスタンダード増収寄与は連結の説明値であり、カラオケ外部売上への全額帰属は未確認。S08 pages 7,81にカラオケ・その他の事業が記載されるため、全額をカラオケから控除して戻す方式は採用しない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S08 page 57でマレーシア等の6月決算、重要取引調整、ビジネスサポートの決算期変更による10か月連結を確認した。S03・S06・S07の海外管理KPIと四半期連結取込期間の対応、および決算期変更の四半期損益影響額は提示原文で未確認。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S08 page 83は期首に企業結合が完了したと仮定する影響概算額を重要性が乏しいとして記載省略している。これは非開示であり、原本未確認ではない。省略を影響ゼロと解釈しない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S08 pages 57–61で償却方針と通期販管費内訳は確認できる。しかし、設備投資額には敷金・保証金や取得資産が混在し、個別資産の償却開始日・耐用年数も不足するため、単純な投資額比例で四半期償却費を算定できない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "S11に料金・無料月・サービス条件はあるが、会員数、通常利用からの置換、契約収益の配分、追加原価は記載されていない。既存店増収と定額会費を重ねて加算しない。"
+      },
+      {
+        "severity": "High",
+        "category": "machine",
+        "message": "予測不足: base"
+      },
+      {
+        "severity": "High",
+        "category": "machine",
+        "message": "予測不足: bear"
+      },
+      {
+        "severity": "High",
+        "category": "machine",
+        "message": "予測不足: bull"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "前四半期比較は会計版の異なる通期と3Q累計を機械的に差し引かず保留した。売上についても会計版差が無影響であるとの明示的確認なしに同一会計版として登録しない。"
+      },
+      {
+        "severity": "Critical",
+        "category": "machine",
+        "message": "増減要因エラー: Finite number required"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "売上・営業利益のYoY/QnQ増減説明不足"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "対象実績は提示資料内にない。target_already_announced=falseは提示された対象条件に基づく。S14の一覧本文がないため、基準日時までの公開情報全体について未発表を独自に確認したとは扱わない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "発表予定日2027-01-08は入力条件にあるが、提示原文に公式な裏付けがない。S13は資料一覧のみで保存本文がなく、原本未確認としてannouncement_dateをnullとした。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "直前累計不足: 2026-08-31"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "空のscenariosに対応してbridgesは全12枠を未算定として保存した。予測金額がないため金額算式は作成せず、残差はnullとした。これは差額ゼロ、丸め差、または経済要因の説明完了を意味しない。"
+      },
+      {
+        "severity": "Medium",
+        "category": "machine",
+        "message": "経常利益・純利益は営業利益に加え、為替差損益、貸倒、特別損益、税効果の対象期間情報が不足する。S08 pages 80–81の通期実効税負担率には過年度要因があり、そのまま適用しない。"
+      },
+      {
+        "severity": "High",
+        "category": "machine",
+        "message": "資料確認未了: already_announced"
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_h1_revenue",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_h1_op",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_h1_ordinary",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_h1_net",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_fy_revenue",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_fy_op",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_fy_ordinary",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "Medium",
+        "category": "guidance_metadata",
+        "message": "会社予想比較の条件: g_fy_net",
+        "details": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ]
+      },
+      {
+        "severity": "High",
+        "category": "other",
+        "message": "独自予測と算式が存在しないため、予測品質は保留。Finite number requiredはnullを数値検証へ渡した処理上の問題であり、経済的誤りやCritical相当の誤計算を立証しない。未算定をゼロで埋めず、検証不能として処理する必要がある。",
+        "source_ids": [],
+        "locator": "提示JSON: model.calculations, model.scenarios, model.bridges, recalculation.errors",
+        "evidence_excerpt": "",
+        "origin": "independent_ai",
+        "citation_verified": false
+      },
+      {
+        "severity": "High",
+        "category": "period",
+        "message": "取得原価配分は1Q暫定のれん3,122.644、3Q暫定2,981.677、通期確定2,877.421と段階的に変化。通期注記の104.256減少だけを前年1Q調整額とすることはできない。償却等の期間別影響を取得し、原値と比較調整後値を別管理する必要がある。",
+        "source_ids": [
+          "S05",
+          "S04",
+          "S08"
+        ],
+        "locator": "S05 PDF page 14; S04 PDF page 14; S08 PDF page 82",
+        "evidence_excerpt": "間連結会計期間末と比べて、発生したのれんの金額が104,256千円減少、無形固定資産の「その他」が159,000千",
+        "origin": "independent_ai",
+        "citation_verified": true
+      },
+      {
+        "severity": "Medium",
+        "category": "residual",
+        "message": "前年1Q外部売上の表示値合計は16,354.193で連結表示16,354.194との差は0.001百万円。原表にも同差があり、表示桁の端数差と整合するため入力修正や経済要因への配賦は不要。ただし詳細端数処理は未確認。これと未定量の取得原価配分調整、予測未作成による未説明経済額を区別すること。現在のnullから残差額やゼロを推定できない。",
+        "source_ids": [
+          "S05"
+        ],
+        "locator": "PDF page 12",
+        "evidence_excerpt": "外部顧客への売上高 15,844,551 334,881 174,761 16,354,194 － 16,354,194",
+        "origin": "independent_ai",
+        "citation_verified": true
+      },
+      {
+        "severity": "Medium",
+        "category": "assumption",
+        "message": "スタンダード588は連結増収説明値、6,834は10か月の単独売上であり、同一定義の外部売上として月割り・セグメント控除できない。うたホも会員数・通常利用の置換・無料月を含む収益配分がなく、料金から増収額は確定できない。",
+        "source_ids": [
+          "S06",
+          "S03",
+          "S08",
+          "S11"
+        ],
+        "locator": "S06 PDF page 7; S03 PDF page 15; S08 PDF page 81; S11 PDF page 3",
+        "evidence_excerpt": "特別特典： 3 ヶ月ご継続で 1 ヶ月分無料(※初回入会時の 3 ヶ月目のみ対象)",
+        "origin": "independent_ai",
+        "citation_verified": true
+      },
+      {
+        "severity": "Medium",
+        "category": "period",
+        "message": "ビジネスサポートは前期10か月連結。対象1Qとの月数・費用対応を未確認のまま一般管理費を前年並みとできない。海外KPIにも決算期差と重要取引調整の照合が必要。",
+        "source_ids": [
+          "S08"
+        ],
+        "locator": "PDF page 57",
+        "evidence_excerpt": "2025年９月から2026年６月30日までの10ヶ月間を\n連結しております。",
+        "origin": "independent_ai",
+        "citation_verified": true
+      },
+      {
+        "severity": "Low",
+        "category": "guidance",
+        "message": "会社予想8候補は原文と一致するが全て上期・通期で、対象1Q単独予想ではない。large_gap=falseは乖離が小さいという評価ではなく比較未実施。latest_confirmedは提示資料内の確認範囲に限定すべきである。",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1",
+        "evidence_excerpt": "３．2027年８月期の連結業績予想（2026年９月１日～2027年８月31日）",
+        "origin": "independent_ai",
+        "citation_verified": true
+      }
+    ],
+    "counts": {
+      "Critical": 1,
+      "High": 6,
+      "Medium": 27,
+      "Low": 1
+    },
+    "assumptions": [],
+    "guidance": [
+      {
+        "id": "g_h1_revenue",
+        "metric": "revenue",
+        "value_ref": "guidance_h1_revenue",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_revenue",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "43,395は2027年8月期上期累計売上予想。2026年10月9日公表を確認。提示資料内では後続改定なしという限定で版を確認し、公開情報全体の最新性は未確認。対象1Qと期間不一致、独自予測もなく乖離評価は適用外。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_h1_op",
+        "metric": "operating_profit",
+        "value_ref": "guidance_h1_op",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_op",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "6,002は2027年8月期上期累計営業利益予想。2026年10月9日公表版と一致。提示資料内に後続改定はないが、公開情報全体の最新性は未確認。対象1Qと期間不一致で、季節性を無視した2分の1配賦はできない。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_h1_ordinary",
+        "metric": "ordinary_profit",
+        "value_ref": "guidance_h1_ordinary",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_ordinary",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "5,861は2027年8月期上期累計経常利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Q予想ではなく、独自予測がないため数量・価格・費用による乖離分析は適用外。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_h1_net",
+        "metric": "net_profit",
+        "value_ref": "guidance_h1_net",
+        "period_start": "2026-09-01",
+        "period_end": "2027-02-28",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01"
+        ],
+        "locator": "PDF page 1 第2四半期累計・親会社株主に帰属する当期純利益予想",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_h1_net",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "3,868は2027年8月期上期累計の親会社株主帰属利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Qとの直接比較や税率逆算には使用できず、乖離評価は適用外。",
+          "source_ids": [
+            "S01"
+          ],
+          "locator": "PDF page 1",
+          "evidence_excerpt": "第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_revenue",
+        "metric": "revenue",
+        "value_ref": "guidance_fy_revenue",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_revenue",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "90,358は2026年9月～2027年8月の通期売上予想。10月9日公表、10月16日に同額再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。既存店105%、新店、スタンダード等の通期前提はあるが1Q配分はなく、独自予測との乖離は算定不能。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF pages 25–26",
+          "evidence_excerpt": "売上高 80,401 90,358 +9,957 12.4%"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_op",
+        "metric": "operating_profit",
+        "value_ref": "guidance_fy_op",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_op",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "12,604は2027年8月期通期営業利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。セグメント計画はあるが四半期別費用・一時要因の配分がなく、1Qとの直接比較は適用外。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF pages 25–26",
+          "evidence_excerpt": "営業利益 10,771 12,604 +1,833 17.0%"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_ordinary",
+        "metric": "ordinary_profit",
+        "value_ref": "guidance_fy_ordinary",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_ordinary",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "12,322は2027年8月期通期経常利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、対象期間の営業外損益も未設定のため乖離評価は適用外。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF page 25",
+          "evidence_excerpt": "経常利益 11,003 12,322 +1,319 12.0%"
+        },
+        "citation_verified": true
+      },
+      {
+        "id": "g_fy_net",
+        "metric": "net_profit",
+        "value_ref": "guidance_fy_net",
+        "period_start": "2026-09-01",
+        "period_end": "2027-08-31",
+        "accounting_basis": "日本基準",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-10-09",
+        "revision_status": "latest_confirmed",
+        "source_ids": [
+          "S01",
+          "S03"
+        ],
+        "locator": "S01 PDF page 1 通期・親会社株主に帰属する当期純利益予想; S03 PDF page 25",
+        "eligible": false,
+        "warnings": [
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "g_fy_net",
+          "period_confirmed": true,
+          "revision_confirmed": true,
+          "explanation_status": "not_applicable",
+          "reason": "7,142は2027年8月期通期の親会社株主帰属利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、特別損益・税効果を含む独自予測もなく乖離評価は適用外。",
+          "source_ids": [
+            "S01",
+            "S03"
+          ],
+          "locator": "S01 PDF page 1; S03 PDF page 25",
+          "evidence_excerpt": "親会社に帰属する当期純利益 6,346 7,142 +796 12.5%"
+        },
+        "citation_verified": true
+      }
+    ],
+    "coverage_missing": [],
+    "resolved_review_findings": []
+  },
+  "issues": [
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S01～S11はtruncated=falseで、S08は114ページ末尾まで提示されている。以前の入力が23ページまたは95ページで終了していたという不足は今回には当てはまらない。ただし、グラフ上の数値ラベルやPDF画像そのものは別途確認していない。S03 page 14の予想グラフから数値を推測しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S03 page 13の既存店客数・客単価は過去の管理指標で、対象四半期の予測範囲を直接裏付けない。S08 page 21の設備完成計画を営業開始実績と同一視せず、過去ルーム数から根拠なく対象期間平均を設定しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S03 page 20の過年度その他営業利益などに他の財務表と整合しない記載があるため、疑わしい数値は入力しない。S02の訂正とS08 page 87を優先し、訂正された減損配分を営業費用の増減と混同しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S05とS04は取得原価配分確定前、S08の通期は確定後。確定後の連結1Q・3Q累計への調整額と、連結4Q単独の会社直接開示は提示原文に見当たらない。S08 page 14はカラオケセグメント単独四半期表であり、連結4Q営業利益へ置き換えられない。page 92は半期情報で、連結四半期表ではない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S06 page 7のスタンダード増収寄与は連結の説明値であり、カラオケ外部売上への全額帰属は未確認。S08 pages 7,81にカラオケ・その他の事業が記載されるため、全額をカラオケから控除して戻す方式は採用しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S08 page 57でマレーシア等の6月決算、重要取引調整、ビジネスサポートの決算期変更による10か月連結を確認した。S03・S06・S07の海外管理KPIと四半期連結取込期間の対応、および決算期変更の四半期損益影響額は提示原文で未確認。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S08 page 83は期首に企業結合が完了したと仮定する影響概算額を重要性が乏しいとして記載省略している。これは非開示であり、原本未確認ではない。省略を影響ゼロと解釈しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S08 pages 57–61で償却方針と通期販管費内訳は確認できる。しかし、設備投資額には敷金・保証金や取得資産が混在し、個別資産の償却開始日・耐用年数も不足するため、単純な投資額比例で四半期償却費を算定できない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "S11に料金・無料月・サービス条件はあるが、会員数、通常利用からの置換、契約収益の配分、追加原価は記載されていない。既存店増収と定額会費を重ねて加算しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "High",
+      "category": "machine",
+      "message": "予測不足: base",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "High",
+      "category": "machine",
+      "message": "予測不足: bear",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "High",
+      "category": "machine",
+      "message": "予測不足: bull",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "前四半期比較は会計版の異なる通期と3Q累計を機械的に差し引かず保留した。売上についても会計版差が無影響であるとの明示的確認なしに同一会計版として登録しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Critical",
+      "category": "machine",
+      "message": "増減要因エラー: Finite number required",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "売上・営業利益のYoY/QnQ増減説明不足",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "対象実績は提示資料内にない。target_already_announced=falseは提示された対象条件に基づく。S14の一覧本文がないため、基準日時までの公開情報全体について未発表を独自に確認したとは扱わない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "発表予定日2027-01-08は入力条件にあるが、提示原文に公式な裏付けがない。S13は資料一覧のみで保存本文がなく、原本未確認としてannouncement_dateをnullとした。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "直前累計不足: 2026-08-31",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "空のscenariosに対応してbridgesは全12枠を未算定として保存した。予測金額がないため金額算式は作成せず、残差はnullとした。これは差額ゼロ、丸め差、または経済要因の説明完了を意味しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "machine",
+      "message": "経常利益・純利益は営業利益に加え、為替差損益、貸倒、特別損益、税効果の対象期間情報が不足する。S08 pages 80–81の通期実効税負担率には過年度要因があり、そのまま適用しない。",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "High",
+      "category": "machine",
+      "message": "資料確認未了: already_announced",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_h1_revenue",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_h1_op",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_h1_ordinary",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_h1_net",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_fy_revenue",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_fy_op",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_fy_ordinary",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "guidance_metadata",
+      "message": "会社予想比較の条件: g_fy_net",
+      "source_ids": "",
+      "locator": "",
+      "citation_verified": ""
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "High",
+      "category": "other",
+      "message": "独自予測と算式が存在しないため、予測品質は保留。Finite number requiredはnullを数値検証へ渡した処理上の問題であり、経済的誤りやCritical相当の誤計算を立証しない。未算定をゼロで埋めず、検証不能として処理する必要がある。",
+      "source_ids": "[]",
+      "locator": "提示JSON: model.calculations, model.scenarios, model.bridges, recalculation.errors",
+      "citation_verified": "False"
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "High",
+      "category": "period",
+      "message": "取得原価配分は1Q暫定のれん3,122.644、3Q暫定2,981.677、通期確定2,877.421と段階的に変化。通期注記の104.256減少だけを前年1Q調整額とすることはできない。償却等の期間別影響を取得し、原値と比較調整後値を別管理する必要がある。",
+      "source_ids": "['S05', 'S04', 'S08']",
+      "locator": "S05 PDF page 14; S04 PDF page 14; S08 PDF page 82",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "residual",
+      "message": "前年1Q外部売上の表示値合計は16,354.193で連結表示16,354.194との差は0.001百万円。原表にも同差があり、表示桁の端数差と整合するため入力修正や経済要因への配賦は不要。ただし詳細端数処理は未確認。これと未定量の取得原価配分調整、予測未作成による未説明経済額を区別すること。現在のnullから残差額やゼロを推定できない。",
+      "source_ids": "['S05']",
+      "locator": "PDF page 12",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "assumption",
+      "message": "スタンダード588は連結増収説明値、6,834は10か月の単独売上であり、同一定義の外部売上として月割り・セグメント控除できない。うたホも会員数・通常利用の置換・無料月を含む収益配分がなく、料金から増収額は確定できない。",
+      "source_ids": "['S06', 'S03', 'S08', 'S11']",
+      "locator": "S06 PDF page 7; S03 PDF page 15; S08 PDF page 81; S11 PDF page 3",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Medium",
+      "category": "period",
+      "message": "ビジネスサポートは前期10か月連結。対象1Qとの月数・費用対応を未確認のまま一般管理費を前年並みとできない。海外KPIにも決算期差と重要取引調整の照合が必要。",
+      "source_ids": "['S08']",
+      "locator": "PDF page 57",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "company_name": "株式会社コシダカホールディングス",
+      "severity": "Low",
+      "category": "guidance",
+      "message": "会社予想8候補は原文と一致するが全て上期・通期で、対象1Q単独予想ではない。large_gap=falseは乖離が小さいという評価ではなく比較未実施。latest_confirmedは提示資料内の確認範囲に限定すべきである。",
+      "source_ids": "['S01']",
+      "locator": "PDF page 1",
+      "citation_verified": "True"
+    }
+  ],
+  "assumptions": [],
+  "guidance": [
+    {
+      "code": "2157",
+      "id": "g_h1_revenue",
+      "metric": "revenue",
+      "value_ref": "guidance_h1_revenue",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\"]",
+      "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_h1_revenue\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"43,395は2027年8月期上期累計売上予想。2026年10月9日公表を確認。提示資料内では後続改定なしという限定で版を確認し、公開情報全体の最新性は未確認。対象1Qと期間不一致、独自予測もなく乖離評価は適用外。\", \"source_ids\": [\"S01\"], \"locator\": \"PDF page 1\", \"evidence_excerpt\": \"第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_h1_op",
+      "metric": "operating_profit",
+      "value_ref": "guidance_h1_op",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\"]",
+      "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_h1_op\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"6,002は2027年8月期上期累計営業利益予想。2026年10月9日公表版と一致。提示資料内に後続改定はないが、公開情報全体の最新性は未確認。対象1Qと期間不一致で、季節性を無視した2分の1配賦はできない。\", \"source_ids\": [\"S01\"], \"locator\": \"PDF page 1\", \"evidence_excerpt\": \"第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_h1_ordinary",
+      "metric": "ordinary_profit",
+      "value_ref": "guidance_h1_ordinary",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\"]",
+      "locator": "PDF page 1 2027年8月期・第2四半期累計予想",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_h1_ordinary\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"5,861は2027年8月期上期累計経常利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Q予想ではなく、独自予測がないため数量・価格・費用による乖離分析は適用外。\", \"source_ids\": [\"S01\"], \"locator\": \"PDF page 1\", \"evidence_excerpt\": \"第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_h1_net",
+      "metric": "net_profit",
+      "value_ref": "guidance_h1_net",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\"]",
+      "locator": "PDF page 1 第2四半期累計・親会社株主に帰属する当期純利益予想",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_h1_net\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"3,868は2027年8月期上期累計の親会社株主帰属利益予想。2026年10月9日公表版を確認。提示資料内に後続改定なし。公開情報全体の最新性は未確認。1Qとの直接比較や税率逆算には使用できず、乖離評価は適用外。\", \"source_ids\": [\"S01\"], \"locator\": \"PDF page 1\", \"evidence_excerpt\": \"第２四半期(累計) 43,395 11.5 6,002 19.9 5,861 12.2 3,868 △0.4 43.84\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_fy_revenue",
+      "metric": "revenue",
+      "value_ref": "guidance_fy_revenue",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\", \"S03\"]",
+      "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_fy_revenue\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"90,358は2026年9月～2027年8月の通期売上予想。10月9日公表、10月16日に同額再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。既存店105%、新店、スタンダード等の通期前提はあるが1Q配分はなく、独自予測との乖離は算定不能。\", \"source_ids\": [\"S01\", \"S03\"], \"locator\": \"S01 PDF page 1; S03 PDF pages 25–26\", \"evidence_excerpt\": \"売上高 80,401 90,358 +9,957 12.4%\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_fy_op",
+      "metric": "operating_profit",
+      "value_ref": "guidance_fy_op",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\", \"S03\"]",
+      "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_fy_op\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"12,604は2027年8月期通期営業利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。セグメント計画はあるが四半期別費用・一時要因の配分がなく、1Qとの直接比較は適用外。\", \"source_ids\": [\"S01\", \"S03\"], \"locator\": \"S01 PDF page 1; S03 PDF pages 25–26\", \"evidence_excerpt\": \"営業利益 10,771 12,604 +1,833 17.0%\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_fy_ordinary",
+      "metric": "ordinary_profit",
+      "value_ref": "guidance_fy_ordinary",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\", \"S03\"]",
+      "locator": "S01 PDF page 1 通期予想; S03 PDF page 25 同予想再掲",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_fy_ordinary\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"12,322は2027年8月期通期経常利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、対象期間の営業外損益も未設定のため乖離評価は適用外。\", \"source_ids\": [\"S01\", \"S03\"], \"locator\": \"S01 PDF page 1; S03 PDF page 25\", \"evidence_excerpt\": \"経常利益 11,003 12,322 +1,319 12.0%\"}",
+      "citation_verified": "True"
+    },
+    {
+      "code": "2157",
+      "id": "g_fy_net",
+      "metric": "net_profit",
+      "value_ref": "guidance_fy_net",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-09",
+      "revision_status": "latest_confirmed",
+      "source_ids": "[\"S01\", \"S03\"]",
+      "locator": "S01 PDF page 1 通期・親会社株主に帰属する当期純利益予想; S03 PDF page 25",
+      "eligible": "False",
+      "warnings": "[\"会社予想の残期間が対象四半期と一致しないため比較対象外\"]",
+      "implied_quarter": "",
+      "forecast": "",
+      "large_gap": "False",
+      "independent_review": "{\"id\": \"g_fy_net\", \"period_confirmed\": true, \"revision_confirmed\": true, \"explanation_status\": \"not_applicable\", \"reason\": \"7,142は2027年8月期通期の親会社株主帰属利益予想。10月9日公表、10月16日に再掲。提示資料内で改定なし。公開情報全体の最新性は未確認。対象1Qと期間が異なり、特別損益・税効果を含む独自予測もなく乖離評価は適用外。\", \"source_ids\": [\"S01\", \"S03\"], \"locator\": \"S01 PDF page 1; S03 PDF page 25\", \"evidence_excerpt\": \"親会社に帰属する当期純利益 6,346 7,142 +796 12.5%\"}",
+      "citation_verified": "True"
+    }
+  ],
+  "scheduleCheck": {
+    "code": "2157",
+    "input_date": "2027-01-08",
+    "official_date": "",
+    "declared_verified": "False",
+    "verified": "False",
+    "evidence": "https://www.koshidakaholdings.co.jp/ja/ir/calendar.html を確認したが、2027年1月8日の発表予定の記載は確認できない。会社IR・取引所の公開情報で入力予定日を裏付けられないため未確定。",
+    "warnings": "['公式発表日未確認', '資料確認未了: schedule']"
+  },
+  "sourceHashes": {
+    "companies/2157/result.json": "f1249a4c3194c4d1a5013b7a518e30ee1a33d3ebe376e82e035e918b5370767a",
+    "reports/2157.md": "2a0e308411703e1c9f0bdff08b6cb7babcf344fcf5351652e00546dd71c6192b",
+    "reports/2157_review.md": "5c52347ead0d79c9a59b11891672c465371537949e2ab0d60375a31e3d92e225",
+    "companies/2157/quality_review.json": "08f848cc61c5fa72c1623ae2a6465d657d8657ec65be55475661b576aba1ab49",
+    "companies/2157/independent_review.json": "81dd0fd612bb9156a842649049d42f22fe680af3e885fba3dcd5a09efb018b4b"
+  }
+}
