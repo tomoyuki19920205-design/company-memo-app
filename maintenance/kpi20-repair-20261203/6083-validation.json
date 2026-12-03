@@ -1,0 +1,55 @@
+{
+  "code": "6083",
+  "at": "2026-12-03T18:24:53+09:00",
+  "passed": true,
+  "checks": [
+    {
+      "test": "AI条件表5件のモデル式再計算",
+      "passed": true
+    },
+    {
+      "test": "中核実績のみを分母とする12比較と12部分ブリッジ",
+      "passed": true
+    },
+    {
+      "test": "3か月のれん償却242.171/8/4",
+      "passed": true
+    },
+    {
+      "test": "対象全月の入力が全3ケースの算定可能な売上・利益へ接続し摂動に反応（連結未算定は別記）",
+      "passed": true
+    },
+    {
+      "test": "前年同期・直前四半期の比較値が取得できる",
+      "passed": true
+    }
+  ],
+  "engineErrors": [
+    "CFC売上・事業営業利益と固有の取込期間は未確認。S23の軽微は定性情報にとどまる。",
+    "ページ・箇所不足: 2025-11-30",
+    "予測不足: base",
+    "予測不足: bear",
+    "予測不足: bull",
+    "取得費28.8のQ1費用基盤への含有額・配賦先が未確認。全額剥落は明示条件に限定する。",
+    "固定費や残余業務は過去基盤に基づく条件推計が可能。将来の公表済み確定値を必須とはしないが、現条件を通常中心へ昇格させる根拠は別途必要。",
+    "基準日時までの重要開示の完全な網羅性と通期予想の最新性は保留。",
+    "指定Zは個別のCFC損益・追加費用・固定費・連結調整の実証的分解ではない。通常中心を選ぶ根拠は不足。",
+    "新連結接続・季節代替は新たな独立レビュー未実施。既存月次入力・計算のレビュー済み範囲と区別。",
+    "既存非中核の条件推計は実績水準を参照するが、ERI検査センター・太栄・Roboticsの範囲差を会社別に分離していない。",
+    "月次数量と決算件数の対応、価格構成差、中間検査独立売上、建設評価原価進捗は未解決。",
+    "直接四半期実績の検証不足: 選択根拠",
+    "経常・純利益は今回追加しない。営業利益から無断で税率等を置かない。",
+    "資料確認未了: segments_kpi",
+    "資料確認未了: subsequent_disclosures"
+  ],
+  "monthlyPassed": false,
+  "monthlyLineagePassed": true,
+  "monthlyState": "consolidation_pending",
+  "numericCases": 5,
+  "pendingIndependentFinalReview": false,
+  "referenceOnly": true,
+  "referenceTableReviewPassed": true,
+  "reviewHash": "e6e18e47b107a44cb551900447504c09101615fdf4eb68763435717810b7f8d7",
+  "reportHash": "e7d1268c64275386d8aa0befaa743d8a0114e97f6af27fe8cd79ccdee204907b",
+  "reviewStatusRenderOnly": true
+}
