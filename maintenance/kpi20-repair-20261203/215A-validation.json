@@ -1,0 +1,109 @@
+{
+  "code": "215A",
+  "at": "2026-12-03T14:42:52+09:00",
+  "passed": true,
+  "checks": [
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "bear",
+      "metric": "revenue",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "bear",
+      "metric": "cogs",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "bear",
+      "metric": "op",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "base",
+      "metric": "revenue",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "base",
+      "metric": "cogs",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "base",
+      "metric": "op",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "bull",
+      "metric": "revenue",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "bull",
+      "metric": "cogs",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "内部振替だけ1増",
+      "scenario": "bull",
+      "metric": "op",
+      "delta": 0.0,
+      "passed": true
+    },
+    {
+      "test": "修正後の全シナリオ売上/営業利益ブリッジ",
+      "passed": true
+    },
+    {
+      "test": "広告母数変更後サービス感応度の式と摂動一致",
+      "passed": true
+    }
+  ],
+  "numericCases": 6,
+  "codeRecalculation": {
+    "bear": {
+      "revenue": 10958.044247754222,
+      "operating_profit": 1410.6673112747903,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 11657.042070247931,
+      "operating_profit": 2104.2984371446655,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 12207.228244340638,
+      "operating_profit": 2712.949653226433,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "engineErrors": [
+    "中心値は採用保留。条件付き参考試算の成立条件と未算定事項は本文別表及び最終レビューに記載。",
+    "資料確認未了: segments_kpi"
+  ],
+  "pendingIndependentFinalReview": false,
+  "referenceOnly": true,
+  "referenceTableReviewPassed": true,
+  "reviewHash": "7c7d9c1276b5738ba4bc1c50fd4981c59779551930d3f960499a94da0e7fbff0",
+  "reportHash": "39568914bea78fc5ee2c6b46d98b96f62847101418985130238a8575091c7679",
+  "reviewStatusRenderOnly": true
+}

@@ -1,0 +1,58 @@
+{
+  "code": "3320",
+  "at": "2026-12-03T14:43:03+09:00",
+  "passed": true,
+  "checks": [
+    {
+      "test": "強気回復率1→0.9、自ケースのみ変化",
+      "passed": true,
+      "bullChange": -8.909519138867836
+    },
+    {
+      "test": "全条件のYoY/QnQ利益ブリッジ",
+      "passed": true,
+      "count": 12
+    },
+    {
+      "test": "計算済み既存事業売上を部分試算へ接続",
+      "passed": true
+    }
+  ],
+  "numericCases": 6,
+  "codeRecalculation": {
+    "bear": {
+      "revenue": 16307.077368421054,
+      "operating_profit": null,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_operating_profit": 311.7030249683671
+    },
+    "base": {
+      "revenue": 17029.676368421053,
+      "operating_profit": null,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_operating_profit": 524.5420247988195
+    },
+    "bull": {
+      "revenue": 17795.24470175439,
+      "operating_profit": null,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_operating_profit": 763.1937363008819
+    }
+  },
+  "engineErrors": [
+    "中心値は採用保留。条件付き参考試算の成立条件と未算定事項は本文別表及び最終レビューに記載。",
+    "予測不足: base",
+    "予測不足: bear",
+    "予測不足: bull",
+    "資料確認未了: segments_kpi"
+  ],
+  "pendingIndependentFinalReview": false,
+  "referenceOnly": true,
+  "referenceTableReviewPassed": true,
+  "reviewHash": "9bb8347f54469c4a9d7762887d925a675453720280099ecf47897c8f4e0c00f1",
+  "reportHash": "0c4b424ad9236f6276604552d7f664445a4bffbdab7a6f43556b46354c1ff646",
+  "reviewStatusRenderOnly": true
+}
