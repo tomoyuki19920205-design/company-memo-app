@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-03T15:21:14+09:00",
-  "newCompanyCount": 4,
-  "newVersions": 4,
+  "at": "2026-12-03T17:40:52+09:00",
+  "newCompanyCount": 5,
+  "newVersions": 5,
   "oldVersionsPreserved": 816,
   "companies": [
     {
@@ -50,6 +50,40 @@
       "asOf": "2026-12-03T14:37:14+09:00",
       "revenue": 60300.516705125934,
       "operatingProfit": 3285.2829812023883,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": true,
+        "monthlyState": "complete",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "2753",
+      "companyName": "株式会社あみやき亭",
+      "versionId": "2753-a57b69a5f00292591d0174c4fe9596ed51a65ec82ccfcfaf12289af55469013d",
+      "target": {
+        "fiscalYearEnd": "2027-03-31",
+        "quarter": 3
+      },
+      "date": "2027-01-05",
+      "asOf": "2026-12-03T15:01:57+09:00",
+      "revenue": 9850.405,
+      "operatingProfit": 103.27160990865832,
       "quality": "保留",
       "reviewPassed": false,
       "normal": false,
@@ -144,7 +178,23 @@
   ],
   "allPriorDetailsUnchanged": true,
   "allPriorEligibilityUnchanged": true,
-  "commonEngineUnchanged": true,
+  "commonEngineUnchanged": false,
+  "necessaryEngineFix": {
+    "at": "2026-12-03T17:34:43+09:00",
+    "reason": "20日締めの対象期被覆と前年月次比較資料の区別。新規再分析を阻む検証上の不具合に限定。採用条件・感応度検査は維持。",
+    "files": {
+      "forecast\\monthly.py": {
+        "before": "6321631303e05941ca33ee3c80738c1c53d4056572f51b42f1703557c69f7868",
+        "after": "c84138368743ec3fb1e4a3ef204903fc756e4decccc320cd8d83ae53ecc97b33"
+      }
+    },
+    "tests": {
+      "passed": true,
+      "count": 8,
+      "testFile": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-cli\\test-monthly-periods.py",
+      "sha256": "699c2a6b250221e50dc1262d0fff2132d15323d42665bf87371f1f43cde85f6a"
+    }
+  },
   "paidApiCalls": 0,
   "desktopOperations": 0
 }
