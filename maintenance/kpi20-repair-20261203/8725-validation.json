@@ -1,0 +1,56 @@
+{
+  "code": "8725",
+  "at": "2026-12-03T20:23:27+09:00",
+  "passed": true,
+  "checks": [
+    {
+      "test": "同一対象期・旧基準日時を保持し、非開示営業利益を捏造しない",
+      "passed": true
+    },
+    {
+      "test": "全計算参照が有限数へ到達、条件表3件以上",
+      "passed": true
+    },
+    {
+      "test": "復元KPIの入力摂動が指定条件の税引前利益へ非ゼロで到達",
+      "passed": true
+    },
+    {
+      "test": "税引前利益の科目別比較ブリッジ一致",
+      "passed": true
+    }
+  ],
+  "engineErrors": [
+    "7～9月の公式月次原本、指標範囲、公表日時、改訂履歴は未確認。未取得を未公表と同一視しない。",
+    "R12追加本文により前年復元の算術根拠は提示されたが、正確性と旧時点同一性は未証明。適格な確定実績には昇格していない。",
+    "UとDの実額、既存モデルへの包含範囲、税率・非支配利益の対象Q2継続条件は未確認。",
+    "予測不足: base",
+    "予測不足: bear",
+    "予測不足: bull",
+    "出典ID不明: R12",
+    "前年Q2単独IFRS比較値がなくYoYは算定不能。日本基準中間値とIFRS Q1の差引きは禁止。",
+    "同一会計・連結範囲の比較四半期不足: yoy",
+    "同範囲Q1保険料がなく、H1からQ2単独成長を識別できない。全面置換の認識・範囲対応と季節性は未証明。",
+    "営業利益専用の共通検査・表示との適合性は別問題。税前専用ID・感応度・ブリッジは定義したが、共通エンジンは改修せず、schema検証・コード検算・独立最終レビューは親担当で未実施。",
+    "基準日時までの会社予想改定履歴とS05参照先の予想前提は未確認。",
+    "資料確認未了: already_announced",
+    "資料確認未了: company_guidance",
+    "資料確認未了: historical",
+    "資料確認未了: presentation",
+    "資料確認未了: segments_kpi",
+    "資料確認未了: subsequent_disclosures",
+    "通常中心を支持する証拠は不足。完成した数値経路はreference_onlyの成立条件比較に限定する。",
+    "連結サービス費用率・再保険率を国内増減の限界費用率として適用する代理推計には地域・契約構成差が残る。",
+    "重要月次の月別取得・計算利用計画なし",
+    "金融損益の実績端点には非定常要因が含まれ得る。正常利益・確率的な上下限ではない。"
+  ],
+  "sharedOperatingProfitDiagnosticsNotApplicable": true,
+  "appropriateProfitMetric": "IFRS連結税引前四半期利益",
+  "numericCases": 6,
+  "pendingIndependentFinalReview": false,
+  "referenceOnly": true,
+  "referenceTableReviewPassed": true,
+  "reviewHash": "eb76f3e66fe01772bedcc31f0fd3cb1900c15319f84698e097afdb12a5ec14e5",
+  "reportHash": "982fb6c0dcf527afae99cb2a337dd50a3111bef53a9e0616b917bcb365d2d527",
+  "reviewStatusRenderOnly": true
+}

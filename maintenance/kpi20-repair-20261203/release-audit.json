@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-03T20:01:26+09:00",
-  "newCompanyCount": 16,
-  "newVersions": 16,
+  "at": "2026-12-03T20:28:44+09:00",
+  "newCompanyCount": 18,
+  "newVersions": 18,
   "oldVersionsPreserved": 816,
   "companies": [
     {
@@ -101,6 +101,41 @@
         ],
         "numericComplete": true,
         "monthlyState": "complete",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "3031",
+      "companyName": "株式会社ラクーンホールディングス",
+      "versionId": "3031-023de27da86734d04a969ff03c24020ca270b8d52d3bea087f5233a633f59f00",
+      "target": {
+        "fiscalYearEnd": "2027-04-30",
+        "quarter": 2
+      },
+      "date": "2026-11-30",
+      "asOf": "2026-11-18T14:33:00+09:00",
+      "revenue": 1796.6204982413344,
+      "operatingProfit": 112.37951161575324,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません",
+          "発表前の予測ではありません"
+        ],
+        "numericComplete": true,
+        "monthlyState": "not_applicable",
         "reviewState": "not_passed",
         "confirmedDefects": [],
         "defectAssessment": "not_individually_confirmed"
@@ -516,6 +551,42 @@
         ],
         "numericComplete": true,
         "monthlyState": "complete",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "8725",
+      "companyName": "ＭＳ＆ＡＤインシュアランスグループホールディングス",
+      "versionId": "8725-4903273170ac186daf32bb0485af6f57baa734722f5248183dff5f48820fcdab",
+      "target": {
+        "fiscalYearEnd": "2027-03-31",
+        "quarter": 2
+      },
+      "date": "2026-11-19",
+      "asOf": "2026-11-18T14:33:00+09:00",
+      "revenue": 1686187.0,
+      "operatingProfit": null,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "売上または最終連結営業利益が未算定・数値未検証",
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません",
+          "発表前の予測ではありません"
+        ],
+        "numericComplete": false,
+        "monthlyState": "not_applicable",
         "reviewState": "not_passed",
         "confirmedDefects": [],
         "defectAssessment": "not_individually_confirmed"

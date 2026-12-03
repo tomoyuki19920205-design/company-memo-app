@@ -1,0 +1,4002 @@
+{
+  "id": "8725-4903273170ac186daf32bb0485af6f57baa734722f5248183dff5f48820fcdab",
+  "code": "8725",
+  "companyName": "ＭＳ＆ＡＤインシュアランスグループホールディングス",
+  "announcementDate": "2026-11-19",
+  "target": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 2
+  },
+  "asOf": "2026-11-18T14:33:00+09:00",
+  "version": "final · 49032731",
+  "savedAt": "2026-12-03T20:27:21+09:00",
+  "quality": "保留",
+  "reviewExecuted": true,
+  "reviewPassed": false,
+  "valid": true,
+  "preAnnouncement": false,
+  "revenue": 1686187.0,
+  "operatingProfit": null,
+  "revenueYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "profitYoY": {
+    "rate": null,
+    "label": "—",
+    "tone": "neutral",
+    "note": "比較値なし"
+  },
+  "markdown": "# ＭＳ＆ＡＤインシュアランスグループホールディングス（8725）事後訂正・検証\n\n対象：2027-03-31期 Q2単独、単独四半期。情報基準日時：2026-11-18T14:33:00+09:00。作成日時：2026-12-03T20:23:27+09:00。\n\n通常予想の中心値は採用保留。以下は成立条件付きの事後参考試算であり、当時作成した予測ではありません。対象期発表後の決算実績を入力していません。旧時点原本と同一性未証明の現在回収月次は明示的な復元条件に限定しています。\n\n利益指標：IFRS連結税引前四半期利益。営業利益・経常利益への読み替えは行いません。\n\nレビュー状態：初回独立AIレビュー及び修正後の最終条件別表レビュー実施。参考表通過・通常中心採用保留。。\n\n\n## 条件別の連結利益試算\n\n単位：百万円。条件名は発生確率・中央値・予測区間を表しません。\n\n|成立条件|保険収益|税引前利益|収益YoY|税前YoY|収益QnQ|税前QnQ|\n|---|---:|---:|---:|---:|---:|---:|\n|Q1保険収益維持・前年サービス費用率・前年金融損益|1,686,187.000|291,765.948|比較不能・未算定|比較不能・未算定|0.000|-33.829|\n|Q1保険収益・サービス費用率維持・前年金融損益|1,686,187.000|358,465.000|比較不能・未算定|比較不能・未算定|0.000|-18.702|\n|Q1保険収益・サービス費用率・当年金融損益維持|1,686,187.000|428,992.000|比較不能・未算定|比較不能・未算定|0.000|-2.707|\n|R12同一性・範囲認識対応成立時のH1成長全面置換|1,668,747.231|356,301.043|比較不能・未算定|比較不能・未算定|-1.034|-19.193|\n|baseのサービス費用率を前年Q1実績へ変更|1,686,187.000|291,765.948|比較不能・未算定|比較不能・未算定|0.000|-33.829|\n|既存モデル未包含費用100を一度追加する単位診断|1,686,187.000|358,365.000|比較不能・未算定|比較不能・未算定|0.000|-18.724|\n\n増減率欄の単位は%。比較不能の理由：前年Q2のIFRS再表示を基準前原本で確保できずYoY比較不能。QnQはS21 Q1 IFRS、JGAAP経常指標は転用しない。\n\n- Q1保険収益維持・前年サービス費用率・前年金融損益：S21のみ。保険収益1,686,187、サービス費用率1,221,914/1,478,344、再保険率149,956/1,686,187、金融損益175,158。その他収益9,164、その他費用42,989、金融費用6,944、持分法14,851が成立し、U=0・D=0。税前約291,765.95。前年全体採算の再現や災害予測ではない。\n- Q1保険収益・サービス費用率維持・前年金融損益：S21のみ。保険収益1,686,187、サービス費用率1,327,006/1,686,187、再保険率149,956/1,686,187、金融損益175,158。その他科目は基盤条件、U=0・D=0。税前358,465。baseは通常中心を意味しない。\n- Q1保険収益・サービス費用率・当年金融損益維持：S21のみ。保険収益1,686,187、当年Q1サービス費用率・再保険率、金融損益245,685が継続。その他収益のみ前年Q1額9,164、他のその他科目は当年Q1基盤、U=0・D=0。税前428,992。金融損益の再現条件であって利益上限ではない。\n- R12同一性・範囲認識対応成立時のH1成長全面置換：基盤baseに対する別表。旧時点原表同一性、当年・前年一般計の範囲一致、国内主要2社外部IFRS保険収益との範囲・既経過認識対応、H1成長のQ2代理妥当性がすべて成立する場合のみ。収益差は801,846×1,839,424/1,803,773−835,134、約−17,439.77。サービス費用・再保険費用も連結率で共同変化し、税前差約−2,163.96、税前約356,301.04。Q2実測値・当時利用可能だった確定月次とは認定しない。\n- baseのサービス費用率を前年Q1実績へ変更：R12不採用の基盤baseからサービス費用率だけ前年Q1実績へ変更。他の収益・再保険・金融・その他科目条件は固定。税前差約−66,699.05、税前約291,765.95。実績端点を用いた費用条件比較で、対象Q2災害発生額の予測ではない。\n- 既存モデル未包含費用100を一度追加する単位診断：R12不採用の基盤baseに、既存費用・金融損益・その他科目とUに含まれない追加費用100だけがある条件。税前358,365、基盤との差−100。税率・非支配条件成立時の親会社差は約−74.7937。100は診断単位であり発生予測ではない。\n\n比較実績（同一定義の単独四半期）：\n\n|比較|保険収益|税引前利益|\n|---|---:|---:|\n|YoY|比較不能・未算定|比較不能・未算定|\n|QoQ|1,686,187.000|440,926.000|\n\n旧掲載版 8725-40f9722e726ddb5d595da76e76588072479f06f8d204c45d2b80d8a89df01fb9：収益 None、営業利益 None。営業利益は税引前利益と比較しません。旧版の適切な利益指標：旧版の標準出力では収益・利益とも未算定。\n\n## 修正点と情報の区分\n\n- 対象期・旧cutoff・発表日提示値・照合済S21実績・通期予想を保持。営業利益と経常利益はnullのまま。\n- R12追加本文、URL、前年増減を転記し、当年・前年半期復元の算術式を追加。原本同一性の未解決状態を維持。\n- 主3ケースをS21のみのQ1保険収益継続条件へ変更。復元反映率1/0.5/0.25を主条件から撤去し、0/1の採用切替による別表へ分離。\n- bull金融損益を旧中間値210,421.5から当年Q1実績245,685の継続条件へ変更。金融損益の非定常性を明記。\n- continuation_factorを廃止し、収益、再保険、その他費用、金融費用、持分法損益、税率、非支配利益を独立変数に分離。\n- その他純損益を開示科目から計算。税前表示差−2と親会社表示差−1を経済損益から分離。\n- 全3ケースの税前・親会社QnQブリッジと算定残差参照を追加。YoYは比較不能のまま。\n- IFRS税前専用の感応度・出力IDを追加し、税前非影響の税率・非支配入力とbear/bull専用入力を区別。\n- UとDを非重複に定義し、D=0を既存モデル包含条件として明示。代替の共同変更はoverridesに記載。\n- 提示旧モデルの数値式をaudit_old_*に保存し、新旧収益・税前・親会社利益差を参照可能にした。\n\n対象は2026年7～9月単独、基準日時は2026年11月18日14:33のままです。当時作成された予測ではなく、提示保存資料による事後訂正・条件付き再構成です。対象Q発表後実績は追加していません。以下は百万円、概数は表示用で、正確な差額はmodel.calculationsのaudit_*参照を優先します。コード実行はしていません。\n\n| 条件 | 旧保険収益 | 新保険収益 | 旧税前利益 | 新税前利益 | 税前差 |\n|---|---:|---:|---:|---:|---:|\n| bear | 約1,668,747.2 | 1,686,187 | 約290,291.8 | 約291,766.0 | 約+1,474.1 |\n| base | 約1,677,467.1 | 1,686,187 | 約357,383.0 | 358,465.0 | 約+1,082.0 |\n| bull | 約1,681,827.1 | 1,686,187 | 約393,187.5 | 428,992.0 | 約+35,804.5 |\n\n今回の直接比較対象は数値式のある提示旧モデルです。さらに以前のnull版と混同しません。bear・baseの差は復元月次の主ケース採用を外した方法変更です。bullは四分の一反映の撤去による約+541.0と、金融損益を旧中間値210,421.5から当年Q1実績245,685へ変更した+35,263.5の合計です。利益目標への調整でも照合済実績の訂正でもありません。旧・新親会社利益と差額もaudit_old_*_net_profit、各net_profit、audit_*_parent_revisionに保存しています。\n\n基盤3条件では保険収益をQ1の1,686,187に固定し、サービス費用率は当年78.6986%または前年82.6542%、再保険率は当年Q1、相殺後金融損益は前年175,158または当年245,685としました。その他収益は既存モデルどおり前年Q1の9,164を条件採用し、その他費用42,989、金融費用6,944、持分法14,851は当年Q1継続です。これらは会社実績を基準とする条件で、通常中心・確率・季節性を推定したものではありません。その他収益を当年21,100へ変更する代替では税前が11,936増えます。この差全額を事業分割収益3,572で説明することはできません。\n\nR12追加記録の当年復元は2,112,489−273,065=1,839,424、前年復元は(2,112,489−47,679)−(273,065−12,028)=1,803,773です。本文とURL文字列は保存しましたが、リンク先閲覧・公式原本・旧時点同一性の確認は行っていません。算術根拠の補充を原資料一致の証明とは扱いません。\n\n別表では、原表同一性、指標範囲・認識方法の対応、H1成長のQ2代理妥当性が成立する場合だけ全面置換を認めます。収益差は全ケース約−17,439.77で、税前差はbear約−1,474.11、base・bull約−2,163.96です。サービス費用と再保険費用も変わるため、収益差全額を利益にしません。当年復元額は同じ入力の分母で相殺されません。国内収益増減へ連結平均費用率を使う限界は残ります。\n\n感応度はIFRS税前専用IDに接続しています。基盤baseのサービス費用率1ポイント上昇は税前−16,861.87、前年率への変更は約−66,699.05。金融損益の実績端点差は70,527です。その他費用だけ5%増で−2,149.45、金融費用だけ5%増で−347.20、持分法損益だけ5%増で+742.55。これらの5%や追加費用100は診断単位で、経済的な発生予測ではありません。金融損益には市場・売却益・為替・保険負債再測定等の非定常性があり、前年値も正常利益の下限ではありません。\n\n公表Q1税前440,926に対し、開示科目から算定するその他純損益は−13,982、税前科目和は440,928です。差−2は表示集計差として別掲しました。親会社公表328,618と440,926−111,141−1,166=328,619の差−1も別掲します。公表値を上書きせず、浮動誤差やUへ吸収しません。表示差の分離自体による予測利益額の変更はありません。\n\n親会社QnQは、税前差×(1−Q1税率)、対象ケース税前×(Q1税率−対象税率)、非支配利益差、表示差の4項に分解します。主条件では税前差×(1−111,141/440,926)+1です。会計恒等式として分解できることと、対象Q2の経済原因を解明したことは別です。全ケースのYoYは前年Q2 IFRS比較値不足によりnullのままです。\n\n保険サービス損益は部分損益、各pre_taxは連結税前利益です。Uは指定した金融・その他経済損益からの追加純差、Dは既存モデルに未包含と明示できる追加費用であり、D分類費用をUから除きます。D=0は既存モデルへの包含条件で、未知費用の不存在認定ではありません。既存全社費用・消去・償却を重複控除しません。\n\n通期親会社利益予想425,000は保持し、四半期配賦や利益合わせには使いません。Q1実績と条件Q2利益の合計が通期予想を超えるのは、金融損益等の継続条件と会社の通期前提を同一視できないためです。前提資料不足を残し、残り半期へ機械的に損失を割り当てません。\n\n営業利益・経常利益のnullは維持します。税前専用の計算・感応度・出力・ブリッジは定義しましたが、通常中心採用、原本同一性、schema実行適合性、親側コード検算と独立最終レビューの完了は主張しません。\n\n### 対象と基準日時\n\n対象は2026年7～9月単独、旧情報基準日時2026年11月18日14:33。対象Q発表後の実績を追加していない。営業利益・経常利益はnullを維持し、主要利益をIFRS連結税引前利益へ明示接続する。\n\n### 固定財務原本のみの基盤3条件\n\nR12不採用の保険収益は全3条件で1,686,187.000。前年Q1サービス費用率・前年Q1金融損益条件の税前は291,765.948、当年Q1サービス費用率・前年Q1金融損益条件は358,465.000、当年Q1サービス費用率・当年Q1金融損益条件は428,992.000。その他収益は前年Q1額、その他費用・金融費用・持分法損益・再保険率は当年Q1継続、U=D=0の成立条件。\n\n### 復元月次の別表\n\nR12の当年半期復元は1,839,424.000、前年は1,803,773.000。原表同一性等とH1成長のQ2代理妥当性がすべて成立する場合、国内収益への全面置換差は-17,439.769。税前差はbear -1,474.107、base -2,163.957、bull -2,163.957。これはQ2実測成長でも通常予測でもない。\n\n### 部分損益と連結利益\n\n保険サービス損益は金融損益・その他純損益を含まない部分損益。各pre_taxはこれらを加減した連結税前利益であり、未包含追加費用Dを一度控除する。UにはD分類費用を含めない。既存全社費用・消去・償却を再控除しない。\n\n### 表示集計差とQnQ\n\nQ1の経済その他純損益は-13,982.000。税前表示科目和440,928.000と公表440,926との差-2.000、親会社計算和328,619.000と公表328,618との差-1.000を別掲する。QnQは公表値を分母・比較基盤として、税前と親会社に独立ブリッジを定義した。\n\n### 税前専用感応度\n\nbaseサービス費用率1ポイント上昇の税前差は-16,861.870。前年率への変更差は-66,699.052。金融損益の実績端点差は70,527.000。Dを100追加する単位診断の税前差は-100.000、税率・非支配条件成立時の親会社差は-74.794。単位診断は発生予測ではない。\n\n### 親会社利益の条件\n\n親会社利益はbear 217,056.634、base 266,943.343、bull 319,693.116。Q1実効税率と非支配利益の継続が成立する場合の換算であり、税前損益構成や税効果認識が変わる場合は別の検討が必要。税率・非支配の不確実性を税前計算未接続とは扱わない。\n\n### 旧版との差\n\n直接比較対象は数値式のある提示旧モデル。税前変更額はbear 1,474.107、base 1,081.978、bull 35,804.489。主な理由はR12反映条件の撤去とbull金融損益の実績端点化。実績訂正や新規対象Q実績取得による変更ではない。\n\n### 残る留保\n\n公式月次原本の同一性、対象Q2の認識・季節性・災害・市場損益、前年Q2 IFRS比較値、会社予想の前提・改定履歴は未確認。S04は末尾まで提示されている。日本基準の前年中間値との混合差引きや修正利益の政策株式売却損益のIFRS利益への重複加算は行わない。今回のコード実行・独立最終レビューは未実施。\n\n## 採用入力・原資料・重要仮定\n\n- `q1_revenue` = 1686187 百万円、fact。資料 S21 PDF page 7、当第1四半期、保険収益。 \n- `q1_service_cost` = 1327006 百万円、fact。資料 S21 PDF page 7、当第1四半期、保険サービス費用。 \n- `q1_reinsurance_loss` = 149956 百万円、fact。資料 S21 PDF page 7、再保険損益△149,956を費用正値で保存。 \n- `q1_financial_profit` = 245685 百万円、fact。資料 S21 PDF page 7、当第1四半期、金融損益。 \n- `prior_q1_revenue` = 1478344 百万円、fact。資料 S21 PDF page 7、前年Q1 IFRS比較値、保険収益。 \n- `prior_q1_service_cost` = 1221914 百万円、fact。資料 S21 PDF page 7、前年Q1 IFRS比較値、保険サービス費用。 \n- `prior_q1_financial_profit` = 175158 百万円、fact。資料 S21 PDF page 7、前年Q1 IFRS比較値、金融損益。 \n- `prior_q1_other_revenue` = 9164 百万円、fact。資料 S21 PDF page 7、前年Q1、その他の収益。 \n- `q1_other_cost` = 42989 百万円、fact。資料 S21 PDF page 7、当第1四半期、その他の費用。 \n- `q1_financing_cost` = 6944 百万円、fact。資料 S21 PDF page 7、当第1四半期、その他の金融費用。 \n- `q1_equity_income` = 14851 百万円、fact。資料 S21 PDF page 7、当第1四半期、持分法による投資損益。 \n- `q1_pre_tax` = 440926 百万円、fact。資料 S21 PDF page 7、当第1四半期、公表税引前四半期利益。 \n- `q1_tax` = 111141 百万円、fact。資料 S21 PDF page 7、当第1四半期、法人所得税費用。 \n- `q1_nci` = 1166 百万円、fact。資料 S21 PDF page 7、当第1四半期、非支配持分帰属利益。 \n- `q1_ms_external` = 485125 百万円、fact。資料 S21 PDF page 10、三井住友海上、外部顧客からの収益。 \n- `q1_ad_external` = 350009 百万円、fact。資料 S21 PDF page 10、あいおいニッセイ同和損保、外部顧客からの収益。 \n- `prior_ms_external` = 464873 百万円、fact。資料 S21 PDF page 9、前年三井住友海上、外部顧客からの収益。 \n- `prior_ad_external` = 336973 百万円、fact。資料 S21 PDF page 9、前年あいおいニッセイ同和損保、外部顧客からの収益。 \n- `annual_net_guidance` = 425000 百万円、company_guidance。資料 S21 PDF page 1、2027年3月期通期、親会社の所有者に帰属する当期利益。 \n- `q1_other_revenue` = 21100 百万円、fact。資料 S21 PDF page 7、当第1四半期、その他の収益。 \n- `q1_parent_profit` = 328618 百万円、fact。資料 S21 PDF pages 1、7、当第1四半期、公表親会社所有者帰属利益。 \n- `reconstructed_h1_premium` = 1839424 百万円、assumption。資料 R12 追加提示R12、4～10月累計2,112,489から10月273,065を控除。現在回収二次記録の復元額を保存する。旧基準日時点の確定月次として認定しない。主条件ではreconstruction_enabled=0。 半期累計の差引復元。Q2単独保険料ではなく、Q2成長率の実測値でもない。\n- `reconstructed_prior_h1_premium` = 1803773 百万円、assumption。資料 R12 追加提示R12、(2,112,489−47,679)−(273,065−12,028)。今回追加された前年増減を含む提示記録から復元できるが、原表一致と旧時点同一性は未証明。 前年4～10月2,064,810から前年10月261,037を控除する。前年Q2 IFRS保険収益ではない。\n- `reconstruction_enabled` = 0 採用切替、assumption。資料 R12,S21 R12追加提示本文；S21 PDF pages 9～10。0は財務原本のみの基盤条件。1は原表同一性・指標範囲・認識対応・H1成長のQ2代理妥当性がすべて成立する別表条件。中間反映率を推定しない。 許容値は0または1。1では国内主要2社のQ1成長倍率をH1復元成長倍率へ全面置換する。通常予測の採用確率ではない。\n- `domestic_revenue_factor` = 1 倍率、assumption。資料 S21 PDF page 10、国内主要2社外部保険収益。国内主要2社外部保険収益835,134が対象Q2でも維持される条件。季節性を推定した係数ではない。 Q1金額を1倍で継続。R12全面置換時は1に固定する。\n- `unaffected_revenue_factor` = 1 倍率、assumption。資料 S21 PDF pages 7、10、連結保険収益と国内主要2社外部収益との差。国内主要2社以外と既存収益調整を含む851,053をQ1から継続する条件。 連結保険収益から国内主要2社外部収益を引いた既存基盤を個別係数で延長する。\n- `bear_cost_mix` = 1 割合、assumption。資料 S21 PDF page 7、当年・前年Q1保険サービス費用と保険収益。bearは前年Q1サービス費用率82.6542%を採用する条件。当年Q1再保険率と組み合わせるため前年総採算の再現ではない。 当年率の重み1−bear_cost_mix、前年率の重みbear_cost_mix。主条件は実績端点1。\n- `central_cost_mix` = 0 割合、assumption。資料 S21 PDF page 7、当年・前年Q1サービス費用率。baseとbullは当年Q1サービス費用率を継続する。通常中心の確率や災害損失予測を意味しない。 当年率の重み1−central_cost_mix、前年率の重みcentral_cost_mix。主条件は実績端点0。\n- `reinsurance_rate_factor` = 1 倍率、assumption。資料 S21 PDF page 7、当年Q1再保険損益と保険収益。Q1再保険費用率の継続条件。サービス費用率から独立させる。 149,956/1,686,187に当該係数だけを乗じる。\n- `financial_low_mix` = 0 割合、assumption。資料 S21 PDF page 7、相殺後金融損益。bear・baseは前年Q1の相殺後金融損益175,158を条件として採用する。正常利益や下限とは認定しない。 前年額の重み1−financial_low_mix、当年額の重みfinancial_low_mix。主条件は実績端点0。\n- `financial_high_mix` = 1 割合、assumption。資料 S21 PDF page 7、当年Q1相殺後金融損益。bullは当年Q1金融損益245,685が再現する条件。旧版の中間値210,421.5から実績端点へ変更する。 前年額の重み1−financial_high_mix、当年額の重みfinancial_high_mix。対象Q2への会社計画配賦は行わない。\n- `other_revenue_current_mix` = 0 割合、assumption。資料 S21 PDF pages 7、10、その他収益と事業分割収益の注記。既存モデルの前年Q1その他収益9,164を維持する条件。恒常収益の推定ではない。当年21,100との差11,936の全額を事業分割収益3,572と同一視しない。 前年額の重み1−other_revenue_current_mix、当年額の重みother_revenue_current_mix。\n- `other_cost_factor` = 1 倍率、assumption。資料 S21 PDF page 7、その他の費用42,989。Q1その他費用の継続条件。既存全社費用・償却等を別途再控除しない。 42,989に当該係数だけを乗じる。\n- `financing_cost_factor` = 1 倍率、assumption。資料 S21 PDF page 7、その他の金融費用6,944。Q1その他金融費用の継続条件。 6,944に当該係数だけを乗じる。\n- `equity_income_factor` = 1 倍率、assumption。資料 S21 PDF page 7、持分法による投資損益14,851。Q1持分法損益の継続条件。対象Q2の投資先損益や範囲変更は未確認。 14,851に当該係数だけを乗じる。\n- `tax_rate_factor` = 1 倍率、assumption。資料 S21 PDF page 7、公表法人所得税費用と税引前利益。111,141/440,926の実効税率が継続する場合に限った親会社利益の条件。税前計算から独立。 Q1実効税率に当該係数だけを乗じる。変更後税率を0～1に制限する。\n- `nci_factor` = 1 倍率、assumption。資料 S21 PDF page 7、非支配持分帰属利益1,166。Q1非支配持分帰属利益の継続条件。 1,166に当該係数だけを乗じる。\n- `economic_other_delta` = 0 百万円、assumption。資料 S21 PDF pages 7、10、17～18。U。明示した金融損益・持分法損益・その他損益条件からの追加経済純損益差。Dに分類した費用、モデルで既に変更した金額、表示集計差を除外する。 U=0は指定した科目条件の外に追加純損益差がない成立条件であり、対象Q2実績の確認値ではない。\n- `additional_cost` = 0 百万円、assumption。資料 S21 PDF pages 7、10、連結費用と調整額。D。サービス費用・再保険費用・その他費用・金融損益等の既存モデルに未包含と明示できる追加費用のみ。Dに分類した費用はUから除外する。 D=0は必要費用が既存連結モデルに包含される成立条件。費用不存在の実績認定ではない。既存全社費用、消去、償却、復元接続による費用変化は再控除しない。\n\n## 入力から計算への接続\n\n復元月次の同一性・対象範囲は未証明。以下の条件付き使用と、当時原本の確定実績使用を区別します。\n\n```json\n[\n  {\n    \"source_id\": \"R12\",\n    \"source_status\": \"secondary_reconstruction_only\",\n    \"retrieved_at\": \"2026-12-03T19:27:59+09:00\",\n    \"published_at\": null,\n    \"period_start\": \"2026-04-01\",\n    \"period_end\": \"2026-09-30\",\n    \"scope\": \"二次記録の一般計。構成会社・種目・除外項目の公式照合未了\",\n    \"metric\": \"一般計保険料の半期累計復元値\",\n    \"input_ids\": [\n      \"reconstructed_h1_premium\",\n      \"reconstructed_prior_h1_premium\",\n      \"reconstruction_enabled\"\n    ],\n    \"transcription_calculation_ids\": [\n      \"r12_h1_from_supplied_record\",\n      \"r12_prior_h1_from_supplied_record\",\n      \"r12_current_transcription_difference\",\n      \"r12_prior_transcription_difference\"\n    ],\n    \"scope_bridge\": \"S21の国内主要2社外部保険収益と一般計の対象会社・家計地震・自賠責・内部取引・再保険等の範囲が対応し、既経過認識等を考慮して成長倍率を適用できる場合だけ使用する。金額の直接置換ではない。\",\n    \"recognition_condition\": \"H1保険料成長が対象Q2の国内外部IFRS保険収益成長の代理として妥当であり、Q1基盤からの全面置換が対象Q2認識額に対応すること。これらは未証明で、単に係数1と呼ぶだけでは成立しない。\",\n    \"identity_condition\": \"提示二次記録が旧基準日時以前に公表されていた同一原表と一致すること。未証明。\",\n    \"weighting\": \"月別単純平均・架空配分は使用しない。同範囲Q1保険料がなくQ2単独成長を識別できない。H1伸びをQ2実測伸びと表示しない。\",\n    \"non_cancellation\": \"全面置換差はdomestic_prior_q1×reconstructed_h1_premium/reconstructed_prior_h1_premium−domestic_q1。当年復元入力は同じ入力を含む分母で相殺されない。\",\n    \"scenario_paths\": [\n      {\n        \"scenario\": \"bear\",\n        \"profit_key\": \"bear_pre_tax\",\n        \"profit_metric\": \"pre_tax_profit\",\n        \"revenue_calculation_ids\": [\n          \"reconstructed_h1_growth\",\n          \"reconstruction_full_delta\",\n          \"bear_reconstruction_delta\",\n          \"bear_revenue\"\n        ],\n        \"profit_calculation_ids\": [\n          \"bear_service_cost\",\n          \"bear_reinsurance_cost\",\n          \"bear_service_profit\",\n          \"bear_pre_tax\"\n        ],\n        \"profit_sensitivity_id\": \"bear_reconstruction_profit_slope\",\n        \"full_replacement_profit_delta_id\": \"bear_reconstruction_full_profit_delta\"\n      },\n      {\n        \"scenario\": \"base\",\n        \"profit_key\": \"base_pre_tax\",\n        \"profit_metric\": \"pre_tax_profit\",\n        \"revenue_calculation_ids\": [\n          \"reconstructed_h1_growth\",\n          \"reconstruction_full_delta\",\n          \"base_reconstruction_delta\",\n          \"base_revenue\"\n        ],\n        \"profit_calculation_ids\": [\n          \"base_service_cost\",\n          \"base_reinsurance_cost\",\n          \"base_service_profit\",\n          \"base_pre_tax\"\n        ],\n        \"profit_sensitivity_id\": \"base_reconstruction_profit_slope\",\n        \"full_replacement_profit_delta_id\": \"base_reconstruction_full_profit_delta\"\n      },\n      {\n        \"scenario\": \"bull\",\n        \"profit_key\": \"bull_pre_tax\",\n        \"profit_metric\": \"pre_tax_profit\",\n        \"revenue_calculation_ids\": [\n          \"reconstructed_h1_growth\",\n          \"reconstruction_full_delta\",\n          \"bull_reconstruction_delta\",\n          \"bull_revenue\"\n        ],\n        \"profit_calculation_ids\": [\n          \"bull_service_cost\",\n          \"bull_reinsurance_cost\",\n          \"bull_service_profit\",\n          \"bull_pre_tax\"\n        ],\n        \"profit_sensitivity_id\": \"bull_reconstruction_profit_slope\",\n        \"full_replacement_profit_delta_id\": \"bull_reconstruction_full_profit_delta\"\n      }\n    ]\n  }\n]\n```\n\n|計算ID|算式|計算値|\n|---|---|---:|\n|domestic_q1|q1_ms_external+q1_ad_external|835,134.000|\n|domestic_prior_q1|prior_ms_external+prior_ad_external|801,846.000|\n|domestic_q1_growth|domestic_q1/domestic_prior_q1|1.042|\n|r12_h1_from_supplied_record|2112489-273065|1,839,424.000|\n|r12_prior_h1_from_supplied_record|(2112489-47679)-(273065-12028)|1,803,773.000|\n|r12_current_transcription_difference|reconstructed_h1_premium-r12_h1_from_supplied_record|0.000|\n|r12_prior_transcription_difference|reconstructed_prior_h1_premium-r12_prior_h1_from_supplied_record|0.000|\n|reconstructed_h1_growth|reconstructed_h1_premium/reconstructed_prior_h1_premium|1.020|\n|reconstruction_full_delta|domestic_prior_q1*reconstructed_h1_growth-domestic_q1|-17,439.769|\n|foundation_domestic_revenue|domestic_q1*domestic_revenue_factor|835,134.000|\n|unaffected_revenue|(q1_revenue-domestic_q1)*unaffected_revenue_factor|851,053.000|\n|foundation_revenue|foundation_domestic_revenue+unaffected_revenue|1,686,187.000|\n|current_cost_rate|q1_service_cost/q1_revenue|0.787|\n|prior_cost_rate|prior_q1_service_cost/prior_q1_revenue|0.827|\n|service_cost_rate_gap|prior_cost_rate-current_cost_rate|0.040|\n|modeled_reinsurance_rate|q1_reinsurance_loss/q1_revenue*reinsurance_rate_factor|0.089|\n|bear_service_cost_rate|current_cost_rate+bear_cost_mix*service_cost_rate_gap|0.827|\n|central_service_cost_rate|current_cost_rate+central_cost_mix*service_cost_rate_gap|0.787|\n|bear_incremental_margin|1-bear_service_cost_rate-modeled_reinsurance_rate|0.085|\n|current_incremental_margin|1-central_service_cost_rate-modeled_reinsurance_rate|0.124|\n|bear_rate_partition_sum|bear_service_cost_rate+modeled_reinsurance_rate+bear_incremental_margin|1.000|\n|central_rate_partition_sum|central_service_cost_rate+modeled_reinsurance_rate+current_incremental_margin|1.000|\n|financial_benchmark_gap|q1_financial_profit-prior_q1_financial_profit|70,527.000|\n|low_financial_profit|prior_q1_financial_profit+financial_low_mix*financial_benchmark_gap|175,158.000|\n|high_financial_profit|prior_q1_financial_profit+financial_high_mix*financial_benchmark_gap|245,685.000|\n|modeled_other_revenue|prior_q1_other_revenue+other_revenue_current_mix*(q1_other_revenue-prior_q1_other_revenue)|9,164.000|\n|modeled_other_cost|q1_other_cost*other_cost_factor|42,989.000|\n|modeled_financing_cost|q1_financing_cost*financing_cost_factor|6,944.000|\n|modeled_equity_income|q1_equity_income*equity_income_factor|14,851.000|\n|q1_other_net|q1_other_revenue-q1_other_cost-q1_financing_cost+q1_equity_income|-13,982.000|\n|modeled_other_net|modeled_other_revenue-modeled_other_cost-modeled_financing_cost+modeled_equity_income|-25,918.000|\n|q1_component_pre_tax|q1_revenue-q1_service_cost-q1_reinsurance_loss+q1_financial_profit+q1_other_net|440,928.000|\n|q1_pre_tax_display_difference|q1_pre_tax-q1_component_pre_tax|-2.000|\n|q1_parent_component_profit|q1_pre_tax-q1_tax-q1_nci|328,619.000|\n|q1_parent_display_difference|q1_parent_profit-q1_parent_component_profit|-1.000|\n|q1_tax_rate|q1_tax/q1_pre_tax|0.252|\n|modeled_tax_rate|q1_tax_rate*tax_rate_factor|0.252|\n|modeled_nci|q1_nci*nci_factor|1,166.000|\n|bear_foundation_pre_tax|foundation_revenue*bear_incremental_margin+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost|291,765.948|\n|base_foundation_pre_tax|foundation_revenue*current_incremental_margin+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost|358,465.000|\n|bull_foundation_pre_tax|foundation_revenue*current_incremental_margin+high_financial_profit+modeled_other_net+economic_other_delta-additional_cost|428,992.000|\n|bear_reconstruction_delta|reconstruction_enabled*reconstruction_full_delta|-0.000|\n|base_reconstruction_delta|reconstruction_enabled*reconstruction_full_delta|-0.000|\n|bull_reconstruction_delta|reconstruction_enabled*reconstruction_full_delta|-0.000|\n|bear_domestic_revenue|foundation_domestic_revenue+bear_reconstruction_delta|835,134.000|\n|base_domestic_revenue|foundation_domestic_revenue+base_reconstruction_delta|835,134.000|\n|bull_domestic_revenue|foundation_domestic_revenue+bull_reconstruction_delta|835,134.000|\n|bear_revenue|bear_domestic_revenue+unaffected_revenue|1,686,187.000|\n|base_revenue|base_domestic_revenue+unaffected_revenue|1,686,187.000|\n|bull_revenue|bull_domestic_revenue+unaffected_revenue|1,686,187.000|\n|bear_service_cost|bear_revenue*bear_service_cost_rate|1,393,705.052|\n|base_service_cost|base_revenue*central_service_cost_rate|1,327,006.000|\n|bull_service_cost|bull_revenue*central_service_cost_rate|1,327,006.000|\n|bear_reinsurance_cost|bear_revenue*modeled_reinsurance_rate|149,956.000|\n|base_reinsurance_cost|base_revenue*modeled_reinsurance_rate|149,956.000|\n|bull_reinsurance_cost|bull_revenue*modeled_reinsurance_rate|149,956.000|\n|bear_service_profit|bear_revenue-bear_service_cost-bear_reinsurance_cost|142,525.948|\n|base_service_profit|base_revenue-base_service_cost-base_reinsurance_cost|209,225.000|\n|bull_service_profit|bull_revenue-bull_service_cost-bull_reinsurance_cost|209,225.000|\n|bear_pre_tax|bear_service_profit+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost|291,765.948|\n|base_pre_tax|base_service_profit+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost|358,465.000|\n|bull_pre_tax|bull_service_profit+high_financial_profit+modeled_other_net+economic_other_delta-additional_cost|428,992.000|\n|bear_net_profit|bear_pre_tax*(1-modeled_tax_rate)-modeled_nci|217,056.634|\n|base_net_profit|base_pre_tax*(1-modeled_tax_rate)-modeled_nci|266,943.343|\n|bull_net_profit|bull_pre_tax*(1-modeled_tax_rate)-modeled_nci|319,693.116|\n|bear_reconstruction_profit_delta|bear_pre_tax-bear_foundation_pre_tax|0.000|\n|base_reconstruction_profit_delta|base_pre_tax-base_foundation_pre_tax|0.000|\n|bull_reconstruction_profit_delta|bull_pre_tax-bull_foundation_pre_tax|0.000|\n|bear_reconstruction_full_profit_delta|reconstruction_full_delta*bear_incremental_margin|-1,474.107|\n|base_reconstruction_full_profit_delta|reconstruction_full_delta*current_incremental_margin|-2,163.957|\n|bull_reconstruction_full_profit_delta|reconstruction_full_delta*current_incremental_margin|-2,163.957|\n|bear_reconstruction_revenue_slope|domestic_prior_q1/reconstructed_prior_h1_premium*reconstruction_enabled|0.000|\n|base_reconstruction_revenue_slope|domestic_prior_q1/reconstructed_prior_h1_premium*reconstruction_enabled|0.000|\n|bull_reconstruction_revenue_slope|domestic_prior_q1/reconstructed_prior_h1_premium*reconstruction_enabled|0.000|\n|bear_reconstruction_profit_slope|bear_reconstruction_revenue_slope*bear_incremental_margin|0.000|\n|base_reconstruction_profit_slope|base_reconstruction_revenue_slope*current_incremental_margin|0.000|\n|bull_reconstruction_profit_slope|bull_reconstruction_revenue_slope*current_incremental_margin|0.000|\n|bear_reconstruction_prior_profit_slope|-domestic_prior_q1*reconstructed_h1_premium/(reconstructed_prior_h1_premium*reconstructed_prior_h1_premium)*reconstruction_enabled*bear_incremental_margin|-0.000|\n|base_reconstruction_prior_profit_slope|-domestic_prior_q1*reconstructed_h1_premium/(reconstructed_prior_h1_premium*reconstructed_prior_h1_premium)*reconstruction_enabled*current_incremental_margin|-0.000|\n|bull_reconstruction_prior_profit_slope|-domestic_prior_q1*reconstructed_h1_premium/(reconstructed_prior_h1_premium*reconstructed_prior_h1_premium)*reconstruction_enabled*current_incremental_margin|-0.000|\n|bear_cost_rate_1pp_profit_delta|-bear_revenue*0.01|-16,861.870|\n|base_cost_rate_1pp_profit_delta|-base_revenue*0.01|-16,861.870|\n|bull_cost_rate_1pp_profit_delta|-bull_revenue*0.01|-16,861.870|\n|base_cost_rate_sensitivity|base_revenue*0.01|16,861.870|\n|base_prior_cost_profit_delta|-base_revenue*(prior_cost_rate-central_service_cost_rate)|-66,699.052|\n|additional_cost_100_pre_tax_delta|-100|-100.000|\n|additional_cost_100_parent_delta|-100*(1-modeled_tax_rate)|-74.794|\n|base_extra_cost_net_sensitivity|100*(1-modeled_tax_rate)|74.794|\n|other_cost_5pct_pre_tax_delta|-q1_other_cost*0.05|-2,149.450|\n|financing_cost_5pct_pre_tax_delta|-q1_financing_cost*0.05|-347.200|\n|equity_income_5pct_pre_tax_delta|q1_equity_income*0.05|742.550|\n|base_tax_rate_5pct_parent_delta|-base_pre_tax*q1_tax_rate*0.05|-4,517.783|\n|nci_5pct_parent_delta|-q1_nci*0.05|-58.300|\n|bear_qoq_revenue_delta|bear_revenue-q1_revenue|0.000|\n|base_qoq_revenue_delta|base_revenue-q1_revenue|0.000|\n|bull_qoq_revenue_delta|bull_revenue-q1_revenue|0.000|\n|bear_qoq_revenue_residual|bear_qoq_revenue_delta-((foundation_domestic_revenue-domestic_q1)+bear_reconstruction_delta+(unaffected_revenue-(q1_revenue-domestic_q1)))|0.000|\n|base_qoq_revenue_residual|base_qoq_revenue_delta-((foundation_domestic_revenue-domestic_q1)+base_reconstruction_delta+(unaffected_revenue-(q1_revenue-domestic_q1)))|0.000|\n|bull_qoq_revenue_residual|bull_qoq_revenue_delta-((foundation_domestic_revenue-domestic_q1)+bull_reconstruction_delta+(unaffected_revenue-(q1_revenue-domestic_q1)))|0.000|\n|bear_qoq_pre_tax_delta|bear_pre_tax-q1_pre_tax|-149,160.052|\n|base_qoq_pre_tax_delta|base_pre_tax-q1_pre_tax|-82,461.000|\n|bull_qoq_pre_tax_delta|bull_pre_tax-q1_pre_tax|-11,934.000|\n|bear_qoq_pre_tax_accounting_sum|(bear_revenue-q1_revenue)+(q1_service_cost-bear_service_cost)+(q1_reinsurance_loss-bear_reinsurance_cost)+(low_financial_profit-q1_financial_profit)+(modeled_other_net-q1_other_net)+economic_other_delta-additional_cost-q1_pre_tax_display_difference|-149,160.052|\n|base_qoq_pre_tax_accounting_sum|(base_revenue-q1_revenue)+(q1_service_cost-base_service_cost)+(q1_reinsurance_loss-base_reinsurance_cost)+(low_financial_profit-q1_financial_profit)+(modeled_other_net-q1_other_net)+economic_other_delta-additional_cost-q1_pre_tax_display_difference|-82,461.000|\n|bull_qoq_pre_tax_accounting_sum|(bull_revenue-q1_revenue)+(q1_service_cost-bull_service_cost)+(q1_reinsurance_loss-bull_reinsurance_cost)+(high_financial_profit-q1_financial_profit)+(modeled_other_net-q1_other_net)+economic_other_delta-additional_cost-q1_pre_tax_display_difference|-11,934.000|\n|bear_qoq_pre_tax_residual|bear_qoq_pre_tax_delta-bear_qoq_pre_tax_accounting_sum|0.000|\n|base_qoq_pre_tax_residual|base_qoq_pre_tax_delta-base_qoq_pre_tax_accounting_sum|0.000|\n|bull_qoq_pre_tax_residual|bull_qoq_pre_tax_delta-bull_qoq_pre_tax_accounting_sum|0.000|\n|bear_qoq_parent_delta|bear_net_profit-q1_parent_profit|-111,561.366|\n|base_qoq_parent_delta|base_net_profit-q1_parent_profit|-61,674.657|\n|bull_qoq_parent_delta|bull_net_profit-q1_parent_profit|-8,924.884|\n|bear_parent_pre_tax_effect|bear_qoq_pre_tax_delta*(1-q1_tax_rate)|-111,562.366|\n|base_parent_pre_tax_effect|base_qoq_pre_tax_delta*(1-q1_tax_rate)|-61,675.657|\n|bull_parent_pre_tax_effect|bull_qoq_pre_tax_delta*(1-q1_tax_rate)|-8,925.884|\n|bear_parent_tax_rate_effect|bear_pre_tax*(q1_tax_rate-modeled_tax_rate)|0.000|\n|base_parent_tax_rate_effect|base_pre_tax*(q1_tax_rate-modeled_tax_rate)|0.000|\n|bull_parent_tax_rate_effect|bull_pre_tax*(q1_tax_rate-modeled_tax_rate)|0.000|\n|parent_nci_effect|q1_nci-modeled_nci|0.000|\n|parent_display_effect|-q1_parent_display_difference|1.000|\n|bear_qoq_parent_residual|bear_qoq_parent_delta-(bear_parent_pre_tax_effect+bear_parent_tax_rate_effect+parent_nci_effect+parent_display_effect)|-0.000|\n|base_qoq_parent_residual|base_qoq_parent_delta-(base_parent_pre_tax_effect+base_parent_tax_rate_effect+parent_nci_effect+parent_display_effect)|0.000|\n|bull_qoq_parent_residual|bull_qoq_parent_delta-(bull_parent_pre_tax_effect+bull_parent_tax_rate_effect+parent_nci_effect+parent_display_effect)|-0.000|\n|confirmed_guidance|annual_net_guidance|425,000.000|\n|bear_h1_parent_conditional_sum|q1_parent_profit+bear_net_profit|545,674.634|\n|base_h1_parent_conditional_sum|q1_parent_profit+base_net_profit|595,561.343|\n|bull_h1_parent_conditional_sum|q1_parent_profit+bull_net_profit|648,311.116|\n|audit_old_reconstruction_delta|domestic_prior_q1*(1839424/1803773)-domestic_q1|-17,439.769|\n|audit_old_current_margin|1-current_cost_rate-q1_reinsurance_loss/q1_revenue|0.124|\n|audit_old_bear_margin|1-prior_cost_rate-q1_reinsurance_loss/q1_revenue|0.085|\n|audit_old_other_net|prior_q1_other_revenue-q1_other_cost-q1_financing_cost+q1_equity_income|-25,918.000|\n|audit_old_bear_revenue|q1_revenue+audit_old_reconstruction_delta|1,668,747.231|\n|audit_old_base_revenue|q1_revenue+audit_old_reconstruction_delta*0.5|1,677,467.116|\n|audit_old_bull_revenue|q1_revenue+audit_old_reconstruction_delta*0.25|1,681,827.058|\n|audit_old_bear_pre_tax|audit_old_bear_revenue*audit_old_bear_margin+prior_q1_financial_profit+audit_old_other_net|290,291.841|\n|audit_old_base_pre_tax|audit_old_base_revenue*audit_old_current_margin+prior_q1_financial_profit+audit_old_other_net|357,383.022|\n|audit_old_bull_pre_tax|audit_old_bull_revenue*audit_old_current_margin+prior_q1_financial_profit+0.5*financial_benchmark_gap+audit_old_other_net|393,187.511|\n|audit_old_bear_net_profit|audit_old_bear_pre_tax*(1-q1_tax_rate)-q1_nci|215,954.094|\n|audit_old_base_net_profit|audit_old_base_pre_tax*(1-q1_tax_rate)-q1_nci|266,134.091|\n|audit_old_bull_net_profit|audit_old_bull_pre_tax*(1-q1_tax_rate)-q1_nci|292,913.604|\n|audit_bear_revenue_revision|bear_revenue-audit_old_bear_revenue|17,439.769|\n|audit_base_revenue_revision|base_revenue-audit_old_base_revenue|8,719.884|\n|audit_bull_revenue_revision|bull_revenue-audit_old_bull_revenue|4,359.942|\n|audit_bear_pre_tax_revision|bear_pre_tax-audit_old_bear_pre_tax|1,474.107|\n|audit_base_pre_tax_revision|base_pre_tax-audit_old_base_pre_tax|1,081.978|\n|audit_bull_pre_tax_revision|bull_pre_tax-audit_old_bull_pre_tax|35,804.489|\n|audit_bear_parent_revision|bear_net_profit-audit_old_bear_net_profit|1,102.539|\n|audit_base_parent_revision|base_net_profit-audit_old_base_net_profit|809.252|\n|audit_bull_parent_revision|bull_net_profit-audit_old_bull_net_profit|26,779.513|\n\n## 仮定変更の利益感応度\n\n各行はその条件表の入力を出発点とし、指定入力だけ変更。共同変更は併記。予測区間ではありません。\n\n|入力・代替・成立理由|条件|元の入力|税前利益差|収益差|\n|---|---|---:|---:|---:|\n|reconstructed_h1_premium→1839524 R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない 共同変更:{'reconstruction_enabled': 1}|Q1保険収益維持・前年サービス費用率・前年金融損益|1,839,424.000|-1,470.349|-17,395.315|\n|reconstructed_h1_premium→1839524 R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない 共同変更:{'reconstruction_enabled': 1}|Q1保険収益・サービス費用率維持・前年金融損益|1,839,424.000|-2,158.441|-17,395.315|\n|reconstructed_h1_premium→1839524 R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない 共同変更:{'reconstruction_enabled': 1}|Q1保険収益・サービス費用率・当年金融損益維持|1,839,424.000|-2,158.441|-17,395.315|\n|reconstructed_h1_premium→1839524 R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない 共同変更:{'reconstruction_enabled': 1}|R12同一性・範囲認識対応成立時のH1成長全面置換|1,839,424.000|5.516|44.454|\n|reconstructed_h1_premium→1839524 R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない 共同変更:{'reconstruction_enabled': 1}|baseのサービス費用率を前年Q1実績へ変更|1,839,424.000|-1,470.349|-17,395.315|\n|reconstructed_h1_premium→1839524 R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない 共同変更:{'reconstruction_enabled': 1}|既存モデル未包含費用100を一度追加する単位診断|1,839,424.000|-2,158.441|-17,395.315|\n|reconstructed_prior_h1_premium→1803873 R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない 共同変更:{'reconstruction_enabled': 1}|Q1保険収益維持・前年サービス費用率・前年金融損益|1,803,773.000|-1,477.938|-17,485.099|\n|reconstructed_prior_h1_premium→1803873 R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない 共同変更:{'reconstruction_enabled': 1}|Q1保険収益・サービス費用率維持・前年金融損益|1,803,773.000|-2,169.581|-17,485.099|\n|reconstructed_prior_h1_premium→1803873 R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない 共同変更:{'reconstruction_enabled': 1}|Q1保険収益・サービス費用率・当年金融損益維持|1,803,773.000|-2,169.581|-17,485.099|\n|reconstructed_prior_h1_premium→1803873 R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない 共同変更:{'reconstruction_enabled': 1}|R12同一性・範囲認識対応成立時のH1成長全面置換|1,803,773.000|-5.625|-45.330|\n|reconstructed_prior_h1_premium→1803873 R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない 共同変更:{'reconstruction_enabled': 1}|baseのサービス費用率を前年Q1実績へ変更|1,803,773.000|-1,477.938|-17,485.099|\n|reconstructed_prior_h1_premium→1803873 R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない 共同変更:{'reconstruction_enabled': 1}|既存モデル未包含費用100を一度追加する単位診断|1,803,773.000|-2,169.581|-17,485.099|\n|reconstruction_enabled→1 Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定 共同変更:{'domestic_revenue_factor': 1}|Q1保険収益維持・前年サービス費用率・前年金融損益|0.000|-1,474.107|-17,439.769|\n|reconstruction_enabled→1 Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定 共同変更:{'domestic_revenue_factor': 1}|Q1保険収益・サービス費用率維持・前年金融損益|0.000|-2,163.957|-17,439.769|\n|reconstruction_enabled→1 Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定 共同変更:{'domestic_revenue_factor': 1}|Q1保険収益・サービス費用率・当年金融損益維持|0.000|-2,163.957|-17,439.769|\n|reconstruction_enabled→1 Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定 共同変更:{'domestic_revenue_factor': 1}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|0.000|0.000|\n|reconstruction_enabled→1 Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定 共同変更:{'domestic_revenue_factor': 1}|baseのサービス費用率を前年Q1実績へ変更|0.000|-1,474.107|-17,439.769|\n|reconstruction_enabled→1 Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定 共同変更:{'domestic_revenue_factor': 1}|既存モデル未包含費用100を一度追加する単位診断|0.000|-2,163.957|-17,439.769|\n|domestic_revenue_factor→1.05 R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない 共同変更:{'reconstruction_enabled': 0}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|3,529.510|41,756.700|\n|domestic_revenue_factor→1.05 R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない 共同変更:{'reconstruction_enabled': 0}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|5,181.244|41,756.700|\n|domestic_revenue_factor→1.05 R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない 共同変更:{'reconstruction_enabled': 0}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|5,181.244|41,756.700|\n|domestic_revenue_factor→1.05 R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない 共同変更:{'reconstruction_enabled': 0}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|7,345.200|59,196.469|\n|domestic_revenue_factor→1.05 R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない 共同変更:{'reconstruction_enabled': 0}|baseのサービス費用率を前年Q1実績へ変更|1.000|3,529.510|41,756.700|\n|domestic_revenue_factor→1.05 R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない 共同変更:{'reconstruction_enabled': 0}|既存モデル未包含費用100を一度追加する単位診断|1.000|5,181.244|41,756.700|\n|unaffected_revenue_factor→1.05 当該収益基盤のみ5%増やす診断。季節性の予測ではない 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|3,596.788|42,552.650|\n|unaffected_revenue_factor→1.05 当該収益基盤のみ5%増やす診断。季節性の予測ではない 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|5,280.006|42,552.650|\n|unaffected_revenue_factor→1.05 当該収益基盤のみ5%増やす診断。季節性の予測ではない 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|5,280.006|42,552.650|\n|unaffected_revenue_factor→1.05 当該収益基盤のみ5%増やす診断。季節性の予測ではない 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|5,280.006|42,552.650|\n|unaffected_revenue_factor→1.05 当該収益基盤のみ5%増やす診断。季節性の予測ではない 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|3,596.788|42,552.650|\n|unaffected_revenue_factor→1.05 当該収益基盤のみ5%増やす診断。季節性の予測ではない 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|5,280.006|42,552.650|\n|bear_cost_mix→0 当年Q1サービス費用率78.6986%の継続条件 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|66,699.052|0.000|\n|bear_cost_mix→0 当年Q1サービス費用率78.6986%の継続条件 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|0.000|0.000|\n|bear_cost_mix→0 当年Q1サービス費用率78.6986%の継続条件 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|0.000|0.000|\n|bear_cost_mix→0 当年Q1サービス費用率78.6986%の継続条件 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|0.000|0.000|\n|bear_cost_mix→0 当年Q1サービス費用率78.6986%の継続条件 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|0.000|0.000|\n|bear_cost_mix→0 当年Q1サービス費用率78.6986%の継続条件 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|0.000|0.000|\n|central_cost_mix→1 前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|0.000|0.000|0.000|\n|central_cost_mix→1 前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|0.000|-66,699.052|0.000|\n|central_cost_mix→1 前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|0.000|-66,699.052|0.000|\n|central_cost_mix→1 前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|0.000|-66,009.202|0.000|\n|central_cost_mix→1 前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|0.000|0.000|\n|central_cost_mix→1 前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|0.000|-66,699.052|0.000|\n|reinsurance_rate_factor→1.05 再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|-7,497.800|0.000|\n|reinsurance_rate_factor→1.05 再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|-7,497.800|0.000|\n|reinsurance_rate_factor→1.05 再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|-7,497.800|0.000|\n|reinsurance_rate_factor→1.05 再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|-7,420.252|0.000|\n|reinsurance_rate_factor→1.05 再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|-7,497.800|0.000|\n|reinsurance_rate_factor→1.05 再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|-7,497.800|0.000|\n|financial_low_mix→1 当年Q1金融損益245,685が継続する条件。bearとbaseに共通 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|0.000|70,527.000|0.000|\n|financial_low_mix→1 当年Q1金融損益245,685が継続する条件。bearとbaseに共通 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|0.000|70,527.000|0.000|\n|financial_low_mix→1 当年Q1金融損益245,685が継続する条件。bearとbaseに共通 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|0.000|0.000|0.000|\n|financial_low_mix→1 当年Q1金融損益245,685が継続する条件。bearとbaseに共通 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|0.000|70,527.000|0.000|\n|financial_low_mix→1 当年Q1金融損益245,685が継続する条件。bearとbaseに共通 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|0.000|70,527.000|0.000|\n|financial_low_mix→1 当年Q1金融損益245,685が継続する条件。bearとbaseに共通 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|0.000|70,527.000|0.000|\n|financial_high_mix→0 前年Q1金融損益175,158へ変更する条件 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|0.000|0.000|\n|financial_high_mix→0 前年Q1金融損益175,158へ変更する条件 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|0.000|0.000|\n|financial_high_mix→0 前年Q1金融損益175,158へ変更する条件 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|-70,527.000|0.000|\n|financial_high_mix→0 前年Q1金融損益175,158へ変更する条件 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|0.000|0.000|\n|financial_high_mix→0 前年Q1金融損益175,158へ変更する条件 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|0.000|0.000|\n|financial_high_mix→0 前年Q1金融損益175,158へ変更する条件 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|0.000|0.000|\n|other_revenue_current_mix→1 当年Q1その他収益21,100が継続する実績端点条件 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|0.000|11,936.000|0.000|\n|other_revenue_current_mix→1 当年Q1その他収益21,100が継続する実績端点条件 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|0.000|11,936.000|0.000|\n|other_revenue_current_mix→1 当年Q1その他収益21,100が継続する実績端点条件 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|0.000|11,936.000|0.000|\n|other_revenue_current_mix→1 当年Q1その他収益21,100が継続する実績端点条件 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|0.000|11,936.000|0.000|\n|other_revenue_current_mix→1 当年Q1その他収益21,100が継続する実績端点条件 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|0.000|11,936.000|0.000|\n|other_revenue_current_mix→1 当年Q1その他収益21,100が継続する実績端点条件 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|0.000|11,936.000|0.000|\n|other_cost_factor→1.05 その他費用のみ5%増の単位診断 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|-2,149.450|0.000|\n|other_cost_factor→1.05 その他費用のみ5%増の単位診断 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|-2,149.450|0.000|\n|other_cost_factor→1.05 その他費用のみ5%増の単位診断 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|-2,149.450|0.000|\n|other_cost_factor→1.05 その他費用のみ5%増の単位診断 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|-2,149.450|0.000|\n|other_cost_factor→1.05 その他費用のみ5%増の単位診断 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|-2,149.450|0.000|\n|other_cost_factor→1.05 その他費用のみ5%増の単位診断 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|-2,149.450|0.000|\n|financing_cost_factor→1.05 その他金融費用のみ5%増の単位診断 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|-347.200|0.000|\n|financing_cost_factor→1.05 その他金融費用のみ5%増の単位診断 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|-347.200|0.000|\n|financing_cost_factor→1.05 その他金融費用のみ5%増の単位診断 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|-347.200|0.000|\n|financing_cost_factor→1.05 その他金融費用のみ5%増の単位診断 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|-347.200|0.000|\n|financing_cost_factor→1.05 その他金融費用のみ5%増の単位診断 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|-347.200|0.000|\n|financing_cost_factor→1.05 その他金融費用のみ5%増の単位診断 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|-347.200|0.000|\n|equity_income_factor→1.05 持分法損益のみ5%増の単位診断 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|742.550|0.000|\n|equity_income_factor→1.05 持分法損益のみ5%増の単位診断 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|742.550|0.000|\n|equity_income_factor→1.05 持分法損益のみ5%増の単位診断 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|742.550|0.000|\n|equity_income_factor→1.05 持分法損益のみ5%増の単位診断 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|742.550|0.000|\n|equity_income_factor→1.05 持分法損益のみ5%増の単位診断 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|742.550|0.000|\n|equity_income_factor→1.05 持分法損益のみ5%増の単位診断 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|742.550|0.000|\n|tax_rate_factor→1.05 実効税率のみ相対5%増の診断。5ポイント増とは異なる 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|0.000|0.000|\n|tax_rate_factor→1.05 実効税率のみ相対5%増の診断。5ポイント増とは異なる 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|0.000|0.000|\n|tax_rate_factor→1.05 実効税率のみ相対5%増の診断。5ポイント増とは異なる 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|0.000|0.000|\n|tax_rate_factor→1.05 実効税率のみ相対5%増の診断。5ポイント増とは異なる 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|0.000|0.000|\n|tax_rate_factor→1.05 実効税率のみ相対5%増の診断。5ポイント増とは異なる 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|0.000|0.000|\n|tax_rate_factor→1.05 実効税率のみ相対5%増の診断。5ポイント増とは異なる 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|0.000|0.000|\n|nci_factor→1.05 非支配持分帰属利益のみ5%増の診断 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|1.000|0.000|0.000|\n|nci_factor→1.05 非支配持分帰属利益のみ5%増の診断 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|1.000|0.000|0.000|\n|nci_factor→1.05 非支配持分帰属利益のみ5%増の診断 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|1.000|0.000|0.000|\n|nci_factor→1.05 非支配持分帰属利益のみ5%増の診断 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|1.000|0.000|0.000|\n|nci_factor→1.05 非支配持分帰属利益のみ5%増の診断 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|1.000|0.000|0.000|\n|nci_factor→1.05 非支配持分帰属利益のみ5%増の診断 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|1.000|0.000|0.000|\n|economic_other_delta→100 Dから独立した経済純損益差100の単位診断。発生額予測ではない 共同変更:{}|Q1保険収益維持・前年サービス費用率・前年金融損益|0.000|100.000|0.000|\n|economic_other_delta→100 Dから独立した経済純損益差100の単位診断。発生額予測ではない 共同変更:{}|Q1保険収益・サービス費用率維持・前年金融損益|0.000|100.000|0.000|\n|economic_other_delta→100 Dから独立した経済純損益差100の単位診断。発生額予測ではない 共同変更:{}|Q1保険収益・サービス費用率・当年金融損益維持|0.000|100.000|0.000|\n|economic_other_delta→100 Dから独立した経済純損益差100の単位診断。発生額予測ではない 共同変更:{}|R12同一性・範囲認識対応成立時のH1成長全面置換|0.000|100.000|0.000|\n|economic_other_delta→100 Dから独立した経済純損益差100の単位診断。発生額予測ではない 共同変更:{}|baseのサービス費用率を前年Q1実績へ変更|0.000|100.000|0.000|\n|economic_other_delta→100 Dから独立した経済純損益差100の単位診断。発生額予測ではない 共同変更:{}|既存モデル未包含費用100を一度追加する単位診断|0.000|100.000|0.000|\n|additional_cost→100 Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない 共同変更:{'economic_other_delta': 0}|Q1保険収益維持・前年サービス費用率・前年金融損益|0.000|-100.000|0.000|\n|additional_cost→100 Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない 共同変更:{'economic_other_delta': 0}|Q1保険収益・サービス費用率維持・前年金融損益|0.000|-100.000|0.000|\n|additional_cost→100 Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない 共同変更:{'economic_other_delta': 0}|Q1保険収益・サービス費用率・当年金融損益維持|0.000|-100.000|0.000|\n|additional_cost→100 Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない 共同変更:{'economic_other_delta': 0}|R12同一性・範囲認識対応成立時のH1成長全面置換|0.000|-100.000|0.000|\n|additional_cost→100 Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない 共同変更:{'economic_other_delta': 0}|baseのサービス費用率を前年Q1実績へ変更|0.000|-100.000|0.000|\n|additional_cost→100 Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない 共同変更:{'economic_other_delta': 0}|既存モデル未包含費用100を一度追加する単位診断|100.000|0.000|0.000|\n\n## 利益比較の科目別分解\n\n\nbear qoq 税前利益差 -149,160.052 = 保険収益差 0.000 + 保険サービス費用差 -66,699.052 + 再保険費用差 0.000 + 相殺後金融損益差 -70,527.000 + 開示科目から算定した経済その他純損益差 -11,936.000 + Dを除く追加経済純損益差U 0.000 + 未包含追加費用D -0.000 + Q1公表値と表示科目和の差を比較上分離 2.000 + 明示残差 0.000。検算差 0.000。\n\nbase qoq 税前利益差 -82,461.000 = 保険収益差 0.000 + 保険サービス費用差 0.000 + 再保険費用差 0.000 + 相殺後金融損益差 -70,527.000 + 開示科目から算定した経済その他純損益差 -11,936.000 + Dを除く追加経済純損益差U 0.000 + 未包含追加費用D -0.000 + Q1公表値と表示科目和の差を比較上分離 2.000 + 明示残差 0.000。検算差 0.000。\n\nbull qoq 税前利益差 -11,934.000 = 保険収益差 0.000 + 保険サービス費用差 0.000 + 再保険費用差 0.000 + 相殺後金融損益差 0.000 + 開示科目から算定した経済その他純損益差 -11,936.000 + Dを除く追加経済純損益差U 0.000 + 未包含追加費用D -0.000 + Q1公表値と表示科目和の差を比較上分離 2.000 + 明示残差 0.000。検算差 0.000。\n\nbear qoq 親会社利益差 -111,561.366 = 税前利益差×Q1税引後係数 -111,562.366 + 税率差・対象ケース税前利益で評価 0.000 + 非支配持分帰属利益差 0.000 + Q1親会社利益の表示集計差の比較上分離 1.000 + 明示残差 -0.000。検算差 0.000。\n\nbase qoq 親会社利益差 -61,674.657 = 税前利益差×Q1税引後係数 -61,675.657 + 税率差・対象ケース税前利益で評価 0.000 + 非支配持分帰属利益差 0.000 + Q1親会社利益の表示集計差の比較上分離 1.000 + 明示残差 0.000。検算差 0.000。\n\nbull qoq 親会社利益差 -8,924.884 = 税前利益差×Q1税引後係数 -8,925.884 + 税率差・対象ケース税前利益で評価 0.000 + 非支配持分帰属利益差 0.000 + Q1親会社利益の表示集計差の比較上分離 1.000 + 明示残差 -0.000。検算差 0.000。\n\nbear yoy 前年Q2単独IFRS税前利益が未確認。\n\nbase yoy 前年Q2単独IFRS税前利益が未確認。\n\nbull yoy 前年Q2単独IFRS税前利益が未確認。\n\nbear yoy 前年Q2単独IFRS親会社利益が未確認。\n\nbase yoy 前年Q2単独IFRS親会社利益が未確認。\n\nbull yoy 前年Q2単独IFRS親会社利益が未確認。\n\n## 残る制約\n\n- 発表日2026-11-19とtarget_already_announced=falseは旧モデルの基準日時点の提示状態を保持。公式予定日の一次照合は未了で、現在の発表済み状態を表さない。\n- 7～9月の公式月次原本、指標範囲、公表日時、改訂履歴は未確認。未取得を未公表と同一視しない。\n- R12追加本文により前年復元の算術根拠は提示されたが、正確性と旧時点同一性は未証明。適格な確定実績には昇格していない。\n- 同範囲Q1保険料がなく、H1からQ2単独成長を識別できない。全面置換の認識・範囲対応と季節性は未証明。\n- 連結サービス費用率・再保険率を国内増減の限界費用率として適用する代理推計には地域・契約構成差が残る。\n- 金融損益の実績端点には非定常要因が含まれ得る。正常利益・確率的な上下限ではない。\n- UとDの実額、既存モデルへの包含範囲、税率・非支配利益の対象Q2継続条件は未確認。\n- 前年Q2単独IFRS比較値がなくYoYは算定不能。日本基準中間値とIFRS Q1の差引きは禁止。\n- 基準日時までの会社予想改定履歴とS05参照先の予想前提は未確認。\n- 営業利益専用の共通検査・表示との適合性は別問題。税前専用ID・感応度・ブリッジは定義したが、共通エンジンは改修せず、schema検証・コード検算・独立最終レビューは親担当で未実施。\n- 通常中心を支持する証拠は不足。完成した数値経路はreference_onlyの成立条件比較に限定する。\n\n## 資料記録\n\n公表日時と取得日時を区別。復元R資料は当時の原本と認定しません。\n\n- S02 [2026年度 第1四半期業績のお知らせ（親会社連結決算資料への公式リンク）](https://www.ms-primary.com/news/ir/2026/2026_0814_4182.html) 公表 2026-08-14／取得 2026-12-03T20:00:10+09:00。\n- S03 [2026年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）](https://data.swcms.net/file/corp-ms-ad-hd/dam/jcr%3A7ffa056f-06eb-49eb-a88e-c2106e1a22ac/140120251106590944.pdf) 公表 2025-11-19／取得 2026-12-03T20:00:10+09:00。\n- S04 [2026年3月期 第1四半期決算短信〔日本基準〕（連結）（決算説明資料を含む）](https://data.swcms.net/file/corp-ms-ad-hd/dam/jcr%3A1ea328df-cc3e-4b95-b841-7787b22905dc/140120250725520993.pdf) 公表 2025-08-08／取得 2026-12-03T20:00:10+09:00。\n- S05 [2026年3月期 決算短信〔IFRS〕（連結）（取引所掲載HTML）](https://www2.jpx.co.jp/disc/87250/081220260626581350_tse-acedifsm-87250-20260629387250-ixbrl.htm) 公表 2026-06-29／取得 2026-12-03T20:00:11+09:00。\n- S21 [2027年3月期 第1四半期決算短信 IFRS 公式適時開示](https://www2.jpx.co.jp/disc/87250/140120260812518271.pdf) 公表 2026-08-14／取得 2026-12-03T20:00:11+09:00。\n- R12 [現在回収・同一性未確認](https://www.graphseam.com/country/JP/exchange/tsej/company/8725) 公表 None／取得 2026-12-03T19:27:59+09:00。\n",
+  "reviewMarkdown": "# 最終独立レビュー\n\nChatGPT認証Codex / gpt-6-astra。有料API呼び出し0。\n\n条件別参考表：通過。通常予想の中心値：採用保留。\n\n修正後の成果物は、中心採用を保留した条件付き参考試算として掲載可能。主3条件からR12と根拠不足の中間反映係数を撤去し、IFRS連結税引前利益への計算、感応度、表示集計差、比較ブリッジを修正している。R12の適格性や対象Q2への接続妥当性を実証したものではなく、通常予想への採用は認めない。\n\n- 対象期・比較期間・基準日時：passed — 対象は2026年7～9月単独のIFRS連結、旧基準日時は2026年11月18日14:33。QnQは2026年4～6月のS21と比較し、前年Q2のIFRS比較値不足によるYoY未算定を営業利益非適用と区別している。現在の事後検証と旧時点の発表状態も注記で区別している。\n- 実績・仮定・復元資料の区分：passed — 初回照合済みS21実績を保持。R12は現在回収の二次記録として保存し、2,112,489−273,065＝1,839,424、(2,112,489−47,679)−(273,065−12,028)＝1,803,773の算術確認と旧時点原表一致の認定を分離している。主条件では不採用。\n- 適切な利益指標・計算経路：passed — 営業利益・経常利益はnullを維持し、必須利益をIFRS連結税引前四半期利益と明示。保険収益−サービス費用−再保険費用＋相殺後金融損益＋その他純損益＋U−Dの経路が成立する。主3条件の保険収益は1,686,187、税前利益は291,765.948／358,465／428,992百万円で、本文・条件表と整合する。\n- 復元KPIのlineage・感応度：passed — 別表の収益差は801,846×1,839,424÷1,803,773−835,134＝約−17,439.769。サービス費用・再保険費用も変化し、base税前差約−2,163.957、税前利益356,301.043へ接続する。有効化済み別表で当年復元額＋100の税前差＋5.516、前年復元額＋100の税前差−5.625となり、共同切替の影響と単独変更を区別している。\n- 独立感応度：passed — continuation_factorを廃止。base費用率＋1ポイントは税前−16,861.87、その他費用＋5%は−2,149.45、金融費用＋5%は−347.20、持分法損益＋5%は＋742.55。税率・非支配入力の税前影響ゼロと親会社利益への影響も区別され、全件forecast_unavailableの問題は解消している。\n- 連結・消去・取得費・償却の重複：passed — 連結調整後基盤から既存全社費用、消去、取得関連調整、償却を再控除していない。Dは未包含追加費用に限定し、D分類項目をUおよび他の費用変更から除外する定義を追加。U=D=0は成立条件であり、未知数の不存在認定ではない。\n- 表示集計差・比較ブリッジ：passed — その他純損益−13,982と税前表示集計差−2、親会社表示集計差−1を分離し、公表値を保持。base税前QnQは−70,527−11,936＋2＝−82,461。親会社QnQは税前差の税引後効果、税率差、非支配差、表示差＋1に分解され、提示検算と代数的に整合する。\n- 条件付き掲載区分：passed — 主条件はS21の実績水準・費用率の継続比較。R12は同一性・範囲・認識・H1からQ2への代理妥当性が成立する場合の別条件として説明されている。baseを採用中心、金融損益端点を確率的上下限、追加費用100を発生予測とする表示はない。\n\n## 初回指摘の最終状態\n\n- 1 fact：resolved — R12を主3条件の根拠から除外し、追加本文・出典情報を保存したうえで未適格の別表条件へ分離した。適格根拠としての誤採用は解消。原表正確性・旧時点同一性そのものは未証明のまま留保する。\n- 2 assumption：resolved — 主条件の反映係数1／0.5／0.25を撤去し、S21のみの収益継続条件へ変更した。別表の1は推定反映率ではなく、明示した全面置換方法の採用切替である。通常中心の根拠不足は解消したと主張せず、中心採用を保留している。\n- 3 other：resolved — 税前専用出力・感応度と実数の感応度表を追加。主条件で不採用の復元入力、bear／bull専用入力、税前非影響の税率・非支配入力を区別した。\n- 4 assumption：resolved — 共通継続係数を科目別独立変数へ置換。共同変更はoverridesとして明記し、単独感応度への混入を解消した。\n- 5 residual：resolved — 税前−2、親会社−1の表示集計差を独立計算・表示し、その他経済損益や浮動小数点誤差と区別した。\n- 6 residual：resolved — 全3ケースに税率・非支配・表示差を含む親会社QnQブリッジを追加。YoYは比較資料不足としてnullを保持し、ゼロ残差による検証済み扱いをしていない。\n- 7 double_count：resolved — D分類費用をUから除外し、既存費用率・個別費用変更・連結調整との重複も禁止する定義を追加した。\n- 8 schedule：unresolved — 2026年11月19日の公式発表予定日の一次照合は未了。旧基準日時点の保存状態と現在の発表済み状態は区別されており、このLowの照合留保単独では条件付き掲載を妨げない。\n\n## 残る制約\n\n- 本レビューは提示されたモデル・本文・条件表・検算資料の静的検査。シェル、画面、API、外部取得、コード再実行、原図の独立画像レビューは実施していない。\n- R12の確認範囲は提示記録の転記・差引算術まで。公式原表の正確性、公表日時、改訂履歴、旧基準日時点の同一性は認定しない。\n- R12別表の範囲・既経過認識対応、H1成長のQ2代理妥当性は未証明。国内増減への連結平均費用率適用にも地域・契約構成差が残る。\n- Q1からQ2への季節性、災害、市場・売却・再測定損益、連結範囲変化、U・Dの実額を推定した通常予想ではない。条件値に確率や上下限を付与しない。\n- 前年Q2単独IFRS比較値、会社通期予想の前提と旧基準日時までの改定履歴は未確認。条件半期親会社利益の通期予想超過を会社予想の誤りや下期損失予測と解釈しない。\n- 初回index 7の公式発表予定日照合はLowの留保として残る。target_already_announced=falseは旧時点保存値であり、現在の状態を示さない。\n- モデル・本文の実行未了記載と後段の専用検算結果は作業段階が異なる。提示専用検算は確認できるが、共通エンジンや標準画面の全面適合を認定しない。\n- reconstruction_enabledの0.01摂動は許容値0／1の外にある数式依存診断に限る。条件計算として認める切替は0／1であり、中間値や1超を採用ケースへ転用しない。\n",
+  "result": {
+    "schema_version": "2.0",
+    "code": "8725",
+    "company_name": "ＭＳ＆ＡＤインシュアランスグループホールディングス",
+    "announcement_date": "2026-11-19",
+    "target_period": "2027-03-31期 Q2単独",
+    "period": {
+      "fiscal_year_end": "2027-03-31",
+      "quarter": 2,
+      "start": "2026-07-01",
+      "end": "2026-09-30",
+      "accounting_basis": "IFRS",
+      "scope": "連結",
+      "unit": "百万円"
+    },
+    "requested_as_of": "2026-11-18T14:33:00+09:00",
+    "source_as_of": "2026-11-18T14:33:00+09:00",
+    "mode": "codex-chatgpt",
+    "quality": "保留",
+    "scenarios": {
+      "bear": {
+        "revenue": 1686187.0,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": 217056.63383030822,
+        "pre_tax_profit": 291765.9476454735
+      },
+      "base": {
+        "revenue": 1686187.0,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": 266943.3426674771,
+        "pre_tax_profit": 358465.0
+      },
+      "bull": {
+        "revenue": 1686187.0,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": 319693.11631430214,
+        "pre_tax_profit": 428992.0
+      }
+    },
+    "comparisons": {
+      "qoq": {
+        "revenue": {
+          "amount": -8719.884341876721,
+          "rate": -0.005171362572405505,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": -62483.90928171162,
+          "rate": -0.19014146906655027,
+          "note": ""
+        }
+      },
+      "yoy": {
+        "revenue": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "operating_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      }
+    },
+    "values": {
+      "q1_revenue": 1686187.0,
+      "q1_service_cost": 1327006.0,
+      "q1_reinsurance_loss": 149956.0,
+      "q1_financial_profit": 245685.0,
+      "prior_q1_revenue": 1478344.0,
+      "prior_q1_service_cost": 1221914.0,
+      "prior_q1_financial_profit": 175158.0,
+      "prior_q1_other_revenue": 9164.0,
+      "q1_other_cost": 42989.0,
+      "q1_financing_cost": 6944.0,
+      "q1_equity_income": 14851.0,
+      "q1_pre_tax": 440926.0,
+      "q1_tax": 111141.0,
+      "q1_nci": 1166.0,
+      "q1_ms_external": 485125.0,
+      "q1_ad_external": 350009.0,
+      "prior_ms_external": 464873.0,
+      "prior_ad_external": 336973.0,
+      "annual_net_guidance": 425000.0,
+      "q1_other_revenue": 21100.0,
+      "q1_parent_profit": 328618.0,
+      "reconstructed_h1_premium": 1839424.0,
+      "reconstructed_prior_h1_premium": 1803773.0,
+      "reconstruction_enabled": 0.0,
+      "domestic_revenue_factor": 1.0,
+      "unaffected_revenue_factor": 1.0,
+      "bear_cost_mix": 1.0,
+      "central_cost_mix": 0.0,
+      "reinsurance_rate_factor": 1.0,
+      "financial_low_mix": 0.0,
+      "financial_high_mix": 1.0,
+      "other_revenue_current_mix": 0.0,
+      "other_cost_factor": 1.0,
+      "financing_cost_factor": 1.0,
+      "equity_income_factor": 1.0,
+      "tax_rate_factor": 1.0,
+      "nci_factor": 1.0,
+      "economic_other_delta": 0.0,
+      "additional_cost": 0.0,
+      "domestic_q1": 835134.0,
+      "domestic_prior_q1": 801846.0,
+      "domestic_q1_growth": 1.0415142059697249,
+      "r12_h1_from_supplied_record": 1839424.0,
+      "r12_prior_h1_from_supplied_record": 1803773.0,
+      "r12_current_transcription_difference": 0.0,
+      "r12_prior_transcription_difference": 0.0,
+      "reconstructed_h1_growth": 1.0197646821412671,
+      "reconstruction_full_delta": -17439.76868375356,
+      "foundation_domestic_revenue": 835134.0,
+      "unaffected_revenue": 851053.0,
+      "foundation_revenue": 1686187.0,
+      "current_cost_rate": 0.7869862595311197,
+      "prior_cost_rate": 0.8265424014978923,
+      "service_cost_rate_gap": 0.039556141966772596,
+      "modeled_reinsurance_rate": 0.08893201050654524,
+      "bear_service_cost_rate": 0.8265424014978923,
+      "central_service_cost_rate": 0.7869862595311197,
+      "bear_incremental_margin": 0.08452558799556249,
+      "current_incremental_margin": 0.12408172996233509,
+      "bear_rate_partition_sum": 1.0,
+      "central_rate_partition_sum": 1.0,
+      "financial_benchmark_gap": 70527.0,
+      "low_financial_profit": 175158.0,
+      "high_financial_profit": 245685.0,
+      "modeled_other_revenue": 9164.0,
+      "modeled_other_cost": 42989.0,
+      "modeled_financing_cost": 6944.0,
+      "modeled_equity_income": 14851.0,
+      "q1_other_net": -13982.0,
+      "modeled_other_net": -25918.0,
+      "q1_component_pre_tax": 440928.0,
+      "q1_pre_tax_display_difference": -2.0,
+      "q1_parent_component_profit": 328619.0,
+      "q1_parent_display_difference": -1.0,
+      "q1_tax_rate": 0.25206270439937767,
+      "modeled_tax_rate": 0.25206270439937767,
+      "modeled_nci": 1166.0,
+      "bear_foundation_pre_tax": 291765.9476454735,
+      "base_foundation_pre_tax": 358464.9999999999,
+      "bull_foundation_pre_tax": 428991.9999999999,
+      "bear_reconstruction_delta": -0.0,
+      "base_reconstruction_delta": -0.0,
+      "bull_reconstruction_delta": -0.0,
+      "bear_domestic_revenue": 835134.0,
+      "base_domestic_revenue": 835134.0,
+      "bull_domestic_revenue": 835134.0,
+      "bear_revenue": 1686187.0,
+      "base_revenue": 1686187.0,
+      "bull_revenue": 1686187.0,
+      "bear_service_cost": 1393705.0523545265,
+      "base_service_cost": 1327006.0,
+      "bull_service_cost": 1327006.0,
+      "bear_reinsurance_cost": 149956.0,
+      "base_reinsurance_cost": 149956.0,
+      "bull_reinsurance_cost": 149956.0,
+      "bear_service_profit": 142525.94764547353,
+      "base_service_profit": 209225.0,
+      "bull_service_profit": 209225.0,
+      "bear_pre_tax": 291765.9476454735,
+      "base_pre_tax": 358465.0,
+      "bull_pre_tax": 428992.0,
+      "bear_net_profit": 217056.63383030822,
+      "base_net_profit": 266943.3426674771,
+      "bull_net_profit": 319693.11631430214,
+      "bear_reconstruction_profit_delta": 0.0,
+      "base_reconstruction_profit_delta": 1.1641532182693481e-10,
+      "bull_reconstruction_profit_delta": 1.1641532182693481e-10,
+      "bear_reconstruction_full_profit_delta": -1474.1067025008665,
+      "base_reconstruction_full_profit_delta": -2163.956668423097,
+      "bull_reconstruction_full_profit_delta": -2163.956668423097,
+      "bear_reconstruction_revenue_slope": 0.0,
+      "base_reconstruction_revenue_slope": 0.0,
+      "bull_reconstruction_revenue_slope": 0.0,
+      "bear_reconstruction_profit_slope": 0.0,
+      "base_reconstruction_profit_slope": 0.0,
+      "bull_reconstruction_profit_slope": 0.0,
+      "bear_reconstruction_prior_profit_slope": -0.0,
+      "base_reconstruction_prior_profit_slope": -0.0,
+      "bull_reconstruction_prior_profit_slope": -0.0,
+      "bear_cost_rate_1pp_profit_delta": -16861.87,
+      "base_cost_rate_1pp_profit_delta": -16861.87,
+      "bull_cost_rate_1pp_profit_delta": -16861.87,
+      "base_cost_rate_sensitivity": 16861.87,
+      "base_prior_cost_profit_delta": -66699.05235452639,
+      "additional_cost_100_pre_tax_delta": -100.0,
+      "additional_cost_100_parent_delta": -74.79372956006223,
+      "base_extra_cost_net_sensitivity": 74.79372956006223,
+      "other_cost_5pct_pre_tax_delta": -2149.4500000000003,
+      "financing_cost_5pct_pre_tax_delta": -347.20000000000005,
+      "equity_income_5pct_pre_tax_delta": 742.5500000000001,
+      "base_tax_rate_5pct_parent_delta": -4517.782866626146,
+      "nci_5pct_parent_delta": -58.300000000000004,
+      "bear_qoq_revenue_delta": 0.0,
+      "base_qoq_revenue_delta": 0.0,
+      "bull_qoq_revenue_delta": 0.0,
+      "bear_qoq_revenue_residual": 0.0,
+      "base_qoq_revenue_residual": 0.0,
+      "bull_qoq_revenue_residual": 0.0,
+      "bear_qoq_pre_tax_delta": -149160.05235452647,
+      "base_qoq_pre_tax_delta": -82461.0,
+      "bull_qoq_pre_tax_delta": -11934.0,
+      "bear_qoq_pre_tax_accounting_sum": -149160.05235452647,
+      "base_qoq_pre_tax_accounting_sum": -82461.0,
+      "bull_qoq_pre_tax_accounting_sum": -11934.0,
+      "bear_qoq_pre_tax_residual": 0.0,
+      "base_qoq_pre_tax_residual": 0.0,
+      "bull_qoq_pre_tax_residual": 0.0,
+      "bear_qoq_parent_delta": -111561.36616969178,
+      "base_qoq_parent_delta": -61674.65733252291,
+      "bull_qoq_parent_delta": -8924.88368569786,
+      "bear_parent_pre_tax_effect": -111562.36616969176,
+      "base_parent_pre_tax_effect": -61675.65733252291,
+      "bull_parent_pre_tax_effect": -8925.883685697827,
+      "bear_parent_tax_rate_effect": 0.0,
+      "base_parent_tax_rate_effect": 0.0,
+      "bull_parent_tax_rate_effect": 0.0,
+      "parent_nci_effect": 0.0,
+      "parent_display_effect": 1.0,
+      "bear_qoq_parent_residual": -2.9103830456733704e-11,
+      "base_qoq_parent_residual": 0.0,
+      "bull_qoq_parent_residual": -3.2741809263825417e-11,
+      "confirmed_guidance": 425000.0,
+      "bear_h1_parent_conditional_sum": 545674.6338303082,
+      "base_h1_parent_conditional_sum": 595561.3426674771,
+      "bull_h1_parent_conditional_sum": 648311.1163143022,
+      "audit_old_reconstruction_delta": -17439.76868375356,
+      "audit_old_current_margin": 0.12408172996233509,
+      "audit_old_bear_margin": 0.08452558799556249,
+      "audit_old_other_net": -25918.0,
+      "audit_old_bear_revenue": 1668747.2313162466,
+      "audit_old_base_revenue": 1677467.1156581233,
+      "audit_old_bull_revenue": 1681827.0578290615,
+      "audit_old_bear_pre_tax": 290291.8409429727,
+      "audit_old_base_pre_tax": 357383.0216657884,
+      "audit_old_bull_pre_tax": 393187.5108328941,
+      "audit_old_bear_net_profit": 215954.09444981298,
+      "audit_old_base_net_profit": 266134.0907182884,
+      "audit_old_bull_net_profit": 292913.6035162952,
+      "audit_bear_revenue_revision": 17439.768683753442,
+      "audit_base_revenue_revision": 8719.884341876721,
+      "audit_bull_revenue_revision": 4359.942170938477,
+      "audit_bear_pre_tax_revision": 1474.1067025008379,
+      "audit_base_pre_tax_revision": 1081.978334211628,
+      "audit_bull_pre_tax_revision": 35804.48916710587,
+      "audit_bear_parent_revision": 1102.5393804952328,
+      "audit_base_parent_revision": 809.2519491887069,
+      "audit_bull_parent_revision": 26779.512798006937
+    },
+    "historicals": [
+      {
+        "fiscal_year_end": "2027-03-31",
+        "quarter": 1,
+        "accounting_basis": "IFRS",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S21"
+        ],
+        "locator": "PDF pages 1、7",
+        "period_end": "2026-06-30",
+        "period_start": "2026-04-01",
+        "method": "1Q累計",
+        "revenue": 1686187.0,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": 328618.0
+      },
+      {
+        "fiscal_year_end": "2026-03-31",
+        "quarter": 1,
+        "accounting_basis": "IFRS",
+        "scope": "連結",
+        "unit": "百万円",
+        "source_ids": [
+          "S21"
+        ],
+        "locator": "PDF pages 1、7",
+        "period_end": "2025-06-30",
+        "period_start": "2025-04-01",
+        "method": "1Q累計",
+        "revenue": 1478344.0,
+        "operating_profit": null,
+        "ordinary_profit": null,
+        "net_profit": 246369.0
+      }
+    ],
+    "bridges": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "前年Q2単独のIFRS保険収益が未確認。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "営業利益を独立表示していないため算定しない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "components": [
+          {
+            "label": "復元成長差の条件反映",
+            "formula": "bear_reconstruction_delta",
+            "reason": "Q1国内外部保険収益基盤に対する変更",
+            "amount": -17439.76868375356
+          },
+          {
+            "label": "その他収益の継続条件",
+            "formula": "unaffected_revenue-(q1_revenue-domestic_q1)",
+            "reason": "Q1のその他保険収益基盤との差",
+            "amount": 0.0
+          }
+        ],
+        "difference_ref": "bear_qoq_revenue_delta",
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "条件モデル上の差額は全額説明。対象期実績との差ではない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "税引前利益は別指標として算定。営業利益へ置換しない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "前年Q2単独のIFRS保険収益が未確認。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "営業利益を独立表示していないため算定しない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "components": [
+          {
+            "label": "復元成長差の条件反映",
+            "formula": "base_reconstruction_delta",
+            "reason": "Q1国内外部保険収益基盤に対する変更",
+            "amount": -8719.88434187678
+          },
+          {
+            "label": "その他収益の継続条件",
+            "formula": "unaffected_revenue-(q1_revenue-domestic_q1)",
+            "reason": "Q1のその他保険収益基盤との差",
+            "amount": 0.0
+          }
+        ],
+        "difference_ref": "base_qoq_revenue_delta",
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "条件モデル上の差額は全額説明。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "税引前利益は別指標として算定。営業利益へ置換しない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "前年Q2単独のIFRS保険収益が未確認。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "営業利益を独立表示していないため算定しない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "components": [
+          {
+            "label": "復元成長差の条件反映",
+            "formula": "bull_reconstruction_delta",
+            "reason": "Q1国内外部保険収益基盤に対する変更",
+            "amount": -4359.94217093839
+          },
+          {
+            "label": "その他収益の継続条件",
+            "formula": "unaffected_revenue-(q1_revenue-domestic_q1)",
+            "reason": "Q1のその他保険収益基盤との差",
+            "amount": 0.0
+          }
+        ],
+        "difference_ref": "bull_qoq_revenue_delta",
+        "residual": 0.0,
+        "residual_type": "none",
+        "residual_explanation": "条件モデル上の差額は全額説明。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "components": [],
+        "residual": null,
+        "residual_type": "unavailable",
+        "residual_explanation": "税引前利益は別指標として算定。営業利益へ置換しない。"
+      }
+    ],
+    "issues": [
+      "通常予想の中心値は採用保留。成立条件を指定した数値表は最終独立レビュー通過。条件を確定実績や確率的予測幅として扱わない。",
+      "本レビューは提示されたモデル・本文・条件表・検算資料の静的検査。シェル、画面、API、外部取得、コード再実行、原図の独立画像レビューは実施していない。",
+      "R12の確認範囲は提示記録の転記・差引算術まで。公式原表の正確性、公表日時、改訂履歴、旧基準日時点の同一性は認定しない。",
+      "R12別表の範囲・既経過認識対応、H1成長のQ2代理妥当性は未証明。国内増減への連結平均費用率適用にも地域・契約構成差が残る。",
+      "Q1からQ2への季節性、災害、市場・売却・再測定損益、連結範囲変化、U・Dの実額を推定した通常予想ではない。条件値に確率や上下限を付与しない。",
+      "前年Q2単独IFRS比較値、会社通期予想の前提と旧基準日時までの改定履歴は未確認。条件半期親会社利益の通期予想超過を会社予想の誤りや下期損失予測と解釈しない。",
+      "初回index 7の公式発表予定日照合はLowの留保として残る。target_already_announced=falseは旧時点保存値であり、現在の状態を示さない。",
+      "モデル・本文の実行未了記載と後段の専用検算結果は作業段階が異なる。提示専用検算は確認できるが、共通エンジンや標準画面の全面適合を認定しない。",
+      "reconstruction_enabledの0.01摂動は許容値0／1の外にある数式依存診断に限る。条件計算として認める切替は0／1であり、中間値や1超を採用ケースへ転用しない。"
+    ],
+    "schedule_warnings": [
+      "発表日は提示条件を保存したもので、一次資料による予定日の確認は未了。target_already_announced=falseも情報基準日時点の提示状態であり、現在の未発表を意味しない。",
+      "資料確認未了: schedule",
+      "決算予定日の根拠未確認"
+    ],
+    "scenario_comparisons": {
+      "bear": {
+        "qoq": {
+          "revenue": {
+            "amount": -17439.768683753442,
+            "rate": -0.01034272514481101,
+            "note": ""
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": -112663.9055501871,
+            "rate": -0.34284155326302,
+            "note": ""
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "base": {
+        "qoq": {
+          "revenue": {
+            "amount": -8719.884341876721,
+            "rate": -0.005171362572405505,
+            "note": ""
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": -62483.90928171162,
+            "rate": -0.19014146906655027,
+            "note": ""
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      },
+      "bull": {
+        "qoq": {
+          "revenue": {
+            "amount": -4359.942170938477,
+            "rate": -0.0025856812862028213,
+            "note": ""
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": -35704.39648370474,
+            "rate": -0.10865015453719741,
+            "note": ""
+          }
+        },
+        "yoy": {
+          "revenue": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "operating_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "ordinary_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          },
+          "net_profit": {
+            "amount": null,
+            "rate": null,
+            "note": "比較値なし"
+          }
+        }
+      }
+    },
+    "bridge_checks": [
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年Q2単独のIFRS保険収益が未確認。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "営業利益を独立表示していないため算定しない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": -17439.768683753442,
+        "explained_sum": -17439.76868375356,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": 1.1641532182693481e-10,
+        "status": "passed",
+        "residual_explanation": "条件モデル上の差額は全額説明。対象期実績との差ではない。"
+      },
+      {
+        "scenario": "bear",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "税引前利益は別指標として算定。営業利益へ置換しない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年Q2単独のIFRS保険収益が未確認。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "営業利益を独立表示していないため算定しない。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": -8719.884341876721,
+        "explained_sum": -8719.88434187678,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": 5.820766091346741e-11,
+        "status": "passed",
+        "residual_explanation": "条件モデル上の差額は全額説明。"
+      },
+      {
+        "scenario": "base",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "税引前利益は別指標として算定。営業利益へ置換しない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "revenue",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "前年Q2単独のIFRS保険収益が未確認。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "yoy",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "営業利益を独立表示していないため算定しない。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "revenue",
+        "expected_delta": -4359.942170938477,
+        "explained_sum": -4359.94217093839,
+        "residual": 0.0,
+        "residual_type": "none",
+        "difference": -8.731149137020111e-11,
+        "status": "passed",
+        "residual_explanation": "条件モデル上の差額は全額説明。"
+      },
+      {
+        "scenario": "bull",
+        "comparison": "qoq",
+        "metric": "operating_profit",
+        "expected_delta": null,
+        "explained_sum": null,
+        "residual": null,
+        "residual_type": "unavailable",
+        "difference": null,
+        "status": "unavailable",
+        "residual_explanation": "税引前利益は別指標として算定。営業利益へ置換しない。"
+      }
+    ],
+    "conditions": [
+      "additional_cost: D=0は対象四半期の必要費用が繰越費用基盤に包含される成立条件。追加費用の不存在を確認したものではない。",
+      "base_transfer: 中心表示はreference_only。月次保険料とIFRS収益の範囲・期間認識差を考慮し、成長差の半分を反映する条件。",
+      "bear_cost_mix: 弱気は保険サービス費用率が前年Q1水準へ戻る条件。再保険費用率は別計算し、保険料増を利益へ直接掛けない。",
+      "bear_transfer: 弱気条件では、半期保険料の伸びとQ1国内主要2社外部保険収益の伸びとの差を全量反映する。",
+      "bull_transfer: 強気条件では既契約の認識が優先し、月次保険料の成長減速差の4分の1だけが当四半期の収益に反映される。",
+      "central_cost_mix: 中心・強気は当年Q1保険サービス費用率を維持する条件。海外構成増加や国内採算をさらに改善させる仮定は置かない。",
+      "continuation_factor: 復元対象以外の収益、再保険費用率、その他費用、金融費用、持分法利益、実効税率と非支配利益はQ1水準を維持する条件。その他収益のみ前年Q1額を採用し、当年の事業分割等を含む増収を無条件に繰り返さない。",
+      "financial_high_mix: 強気では市場関連損益の一部継続を条件とし、前年と当年Q1の金融損益の中間を採用する。",
+      "financial_low_mix: 弱気・中心の金融損益は前年Q1水準を条件として採用。当年Q1の大きい投資損益をそのまま再現しない。",
+      "reconstructed_h1_premium: https://www.graphseam.com/country/JP/exchange/tsej/company/8725 の回収記録では累計2112489、10月273065。差引値を採用する条件は、転載表の正確性、一般計の範囲、基準日時点の原表との同一性が成立すること。公式xlsxは取得失敗であり、確定実績ではない。",
+      "reconstructed_prior_h1_premium: R12の累計前年増減と10月前年増減から前年同期額を復元。回収URL、原表の範囲・正確性・旧時点同一性の条件はreconstructed_h1_premiumと共通。",
+      "{\"basis\": \"S21 PDF pages 7、10。既存費用・連結調整を含む基盤は確認できるが対象期増分は未確認。\", \"decision_blocker\": \"取得関連費用、再編費用、償却・減損等の対象期計上額\", \"definition\": \"繰越費用基盤を超える追加の連結費用\", \"judgment\": \"表示ケースはDが設定値に一致する条件付き。未知の実績をゼロと認定したものではない。\", \"pre_tax_profit_coefficient\": -1, \"symbol\": \"D\", \"symbolic_formula\": \"対象期税引前利益=各ケースpre_tax_profit-(D-additional_cost)\", \"unit\": \"百万円\"}",
+      "{\"basis\": \"S21 PDF pages 7、17～18。資産と保険負債の損益相殺を確認。\", \"decision_blocker\": \"対象四半期の市場変動、取引実行、保険負債再測定と連結範囲\", \"definition\": \"金融損益・持分法利益・その他純損益の条件からの純増減\", \"judgment\": \"Uの実測額は未算定。各ケースは指定金融損益等が成立する参考条件である。\", \"pre_tax_profit_coefficient\": 1, \"symbol\": \"U\", \"symbolic_formula\": \"対象期税引前利益=各ケースpre_tax_profit+U-(D-additional_cost)\", \"unit\": \"百万円\"}"
+    ],
+    "sources": [
+      {
+        "id": "S02",
+        "title": "2026年度 第1四半期業績のお知らせ（親会社連結決算資料への公式リンク）",
+        "url": "https://www.ms-primary.com/news/ir/2026/2026_0814_4182.html",
+        "published_at": "2026-08-14",
+        "category": "other",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20261119-20261215\\runs\\20261119\\companies\\8725\\sources\\S02.html",
+        "publication_status": "dated",
+        "cutoff_status": "eligible",
+        "retrieval_status": "retrieved",
+        "extraction_status": "extracted",
+        "http_attempts": 0,
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S02.html",
+        "sha256": "8de5bf2f639c8d8322a6792bc333920605c629fc59eae2710711fb73a5e60ade",
+        "retrieved_at": "2026-12-03T20:00:10+09:00",
+        "method": "local saved evidence",
+        "status": "retrieved",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S02.txt",
+        "text_sha256": "e29221e47e7db7e1b4db87ccc195b8f3690b5cdab276a025b3344c4183127ae3",
+        "characters": 1339,
+        "parser_version": 4,
+        "snapshot_observation": null
+      },
+      {
+        "id": "S03",
+        "title": "2026年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）",
+        "url": "https://data.swcms.net/file/corp-ms-ad-hd/dam/jcr%3A7ffa056f-06eb-49eb-a88e-c2106e1a22ac/140120251106590944.pdf",
+        "published_at": "2025-11-19",
+        "category": "historical",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20261119-20261215\\runs\\20261119\\companies\\8725\\sources\\S03.pdf",
+        "publication_status": "dated",
+        "cutoff_status": "eligible",
+        "retrieval_status": "retrieved",
+        "extraction_status": "extracted",
+        "http_attempts": 0,
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S03.pdf",
+        "sha256": "59f8b93a52605046a547ed53738b6807aee6e94024912241ab24561f0038b576",
+        "retrieved_at": "2026-12-03T20:00:10+09:00",
+        "method": "local saved evidence",
+        "status": "retrieved",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S03.txt",
+        "text_sha256": "921231e48b3d92816f2cbc007425315b39775b65590c021a3938b04ebe445297",
+        "characters": 8684,
+        "parser_version": 4,
+        "snapshot_observation": null
+      },
+      {
+        "id": "S04",
+        "title": "2026年3月期 第1四半期決算短信〔日本基準〕（連結）（決算説明資料を含む）",
+        "url": "https://data.swcms.net/file/corp-ms-ad-hd/dam/jcr%3A1ea328df-cc3e-4b95-b841-7787b22905dc/140120250725520993.pdf",
+        "published_at": "2025-08-08",
+        "category": "historical",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20261119-20261215\\runs\\20261119\\companies\\8725\\sources\\S04.pdf",
+        "publication_status": "dated",
+        "cutoff_status": "eligible",
+        "retrieval_status": "retrieved",
+        "extraction_status": "extracted",
+        "http_attempts": 0,
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S04.pdf",
+        "sha256": "5fb1f7fbd26b919b1d1458e4f8768fd07fbe863dc463c3c30c6d127a5d6b9660",
+        "retrieved_at": "2026-12-03T20:00:10+09:00",
+        "method": "local saved evidence",
+        "status": "retrieved",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S04.txt",
+        "text_sha256": "57d6b480f45d660ffc410ac95890ef6ef0ffc2720c0795d310bd582899982102",
+        "characters": 54641,
+        "parser_version": 4,
+        "snapshot_observation": null
+      },
+      {
+        "id": "S05",
+        "title": "2026年3月期 決算短信〔IFRS〕（連結）（取引所掲載HTML）",
+        "url": "https://www2.jpx.co.jp/disc/87250/081220260626581350_tse-acedifsm-87250-20260629387250-ixbrl.htm",
+        "published_at": "2026-06-29",
+        "category": "historical",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20261119-20261215\\runs\\20261119\\companies\\8725\\sources\\S05.html",
+        "publication_status": "dated",
+        "cutoff_status": "eligible",
+        "retrieval_status": "retrieved",
+        "extraction_status": "extracted",
+        "http_attempts": 0,
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S05.html",
+        "sha256": "8bb04a0beb696b3a8d7a35dd808289b1fd433e9a2ae5cda682014730d1e17614",
+        "retrieved_at": "2026-12-03T20:00:11+09:00",
+        "method": "local saved evidence",
+        "status": "retrieved",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S05.txt",
+        "text_sha256": "87f5683cd79580996b8a8da75ad1e1cb6567f43efb213924cf6e65ceaa9b9929",
+        "characters": 6639,
+        "parser_version": 4,
+        "snapshot_observation": null
+      },
+      {
+        "id": "S21",
+        "title": "2027年3月期 第1四半期決算短信 IFRS 公式適時開示",
+        "url": "https://www2.jpx.co.jp/disc/87250/140120260812518271.pdf",
+        "published_at": "2026-08-14",
+        "category": "financial_results",
+        "local_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\q1-recovered\\S21.pdf",
+        "publication_status": "dated",
+        "cutoff_status": "eligible",
+        "retrieval_status": "retrieved",
+        "extraction_status": "extracted",
+        "http_attempts": 0,
+        "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S21.pdf",
+        "sha256": "a3a4febdc35a0403c69fd40917e061a3070f1bd4427cc9ffd3411303d7b5e718",
+        "retrieved_at": "2026-12-03T20:00:11+09:00",
+        "method": "local saved evidence",
+        "status": "retrieved",
+        "text_path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-repair-20261203\\companies\\8725\\run\\companies\\8725\\sources\\S21.txt",
+        "text_sha256": "53a53cb2444ee40daa36f676568bffcbbb9a0de976039797649e7607b0f9bf77",
+        "characters": 18733,
+        "parser_version": 4,
+        "snapshot_observation": null
+      }
+    ],
+    "model": {
+      "schema_version": "2.0",
+      "code": "8725",
+      "company_name": "ＭＳ＆ＡＤインシュアランスグループホールディングス",
+      "announcement_date": "2026-11-19",
+      "as_of": "2026-11-18T14:33:00+09:00",
+      "created_at": "2026-12-03",
+      "analysis_classification": "旧基準日時を固定した事後訂正・条件付き再構成",
+      "forecast_status": "事後訂正・検証。条件別参考試算・通常中心採用保留",
+      "period": {
+        "fiscal_year_end": "2027-03-31",
+        "quarter": 2,
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "accounting_basis": "IFRS",
+        "scope": "連結",
+        "unit": "百万円"
+      },
+      "revenue_metric": "保険収益",
+      "custom_profit_metric": {
+        "pre_tax_profit": "IFRS連結税引前四半期利益",
+        "net_profit": "親会社の所有者に帰属する四半期利益",
+        "operating_profit": "保存IFRS損益計算書に独立表示なし。税引前利益や保険サービス損益を代入しない",
+        "ordinary_profit": "非適用。IFRS税引前利益の別名として使用しない"
+      },
+      "source_metadata": [
+        {
+          "id": "S21",
+          "title": "2027年3月期 第1四半期決算短信 IFRS 公式適時開示",
+          "published_at": "2026-08-14",
+          "url": "https://www2.jpx.co.jp/disc/87250/140120260812518271.pdf",
+          "status": "supplied_fixed_financial_source",
+          "verification_scope": "提示保存本文と初回レビューの照合済実績を保持。今回の外部アクセス・再取得は行っていない"
+        },
+        {
+          "id": "R12",
+          "url": "https://www.graphseam.com/country/JP/exchange/tsej/company/8725",
+          "official_unavailable_url": "https://www.ms-ad-hd.com/ja/ir/financial/monthly/main/01/teaserItems1/00/linkList/0/link/2026_monthlydata_jp.xlsx",
+          "availability_corroboration": "https://shikiho.toyokeizai.net/news/0/963908",
+          "retrieved_at": "2026-12-03T19:27:59+09:00",
+          "published_at": null,
+          "status": "secondary_reconstruction_only",
+          "verification_scope": "追加提示本文・URL文字列を転記。リンク先、公式原本、公表日時、改訂履歴、旧基準日時点の同一性は未確認"
+        }
+      ],
+      "supplemental_documents": [
+        {
+          "id": "R12",
+          "url": "https://www.graphseam.com/country/JP/exchange/tsej/company/8725",
+          "official_unavailable_url": "https://www.ms-ad-hd.com/ja/ir/financial/monthly/main/01/teaserItems1/00/linkList/0/link/2026_monthlydata_jp.xlsx",
+          "availability_corroboration": "https://shikiho.toyokeizai.net/news/0/963908",
+          "retrieved_at": "2026-12-03T19:27:59+09:00",
+          "published_at": null,
+          "status": "secondary_reconstruction_only",
+          "text": "10月一般計273065、前年増減12028。4～10月累計2112489、前年増減47679。4～9月累計を差引で1839424、前年1803773と計算。元表公表日時/正確性/旧時点同一性の一次資料照合未了。"
+        }
+      ],
+      "inputs": [
+        {
+          "id": "q1_revenue",
+          "value": 1686187,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、保険収益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_service_cost",
+          "value": 1327006,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、保険サービス費用",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_reinsurance_loss",
+          "value": 149956,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、再保険損益△149,956を費用正値で保存",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_financial_profit",
+          "value": 245685,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、金融損益",
+          "alternative_values": []
+        },
+        {
+          "id": "prior_q1_revenue",
+          "value": 1478344,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、前年Q1 IFRS比較値、保険収益",
+          "alternative_values": []
+        },
+        {
+          "id": "prior_q1_service_cost",
+          "value": 1221914,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、前年Q1 IFRS比較値、保険サービス費用",
+          "alternative_values": []
+        },
+        {
+          "id": "prior_q1_financial_profit",
+          "value": 175158,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、前年Q1 IFRS比較値、金融損益",
+          "alternative_values": []
+        },
+        {
+          "id": "prior_q1_other_revenue",
+          "value": 9164,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、前年Q1、その他の収益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_other_cost",
+          "value": 42989,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、その他の費用",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_financing_cost",
+          "value": 6944,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、その他の金融費用",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_equity_income",
+          "value": 14851,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、持分法による投資損益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_pre_tax",
+          "value": 440926,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、公表税引前四半期利益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_tax",
+          "value": 111141,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、法人所得税費用",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_nci",
+          "value": 1166,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、非支配持分帰属利益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_ms_external",
+          "value": 485125,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 10、三井住友海上、外部顧客からの収益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_ad_external",
+          "value": 350009,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 10、あいおいニッセイ同和損保、外部顧客からの収益",
+          "alternative_values": []
+        },
+        {
+          "id": "prior_ms_external",
+          "value": 464873,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 9、前年三井住友海上、外部顧客からの収益",
+          "alternative_values": []
+        },
+        {
+          "id": "prior_ad_external",
+          "value": 336973,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 9、前年あいおいニッセイ同和損保、外部顧客からの収益",
+          "alternative_values": []
+        },
+        {
+          "id": "annual_net_guidance",
+          "value": 425000,
+          "kind": "company_guidance",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 1、2027年3月期通期、親会社の所有者に帰属する当期利益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_other_revenue",
+          "value": 21100,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当第1四半期、その他の収益",
+          "alternative_values": []
+        },
+        {
+          "id": "q1_parent_profit",
+          "value": 328618,
+          "kind": "fact",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 1、7、当第1四半期、公表親会社所有者帰属利益",
+          "alternative_values": []
+        },
+        {
+          "id": "reconstructed_h1_premium",
+          "value": 1839424,
+          "kind": "assumption",
+          "unit": "百万円",
+          "material": true,
+          "source_ids": [
+            "R12"
+          ],
+          "locator": "追加提示R12、4～10月累計2,112,489から10月273,065を控除",
+          "rationale": "現在回収二次記録の復元額を保存する。旧基準日時点の確定月次として認定しない。主条件ではreconstruction_enabled=0。",
+          "estimation_method": "半期累計の差引復元。Q2単独保険料ではなく、Q2成長率の実測値でもない。",
+          "alternative_values": [
+            {
+              "value": 1839524,
+              "overrides": {
+                "reconstruction_enabled": 1
+              },
+              "reason": "R12成立条件を有効にした上で当年復元額だけ100増やす算術単位診断。認識方法の切替との共同変更であり、誤差幅や発生予測ではない"
+            }
+          ],
+          "sensitivity": "有効化時の保険収益変化は100×domestic_prior_q1/reconstructed_prior_h1_premium。各ケースの税前変化はさらに各incremental_marginを乗じる。主条件で金額だけ変更した効果は0。"
+        },
+        {
+          "id": "reconstructed_prior_h1_premium",
+          "value": 1803773,
+          "kind": "assumption",
+          "unit": "百万円",
+          "material": true,
+          "source_ids": [
+            "R12"
+          ],
+          "locator": "追加提示R12、(2,112,489−47,679)−(273,065−12,028)",
+          "rationale": "今回追加された前年増減を含む提示記録から復元できるが、原表一致と旧時点同一性は未証明。",
+          "estimation_method": "前年4～10月2,064,810から前年10月261,037を控除する。前年Q2 IFRS保険収益ではない。",
+          "alternative_values": [
+            {
+              "value": 1803873,
+              "overrides": {
+                "reconstruction_enabled": 1
+              },
+              "reason": "R12成立条件を有効にした上で前年復元額だけ100増やす算術単位診断。採用切替との共同変更であり、予測値ではない"
+            }
+          ],
+          "sensitivity": "分母の有限変更は全式で再計算する。有効化後の差はdomestic_prior_q1×reconstructed_h1_premium×(1/1803873−1/1803773)に各incremental_marginを乗じる。"
+        },
+        {
+          "id": "reconstruction_enabled",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "採用切替",
+          "material": true,
+          "source_ids": [
+            "R12",
+            "S21"
+          ],
+          "locator": "R12追加提示本文；S21 PDF pages 9～10",
+          "rationale": "0は財務原本のみの基盤条件。1は原表同一性・指標範囲・認識対応・H1成長のQ2代理妥当性がすべて成立する別表条件。中間反映率を推定しない。",
+          "estimation_method": "許容値は0または1。1では国内主要2社のQ1成長倍率をH1復元成長倍率へ全面置換する。通常予測の採用確率ではない。",
+          "alternative_values": [
+            {
+              "value": 1,
+              "overrides": {
+                "domestic_revenue_factor": 1
+              },
+              "reason": "Q1国内収益基盤を固定し、成立条件を満たす場合だけH1代理へ全面置換。両入力の共同指定"
+            }
+          ],
+          "sensitivity": "0から1の収益差はreconstruction_full_delta、税前差は各reconstruction_full_profit_delta。費用・再保険も同時に再計算する。"
+        },
+        {
+          "id": "domestic_revenue_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 10、国内主要2社外部保険収益",
+          "rationale": "国内主要2社外部保険収益835,134が対象Q2でも維持される条件。季節性を推定した係数ではない。",
+          "estimation_method": "Q1金額を1倍で継続。R12全面置換時は1に固定する。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {
+                "reconstruction_enabled": 0
+              },
+              "reason": "R12を外した国内収益5%増の単独金額診断。採用切替を明記した共同指定であり、5%成長予測ではない"
+            }
+          ],
+          "sensitivity": "係数0.05増の収益差は41,756.7。税前差は同額×各incremental_margin。サービス費用と再保険費用も増加する。"
+        },
+        {
+          "id": "unaffected_revenue_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 7、10、連結保険収益と国内主要2社外部収益との差",
+          "rationale": "国内主要2社以外と既存収益調整を含む851,053をQ1から継続する条件。",
+          "estimation_method": "連結保険収益から国内主要2社外部収益を引いた既存基盤を個別係数で延長する。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "当該収益基盤のみ5%増やす診断。季節性の予測ではない"
+            }
+          ],
+          "sensitivity": "係数0.05増で収益42,552.65増、税前は同額×各incremental_margin増。"
+        },
+        {
+          "id": "bear_cost_mix",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "割合",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当年・前年Q1保険サービス費用と保険収益",
+          "rationale": "bearは前年Q1サービス費用率82.6542%を採用する条件。当年Q1再保険率と組み合わせるため前年総採算の再現ではない。",
+          "estimation_method": "当年率の重み1−bear_cost_mix、前年率の重みbear_cost_mix。主条件は実績端点1。",
+          "alternative_values": [
+            {
+              "value": 0,
+              "overrides": {},
+              "reason": "当年Q1サービス費用率78.6986%の継続条件"
+            }
+          ],
+          "sensitivity": "1から0でbear税前はbear_revenue×(prior_cost_rate−current_cost_rate)増える。基盤条件では約66,699.05。baseには影響しない。"
+        },
+        {
+          "id": "central_cost_mix",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "割合",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当年・前年Q1サービス費用率",
+          "rationale": "baseとbullは当年Q1サービス費用率を継続する。通常中心の確率や災害損失予測を意味しない。",
+          "estimation_method": "当年率の重み1−central_cost_mix、前年率の重みcentral_cost_mix。主条件は実績端点0。",
+          "alternative_values": [
+            {
+              "value": 1,
+              "overrides": {},
+              "reason": "前年Q1サービス費用率へ変更する費用条件。baseとbullの両ケースに適用される共有入力"
+            }
+          ],
+          "sensitivity": "0から1で各税前は各revenue×(prior_cost_rate−current_cost_rate)減少。基盤baseでは約66,699.05。"
+        },
+        {
+          "id": "reinsurance_rate_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当年Q1再保険損益と保険収益",
+          "rationale": "Q1再保険費用率の継続条件。サービス費用率から独立させる。",
+          "estimation_method": "149,956/1,686,187に当該係数だけを乗じる。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "再保険費用率だけ相対5%増の診断。再保険契約改定の発生予測ではない"
+            }
+          ],
+          "sensitivity": "係数0.05増で各税前は各revenue×q1_reinsurance_loss/q1_revenue×0.05減少。基盤3条件では7,497.8減少。"
+        },
+        {
+          "id": "financial_low_mix",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "割合",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、相殺後金融損益",
+          "rationale": "bear・baseは前年Q1の相殺後金融損益175,158を条件として採用する。正常利益や下限とは認定しない。",
+          "estimation_method": "前年額の重み1−financial_low_mix、当年額の重みfinancial_low_mix。主条件は実績端点0。",
+          "alternative_values": [
+            {
+              "value": 1,
+              "overrides": {},
+              "reason": "当年Q1金融損益245,685が継続する条件。bearとbaseに共通"
+            }
+          ],
+          "sensitivity": "0から1でbear・base税前は70,527増加。売却益、市場変動、為替、保険負債再測定の継続確率は未推定。"
+        },
+        {
+          "id": "financial_high_mix",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "割合",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、当年Q1相殺後金融損益",
+          "rationale": "bullは当年Q1金融損益245,685が再現する条件。旧版の中間値210,421.5から実績端点へ変更する。",
+          "estimation_method": "前年額の重み1−financial_high_mix、当年額の重みfinancial_high_mix。対象Q2への会社計画配賦は行わない。",
+          "alternative_values": [
+            {
+              "value": 0,
+              "overrides": {},
+              "reason": "前年Q1金融損益175,158へ変更する条件"
+            }
+          ],
+          "sensitivity": "1から0でbull税前は70,527減少。baseには影響しない。実際の上限・下限を表さない。"
+        },
+        {
+          "id": "other_revenue_current_mix",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "割合",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 7、10、その他収益と事業分割収益の注記",
+          "rationale": "既存モデルの前年Q1その他収益9,164を維持する条件。恒常収益の推定ではない。当年21,100との差11,936の全額を事業分割収益3,572と同一視しない。",
+          "estimation_method": "前年額の重み1−other_revenue_current_mix、当年額の重みother_revenue_current_mix。",
+          "alternative_values": [
+            {
+              "value": 1,
+              "overrides": {},
+              "reason": "当年Q1その他収益21,100が継続する実績端点条件"
+            }
+          ],
+          "sensitivity": "0から1で全ケースの税前利益が11,936増える。これは会計科目の水準差で、全額の経済原因を特定したものではない。"
+        },
+        {
+          "id": "other_cost_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、その他の費用42,989",
+          "rationale": "Q1その他費用の継続条件。既存全社費用・償却等を別途再控除しない。",
+          "estimation_method": "42,989に当該係数だけを乗じる。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "その他費用のみ5%増の単位診断"
+            }
+          ],
+          "sensitivity": "係数0.05増で税前2,149.45減少。この増分をDやUへ重複登録しない。"
+        },
+        {
+          "id": "financing_cost_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、その他の金融費用6,944",
+          "rationale": "Q1その他金融費用の継続条件。",
+          "estimation_method": "6,944に当該係数だけを乗じる。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "その他金融費用のみ5%増の単位診断"
+            }
+          ],
+          "sensitivity": "係数0.05増で税前347.2減少。"
+        },
+        {
+          "id": "equity_income_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、持分法による投資損益14,851",
+          "rationale": "Q1持分法損益の継続条件。対象Q2の投資先損益や範囲変更は未確認。",
+          "estimation_method": "14,851に当該係数だけを乗じる。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "持分法損益のみ5%増の単位診断"
+            }
+          ],
+          "sensitivity": "係数0.05増で税前742.55増加。"
+        },
+        {
+          "id": "tax_rate_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、公表法人所得税費用と税引前利益",
+          "rationale": "111,141/440,926の実効税率が継続する場合に限った親会社利益の条件。税前計算から独立。",
+          "estimation_method": "Q1実効税率に当該係数だけを乗じる。変更後税率を0～1に制限する。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "実効税率のみ相対5%増の診断。5ポイント増とは異なる"
+            }
+          ],
+          "sensitivity": "税前影響0。親会社利益は各pre_tax×q1_tax_rate×0.05減少。地域構成・繰延税金・損失の税効果認識が異なる場合はこの換算条件が成立しない。"
+        },
+        {
+          "id": "nci_factor",
+          "value": 1,
+          "kind": "assumption",
+          "unit": "倍率",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 7、非支配持分帰属利益1,166",
+          "rationale": "Q1非支配持分帰属利益の継続条件。",
+          "estimation_method": "1,166に当該係数だけを乗じる。",
+          "alternative_values": [
+            {
+              "value": 1.05,
+              "overrides": {},
+              "reason": "非支配持分帰属利益のみ5%増の診断"
+            }
+          ],
+          "sensitivity": "税前影響0。親会社利益58.3減少。"
+        },
+        {
+          "id": "economic_other_delta",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "百万円",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 7、10、17～18",
+          "rationale": "U。明示した金融損益・持分法損益・その他損益条件からの追加経済純損益差。Dに分類した費用、モデルで既に変更した金額、表示集計差を除外する。",
+          "estimation_method": "U=0は指定した科目条件の外に追加純損益差がない成立条件であり、対象Q2実績の確認値ではない。",
+          "alternative_values": [
+            {
+              "value": 100,
+              "overrides": {},
+              "reason": "Dから独立した経済純損益差100の単位診断。発生額予測ではない"
+            }
+          ],
+          "sensitivity": "Uが100増えると連結税前は100増加。税率・非支配条件が成立すれば親会社利益は100×(1−modeled_tax_rate)増加。"
+        },
+        {
+          "id": "additional_cost",
+          "value": 0,
+          "kind": "assumption",
+          "unit": "百万円",
+          "material": true,
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 7、10、連結費用と調整額",
+          "rationale": "D。サービス費用・再保険費用・その他費用・金融損益等の既存モデルに未包含と明示できる追加費用のみ。Dに分類した費用はUから除外する。",
+          "estimation_method": "D=0は必要費用が既存連結モデルに包含される成立条件。費用不存在の実績認定ではない。既存全社費用、消去、償却、復元接続による費用変化は再控除しない。",
+          "alternative_values": [
+            {
+              "value": 100,
+              "overrides": {
+                "economic_other_delta": 0
+              },
+              "reason": "Uを固定した未包含追加費用100の単位診断。共同指定であり、追加費用の発生予測ではない"
+            }
+          ],
+          "sensitivity": "Dが100増えると連結税前は100減少。税率・非支配条件が成立すれば親会社利益は100×(1−modeled_tax_rate)減少。"
+        }
+      ],
+      "calculations": [
+        {
+          "id": "domestic_q1",
+          "formula": "q1_ms_external+q1_ad_external"
+        },
+        {
+          "id": "domestic_prior_q1",
+          "formula": "prior_ms_external+prior_ad_external"
+        },
+        {
+          "id": "domestic_q1_growth",
+          "formula": "domestic_q1/domestic_prior_q1"
+        },
+        {
+          "id": "r12_h1_from_supplied_record",
+          "formula": "2112489-273065"
+        },
+        {
+          "id": "r12_prior_h1_from_supplied_record",
+          "formula": "(2112489-47679)-(273065-12028)"
+        },
+        {
+          "id": "r12_current_transcription_difference",
+          "formula": "reconstructed_h1_premium-r12_h1_from_supplied_record"
+        },
+        {
+          "id": "r12_prior_transcription_difference",
+          "formula": "reconstructed_prior_h1_premium-r12_prior_h1_from_supplied_record"
+        },
+        {
+          "id": "reconstructed_h1_growth",
+          "formula": "reconstructed_h1_premium/reconstructed_prior_h1_premium"
+        },
+        {
+          "id": "reconstruction_full_delta",
+          "formula": "domestic_prior_q1*reconstructed_h1_growth-domestic_q1"
+        },
+        {
+          "id": "foundation_domestic_revenue",
+          "formula": "domestic_q1*domestic_revenue_factor"
+        },
+        {
+          "id": "unaffected_revenue",
+          "formula": "(q1_revenue-domestic_q1)*unaffected_revenue_factor"
+        },
+        {
+          "id": "foundation_revenue",
+          "formula": "foundation_domestic_revenue+unaffected_revenue"
+        },
+        {
+          "id": "current_cost_rate",
+          "formula": "q1_service_cost/q1_revenue"
+        },
+        {
+          "id": "prior_cost_rate",
+          "formula": "prior_q1_service_cost/prior_q1_revenue"
+        },
+        {
+          "id": "service_cost_rate_gap",
+          "formula": "prior_cost_rate-current_cost_rate"
+        },
+        {
+          "id": "modeled_reinsurance_rate",
+          "formula": "q1_reinsurance_loss/q1_revenue*reinsurance_rate_factor"
+        },
+        {
+          "id": "bear_service_cost_rate",
+          "formula": "current_cost_rate+bear_cost_mix*service_cost_rate_gap"
+        },
+        {
+          "id": "central_service_cost_rate",
+          "formula": "current_cost_rate+central_cost_mix*service_cost_rate_gap"
+        },
+        {
+          "id": "bear_incremental_margin",
+          "formula": "1-bear_service_cost_rate-modeled_reinsurance_rate"
+        },
+        {
+          "id": "current_incremental_margin",
+          "formula": "1-central_service_cost_rate-modeled_reinsurance_rate"
+        },
+        {
+          "id": "bear_rate_partition_sum",
+          "formula": "bear_service_cost_rate+modeled_reinsurance_rate+bear_incremental_margin"
+        },
+        {
+          "id": "central_rate_partition_sum",
+          "formula": "central_service_cost_rate+modeled_reinsurance_rate+current_incremental_margin"
+        },
+        {
+          "id": "financial_benchmark_gap",
+          "formula": "q1_financial_profit-prior_q1_financial_profit"
+        },
+        {
+          "id": "low_financial_profit",
+          "formula": "prior_q1_financial_profit+financial_low_mix*financial_benchmark_gap"
+        },
+        {
+          "id": "high_financial_profit",
+          "formula": "prior_q1_financial_profit+financial_high_mix*financial_benchmark_gap"
+        },
+        {
+          "id": "modeled_other_revenue",
+          "formula": "prior_q1_other_revenue+other_revenue_current_mix*(q1_other_revenue-prior_q1_other_revenue)"
+        },
+        {
+          "id": "modeled_other_cost",
+          "formula": "q1_other_cost*other_cost_factor"
+        },
+        {
+          "id": "modeled_financing_cost",
+          "formula": "q1_financing_cost*financing_cost_factor"
+        },
+        {
+          "id": "modeled_equity_income",
+          "formula": "q1_equity_income*equity_income_factor"
+        },
+        {
+          "id": "q1_other_net",
+          "formula": "q1_other_revenue-q1_other_cost-q1_financing_cost+q1_equity_income"
+        },
+        {
+          "id": "modeled_other_net",
+          "formula": "modeled_other_revenue-modeled_other_cost-modeled_financing_cost+modeled_equity_income"
+        },
+        {
+          "id": "q1_component_pre_tax",
+          "formula": "q1_revenue-q1_service_cost-q1_reinsurance_loss+q1_financial_profit+q1_other_net"
+        },
+        {
+          "id": "q1_pre_tax_display_difference",
+          "formula": "q1_pre_tax-q1_component_pre_tax"
+        },
+        {
+          "id": "q1_parent_component_profit",
+          "formula": "q1_pre_tax-q1_tax-q1_nci"
+        },
+        {
+          "id": "q1_parent_display_difference",
+          "formula": "q1_parent_profit-q1_parent_component_profit"
+        },
+        {
+          "id": "q1_tax_rate",
+          "formula": "q1_tax/q1_pre_tax"
+        },
+        {
+          "id": "modeled_tax_rate",
+          "formula": "q1_tax_rate*tax_rate_factor"
+        },
+        {
+          "id": "modeled_nci",
+          "formula": "q1_nci*nci_factor"
+        },
+        {
+          "id": "bear_foundation_pre_tax",
+          "formula": "foundation_revenue*bear_incremental_margin+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "id": "base_foundation_pre_tax",
+          "formula": "foundation_revenue*current_incremental_margin+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "id": "bull_foundation_pre_tax",
+          "formula": "foundation_revenue*current_incremental_margin+high_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "id": "bear_reconstruction_delta",
+          "formula": "reconstruction_enabled*reconstruction_full_delta"
+        },
+        {
+          "id": "base_reconstruction_delta",
+          "formula": "reconstruction_enabled*reconstruction_full_delta"
+        },
+        {
+          "id": "bull_reconstruction_delta",
+          "formula": "reconstruction_enabled*reconstruction_full_delta"
+        },
+        {
+          "id": "bear_domestic_revenue",
+          "formula": "foundation_domestic_revenue+bear_reconstruction_delta"
+        },
+        {
+          "id": "base_domestic_revenue",
+          "formula": "foundation_domestic_revenue+base_reconstruction_delta"
+        },
+        {
+          "id": "bull_domestic_revenue",
+          "formula": "foundation_domestic_revenue+bull_reconstruction_delta"
+        },
+        {
+          "id": "bear_revenue",
+          "formula": "bear_domestic_revenue+unaffected_revenue"
+        },
+        {
+          "id": "base_revenue",
+          "formula": "base_domestic_revenue+unaffected_revenue"
+        },
+        {
+          "id": "bull_revenue",
+          "formula": "bull_domestic_revenue+unaffected_revenue"
+        },
+        {
+          "id": "bear_service_cost",
+          "formula": "bear_revenue*bear_service_cost_rate"
+        },
+        {
+          "id": "base_service_cost",
+          "formula": "base_revenue*central_service_cost_rate"
+        },
+        {
+          "id": "bull_service_cost",
+          "formula": "bull_revenue*central_service_cost_rate"
+        },
+        {
+          "id": "bear_reinsurance_cost",
+          "formula": "bear_revenue*modeled_reinsurance_rate"
+        },
+        {
+          "id": "base_reinsurance_cost",
+          "formula": "base_revenue*modeled_reinsurance_rate"
+        },
+        {
+          "id": "bull_reinsurance_cost",
+          "formula": "bull_revenue*modeled_reinsurance_rate"
+        },
+        {
+          "id": "bear_service_profit",
+          "formula": "bear_revenue-bear_service_cost-bear_reinsurance_cost"
+        },
+        {
+          "id": "base_service_profit",
+          "formula": "base_revenue-base_service_cost-base_reinsurance_cost"
+        },
+        {
+          "id": "bull_service_profit",
+          "formula": "bull_revenue-bull_service_cost-bull_reinsurance_cost"
+        },
+        {
+          "id": "bear_pre_tax",
+          "formula": "bear_service_profit+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "id": "base_pre_tax",
+          "formula": "base_service_profit+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "id": "bull_pre_tax",
+          "formula": "bull_service_profit+high_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "id": "bear_net_profit",
+          "formula": "bear_pre_tax*(1-modeled_tax_rate)-modeled_nci"
+        },
+        {
+          "id": "base_net_profit",
+          "formula": "base_pre_tax*(1-modeled_tax_rate)-modeled_nci"
+        },
+        {
+          "id": "bull_net_profit",
+          "formula": "bull_pre_tax*(1-modeled_tax_rate)-modeled_nci"
+        },
+        {
+          "id": "bear_reconstruction_profit_delta",
+          "formula": "bear_pre_tax-bear_foundation_pre_tax"
+        },
+        {
+          "id": "base_reconstruction_profit_delta",
+          "formula": "base_pre_tax-base_foundation_pre_tax"
+        },
+        {
+          "id": "bull_reconstruction_profit_delta",
+          "formula": "bull_pre_tax-bull_foundation_pre_tax"
+        },
+        {
+          "id": "bear_reconstruction_full_profit_delta",
+          "formula": "reconstruction_full_delta*bear_incremental_margin"
+        },
+        {
+          "id": "base_reconstruction_full_profit_delta",
+          "formula": "reconstruction_full_delta*current_incremental_margin"
+        },
+        {
+          "id": "bull_reconstruction_full_profit_delta",
+          "formula": "reconstruction_full_delta*current_incremental_margin"
+        },
+        {
+          "id": "bear_reconstruction_revenue_slope",
+          "formula": "domestic_prior_q1/reconstructed_prior_h1_premium*reconstruction_enabled"
+        },
+        {
+          "id": "base_reconstruction_revenue_slope",
+          "formula": "domestic_prior_q1/reconstructed_prior_h1_premium*reconstruction_enabled"
+        },
+        {
+          "id": "bull_reconstruction_revenue_slope",
+          "formula": "domestic_prior_q1/reconstructed_prior_h1_premium*reconstruction_enabled"
+        },
+        {
+          "id": "bear_reconstruction_profit_slope",
+          "formula": "bear_reconstruction_revenue_slope*bear_incremental_margin"
+        },
+        {
+          "id": "base_reconstruction_profit_slope",
+          "formula": "base_reconstruction_revenue_slope*current_incremental_margin"
+        },
+        {
+          "id": "bull_reconstruction_profit_slope",
+          "formula": "bull_reconstruction_revenue_slope*current_incremental_margin"
+        },
+        {
+          "id": "bear_reconstruction_prior_profit_slope",
+          "formula": "-domestic_prior_q1*reconstructed_h1_premium/(reconstructed_prior_h1_premium*reconstructed_prior_h1_premium)*reconstruction_enabled*bear_incremental_margin"
+        },
+        {
+          "id": "base_reconstruction_prior_profit_slope",
+          "formula": "-domestic_prior_q1*reconstructed_h1_premium/(reconstructed_prior_h1_premium*reconstructed_prior_h1_premium)*reconstruction_enabled*current_incremental_margin"
+        },
+        {
+          "id": "bull_reconstruction_prior_profit_slope",
+          "formula": "-domestic_prior_q1*reconstructed_h1_premium/(reconstructed_prior_h1_premium*reconstructed_prior_h1_premium)*reconstruction_enabled*current_incremental_margin"
+        },
+        {
+          "id": "bear_cost_rate_1pp_profit_delta",
+          "formula": "-bear_revenue*0.01"
+        },
+        {
+          "id": "base_cost_rate_1pp_profit_delta",
+          "formula": "-base_revenue*0.01"
+        },
+        {
+          "id": "bull_cost_rate_1pp_profit_delta",
+          "formula": "-bull_revenue*0.01"
+        },
+        {
+          "id": "base_cost_rate_sensitivity",
+          "formula": "base_revenue*0.01"
+        },
+        {
+          "id": "base_prior_cost_profit_delta",
+          "formula": "-base_revenue*(prior_cost_rate-central_service_cost_rate)"
+        },
+        {
+          "id": "additional_cost_100_pre_tax_delta",
+          "formula": "-100"
+        },
+        {
+          "id": "additional_cost_100_parent_delta",
+          "formula": "-100*(1-modeled_tax_rate)"
+        },
+        {
+          "id": "base_extra_cost_net_sensitivity",
+          "formula": "100*(1-modeled_tax_rate)"
+        },
+        {
+          "id": "other_cost_5pct_pre_tax_delta",
+          "formula": "-q1_other_cost*0.05"
+        },
+        {
+          "id": "financing_cost_5pct_pre_tax_delta",
+          "formula": "-q1_financing_cost*0.05"
+        },
+        {
+          "id": "equity_income_5pct_pre_tax_delta",
+          "formula": "q1_equity_income*0.05"
+        },
+        {
+          "id": "base_tax_rate_5pct_parent_delta",
+          "formula": "-base_pre_tax*q1_tax_rate*0.05"
+        },
+        {
+          "id": "nci_5pct_parent_delta",
+          "formula": "-q1_nci*0.05"
+        },
+        {
+          "id": "bear_qoq_revenue_delta",
+          "formula": "bear_revenue-q1_revenue"
+        },
+        {
+          "id": "base_qoq_revenue_delta",
+          "formula": "base_revenue-q1_revenue"
+        },
+        {
+          "id": "bull_qoq_revenue_delta",
+          "formula": "bull_revenue-q1_revenue"
+        },
+        {
+          "id": "bear_qoq_revenue_residual",
+          "formula": "bear_qoq_revenue_delta-((foundation_domestic_revenue-domestic_q1)+bear_reconstruction_delta+(unaffected_revenue-(q1_revenue-domestic_q1)))"
+        },
+        {
+          "id": "base_qoq_revenue_residual",
+          "formula": "base_qoq_revenue_delta-((foundation_domestic_revenue-domestic_q1)+base_reconstruction_delta+(unaffected_revenue-(q1_revenue-domestic_q1)))"
+        },
+        {
+          "id": "bull_qoq_revenue_residual",
+          "formula": "bull_qoq_revenue_delta-((foundation_domestic_revenue-domestic_q1)+bull_reconstruction_delta+(unaffected_revenue-(q1_revenue-domestic_q1)))"
+        },
+        {
+          "id": "bear_qoq_pre_tax_delta",
+          "formula": "bear_pre_tax-q1_pre_tax"
+        },
+        {
+          "id": "base_qoq_pre_tax_delta",
+          "formula": "base_pre_tax-q1_pre_tax"
+        },
+        {
+          "id": "bull_qoq_pre_tax_delta",
+          "formula": "bull_pre_tax-q1_pre_tax"
+        },
+        {
+          "id": "bear_qoq_pre_tax_accounting_sum",
+          "formula": "(bear_revenue-q1_revenue)+(q1_service_cost-bear_service_cost)+(q1_reinsurance_loss-bear_reinsurance_cost)+(low_financial_profit-q1_financial_profit)+(modeled_other_net-q1_other_net)+economic_other_delta-additional_cost-q1_pre_tax_display_difference"
+        },
+        {
+          "id": "base_qoq_pre_tax_accounting_sum",
+          "formula": "(base_revenue-q1_revenue)+(q1_service_cost-base_service_cost)+(q1_reinsurance_loss-base_reinsurance_cost)+(low_financial_profit-q1_financial_profit)+(modeled_other_net-q1_other_net)+economic_other_delta-additional_cost-q1_pre_tax_display_difference"
+        },
+        {
+          "id": "bull_qoq_pre_tax_accounting_sum",
+          "formula": "(bull_revenue-q1_revenue)+(q1_service_cost-bull_service_cost)+(q1_reinsurance_loss-bull_reinsurance_cost)+(high_financial_profit-q1_financial_profit)+(modeled_other_net-q1_other_net)+economic_other_delta-additional_cost-q1_pre_tax_display_difference"
+        },
+        {
+          "id": "bear_qoq_pre_tax_residual",
+          "formula": "bear_qoq_pre_tax_delta-bear_qoq_pre_tax_accounting_sum"
+        },
+        {
+          "id": "base_qoq_pre_tax_residual",
+          "formula": "base_qoq_pre_tax_delta-base_qoq_pre_tax_accounting_sum"
+        },
+        {
+          "id": "bull_qoq_pre_tax_residual",
+          "formula": "bull_qoq_pre_tax_delta-bull_qoq_pre_tax_accounting_sum"
+        },
+        {
+          "id": "bear_qoq_parent_delta",
+          "formula": "bear_net_profit-q1_parent_profit"
+        },
+        {
+          "id": "base_qoq_parent_delta",
+          "formula": "base_net_profit-q1_parent_profit"
+        },
+        {
+          "id": "bull_qoq_parent_delta",
+          "formula": "bull_net_profit-q1_parent_profit"
+        },
+        {
+          "id": "bear_parent_pre_tax_effect",
+          "formula": "bear_qoq_pre_tax_delta*(1-q1_tax_rate)"
+        },
+        {
+          "id": "base_parent_pre_tax_effect",
+          "formula": "base_qoq_pre_tax_delta*(1-q1_tax_rate)"
+        },
+        {
+          "id": "bull_parent_pre_tax_effect",
+          "formula": "bull_qoq_pre_tax_delta*(1-q1_tax_rate)"
+        },
+        {
+          "id": "bear_parent_tax_rate_effect",
+          "formula": "bear_pre_tax*(q1_tax_rate-modeled_tax_rate)"
+        },
+        {
+          "id": "base_parent_tax_rate_effect",
+          "formula": "base_pre_tax*(q1_tax_rate-modeled_tax_rate)"
+        },
+        {
+          "id": "bull_parent_tax_rate_effect",
+          "formula": "bull_pre_tax*(q1_tax_rate-modeled_tax_rate)"
+        },
+        {
+          "id": "parent_nci_effect",
+          "formula": "q1_nci-modeled_nci"
+        },
+        {
+          "id": "parent_display_effect",
+          "formula": "-q1_parent_display_difference"
+        },
+        {
+          "id": "bear_qoq_parent_residual",
+          "formula": "bear_qoq_parent_delta-(bear_parent_pre_tax_effect+bear_parent_tax_rate_effect+parent_nci_effect+parent_display_effect)"
+        },
+        {
+          "id": "base_qoq_parent_residual",
+          "formula": "base_qoq_parent_delta-(base_parent_pre_tax_effect+base_parent_tax_rate_effect+parent_nci_effect+parent_display_effect)"
+        },
+        {
+          "id": "bull_qoq_parent_residual",
+          "formula": "bull_qoq_parent_delta-(bull_parent_pre_tax_effect+bull_parent_tax_rate_effect+parent_nci_effect+parent_display_effect)"
+        },
+        {
+          "id": "confirmed_guidance",
+          "formula": "annual_net_guidance"
+        },
+        {
+          "id": "bear_h1_parent_conditional_sum",
+          "formula": "q1_parent_profit+bear_net_profit"
+        },
+        {
+          "id": "base_h1_parent_conditional_sum",
+          "formula": "q1_parent_profit+base_net_profit"
+        },
+        {
+          "id": "bull_h1_parent_conditional_sum",
+          "formula": "q1_parent_profit+bull_net_profit"
+        },
+        {
+          "id": "audit_old_reconstruction_delta",
+          "formula": "domestic_prior_q1*(1839424/1803773)-domestic_q1"
+        },
+        {
+          "id": "audit_old_current_margin",
+          "formula": "1-current_cost_rate-q1_reinsurance_loss/q1_revenue"
+        },
+        {
+          "id": "audit_old_bear_margin",
+          "formula": "1-prior_cost_rate-q1_reinsurance_loss/q1_revenue"
+        },
+        {
+          "id": "audit_old_other_net",
+          "formula": "prior_q1_other_revenue-q1_other_cost-q1_financing_cost+q1_equity_income"
+        },
+        {
+          "id": "audit_old_bear_revenue",
+          "formula": "q1_revenue+audit_old_reconstruction_delta"
+        },
+        {
+          "id": "audit_old_base_revenue",
+          "formula": "q1_revenue+audit_old_reconstruction_delta*0.5"
+        },
+        {
+          "id": "audit_old_bull_revenue",
+          "formula": "q1_revenue+audit_old_reconstruction_delta*0.25"
+        },
+        {
+          "id": "audit_old_bear_pre_tax",
+          "formula": "audit_old_bear_revenue*audit_old_bear_margin+prior_q1_financial_profit+audit_old_other_net"
+        },
+        {
+          "id": "audit_old_base_pre_tax",
+          "formula": "audit_old_base_revenue*audit_old_current_margin+prior_q1_financial_profit+audit_old_other_net"
+        },
+        {
+          "id": "audit_old_bull_pre_tax",
+          "formula": "audit_old_bull_revenue*audit_old_current_margin+prior_q1_financial_profit+0.5*financial_benchmark_gap+audit_old_other_net"
+        },
+        {
+          "id": "audit_old_bear_net_profit",
+          "formula": "audit_old_bear_pre_tax*(1-q1_tax_rate)-q1_nci"
+        },
+        {
+          "id": "audit_old_base_net_profit",
+          "formula": "audit_old_base_pre_tax*(1-q1_tax_rate)-q1_nci"
+        },
+        {
+          "id": "audit_old_bull_net_profit",
+          "formula": "audit_old_bull_pre_tax*(1-q1_tax_rate)-q1_nci"
+        },
+        {
+          "id": "audit_bear_revenue_revision",
+          "formula": "bear_revenue-audit_old_bear_revenue"
+        },
+        {
+          "id": "audit_base_revenue_revision",
+          "formula": "base_revenue-audit_old_base_revenue"
+        },
+        {
+          "id": "audit_bull_revenue_revision",
+          "formula": "bull_revenue-audit_old_bull_revenue"
+        },
+        {
+          "id": "audit_bear_pre_tax_revision",
+          "formula": "bear_pre_tax-audit_old_bear_pre_tax"
+        },
+        {
+          "id": "audit_base_pre_tax_revision",
+          "formula": "base_pre_tax-audit_old_base_pre_tax"
+        },
+        {
+          "id": "audit_bull_pre_tax_revision",
+          "formula": "bull_pre_tax-audit_old_bull_pre_tax"
+        },
+        {
+          "id": "audit_bear_parent_revision",
+          "formula": "bear_net_profit-audit_old_bear_net_profit"
+        },
+        {
+          "id": "audit_base_parent_revision",
+          "formula": "base_net_profit-audit_old_base_net_profit"
+        },
+        {
+          "id": "audit_bull_parent_revision",
+          "formula": "bull_net_profit-audit_old_bull_net_profit"
+        }
+      ],
+      "scenarios": {
+        "bear": {
+          "condition_name": "Q1保険収益維持・前年Q1サービス費用率・前年Q1金融損益",
+          "status": "reference_only",
+          "profit_key": "bear_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "bear_revenue",
+          "revenue": "bear_revenue",
+          "operating_profit": null,
+          "ordinary_profit": null,
+          "pre_tax_profit": "bear_pre_tax",
+          "net_profit": "bear_net_profit",
+          "revenue_components": [
+            {
+              "name": "国内主要2社外部保険収益基盤",
+              "revenue": "bear_domestic_revenue"
+            },
+            {
+              "name": "その他保険収益・既存連結収益調整を含む基盤",
+              "revenue": "unaffected_revenue"
+            }
+          ]
+        },
+        "base": {
+          "condition_name": "Q1保険収益・サービス費用率維持・前年Q1金融損益",
+          "status": "reference_only",
+          "profit_key": "base_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "base_revenue",
+          "revenue": "base_revenue",
+          "operating_profit": null,
+          "ordinary_profit": null,
+          "pre_tax_profit": "base_pre_tax",
+          "net_profit": "base_net_profit",
+          "revenue_components": [
+            {
+              "name": "国内主要2社外部保険収益基盤",
+              "revenue": "base_domestic_revenue"
+            },
+            {
+              "name": "その他保険収益・既存連結収益調整を含む基盤",
+              "revenue": "unaffected_revenue"
+            }
+          ]
+        },
+        "bull": {
+          "condition_name": "Q1保険収益・サービス費用率・当年Q1金融損益維持",
+          "status": "reference_only",
+          "profit_key": "bull_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "bull_revenue",
+          "revenue": "bull_revenue",
+          "operating_profit": null,
+          "ordinary_profit": null,
+          "pre_tax_profit": "bull_pre_tax",
+          "net_profit": "bull_net_profit",
+          "revenue_components": [
+            {
+              "name": "国内主要2社外部保険収益基盤",
+              "revenue": "bull_domestic_revenue"
+            },
+            {
+              "name": "その他保険収益・既存連結収益調整を含む基盤",
+              "revenue": "unaffected_revenue"
+            }
+          ]
+        }
+      },
+      "cumulative_historicals": [
+        {
+          "fiscal_year_end": "2027-03-31",
+          "quarter": 1,
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "revenue": 1686187,
+          "operating_profit": null,
+          "ordinary_profit": null,
+          "pre_tax_profit": 440926,
+          "net_profit": 328618,
+          "accounting_basis": "IFRS",
+          "accounting_version": "S21公表版。当期IFRS、取得原価配分確定状況の追加確認なし",
+          "scope": "連結",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 1、7",
+          "comparability_note": "対象Q2の直前累計。Q1は単独と累計が一致する。対象Q2実績ではない。"
+        },
+        {
+          "fiscal_year_end": "2026-03-31",
+          "quarter": 1,
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "revenue": 1478344,
+          "operating_profit": null,
+          "ordinary_profit": null,
+          "pre_tax_profit": 330641,
+          "net_profit": 246369,
+          "accounting_basis": "IFRS",
+          "accounting_version": "S21掲載の前年IFRS比較表示版",
+          "scope": "連結",
+          "unit": "百万円",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 1、7",
+          "comparability_note": "前年Q2のIFRS累計がないため前年Q2単独を算出できない。"
+        }
+      ],
+      "quarterly_historicals": [],
+      "guidance_records": [
+        {
+          "id": "annual_ifrs_parent_profit_guidance",
+          "metric": "親会社の所有者に帰属する当期利益",
+          "value_ref": "annual_net_guidance",
+          "period_start": "2026-04-01",
+          "period_end": "2027-03-31",
+          "accounting_basis": "IFRS",
+          "scope": "連結",
+          "unit": "百万円",
+          "published_at": "2026-08-14",
+          "revision_status": "unverified",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 1、連結業績予想",
+          "revision_note": "S21時点では修正なし。基準日時までの後続修正の網羅性は未確認。"
+        }
+      ],
+      "monthly_model": {
+        "reporting": "yes",
+        "series": [],
+        "status": "material_unresolved",
+        "replacement": "reconstruction_kpi_lineage",
+        "reason": "対象は7～9月単独。公式月次原本・旧時点同一性・対象月別観測が未確認であり、架空の7～9月値や11月入力を作らない。R12は主基盤から除外した別表条件。"
+      },
+      "monthly_availability": [
+        {
+          "month": "2026-07",
+          "status": "retrieval_failed_or_original_unverified",
+          "input_id": null
+        },
+        {
+          "month": "2026-08",
+          "status": "retrieval_failed_or_original_unverified",
+          "input_id": null
+        },
+        {
+          "month": "2026-09",
+          "status": "retrieval_failed_or_original_unverified",
+          "input_id": null
+        }
+      ],
+      "reconstruction_kpi_lineage": [
+        {
+          "source_id": "R12",
+          "source_status": "secondary_reconstruction_only",
+          "retrieved_at": "2026-12-03T19:27:59+09:00",
+          "published_at": null,
+          "period_start": "2026-04-01",
+          "period_end": "2026-09-30",
+          "scope": "二次記録の一般計。構成会社・種目・除外項目の公式照合未了",
+          "metric": "一般計保険料の半期累計復元値",
+          "input_ids": [
+            "reconstructed_h1_premium",
+            "reconstructed_prior_h1_premium",
+            "reconstruction_enabled"
+          ],
+          "transcription_calculation_ids": [
+            "r12_h1_from_supplied_record",
+            "r12_prior_h1_from_supplied_record",
+            "r12_current_transcription_difference",
+            "r12_prior_transcription_difference"
+          ],
+          "scope_bridge": "S21の国内主要2社外部保険収益と一般計の対象会社・家計地震・自賠責・内部取引・再保険等の範囲が対応し、既経過認識等を考慮して成長倍率を適用できる場合だけ使用する。金額の直接置換ではない。",
+          "recognition_condition": "H1保険料成長が対象Q2の国内外部IFRS保険収益成長の代理として妥当であり、Q1基盤からの全面置換が対象Q2認識額に対応すること。これらは未証明で、単に係数1と呼ぶだけでは成立しない。",
+          "identity_condition": "提示二次記録が旧基準日時以前に公表されていた同一原表と一致すること。未証明。",
+          "weighting": "月別単純平均・架空配分は使用しない。同範囲Q1保険料がなくQ2単独成長を識別できない。H1伸びをQ2実測伸びと表示しない。",
+          "non_cancellation": "全面置換差はdomestic_prior_q1×reconstructed_h1_premium/reconstructed_prior_h1_premium−domestic_q1。当年復元入力は同じ入力を含む分母で相殺されない。",
+          "scenario_paths": [
+            {
+              "scenario": "bear",
+              "profit_key": "bear_pre_tax",
+              "profit_metric": "pre_tax_profit",
+              "revenue_calculation_ids": [
+                "reconstructed_h1_growth",
+                "reconstruction_full_delta",
+                "bear_reconstruction_delta",
+                "bear_revenue"
+              ],
+              "profit_calculation_ids": [
+                "bear_service_cost",
+                "bear_reinsurance_cost",
+                "bear_service_profit",
+                "bear_pre_tax"
+              ],
+              "profit_sensitivity_id": "bear_reconstruction_profit_slope",
+              "full_replacement_profit_delta_id": "bear_reconstruction_full_profit_delta"
+            },
+            {
+              "scenario": "base",
+              "profit_key": "base_pre_tax",
+              "profit_metric": "pre_tax_profit",
+              "revenue_calculation_ids": [
+                "reconstructed_h1_growth",
+                "reconstruction_full_delta",
+                "base_reconstruction_delta",
+                "base_revenue"
+              ],
+              "profit_calculation_ids": [
+                "base_service_cost",
+                "base_reinsurance_cost",
+                "base_service_profit",
+                "base_pre_tax"
+              ],
+              "profit_sensitivity_id": "base_reconstruction_profit_slope",
+              "full_replacement_profit_delta_id": "base_reconstruction_full_profit_delta"
+            },
+            {
+              "scenario": "bull",
+              "profit_key": "bull_pre_tax",
+              "profit_metric": "pre_tax_profit",
+              "revenue_calculation_ids": [
+                "reconstructed_h1_growth",
+                "reconstruction_full_delta",
+                "bull_reconstruction_delta",
+                "bull_revenue"
+              ],
+              "profit_calculation_ids": [
+                "bull_service_cost",
+                "bull_reinsurance_cost",
+                "bull_service_profit",
+                "bull_pre_tax"
+              ],
+              "profit_sensitivity_id": "bull_reconstruction_profit_slope",
+              "full_replacement_profit_delta_id": "bull_reconstruction_full_profit_delta"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "固定財務原本による保険収益と費用",
+          "mechanism": "Q1保険収益を維持し、サービス費用率と再保険費用率を別々に適用して保険サービス損益を算定する。",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 7、9～10",
+          "calculation_ids": [
+            "foundation_revenue",
+            "bear_service_cost",
+            "base_service_cost",
+            "bull_service_cost",
+            "bear_reinsurance_cost",
+            "base_reinsurance_cost",
+            "bull_reinsurance_cost"
+          ],
+          "not_quantified_reason": "Q2季節性、災害、契約構成、地域構成の変化は未推定。実績継続・実績率比較という条件に限定。"
+        },
+        {
+          "name": "復元保険料の条件付き認識",
+          "mechanism": "R12を採用できる場合だけ、国内主要2社のQ1成長倍率をH1代理倍率へ全面置換し、収益・サービス費用・再保険費用・連結税前へ接続する。",
+          "source_ids": [
+            "R12",
+            "S21"
+          ],
+          "locator": "R12追加提示本文；S21 PDF pages 9～10",
+          "calculation_ids": [
+            "reconstruction_full_delta",
+            "bear_reconstruction_full_profit_delta",
+            "base_reconstruction_full_profit_delta",
+            "bull_reconstruction_full_profit_delta"
+          ],
+          "not_quantified_reason": "範囲と認識方法の対応、H1からQ2への代理妥当性は未証明。国内増減に連結平均費用率を適用する限界も残る。"
+        },
+        {
+          "name": "金融損益・その他損益",
+          "mechanism": "資産側と保険負債側を相殺した実績金融損益を条件値とし、その他収益・費用・金融費用・持分法損益を個別に計算する。",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF pages 7、13、16～18",
+          "calculation_ids": [
+            "low_financial_profit",
+            "high_financial_profit",
+            "modeled_other_net",
+            "bear_pre_tax",
+            "base_pre_tax",
+            "bull_pre_tax"
+          ],
+          "not_quantified_reason": "金融損益には非定常の売却益、市場変動、為替、保険負債再測定が含まれ得る。前年額も正常利益とは認定しない。"
+        }
+      ],
+      "bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "difference_ref": "bear_qoq_revenue_delta",
+          "components": [
+            {
+              "label": "国内Q1基盤の独立継続条件差",
+              "formula": "foundation_domestic_revenue-domestic_q1"
+            },
+            {
+              "label": "別表の復元認識差",
+              "formula": "bear_reconstruction_delta"
+            },
+            {
+              "label": "その他保険収益基盤差",
+              "formula": "unaffected_revenue-(q1_revenue-domestic_q1)"
+            }
+          ],
+          "residual": "bear_qoq_revenue_residual",
+          "residual_type": "none",
+          "residual_explanation": "算定式による会計的分解。対象Q2の実際の増減原因を解明したことを意味しない。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "difference_ref": "base_qoq_revenue_delta",
+          "components": [
+            {
+              "label": "国内Q1基盤の独立継続条件差",
+              "formula": "foundation_domestic_revenue-domestic_q1"
+            },
+            {
+              "label": "別表の復元認識差",
+              "formula": "base_reconstruction_delta"
+            },
+            {
+              "label": "その他保険収益基盤差",
+              "formula": "unaffected_revenue-(q1_revenue-domestic_q1)"
+            }
+          ],
+          "residual": "base_qoq_revenue_residual",
+          "residual_type": "none",
+          "residual_explanation": "モデル恒等式の残差を参照。経済原因の説明充足とは別。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "revenue",
+          "difference_ref": "bull_qoq_revenue_delta",
+          "components": [
+            {
+              "label": "国内Q1基盤の独立継続条件差",
+              "formula": "foundation_domestic_revenue-domestic_q1"
+            },
+            {
+              "label": "別表の復元認識差",
+              "formula": "bull_reconstruction_delta"
+            },
+            {
+              "label": "その他保険収益基盤差",
+              "formula": "unaffected_revenue-(q1_revenue-domestic_q1)"
+            }
+          ],
+          "residual": "bull_qoq_revenue_residual",
+          "residual_type": "none",
+          "residual_explanation": "モデル恒等式の残差を参照。経済原因の説明充足とは別。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS比較値が不足。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS比較値が不足。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "revenue",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS比較値が不足。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "営業利益は非適用。税前ブリッジはcustom_profit_bridgesに定義。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "営業利益は非適用。税前ブリッジはcustom_profit_bridgesに定義。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "営業利益は非適用。税前ブリッジはcustom_profit_bridgesに定義。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "営業利益は非適用。前年Q2 IFRS不足とは別の理由。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "営業利益は非適用。前年Q2 IFRS不足とは別の理由。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "operating_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "営業利益は非適用。前年Q2 IFRS不足とは別の理由。"
+        }
+      ],
+      "custom_profit_bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "pre_tax_profit",
+          "profit_key": "bear_pre_tax",
+          "difference_ref": "bear_qoq_pre_tax_delta",
+          "components": [
+            {
+              "label": "保険収益差",
+              "formula": "bear_revenue-q1_revenue"
+            },
+            {
+              "label": "保険サービス費用差",
+              "formula": "q1_service_cost-bear_service_cost"
+            },
+            {
+              "label": "再保険費用差",
+              "formula": "q1_reinsurance_loss-bear_reinsurance_cost"
+            },
+            {
+              "label": "相殺後金融損益差",
+              "formula": "low_financial_profit-q1_financial_profit"
+            },
+            {
+              "label": "開示科目から算定した経済その他純損益差",
+              "formula": "modeled_other_net-q1_other_net"
+            },
+            {
+              "label": "Dを除く追加経済純損益差U",
+              "formula": "economic_other_delta"
+            },
+            {
+              "label": "未包含追加費用D",
+              "formula": "-additional_cost"
+            },
+            {
+              "label": "Q1公表値と表示科目和の差を比較上分離",
+              "formula": "-q1_pre_tax_display_difference"
+            }
+          ],
+          "residual": "bear_qoq_pre_tax_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示集計差−2を経済その他損益へ混入させない。会計科目分解であり、災害・市場・取引別の因果分解ではない。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "pre_tax_profit",
+          "profit_key": "base_pre_tax",
+          "difference_ref": "base_qoq_pre_tax_delta",
+          "components": [
+            {
+              "label": "保険収益差",
+              "formula": "base_revenue-q1_revenue"
+            },
+            {
+              "label": "保険サービス費用差",
+              "formula": "q1_service_cost-base_service_cost"
+            },
+            {
+              "label": "再保険費用差",
+              "formula": "q1_reinsurance_loss-base_reinsurance_cost"
+            },
+            {
+              "label": "相殺後金融損益差",
+              "formula": "low_financial_profit-q1_financial_profit"
+            },
+            {
+              "label": "開示科目から算定した経済その他純損益差",
+              "formula": "modeled_other_net-q1_other_net"
+            },
+            {
+              "label": "Dを除く追加経済純損益差U",
+              "formula": "economic_other_delta"
+            },
+            {
+              "label": "未包含追加費用D",
+              "formula": "-additional_cost"
+            },
+            {
+              "label": "Q1公表値と表示科目和の差を比較上分離",
+              "formula": "-q1_pre_tax_display_difference"
+            }
+          ],
+          "residual": "base_qoq_pre_tax_residual",
+          "residual_type": "none",
+          "residual_explanation": "その他収益の差11,936は科目水準差。全額の原因を事業分割と断定しない。表示集計差は独立表示。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "pre_tax_profit",
+          "profit_key": "bull_pre_tax",
+          "difference_ref": "bull_qoq_pre_tax_delta",
+          "components": [
+            {
+              "label": "保険収益差",
+              "formula": "bull_revenue-q1_revenue"
+            },
+            {
+              "label": "保険サービス費用差",
+              "formula": "q1_service_cost-bull_service_cost"
+            },
+            {
+              "label": "再保険費用差",
+              "formula": "q1_reinsurance_loss-bull_reinsurance_cost"
+            },
+            {
+              "label": "相殺後金融損益差",
+              "formula": "high_financial_profit-q1_financial_profit"
+            },
+            {
+              "label": "開示科目から算定した経済その他純損益差",
+              "formula": "modeled_other_net-q1_other_net"
+            },
+            {
+              "label": "Dを除く追加経済純損益差U",
+              "formula": "economic_other_delta"
+            },
+            {
+              "label": "未包含追加費用D",
+              "formula": "-additional_cost"
+            },
+            {
+              "label": "Q1公表値と表示科目和の差を比較上分離",
+              "formula": "-q1_pre_tax_display_difference"
+            }
+          ],
+          "residual": "bull_qoq_pre_tax_residual",
+          "residual_type": "none",
+          "residual_explanation": "会計恒等式の残差。将来の表示集計差を予想して利益へ加減していない。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "pre_tax_profit",
+          "profit_key": "bear_pre_tax",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS税前利益が未確認。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "pre_tax_profit",
+          "profit_key": "base_pre_tax",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS税前利益が未確認。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "pre_tax_profit",
+          "profit_key": "bull_pre_tax",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS税前利益が未確認。"
+        }
+      ],
+      "custom_parent_profit_bridges": [
+        {
+          "scenario": "bear",
+          "comparison": "qoq",
+          "metric": "net_profit",
+          "profit_key": "bear_net_profit",
+          "difference_ref": "bear_qoq_parent_delta",
+          "components": [
+            {
+              "label": "税前利益差×Q1税引後係数",
+              "formula": "bear_parent_pre_tax_effect"
+            },
+            {
+              "label": "税率差・対象ケース税前利益で評価",
+              "formula": "bear_parent_tax_rate_effect"
+            },
+            {
+              "label": "非支配持分帰属利益差",
+              "formula": "parent_nci_effect"
+            },
+            {
+              "label": "Q1親会社利益の表示集計差の比較上分離",
+              "formula": "parent_display_effect"
+            }
+          ],
+          "residual": "bear_qoq_parent_residual",
+          "residual_type": "none",
+          "residual_explanation": "Q1親会社公表328,618を保持。328,619との差−1を表示集計差として分離。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "qoq",
+          "metric": "net_profit",
+          "profit_key": "base_net_profit",
+          "difference_ref": "base_qoq_parent_delta",
+          "components": [
+            {
+              "label": "税前利益差×Q1税引後係数",
+              "formula": "base_parent_pre_tax_effect"
+            },
+            {
+              "label": "税率差・対象ケース税前利益で評価",
+              "formula": "base_parent_tax_rate_effect"
+            },
+            {
+              "label": "非支配持分帰属利益差",
+              "formula": "parent_nci_effect"
+            },
+            {
+              "label": "Q1親会社利益の表示集計差の比較上分離",
+              "formula": "parent_display_effect"
+            }
+          ],
+          "residual": "base_qoq_parent_residual",
+          "residual_type": "none",
+          "residual_explanation": "税率・非支配係数の独立変更後も成立する分解。主条件では税前差×(1−111141/440926)＋1。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "qoq",
+          "metric": "net_profit",
+          "profit_key": "bull_net_profit",
+          "difference_ref": "bull_qoq_parent_delta",
+          "components": [
+            {
+              "label": "税前利益差×Q1税引後係数",
+              "formula": "bull_parent_pre_tax_effect"
+            },
+            {
+              "label": "税率差・対象ケース税前利益で評価",
+              "formula": "bull_parent_tax_rate_effect"
+            },
+            {
+              "label": "非支配持分帰属利益差",
+              "formula": "parent_nci_effect"
+            },
+            {
+              "label": "Q1親会社利益の表示集計差の比較上分離",
+              "formula": "parent_display_effect"
+            }
+          ],
+          "residual": "bull_qoq_parent_residual",
+          "residual_type": "none",
+          "residual_explanation": "表示差をUやD、未知の税負担へ吸収しない。"
+        },
+        {
+          "scenario": "bear",
+          "comparison": "yoy",
+          "metric": "net_profit",
+          "profit_key": "bear_net_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS親会社利益が未確認。"
+        },
+        {
+          "scenario": "base",
+          "comparison": "yoy",
+          "metric": "net_profit",
+          "profit_key": "base_net_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS親会社利益が未確認。"
+        },
+        {
+          "scenario": "bull",
+          "comparison": "yoy",
+          "metric": "net_profit",
+          "profit_key": "bull_net_profit",
+          "components": [],
+          "residual": null,
+          "residual_type": "unclassified",
+          "residual_explanation": "前年Q2単独IFRS親会社利益が未確認。"
+        }
+      ],
+      "custom_profit_sensitivities": {
+        "status": "formula_defined_execution_pending",
+        "profit_metric": "pre_tax_profit",
+        "profit_keys": {
+          "bear": "bear_pre_tax",
+          "base": "base_pre_tax",
+          "bull": "bull_pre_tax"
+        },
+        "method": "各行のformulaは入力1単位の局所税前感応度。指定の有限alternative_valuesはoverridesを共同適用して再計算する。営業利益nullを理由にforecast_unavailableとしない。親会社利益は税率・非支配条件が成立する範囲で別計算。",
+        "rows": [
+          {
+            "input_id": "reconstructed_h1_premium",
+            "affects_base_profit": false,
+            "affects_base_profit_when": "reconstruction_enabled=1ならtrue",
+            "formulas": {
+              "bear": "bear_reconstruction_profit_slope",
+              "base": "base_reconstruction_profit_slope",
+              "bull": "bull_reconstruction_profit_slope"
+            },
+            "interpretation": "主条件では採用切替0のため影響0。別表では全3ケースに伝播する。"
+          },
+          {
+            "input_id": "reconstructed_prior_h1_premium",
+            "affects_base_profit": false,
+            "affects_base_profit_when": "reconstruction_enabled=1ならtrue",
+            "formulas": {
+              "bear": "bear_reconstruction_prior_profit_slope",
+              "base": "base_reconstruction_prior_profit_slope",
+              "bull": "bull_reconstruction_prior_profit_slope"
+            },
+            "interpretation": "分母の有限変化は局所微分と区別して再計算する。"
+          },
+          {
+            "input_id": "reconstruction_enabled",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "bear_reconstruction_full_profit_delta",
+              "base": "base_reconstruction_full_profit_delta",
+              "bull": "bull_reconstruction_full_profit_delta"
+            },
+            "interpretation": "0から1の離散条件差。中間係数は採用しない。"
+          },
+          {
+            "input_id": "domestic_revenue_factor",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "domestic_q1*bear_incremental_margin",
+              "base": "domestic_q1*current_incremental_margin",
+              "bull": "domestic_q1*current_incremental_margin"
+            },
+            "interpretation": "R12不採用で評価する。収益だけでなくサービス費用・再保険費用も変化。"
+          },
+          {
+            "input_id": "unaffected_revenue_factor",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "(q1_revenue-domestic_q1)*bear_incremental_margin",
+              "base": "(q1_revenue-domestic_q1)*current_incremental_margin",
+              "bull": "(q1_revenue-domestic_q1)*current_incremental_margin"
+            }
+          },
+          {
+            "input_id": "bear_cost_mix",
+            "affects_base_profit": false,
+            "formulas": {
+              "bear": "-bear_revenue*service_cost_rate_gap",
+              "base": "0",
+              "bull": "0"
+            }
+          },
+          {
+            "input_id": "central_cost_mix",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "0",
+              "base": "-base_revenue*service_cost_rate_gap",
+              "bull": "-bull_revenue*service_cost_rate_gap"
+            }
+          },
+          {
+            "input_id": "reinsurance_rate_factor",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "-bear_revenue*q1_reinsurance_loss/q1_revenue",
+              "base": "-base_revenue*q1_reinsurance_loss/q1_revenue",
+              "bull": "-bull_revenue*q1_reinsurance_loss/q1_revenue"
+            }
+          },
+          {
+            "input_id": "financial_low_mix",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "financial_benchmark_gap",
+              "base": "financial_benchmark_gap",
+              "bull": "0"
+            }
+          },
+          {
+            "input_id": "financial_high_mix",
+            "affects_base_profit": false,
+            "formulas": {
+              "bear": "0",
+              "base": "0",
+              "bull": "financial_benchmark_gap"
+            }
+          },
+          {
+            "input_id": "other_revenue_current_mix",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "q1_other_revenue-prior_q1_other_revenue",
+              "base": "q1_other_revenue-prior_q1_other_revenue",
+              "bull": "q1_other_revenue-prior_q1_other_revenue"
+            }
+          },
+          {
+            "input_id": "other_cost_factor",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "-q1_other_cost",
+              "base": "-q1_other_cost",
+              "bull": "-q1_other_cost"
+            }
+          },
+          {
+            "input_id": "financing_cost_factor",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "-q1_financing_cost",
+              "base": "-q1_financing_cost",
+              "bull": "-q1_financing_cost"
+            }
+          },
+          {
+            "input_id": "equity_income_factor",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "q1_equity_income",
+              "base": "q1_equity_income",
+              "bull": "q1_equity_income"
+            }
+          },
+          {
+            "input_id": "tax_rate_factor",
+            "affects_base_profit": false,
+            "formulas": {
+              "bear": "0",
+              "base": "0",
+              "bull": "0"
+            },
+            "parent_profit_formulas": {
+              "bear": "-bear_pre_tax*q1_tax_rate",
+              "base": "-base_pre_tax*q1_tax_rate",
+              "bull": "-bull_pre_tax*q1_tax_rate"
+            },
+            "interpretation": "税前影響なし、親会社利益には影響あり。"
+          },
+          {
+            "input_id": "nci_factor",
+            "affects_base_profit": false,
+            "formulas": {
+              "bear": "0",
+              "base": "0",
+              "bull": "0"
+            },
+            "parent_profit_formulas": {
+              "bear": "-q1_nci",
+              "base": "-q1_nci",
+              "bull": "-q1_nci"
+            }
+          },
+          {
+            "input_id": "economic_other_delta",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "1",
+              "base": "1",
+              "bull": "1"
+            },
+            "interpretation": "Dと既存モデル変化を除く追加経済純損益差のみ。"
+          },
+          {
+            "input_id": "additional_cost",
+            "affects_base_profit": true,
+            "formulas": {
+              "bear": "-1",
+              "base": "-1",
+              "bull": "-1"
+            },
+            "interpretation": "既存モデル未包含費用のみ。Uから除外して一度控除。"
+          }
+        ]
+      },
+      "custom_output_registry": {
+        "primary_profit_metric": "pre_tax_profit",
+        "operating_profit_applicability": "not_applicable",
+        "scenario_outputs": [
+          {
+            "scenario": "bear",
+            "revenue_key": "bear_revenue",
+            "profit_key": "bear_pre_tax",
+            "profit_metric": "pre_tax_profit",
+            "parent_profit_key": "bear_net_profit"
+          },
+          {
+            "scenario": "base",
+            "revenue_key": "base_revenue",
+            "profit_key": "base_pre_tax",
+            "profit_metric": "pre_tax_profit",
+            "parent_profit_key": "base_net_profit"
+          },
+          {
+            "scenario": "bull",
+            "revenue_key": "bull_revenue",
+            "profit_key": "bull_pre_tax",
+            "profit_metric": "pre_tax_profit",
+            "parent_profit_key": "bull_net_profit"
+          }
+        ],
+        "sensitivity_output_ids": [
+          "bear_reconstruction_full_profit_delta",
+          "base_reconstruction_full_profit_delta",
+          "bull_reconstruction_full_profit_delta",
+          "bear_reconstruction_profit_slope",
+          "base_reconstruction_profit_slope",
+          "bull_reconstruction_profit_slope",
+          "bear_cost_rate_1pp_profit_delta",
+          "base_cost_rate_1pp_profit_delta",
+          "bull_cost_rate_1pp_profit_delta",
+          "base_prior_cost_profit_delta",
+          "additional_cost_100_pre_tax_delta",
+          "additional_cost_100_parent_delta",
+          "other_cost_5pct_pre_tax_delta",
+          "financing_cost_5pct_pre_tax_delta",
+          "equity_income_5pct_pre_tax_delta",
+          "base_tax_rate_5pct_parent_delta",
+          "nci_5pct_parent_delta"
+        ],
+        "bridge_residual_ids": [
+          "bear_qoq_revenue_residual",
+          "base_qoq_revenue_residual",
+          "bull_qoq_revenue_residual",
+          "bear_qoq_pre_tax_residual",
+          "base_qoq_pre_tax_residual",
+          "bull_qoq_pre_tax_residual",
+          "bear_qoq_parent_residual",
+          "base_qoq_parent_residual",
+          "bull_qoq_parent_residual"
+        ],
+        "execution_status": "not_executed",
+        "engine_note": "既存calculationsの四則演算とシナリオ参照で計算経路を定義。共通エンジンは変更しない。専用メタデータの標準画面への反映、schema検証、実行結果は親担当の検算対象。"
+      },
+      "custom_ratio_constraints": {
+        "mix_inputs": [
+          "bear_cost_mix",
+          "central_cost_mix",
+          "financial_low_mix",
+          "financial_high_mix",
+          "other_revenue_current_mix"
+        ],
+        "mix_rule": "各値は0～1。対になる重みは1−当該値と当該値であり合計1。提示主条件・代替条件は0または1。",
+        "reconstruction_rule": "reconstruction_enabledは0または1。1のときdomestic_revenue_factor=1を成立条件とする。",
+        "rate_rule": "サービス費用率・再保険費用率・税率は0～1。提示条件ではサービス費用率＋再保険費用率＋保険サービス限界利益率=1で、各項は0～1。",
+        "sum_refs": [
+          "bear_rate_partition_sum",
+          "central_rate_partition_sum"
+        ],
+        "denominator_rule": "q1_revenue、prior_q1_revenue、domestic_prior_q1、q1_pre_tax、reconstructed_prior_h1_premiumは正。",
+        "probabilities": null,
+        "note": "ケース発生確率や月別ウェイトは作成していない。"
+      },
+      "custom_display_reconciliations": [
+        {
+          "metric": "pre_tax_profit",
+          "published_ref": "q1_pre_tax",
+          "component_sum_ref": "q1_component_pre_tax",
+          "difference_ref": "q1_pre_tax_display_difference",
+          "expected_difference": -2,
+          "classification": "表示集計差",
+          "note": "公表440,926と表示科目和440,928の差。百万円未満切捨て表示と整合的。浮動小数点誤差や未知経済損益ではなく、公表値を変更しない。"
+        },
+        {
+          "metric": "net_profit",
+          "published_ref": "q1_parent_profit",
+          "component_sum_ref": "q1_parent_component_profit",
+          "difference_ref": "q1_parent_display_difference",
+          "expected_difference": -1,
+          "classification": "表示集計差",
+          "note": "公表328,618と440,926−111,141−1,166=328,619の差。将来の表示差を予測利益へ加算する処理ではない。"
+        }
+      ],
+      "consolidation_bridge": {
+        "scenarios": {
+          "bear": {
+            "partial_operating_profit": null,
+            "kizuki_operating_profit": null,
+            "acquisition_expense": null,
+            "goodwill_amortization": null,
+            "other_adjustments": null
+          },
+          "base": {
+            "partial_operating_profit": null,
+            "kizuki_operating_profit": null,
+            "acquisition_expense": null,
+            "goodwill_amortization": null,
+            "other_adjustments": null
+          },
+          "bull": {
+            "partial_operating_profit": null,
+            "kizuki_operating_profit": null,
+            "acquisition_expense": null,
+            "goodwill_amortization": null,
+            "other_adjustments": null
+          }
+        },
+        "notes": "営業利益の共通構造は非適用。kizukiは対象会社の取得事業を意味しない。各service_profitは金融損益等を含まない部分損益で、各pre_taxが連結税前利益。連結調整後のS21を基盤とし、全社費用・セグメント消去・既存償却を再控除しない。未包含追加費用だけDとして一度控除する。"
+      },
+      "custom_consolidated_profit_bridge": [
+        {
+          "scenario": "bear",
+          "partial_service_profit_ref": "bear_service_profit",
+          "financial_profit_ref": "low_financial_profit",
+          "other_net_ref": "modeled_other_net",
+          "economic_other_delta_ref": "economic_other_delta",
+          "additional_unincluded_cost_ref": "additional_cost",
+          "consolidated_profit_ref": "bear_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "formula": "bear_service_profit+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "scenario": "base",
+          "partial_service_profit_ref": "base_service_profit",
+          "financial_profit_ref": "low_financial_profit",
+          "other_net_ref": "modeled_other_net",
+          "economic_other_delta_ref": "economic_other_delta",
+          "additional_unincluded_cost_ref": "additional_cost",
+          "consolidated_profit_ref": "base_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "formula": "base_service_profit+low_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        },
+        {
+          "scenario": "bull",
+          "partial_service_profit_ref": "bull_service_profit",
+          "financial_profit_ref": "high_financial_profit",
+          "other_net_ref": "modeled_other_net",
+          "economic_other_delta_ref": "economic_other_delta",
+          "additional_unincluded_cost_ref": "additional_cost",
+          "consolidated_profit_ref": "bull_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "formula": "bull_service_profit+high_financial_profit+modeled_other_net+economic_other_delta-additional_cost"
+        }
+      ],
+      "conditional_unknowns": [
+        {
+          "symbol": "D",
+          "input_id": "additional_cost",
+          "definition": "明示された収益・サービス費用・再保険・金融損益・その他費用等に未包含で、追加控除が必要な費用だけ。Dへ分類した項目はUから除外する。",
+          "unit": "百万円",
+          "pre_tax_profit_coefficient": -1,
+          "basis": "S21 PDF pages 7、10の連結損益・調整後基盤。",
+          "decision_blocker": "対象期の取得・再編・減損・災害等の費用のうち既存モデルに未包含の額と認識範囲。",
+          "symbolic_formula": "対象期税引前利益=各ケースpre_tax_profit+(U-economic_other_delta)-(D-additional_cost)",
+          "judgment": "D=0は既存モデル包含条件。未知費用の不存在を確認した値ではない。同一費用を費用率変更、個別費用係数、U、Dへ重複計上しない。"
+        },
+        {
+          "symbol": "U",
+          "input_id": "economic_other_delta",
+          "definition": "指定した金融損益・持分法損益・その他純損益条件からの追加経済純損益差。D分類費用、既存計算で反映済みの差、表示集計差を除外する。",
+          "unit": "百万円",
+          "pre_tax_profit_coefficient": 1,
+          "basis": "S21 PDF pages 7、17～18の資産・負債両側金融損益等。",
+          "decision_blocker": "対象四半期の市場・取引・再測定・その他損益のうち指定条件との差。",
+          "symbolic_formula": "対象期税引前利益=各ケースpre_tax_profit+(U-economic_other_delta)-(D-additional_cost)",
+          "judgment": "U=0は各科目条件が成立するという条件であり実績確認ではない。UとDの共同式は同一の一つの利益式であり、二重適用しない。"
+        }
+      ],
+      "custom_revision_audit": {
+        "comparison_version": "今回提示された修正前完成モデル",
+        "earlier_null_version": "それ以前のnull版とは区別する。今回の直接比較対象には数値式が存在する。",
+        "archived_assumptions": {
+          "bear_transfer": 1,
+          "base_transfer": 0.5,
+          "bull_transfer": 0.25,
+          "financial_high_mix": 0.5,
+          "continuation_factor": 1,
+          "reconstructed_h1_premium": 1839424,
+          "reconstructed_prior_h1_premium": 1803773,
+          "additional_cost": 0
+        },
+        "archive_rule": "audit_old_*は旧式再現専用。旧反映係数を現行条件の根拠として再採用しない。照合済実績は共通の固定入力を参照する。",
+        "rows": [
+          {
+            "scenario": "bear",
+            "old_revenue_ref": "audit_old_bear_revenue",
+            "new_revenue_ref": "bear_revenue",
+            "revenue_change_ref": "audit_bear_revenue_revision",
+            "old_profit_ref": "audit_old_bear_pre_tax",
+            "new_profit_ref": "bear_pre_tax",
+            "profit_change_ref": "audit_bear_pre_tax_revision",
+            "parent_profit_change_ref": "audit_bear_parent_revision",
+            "classification": "R12認識条件を主ケースから除外した方法変更"
+          },
+          {
+            "scenario": "base",
+            "old_revenue_ref": "audit_old_base_revenue",
+            "new_revenue_ref": "base_revenue",
+            "revenue_change_ref": "audit_base_revenue_revision",
+            "old_profit_ref": "audit_old_base_pre_tax",
+            "new_profit_ref": "base_pre_tax",
+            "profit_change_ref": "audit_base_pre_tax_revision",
+            "parent_profit_change_ref": "audit_base_parent_revision",
+            "classification": "根拠不足の半量反映を撤去した方法変更"
+          },
+          {
+            "scenario": "bull",
+            "old_revenue_ref": "audit_old_bull_revenue",
+            "new_revenue_ref": "bull_revenue",
+            "revenue_change_ref": "audit_bull_revenue_revision",
+            "old_profit_ref": "audit_old_bull_pre_tax",
+            "new_profit_ref": "bull_pre_tax",
+            "profit_change_ref": "audit_bull_pre_tax_revision",
+            "parent_profit_change_ref": "audit_bull_parent_revision",
+            "classification": "四分の一反映の撤去と金融損益を当年Q1実績端点へ変更"
+          }
+        ],
+        "display_reclassification": "表示集計差の独立表示自体は予測利益額を変更しない。科目別係数への分離も基準値では利益額を変更しない。",
+        "execution_status": "not_executed"
+      },
+      "company_guidance": "S21の通期親会社所有者帰属利益予想は{{value:confirmed_guidance}}。基準日時までの後続修正の網羅性は未確認。Q1実績と条件Q2利益の合計はbear {{value:bear_h1_parent_conditional_sum}}、base {{value:base_h1_parent_conditional_sum}}、bull {{value:bull_h1_parent_conditional_sum}}。これらは通期予想を超える条件となるが、金融損益等の四半期継続条件と通期予想前提は同一ではない。残り半期へ損失を機械配賦せず、予想額へ利益を合わせない。",
+      "consensus": "未確認。提示保存原文に対象四半期の市場コンセンサスはない。",
+      "independent_forecast": "旧cutoffを保持した事後再構成。当時作成された予測ではない。S21のみの基盤3条件を主要表示し、R12は成立条件付き別表へ分離。ケース名bear/base/bullはschema上の識別子であり、通常中心・確率・上下限を意味しない。全ケースreference_only。",
+      "narrative": [
+        {
+          "heading": "対象と基準日時",
+          "text": "対象は2026年7～9月単独、旧情報基準日時2026年11月18日14:33。対象Q発表後の実績を追加していない。営業利益・経常利益はnullを維持し、主要利益をIFRS連結税引前利益へ明示接続する。"
+        },
+        {
+          "heading": "固定財務原本のみの基盤3条件",
+          "text": "R12不採用の保険収益は全3条件で{{value:foundation_revenue}}。前年Q1サービス費用率・前年Q1金融損益条件の税前は{{value:bear_pre_tax}}、当年Q1サービス費用率・前年Q1金融損益条件は{{value:base_pre_tax}}、当年Q1サービス費用率・当年Q1金融損益条件は{{value:bull_pre_tax}}。その他収益は前年Q1額、その他費用・金融費用・持分法損益・再保険率は当年Q1継続、U=D=0の成立条件。"
+        },
+        {
+          "heading": "復元月次の別表",
+          "text": "R12の当年半期復元は{{value:r12_h1_from_supplied_record}}、前年は{{value:r12_prior_h1_from_supplied_record}}。原表同一性等とH1成長のQ2代理妥当性がすべて成立する場合、国内収益への全面置換差は{{value:reconstruction_full_delta}}。税前差はbear {{value:bear_reconstruction_full_profit_delta}}、base {{value:base_reconstruction_full_profit_delta}}、bull {{value:bull_reconstruction_full_profit_delta}}。これはQ2実測成長でも通常予測でもない。"
+        },
+        {
+          "heading": "部分損益と連結利益",
+          "text": "保険サービス損益は金融損益・その他純損益を含まない部分損益。各pre_taxはこれらを加減した連結税前利益であり、未包含追加費用Dを一度控除する。UにはD分類費用を含めない。既存全社費用・消去・償却を再控除しない。"
+        },
+        {
+          "heading": "表示集計差とQnQ",
+          "text": "Q1の経済その他純損益は{{value:q1_other_net}}。税前表示科目和{{value:q1_component_pre_tax}}と公表440,926との差{{value:q1_pre_tax_display_difference}}、親会社計算和{{value:q1_parent_component_profit}}と公表328,618との差{{value:q1_parent_display_difference}}を別掲する。QnQは公表値を分母・比較基盤として、税前と親会社に独立ブリッジを定義した。"
+        },
+        {
+          "heading": "税前専用感応度",
+          "text": "baseサービス費用率1ポイント上昇の税前差は{{value:base_cost_rate_1pp_profit_delta}}。前年率への変更差は{{value:base_prior_cost_profit_delta}}。金融損益の実績端点差は{{value:financial_benchmark_gap}}。Dを100追加する単位診断の税前差は{{value:additional_cost_100_pre_tax_delta}}、税率・非支配条件成立時の親会社差は{{value:additional_cost_100_parent_delta}}。単位診断は発生予測ではない。"
+        },
+        {
+          "heading": "親会社利益の条件",
+          "text": "親会社利益はbear {{value:bear_net_profit}}、base {{value:base_net_profit}}、bull {{value:bull_net_profit}}。Q1実効税率と非支配利益の継続が成立する場合の換算であり、税前損益構成や税効果認識が変わる場合は別の検討が必要。税率・非支配の不確実性を税前計算未接続とは扱わない。"
+        },
+        {
+          "heading": "旧版との差",
+          "text": "直接比較対象は数値式のある提示旧モデル。税前変更額はbear {{value:audit_bear_pre_tax_revision}}、base {{value:audit_base_pre_tax_revision}}、bull {{value:audit_bull_pre_tax_revision}}。主な理由はR12反映条件の撤去とbull金融損益の実績端点化。実績訂正や新規対象Q実績取得による変更ではない。"
+        },
+        {
+          "heading": "残る留保",
+          "text": "公式月次原本の同一性、対象Q2の認識・季節性・災害・市場損益、前年Q2 IFRS比較値、会社予想の前提・改定履歴は未確認。S04は末尾まで提示されている。日本基準の前年中間値との混合差引きや修正利益の政策株式売却損益のIFRS利益への重複加算は行わない。今回のコード実行・独立最終レビューは未実施。"
+        }
+      ],
+      "coverage": {
+        "identity": "reviewed",
+        "schedule": "unknown",
+        "latest_results": "reviewed",
+        "presentation": "partial",
+        "company_guidance": "partial",
+        "historical": "partial",
+        "segments_kpi": "partial",
+        "subsequent_disclosures": "unknown",
+        "already_announced": "unknown"
+      },
+      "target_already_announced": false,
+      "material_unresolved": [
+        "発表日2026-11-19とtarget_already_announced=falseは旧モデルの基準日時点の提示状態を保持。公式予定日の一次照合は未了で、現在の発表済み状態を表さない。",
+        "7～9月の公式月次原本、指標範囲、公表日時、改訂履歴は未確認。未取得を未公表と同一視しない。",
+        "R12追加本文により前年復元の算術根拠は提示されたが、正確性と旧時点同一性は未証明。適格な確定実績には昇格していない。",
+        "同範囲Q1保険料がなく、H1からQ2単独成長を識別できない。全面置換の認識・範囲対応と季節性は未証明。",
+        "連結サービス費用率・再保険率を国内増減の限界費用率として適用する代理推計には地域・契約構成差が残る。",
+        "金融損益の実績端点には非定常要因が含まれ得る。正常利益・確率的な上下限ではない。",
+        "UとDの実額、既存モデルへの包含範囲、税率・非支配利益の対象Q2継続条件は未確認。",
+        "前年Q2単独IFRS比較値がなくYoYは算定不能。日本基準中間値とIFRS Q1の差引きは禁止。",
+        "基準日時までの会社予想改定履歴とS05参照先の予想前提は未確認。",
+        "営業利益専用の共通検査・表示との適合性は別問題。税前専用ID・感応度・ブリッジは定義したが、共通エンジンは改修せず、schema検証・コード検算・独立最終レビューは親担当で未実施。",
+        "通常中心を支持する証拠は不足。完成した数値経路はreference_onlyの成立条件比較に限定する。"
+      ],
+      "_truncated_source_ids": [],
+      "reference_only": true
+    },
+    "machine_passed": false,
+    "economic_review": "初回独立AIレビュー及び修正後の最終条件別表レビュー実施。参考表通過・通常中心採用保留。",
+    "monthly_validation": {
+      "passed": false,
+      "applicable": true,
+      "errors": [
+        "重要月次の月別取得・計算利用計画なし"
+      ],
+      "lineage": []
+    },
+    "partial_scenario_comparisons": {
+      "bear": {
+        "qoq": {},
+        "yoy": {}
+      },
+      "base": {
+        "qoq": {},
+        "yoy": {}
+      },
+      "bull": {
+        "qoq": {},
+        "yoy": {}
+      }
+    },
+    "partial_bridges": [],
+    "partial_bridge_checks": [],
+    "consolidation_checks": [
+      {
+        "scenario": "bear",
+        "status": "pending",
+        "missing_components": [
+          "partial_operating_profit",
+          "kizuki_operating_profit",
+          "acquisition_expense",
+          "goodwill_amortization",
+          "other_adjustments"
+        ],
+        "calculated_profit": null,
+        "final_profit": null
+      },
+      {
+        "scenario": "base",
+        "status": "pending",
+        "missing_components": [
+          "partial_operating_profit",
+          "kizuki_operating_profit",
+          "acquisition_expense",
+          "goodwill_amortization",
+          "other_adjustments"
+        ],
+        "calculated_profit": null,
+        "final_profit": null
+      },
+      {
+        "scenario": "bull",
+        "status": "pending",
+        "missing_components": [
+          "partial_operating_profit",
+          "kizuki_operating_profit",
+          "acquisition_expense",
+          "goodwill_amortization",
+          "other_adjustments"
+        ],
+        "calculated_profit": null,
+        "final_profit": null
+      }
+    ],
+    "old_operating_profit": null,
+    "review_executed": true,
+    "review_passed": false,
+    "review_fully_verified": false,
+    "review_counts": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0
+    },
+    "material_assumption_count": 11,
+    "schedule_check": {
+      "input_date": "2026-11-19",
+      "official_date": "",
+      "declared_verified": false,
+      "verified": false,
+      "evidence": "公式IRカレンダー https://www.ms-ad-hd.com/ja/ir/ir_event/calendar.html は取得できず、会社・取引所の一次資料による予定日確認はunknown。参考として https://s.kabutan.jp/news/n202611150079/ は2026年11月19日の発表予定銘柄に8725を掲載しているが、一次資料での照合未完了のため日付欄は空欄。",
+      "warnings": [
+        "発表日は提示条件を保存したもので、一次資料による予定日の確認は未了。target_already_announced=falseも情報基準日時点の提示状態であり、現在の未発表を意味しない。",
+        "資料確認未了: schedule"
+      ]
+    },
+    "revision_reason": "確認できた入力・算式の誤りによる予測修正なし。未検証仮定を恣意的に置き換えていない。",
+    "guidance_comparisons": [
+      {
+        "id": "annual_ifrs_parent_profit_guidance",
+        "metric": "親会社の所有者に帰属する当期利益",
+        "value_ref": "annual_net_guidance",
+        "period_start": "2026-04-01",
+        "period_end": "2027-03-31",
+        "accounting_basis": "IFRS",
+        "scope": "連結",
+        "unit": "百万円",
+        "published_at": "2026-08-14",
+        "revision_status": "unverified",
+        "source_ids": [
+          "S21"
+        ],
+        "locator": "PDF page 1、連結業績予想",
+        "revision_note": "S21時点では修正なし。基準日時までの後続修正の網羅性は未確認。",
+        "eligible": false,
+        "warnings": [
+          "予想改定・据置の最新確認状態が未検証",
+          "会社予想の残期間が対象四半期と一致しないため比較対象外"
+        ],
+        "implied_quarter": null,
+        "forecast": null,
+        "large_gap": false,
+        "independent_review": {
+          "id": "annual_ifrs_parent_profit_guidance",
+          "period_confirmed": true,
+          "revision_confirmed": false,
+          "explanation_status": "not_applicable",
+          "reason": "S21の425,000は2026年4月～2027年3月のIFRS連結親会社利益予想で、8月14日時点の据置を確認。基準日時までの最新性は未確認。Q2単独と期間が異なり直接乖離率は計算しない。ただしQ1＋各Q2試算は544,572、594,752、621,532百万円となり通期予想を超えるため、採用時には市場損益等の前提差を説明する必要がある。超過自体は誤りではない。",
+          "source_ids": [
+            "S21"
+          ],
+          "locator": "PDF page 1、連結業績予想",
+          "evidence_excerpt": "通期 425,000 △16.8 295.75"
+        },
+        "citation_verified": true
+      }
+    ],
+    "historical_selections": [],
+    "forecast_classification": "posthoc_verification",
+    "posthoc_created_at": "2026-12-03T20:23:27+09:00",
+    "appropriate_profit_metric": "IFRS連結税引前四半期利益",
+    "appropriate_profit_comparators": {
+      "YoY": {
+        "revenue": null,
+        "profit": null
+      },
+      "QoQ": {
+        "revenue": 1686187,
+        "profit": 440926
+      }
+    },
+    "conditional_cases": {
+      "cases": [
+        {
+          "name": "Q1保険収益維持・前年サービス費用率・前年金融損益",
+          "scenario": "bear",
+          "profit_key": "bear_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "bear_revenue",
+          "conditions": "S21のみ。保険収益1,686,187、サービス費用率1,221,914/1,478,344、再保険率149,956/1,686,187、金融損益175,158。その他収益9,164、その他費用42,989、金融費用6,944、持分法14,851が成立し、U=0・D=0。税前約291,765.95。前年全体採算の再現や災害予測ではない。",
+          "overrides": {
+            "reconstruction_enabled": 0,
+            "domestic_revenue_factor": 1,
+            "unaffected_revenue_factor": 1,
+            "bear_cost_mix": 1,
+            "reinsurance_rate_factor": 1,
+            "financial_low_mix": 0,
+            "other_revenue_current_mix": 0,
+            "other_cost_factor": 1,
+            "financing_cost_factor": 1,
+            "equity_income_factor": 1,
+            "tax_rate_factor": 1,
+            "nci_factor": 1,
+            "economic_other_delta": 0,
+            "additional_cost": 0
+          },
+          "revenue": 1686187.0,
+          "profit": 291765.9476454735,
+          "operating_profit": null,
+          "revenueYoYDifference": null,
+          "revenueYoYPercent": null,
+          "profitYoYDifference": null,
+          "profitYoYPercent": null,
+          "revenueQoQDifference": 0.0,
+          "revenueQoQPercent": 0.0,
+          "profitQoQDifference": -149160.05235452647,
+          "profitQoQPercent": -33.828817614412955
+        },
+        {
+          "name": "Q1保険収益・サービス費用率維持・前年金融損益",
+          "scenario": "base",
+          "profit_key": "base_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "base_revenue",
+          "conditions": "S21のみ。保険収益1,686,187、サービス費用率1,327,006/1,686,187、再保険率149,956/1,686,187、金融損益175,158。その他科目は基盤条件、U=0・D=0。税前358,465。baseは通常中心を意味しない。",
+          "overrides": {
+            "reconstruction_enabled": 0,
+            "domestic_revenue_factor": 1,
+            "unaffected_revenue_factor": 1,
+            "central_cost_mix": 0,
+            "reinsurance_rate_factor": 1,
+            "financial_low_mix": 0,
+            "other_revenue_current_mix": 0,
+            "other_cost_factor": 1,
+            "financing_cost_factor": 1,
+            "equity_income_factor": 1,
+            "tax_rate_factor": 1,
+            "nci_factor": 1,
+            "economic_other_delta": 0,
+            "additional_cost": 0
+          },
+          "revenue": 1686187.0,
+          "profit": 358465.0,
+          "operating_profit": null,
+          "revenueYoYDifference": null,
+          "revenueYoYPercent": null,
+          "profitYoYDifference": null,
+          "profitYoYPercent": null,
+          "revenueQoQDifference": 0.0,
+          "revenueQoQPercent": 0.0,
+          "profitQoQDifference": -82461.0,
+          "profitQoQPercent": -18.70177762254891
+        },
+        {
+          "name": "Q1保険収益・サービス費用率・当年金融損益維持",
+          "scenario": "bull",
+          "profit_key": "bull_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "bull_revenue",
+          "conditions": "S21のみ。保険収益1,686,187、当年Q1サービス費用率・再保険率、金融損益245,685が継続。その他収益のみ前年Q1額9,164、他のその他科目は当年Q1基盤、U=0・D=0。税前428,992。金融損益の再現条件であって利益上限ではない。",
+          "overrides": {
+            "reconstruction_enabled": 0,
+            "domestic_revenue_factor": 1,
+            "unaffected_revenue_factor": 1,
+            "central_cost_mix": 0,
+            "reinsurance_rate_factor": 1,
+            "financial_high_mix": 1,
+            "other_revenue_current_mix": 0,
+            "other_cost_factor": 1,
+            "financing_cost_factor": 1,
+            "equity_income_factor": 1,
+            "tax_rate_factor": 1,
+            "nci_factor": 1,
+            "economic_other_delta": 0,
+            "additional_cost": 0
+          },
+          "revenue": 1686187.0,
+          "profit": 428992.0,
+          "operating_profit": null,
+          "revenueYoYDifference": null,
+          "revenueYoYPercent": null,
+          "profitYoYDifference": null,
+          "profitYoYPercent": null,
+          "revenueQoQDifference": 0.0,
+          "revenueQoQPercent": 0.0,
+          "profitQoQDifference": -11934.0,
+          "profitQoQPercent": -2.7065766137628566
+        },
+        {
+          "name": "R12同一性・範囲認識対応成立時のH1成長全面置換",
+          "scenario": "base",
+          "profit_key": "base_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "base_revenue",
+          "conditions": "基盤baseに対する別表。旧時点原表同一性、当年・前年一般計の範囲一致、国内主要2社外部IFRS保険収益との範囲・既経過認識対応、H1成長のQ2代理妥当性がすべて成立する場合のみ。収益差は801,846×1,839,424/1,803,773−835,134、約−17,439.77。サービス費用・再保険費用も連結率で共同変化し、税前差約−2,163.96、税前約356,301.04。Q2実測値・当時利用可能だった確定月次とは認定しない。",
+          "overrides": {
+            "reconstruction_enabled": 1,
+            "reconstructed_h1_premium": 1839424,
+            "reconstructed_prior_h1_premium": 1803773,
+            "domestic_revenue_factor": 1,
+            "unaffected_revenue_factor": 1,
+            "central_cost_mix": 0,
+            "reinsurance_rate_factor": 1,
+            "financial_low_mix": 0,
+            "other_revenue_current_mix": 0,
+            "other_cost_factor": 1,
+            "financing_cost_factor": 1,
+            "equity_income_factor": 1,
+            "tax_rate_factor": 1,
+            "nci_factor": 1,
+            "economic_other_delta": 0,
+            "additional_cost": 0
+          },
+          "revenue": 1668747.2313162466,
+          "profit": 356301.04333157674,
+          "operating_profit": null,
+          "revenueYoYDifference": null,
+          "revenueYoYPercent": null,
+          "profitYoYDifference": null,
+          "profitYoYPercent": null,
+          "revenueQoQDifference": -17439.768683753442,
+          "revenueQoQPercent": -1.034272514481105,
+          "profitQoQDifference": -84624.95666842326,
+          "profitQoQPercent": -19.19255309698753
+        },
+        {
+          "name": "baseのサービス費用率を前年Q1実績へ変更",
+          "scenario": "base",
+          "profit_key": "base_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "base_revenue",
+          "conditions": "R12不採用の基盤baseからサービス費用率だけ前年Q1実績へ変更。他の収益・再保険・金融・その他科目条件は固定。税前差約−66,699.05、税前約291,765.95。実績端点を用いた費用条件比較で、対象Q2災害発生額の予測ではない。",
+          "overrides": {
+            "reconstruction_enabled": 0,
+            "domestic_revenue_factor": 1,
+            "unaffected_revenue_factor": 1,
+            "central_cost_mix": 1,
+            "reinsurance_rate_factor": 1,
+            "financial_low_mix": 0,
+            "other_revenue_current_mix": 0,
+            "other_cost_factor": 1,
+            "financing_cost_factor": 1,
+            "equity_income_factor": 1,
+            "tax_rate_factor": 1,
+            "nci_factor": 1,
+            "economic_other_delta": 0,
+            "additional_cost": 0
+          },
+          "revenue": 1686187.0,
+          "profit": 291765.9476454735,
+          "operating_profit": null,
+          "revenueYoYDifference": null,
+          "revenueYoYPercent": null,
+          "profitYoYDifference": null,
+          "profitYoYPercent": null,
+          "revenueQoQDifference": 0.0,
+          "revenueQoQPercent": 0.0,
+          "profitQoQDifference": -149160.05235452647,
+          "profitQoQPercent": -33.828817614412955
+        },
+        {
+          "name": "既存モデル未包含費用100を一度追加する単位診断",
+          "scenario": "base",
+          "profit_key": "base_pre_tax",
+          "profit_metric": "pre_tax_profit",
+          "revenue_key": "base_revenue",
+          "conditions": "R12不採用の基盤baseに、既存費用・金融損益・その他科目とUに含まれない追加費用100だけがある条件。税前358,365、基盤との差−100。税率・非支配条件成立時の親会社差は約−74.7937。100は診断単位であり発生予測ではない。",
+          "overrides": {
+            "reconstruction_enabled": 0,
+            "domestic_revenue_factor": 1,
+            "unaffected_revenue_factor": 1,
+            "central_cost_mix": 0,
+            "reinsurance_rate_factor": 1,
+            "financial_low_mix": 0,
+            "other_revenue_current_mix": 0,
+            "other_cost_factor": 1,
+            "financing_cost_factor": 1,
+            "equity_income_factor": 1,
+            "tax_rate_factor": 1,
+            "nci_factor": 1,
+            "economic_other_delta": 0,
+            "additional_cost": 100
+          },
+          "revenue": 1686187.0,
+          "profit": 358365.0,
+          "operating_profit": null,
+          "revenueYoYDifference": null,
+          "revenueYoYPercent": null,
+          "profitYoYDifference": null,
+          "profitYoYPercent": null,
+          "revenueQoQDifference": 0.0,
+          "revenueQoQPercent": 0.0,
+          "profitQoQDifference": -82561.0,
+          "profitQoQPercent": -18.72445716514789
+        }
+      ],
+      "center_adoption": false
+    }
+  },
+  "review": {
+    "executed": true,
+    "passed": false,
+    "fully_verified": false,
+    "quality": "保留",
+    "scope": "初回の個別財務独立レビュー及び修正後の最終条件別表レビュー",
+    "reference_table_passed": true,
+    "normal_forecast_passed": false,
+    "counts": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0
+    },
+    "warnings": [
+      {
+        "severity": "High",
+        "category": "center_unadopted",
+        "message": "通常予想の中心値は採用保留。成立条件を指定した数値表は最終独立レビュー通過。条件を確定実績や確率的予測幅として扱わない。",
+        "status": "unresolved"
+      }
+    ],
+    "prior_issue_states": [
+      {
+        "index": 0,
+        "status": "resolved",
+        "reason": "R12を主3条件の根拠から除外し、追加本文・出典情報を保存したうえで未適格の別表条件へ分離した。適格根拠としての誤採用は解消。原表正確性・旧時点同一性そのものは未証明のまま留保する。"
+      },
+      {
+        "index": 1,
+        "status": "resolved",
+        "reason": "主条件の反映係数1／0.5／0.25を撤去し、S21のみの収益継続条件へ変更した。別表の1は推定反映率ではなく、明示した全面置換方法の採用切替である。通常中心の根拠不足は解消したと主張せず、中心採用を保留している。"
+      },
+      {
+        "index": 2,
+        "status": "resolved",
+        "reason": "税前専用出力・感応度と実数の感応度表を追加。主条件で不採用の復元入力、bear／bull専用入力、税前非影響の税率・非支配入力を区別した。"
+      },
+      {
+        "index": 3,
+        "status": "resolved",
+        "reason": "共通継続係数を科目別独立変数へ置換。共同変更はoverridesとして明記し、単独感応度への混入を解消した。"
+      },
+      {
+        "index": 4,
+        "status": "resolved",
+        "reason": "税前−2、親会社−1の表示集計差を独立計算・表示し、その他経済損益や浮動小数点誤差と区別した。"
+      },
+      {
+        "index": 5,
+        "status": "resolved",
+        "reason": "全3ケースに税率・非支配・表示差を含む親会社QnQブリッジを追加。YoYは比較資料不足としてnullを保持し、ゼロ残差による検証済み扱いをしていない。"
+      },
+      {
+        "index": 6,
+        "status": "resolved",
+        "reason": "D分類費用をUから除外し、既存費用率・個別費用変更・連結調整との重複も禁止する定義を追加した。"
+      },
+      {
+        "index": 7,
+        "status": "unresolved",
+        "reason": "2026年11月19日の公式発表予定日の一次照合は未了。旧基準日時点の保存状態と現在の発表済み状態は区別されており、このLowの照合留保単独では条件付き掲載を妨げない。"
+      }
+    ],
+    "findings": [],
+    "limitations": [
+      "本レビューは提示されたモデル・本文・条件表・検算資料の静的検査。シェル、画面、API、外部取得、コード再実行、原図の独立画像レビューは実施していない。",
+      "R12の確認範囲は提示記録の転記・差引算術まで。公式原表の正確性、公表日時、改訂履歴、旧基準日時点の同一性は認定しない。",
+      "R12別表の範囲・既経過認識対応、H1成長のQ2代理妥当性は未証明。国内増減への連結平均費用率適用にも地域・契約構成差が残る。",
+      "Q1からQ2への季節性、災害、市場・売却・再測定損益、連結範囲変化、U・Dの実額を推定した通常予想ではない。条件値に確率や上下限を付与しない。",
+      "前年Q2単独IFRS比較値、会社通期予想の前提と旧基準日時までの改定履歴は未確認。条件半期親会社利益の通期予想超過を会社予想の誤りや下期損失予測と解釈しない。",
+      "初回index 7の公式発表予定日照合はLowの留保として残る。target_already_announced=falseは旧時点保存値であり、現在の状態を示さない。",
+      "モデル・本文の実行未了記載と後段の専用検算結果は作業段階が異なる。提示専用検算は確認できるが、共通エンジンや標準画面の全面適合を認定しない。",
+      "reconstruction_enabledの0.01摂動は許容値0／1の外にある数式依存診断に限る。条件計算として認める切替は0／1であり、中間値や1超を採用ケースへ転用しない。"
+    ],
+    "artifact": {
+      "at": "2026-12-03T20:25:07+09:00",
+      "modelSha256": "aa2fa3e036e669ab8dcfa9e063680d26f3241a313901bfd7889b5383d8f77ded",
+      "reportSha256": "8dcd65108b241026d118423b88d71932c0e3f34a97d91f88b705160b235de849",
+      "caseSha256": "190859d288e48e7a081239e24129b461db9f91749f05fdb8d2080f932dbb7a16",
+      "reviewSha256": "eb76f3e66fe01772bedcc31f0fd3cb1900c15319f84698e097afdb12a5ec14e5"
+    }
+  },
+  "issues": [
+    {
+      "code": "8725",
+      "severity": "High",
+      "message": "通常予想の中心値は採用保留。成立条件を指定した数値表は最終独立レビュー通過。条件を確定実績や確率的予測幅として扱わない。",
+      "status": "unresolved"
+    }
+  ],
+  "assumptions": [
+    {
+      "code": "8725",
+      "id": "reconstructed_h1_premium",
+      "value": "1839424",
+      "rationale": "現在回収二次記録の復元額を保存する。旧基準日時点の確定月次として認定しない。主条件ではreconstruction_enabled=0。"
+    },
+    {
+      "code": "8725",
+      "id": "reconstructed_prior_h1_premium",
+      "value": "1803773",
+      "rationale": "今回追加された前年増減を含む提示記録から復元できるが、原表一致と旧時点同一性は未証明。"
+    },
+    {
+      "code": "8725",
+      "id": "reconstruction_enabled",
+      "value": "0",
+      "rationale": "0は財務原本のみの基盤条件。1は原表同一性・指標範囲・認識対応・H1成長のQ2代理妥当性がすべて成立する別表条件。中間反映率を推定しない。"
+    },
+    {
+      "code": "8725",
+      "id": "domestic_revenue_factor",
+      "value": "1",
+      "rationale": "国内主要2社外部保険収益835,134が対象Q2でも維持される条件。季節性を推定した係数ではない。"
+    },
+    {
+      "code": "8725",
+      "id": "unaffected_revenue_factor",
+      "value": "1",
+      "rationale": "国内主要2社以外と既存収益調整を含む851,053をQ1から継続する条件。"
+    },
+    {
+      "code": "8725",
+      "id": "bear_cost_mix",
+      "value": "1",
+      "rationale": "bearは前年Q1サービス費用率82.6542%を採用する条件。当年Q1再保険率と組み合わせるため前年総採算の再現ではない。"
+    },
+    {
+      "code": "8725",
+      "id": "central_cost_mix",
+      "value": "0",
+      "rationale": "baseとbullは当年Q1サービス費用率を継続する。通常中心の確率や災害損失予測を意味しない。"
+    },
+    {
+      "code": "8725",
+      "id": "reinsurance_rate_factor",
+      "value": "1",
+      "rationale": "Q1再保険費用率の継続条件。サービス費用率から独立させる。"
+    },
+    {
+      "code": "8725",
+      "id": "financial_low_mix",
+      "value": "0",
+      "rationale": "bear・baseは前年Q1の相殺後金融損益175,158を条件として採用する。正常利益や下限とは認定しない。"
+    },
+    {
+      "code": "8725",
+      "id": "financial_high_mix",
+      "value": "1",
+      "rationale": "bullは当年Q1金融損益245,685が再現する条件。旧版の中間値210,421.5から実績端点へ変更する。"
+    },
+    {
+      "code": "8725",
+      "id": "other_revenue_current_mix",
+      "value": "0",
+      "rationale": "既存モデルの前年Q1その他収益9,164を維持する条件。恒常収益の推定ではない。当年21,100との差11,936の全額を事業分割収益3,572と同一視しない。"
+    },
+    {
+      "code": "8725",
+      "id": "other_cost_factor",
+      "value": "1",
+      "rationale": "Q1その他費用の継続条件。既存全社費用・償却等を別途再控除しない。"
+    },
+    {
+      "code": "8725",
+      "id": "financing_cost_factor",
+      "value": "1",
+      "rationale": "Q1その他金融費用の継続条件。"
+    },
+    {
+      "code": "8725",
+      "id": "equity_income_factor",
+      "value": "1",
+      "rationale": "Q1持分法損益の継続条件。対象Q2の投資先損益や範囲変更は未確認。"
+    },
+    {
+      "code": "8725",
+      "id": "tax_rate_factor",
+      "value": "1",
+      "rationale": "111,141/440,926の実効税率が継続する場合に限った親会社利益の条件。税前計算から独立。"
+    },
+    {
+      "code": "8725",
+      "id": "nci_factor",
+      "value": "1",
+      "rationale": "Q1非支配持分帰属利益の継続条件。"
+    },
+    {
+      "code": "8725",
+      "id": "economic_other_delta",
+      "value": "0",
+      "rationale": "U。明示した金融損益・持分法損益・その他損益条件からの追加経済純損益差。Dに分類した費用、モデルで既に変更した金額、表示集計差を除外する。"
+    },
+    {
+      "code": "8725",
+      "id": "additional_cost",
+      "value": "0",
+      "rationale": "D。サービス費用・再保険費用・その他費用・金融損益等の既存モデルに未包含と明示できる追加費用のみ。Dに分類した費用はUから除外する。"
+    }
+  ],
+  "guidance": [],
+  "scheduleCheck": null,
+  "sourceHashes": {
+    "companies/8725/result.json": "a24e62f64fb43e093feffa9e4ef3f1a28a371a8b171f76a33bcfdbb513ed65b5",
+    "reports/8725.md": "982fb6c0dcf527afae99cb2a337dd50a3111bef53a9e0616b917bcb365d2d527",
+    "reports/8725_review.md": "7a817e313c569e7bb31cc33fd52b5541b1157b1b08417c5574e0acf030a10000",
+    "companies/8725/quality_review.json": "0edb1df5fea5bb280e56267ff522b0290e2363f84b17fcb405de12019b18ffa6"
+  }
+}

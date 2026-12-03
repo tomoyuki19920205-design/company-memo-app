@@ -3210,6 +3210,25 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
+  "3031-023de27da86734d04a969ff03c24020ca270b8d52d3bea087f5233a633f59f00": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません",
+      "発表前の予測ではありません"
+    ],
+    "numericComplete": true,
+    "monthlyState": "not_applicable",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "3035-4b152ed461818941ff2ce115c51e5028c4b13197950b76f92368ed2ba3119048": {
     "policyVersion": 2,
     "normal": false,
@@ -12084,6 +12103,24 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
+  "7601-42cd9a317e1bc2ddfd533c5e8866b78598359fd582c784bad36065381b4bdd7b": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": true,
+    "monthlyState": "complete",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "7603-be4e1de4a85c3cf8d3fd9ce0e063197ef4ce9e1b21e8347ff276e3505220e285": {
     "policyVersion": 2,
     "normal": false,
@@ -16693,7 +16730,7 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
-  "7601-42cd9a317e1bc2ddfd533c5e8866b78598359fd582c784bad36065381b4bdd7b": {
+  "8725-4903273170ac186daf32bb0485af6f57baa734722f5248183dff5f48820fcdab": {
     "policyVersion": 2,
     "normal": false,
     "structure": true,
@@ -16701,12 +16738,14 @@
     "machinePassed": false,
     "reviewPassed": false,
     "reasons": [
+      "売上または最終連結営業利益が未算定・数値未検証",
       "計算・原資料の検証未通過",
       "この版の独立レビュー未通過・未解決事項あり",
-      "品質状態が通常予測の採用条件を満たしていません"
+      "品質状態が通常予測の採用条件を満たしていません",
+      "発表前の予測ではありません"
     ],
-    "numericComplete": true,
-    "monthlyState": "complete",
+    "numericComplete": false,
+    "monthlyState": "not_applicable",
     "reviewState": "not_passed",
     "confirmedDefects": [],
     "defectAssessment": "not_individually_confirmed"
