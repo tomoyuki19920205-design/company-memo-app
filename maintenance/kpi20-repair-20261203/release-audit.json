@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-03T14:57:47+09:00",
-  "newCompanyCount": 2,
-  "newVersions": 2,
+  "at": "2026-12-03T15:21:14+09:00",
+  "newCompanyCount": 4,
+  "newVersions": 4,
   "oldVersionsPreserved": 816,
   "companies": [
     {
@@ -33,6 +33,40 @@
         ],
         "numericComplete": true,
         "monthlyState": "not_applicable",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "2742",
+      "companyName": "株式会社ハローズ",
+      "versionId": "2742-22a583a9b75fd0b1fa08c79615461213cfe657c33fbadf2174470d47f71d9157",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "date": "2026-12-25",
+      "asOf": "2026-12-03T14:37:14+09:00",
+      "revenue": 60300.516705125934,
+      "operatingProfit": 3285.2829812023883,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": true,
+        "monthlyState": "complete",
         "reviewState": "not_passed",
         "confirmedDefects": [],
         "defectAssessment": "not_individually_confirmed"
@@ -72,12 +106,45 @@
         "confirmedDefects": [],
         "defectAssessment": "not_individually_confirmed"
       }
+    },
+    {
+      "code": "8011",
+      "companyName": "株式会社三陽商会",
+      "versionId": "8011-62231b62c2c5eab924314ec1c06ac7f1cc43b0cd799eca9eecaf03a694a890d0",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "date": "2026-12-28",
+      "asOf": "2026-12-03T14:37:14+09:00",
+      "revenue": 16238.368874503456,
+      "operatingProfit": 1105.4442825887636,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": true,
+        "monthlyState": "complete",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
     }
   ],
   "allPriorDetailsUnchanged": true,
   "allPriorEligibilityUnchanged": true,
   "commonEngineUnchanged": true,
   "paidApiCalls": 0,
-  "desktopOperations": 0,
-  "existingSchedulesPreserved": true
+  "desktopOperations": 0
 }
