@@ -4176,6 +4176,26 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
+  "3222-bdd77baaa5cc939d218c31ff36082a448e7d7c78e268214ed2ee238a439f1dec": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "月次は売上・部分利益へ接続済み。最終連結調整が未算定",
+      "売上または最終連結営業利益が未算定・数値未検証",
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": false,
+    "monthlyState": "consolidation_pending",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "3246-13a1d7328548e0d4785da15f0900f99b8138dc7080445b66dda6c5fabcdc4af2": {
     "policyVersion": 2,
     "normal": false,
@@ -13999,6 +14019,26 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
+  "8227-e3142efe5aed90239f0143b003e82942729c99758e3ae1996bd8536a34fb0f49": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "月次は売上・部分利益へ接続済み。最終連結調整が未算定",
+      "売上または最終連結営業利益が未算定・数値未検証",
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": false,
+    "monthlyState": "consolidation_pending",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "8233-d0060a4fb928343b9e50202e95f9db92795ef0a7ad6128b508d4a2c247f0d2ad": {
     "policyVersion": 2,
     "normal": false,
@@ -14162,6 +14202,24 @@
       "source_date_parse"
     ],
     "defectAssessment": "confirmed_specific_defect"
+  },
+  "8278-f3281d77585e91fb302b444d266fee5fa8189e5a6defaef5d3ee42eda305dda3": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": true,
+    "monthlyState": "complete",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
   },
   "8570-2e67610f7a0a82432e28cff69bfb12d29bbb7f02115cab8d5670e25c073396fd": {
     "policyVersion": 2,
@@ -16545,7 +16603,7 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
-  "3222-bdd77baaa5cc939d218c31ff36082a448e7d7c78e268214ed2ee238a439f1dec": {
+  "9946-626f540241f93a30a39c8b5e6aabb14db90bda823b8c9947164b50dcaa96afa2": {
     "policyVersion": 2,
     "normal": false,
     "structure": true,
@@ -16553,14 +16611,12 @@
     "machinePassed": false,
     "reviewPassed": false,
     "reasons": [
-      "月次は売上・部分利益へ接続済み。最終連結調整が未算定",
-      "売上または最終連結営業利益が未算定・数値未検証",
       "計算・原資料の検証未通過",
       "この版の独立レビュー未通過・未解決事項あり",
       "品質状態が通常予測の採用条件を満たしていません"
     ],
-    "numericComplete": false,
-    "monthlyState": "consolidation_pending",
+    "numericComplete": true,
+    "monthlyState": "complete",
     "reviewState": "not_passed",
     "confirmedDefects": [],
     "defectAssessment": "not_individually_confirmed"

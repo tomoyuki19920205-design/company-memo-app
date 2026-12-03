@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-03T19:09:08+09:00",
-  "newCompanyCount": 8,
-  "newVersions": 8,
+  "at": "2026-12-03T19:24:56+09:00",
+  "newCompanyCount": 11,
+  "newVersions": 11,
   "oldVersionsPreserved": 816,
   "companies": [
     {
@@ -259,6 +259,110 @@
       "asOf": "2026-12-03T14:37:14+09:00",
       "revenue": 16238.368874503456,
       "operatingProfit": 1105.4442825887636,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": true,
+        "monthlyState": "complete",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "8227",
+      "companyName": "株式会社しまむら",
+      "versionId": "8227-e3142efe5aed90239f0143b003e82942729c99758e3ae1996bd8536a34fb0f49",
+      "target": {
+        "fiscalYearEnd": "2027-02-20",
+        "quarter": 3
+      },
+      "date": "2026-12-24",
+      "asOf": "2026-12-03T17:47:17+09:00",
+      "revenue": 188773.1633445,
+      "operatingProfit": null,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "月次は売上・部分利益へ接続済み。最終連結調整が未算定",
+          "売上または最終連結営業利益が未算定・数値未検証",
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": false,
+        "monthlyState": "consolidation_pending",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "8278",
+      "companyName": "株式会社フジ",
+      "versionId": "8278-f3281d77585e91fb302b444d266fee5fa8189e5a6defaef5d3ee42eda305dda3",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "date": "2027-01-08",
+      "asOf": "2026-12-03T17:52:20+09:00",
+      "revenue": 189812.82492409437,
+      "operatingProfit": -243.56537574549293,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": true,
+        "monthlyState": "complete",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "9946",
+      "companyName": "ミニストップ株式会社",
+      "versionId": "9946-626f540241f93a30a39c8b5e6aabb14db90bda823b8c9947164b50dcaa96afa2",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "date": "2027-01-07",
+      "asOf": "2026-12-03T18:54:55+09:00",
+      "revenue": 24751.583088884436,
+      "operatingProfit": -1405.9789625604662,
       "quality": "保留",
       "reviewPassed": false,
       "normal": false,
