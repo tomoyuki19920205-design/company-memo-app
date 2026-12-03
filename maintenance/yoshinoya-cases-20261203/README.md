@@ -1,0 +1,1 @@
+Yoshinoya-only conditional consolidated-profit reference. Six numeric cases; no selected normal center. Existing 815 versions and eligibility assessments unchanged. Common engine unchanged. Case formulas, assumptions, independent review and source snapshots are retained in work/yoshinoya-cases-20261203. Zero paid AI API calls and zero desktop operations.

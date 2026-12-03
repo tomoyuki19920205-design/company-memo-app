@@ -1,0 +1,331 @@
+{
+  "asOf": "2026-12-03T13:33:02+09:00",
+  "unit": "百万円",
+  "coreReference": {
+    "revenue": 63717.84458538022,
+    "cogs": 24155.43488231764,
+    "sga": 36729.71882480019,
+    "profit": 2832.690878262387
+  },
+  "priorConsolidated": {
+    "revenue": 56182.0,
+    "profit": 1120.0
+  },
+  "cases": [
+    {
+      "name": "9月1か月・Q2原価率・費用上期計上・20年償却",
+      "conditions": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "nov": 115.1,
+      "cogs_rate": 0.3791,
+      "revenue": 63717.84458538022,
+      "cogs": 24155.43488231764,
+      "sga": 36729.71882480019,
+      "profit": 2832.690878262387,
+      "kizuki_months": 1,
+      "kizuki_period": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "kizuki_annual_year": 2025,
+      "kizuki_fx": 156.54,
+      "kizuki_revenue": 484.62175,
+      "kizuki_op": 24.289789999999996,
+      "h1_fee": 317,
+      "q3_fee": 0,
+      "fee_total_condition": 317,
+      "goodwill": 3085.1551554367707,
+      "goodwill_years": 20,
+      "goodwill_amort": 12.85481314765321,
+      "other_adjustment": 166.80181770922962,
+      "other_adjustment_breakdown": {
+        "h1_fee_model_reversal": 166.80181770922962,
+        "incremental_ppa_amort": 0,
+        "other_gaap_and_eliminations": 0
+      },
+      "revenue_adjustment": 0,
+      "consolidated_revenue": 64202.46633538022,
+      "consolidated_op": 3010.927672823963,
+      "revenue_yoy": 0.1427586475273257,
+      "op_yoy": 1.6883282793071097,
+      "reservations": "2025損益は未レビュー参考値。季節性・成長・平均為替・PPA・費用配分は条件。未確認調整ゼロは影響なし感応度。"
+    },
+    {
+      "name": "9月1か月・下期原価率・費用上期計上・20年償却",
+      "conditions": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "nov": 115.1,
+      "cogs_rate": 0.3853,
+      "revenue": 63717.84458538022,
+      "cogs": 24550.485518747,
+      "sga": 36729.71882480019,
+      "profit": 2437.6402418330326,
+      "kizuki_months": 1,
+      "kizuki_period": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "kizuki_annual_year": 2025,
+      "kizuki_fx": 156.54,
+      "kizuki_revenue": 484.62175,
+      "kizuki_op": 24.289789999999996,
+      "h1_fee": 317,
+      "q3_fee": 0,
+      "fee_total_condition": 317,
+      "goodwill": 3085.1551554367707,
+      "goodwill_years": 20,
+      "goodwill_amort": 12.85481314765321,
+      "other_adjustment": 166.80181770922962,
+      "other_adjustment_breakdown": {
+        "h1_fee_model_reversal": 166.80181770922962,
+        "incremental_ppa_amort": 0,
+        "other_gaap_and_eliminations": 0
+      },
+      "revenue_adjustment": 0,
+      "consolidated_revenue": 64202.46633538022,
+      "consolidated_op": 2615.8770363946087,
+      "revenue_yoy": 0.1427586475273257,
+      "op_yoy": 1.3356044967809004,
+      "reservations": "2025損益は未レビュー参考値。季節性・成長・平均為替・PPA・費用配分は条件。未確認調整ゼロは影響なし感応度。"
+    },
+    {
+      "name": "9月1か月・下期原価率・費用Q3計上・20年償却",
+      "conditions": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "nov": 115.1,
+      "cogs_rate": 0.3853,
+      "revenue": 63717.84458538022,
+      "cogs": 24550.485518747,
+      "sga": 36729.71882480019,
+      "profit": 2437.6402418330326,
+      "kizuki_months": 1,
+      "kizuki_period": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "kizuki_annual_year": 2025,
+      "kizuki_fx": 156.54,
+      "kizuki_revenue": 484.62175,
+      "kizuki_op": 24.289789999999996,
+      "h1_fee": 0,
+      "q3_fee": 317,
+      "fee_total_condition": 317,
+      "goodwill": 3085.1551554367707,
+      "goodwill_years": 20,
+      "goodwill_amort": 12.85481314765321,
+      "other_adjustment": 0.0,
+      "other_adjustment_breakdown": {
+        "h1_fee_model_reversal": 0.0,
+        "incremental_ppa_amort": 0,
+        "other_gaap_and_eliminations": 0
+      },
+      "revenue_adjustment": 0,
+      "consolidated_revenue": 64202.46633538022,
+      "consolidated_op": 2132.0752186853792,
+      "revenue_yoy": 0.1427586475273257,
+      "op_yoy": 0.9036385881119458,
+      "reservations": "2025損益は未レビュー参考値。季節性・成長・平均為替・PPA・費用配分は条件。未確認調整ゼロは影響なし感応度。"
+    },
+    {
+      "name": "9月末みなし・損益取込なし・下期原価率・費用Q3",
+      "conditions": "2か月差維持、9/30みなし取得、Q3はBSのみ・償却翌月開始",
+      "nov": 115.1,
+      "cogs_rate": 0.3853,
+      "revenue": 63717.84458538022,
+      "cogs": 24550.485518747,
+      "sga": 36729.71882480019,
+      "profit": 2437.6402418330326,
+      "kizuki_months": 0,
+      "kizuki_period": "2か月差維持、9/30みなし取得、Q3はBSのみ・償却翌月開始",
+      "kizuki_annual_year": 2025,
+      "kizuki_fx": 156.54,
+      "kizuki_revenue": 0.0,
+      "kizuki_op": 0.0,
+      "h1_fee": 0,
+      "q3_fee": 317,
+      "fee_total_condition": 317,
+      "goodwill": 3085.1551554367707,
+      "goodwill_years": 20,
+      "goodwill_amort": 0.0,
+      "other_adjustment": 0.0,
+      "other_adjustment_breakdown": {
+        "h1_fee_model_reversal": 0.0,
+        "incremental_ppa_amort": 0,
+        "other_gaap_and_eliminations": 0
+      },
+      "revenue_adjustment": 0,
+      "consolidated_revenue": 63717.84458538022,
+      "consolidated_op": 2120.6402418330326,
+      "revenue_yoy": 0.13413272196397807,
+      "op_yoy": 0.8934287873509219,
+      "reservations": "2025損益は未レビュー参考値。季節性・成長・平均為替・PPA・費用配分は条件。未確認調整ゼロは影響なし感応度。"
+    },
+    {
+      "name": "9～11月取込・Q2原価率・費用Q3・5年償却",
+      "conditions": "期中決算を親会社へ整合する場合のみ9/1～11/30の3か月",
+      "nov": 115.1,
+      "cogs_rate": 0.3791,
+      "revenue": 63717.84458538022,
+      "cogs": 24155.43488231764,
+      "sga": 36729.71882480019,
+      "profit": 2832.690878262387,
+      "kizuki_months": 3,
+      "kizuki_period": "期中決算を親会社へ整合する場合のみ9/1～11/30の3か月",
+      "kizuki_annual_year": 2025,
+      "kizuki_fx": 156.54,
+      "kizuki_revenue": 1453.86525,
+      "kizuki_op": 72.86936999999999,
+      "h1_fee": 0,
+      "q3_fee": 317,
+      "fee_total_condition": 317,
+      "goodwill": 3085.1551554367707,
+      "goodwill_years": 5,
+      "goodwill_amort": 154.25775777183853,
+      "other_adjustment": 0.0,
+      "other_adjustment_breakdown": {
+        "h1_fee_model_reversal": 0.0,
+        "incremental_ppa_amort": 0,
+        "other_gaap_and_eliminations": 0
+      },
+      "revenue_adjustment": 0,
+      "consolidated_revenue": 65171.70983538022,
+      "consolidated_op": 2434.3024904905483,
+      "revenue_yoy": 0.16001049865402117,
+      "op_yoy": 1.1734843665094181,
+      "reservations": "2025損益は未レビュー参考値。季節性・成長・平均為替・PPA・費用配分は条件。未確認調整ゼロは影響なし感応度。"
+    },
+    {
+      "name": "11月110・下期原価率・9月1か月・費用Q3",
+      "conditions": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "nov": 110,
+      "cogs_rate": 0.3853,
+      "revenue": 63094.576010962635,
+      "cogs": 24310.3401370239,
+      "sga": 36668.4114413765,
+      "profit": 2115.8244325622363,
+      "kizuki_months": 1,
+      "kizuki_period": "2か月差維持、9/1取得、9/1～9/30の1か月",
+      "kizuki_annual_year": 2025,
+      "kizuki_fx": 156.54,
+      "kizuki_revenue": 484.62175,
+      "kizuki_op": 24.289789999999996,
+      "h1_fee": 0,
+      "q3_fee": 317,
+      "fee_total_condition": 317,
+      "goodwill": 3085.1551554367707,
+      "goodwill_years": 20,
+      "goodwill_amort": 12.85481314765321,
+      "other_adjustment": 0.0,
+      "other_adjustment_breakdown": {
+        "h1_fee_model_reversal": 0.0,
+        "incremental_ppa_amort": 0,
+        "other_gaap_and_eliminations": 0
+      },
+      "revenue_adjustment": 0,
+      "consolidated_revenue": 63579.197760962634,
+      "consolidated_op": 1810.259409414583,
+      "revenue_yoy": 0.13166490621484872,
+      "op_yoy": 0.6163030441201633,
+      "reservations": "2025損益は未レビュー参考値。季節性・成長・平均為替・PPA・費用配分は条件。未確認調整ゼロは影響なし感応度。"
+    }
+  ],
+  "sensitivities": [
+    {
+      "nov": 104.5,
+      "cogs_rate": 0.3791,
+      "revenue": 62422.42362678681,
+      "cogs": 23664.34079691488,
+      "sga": 36602.2956357235,
+      "profit": 2155.7871941484264
+    },
+    {
+      "nov": 110,
+      "cogs_rate": 0.3791,
+      "revenue": 63094.576010962635,
+      "cogs": 23919.153765755935,
+      "sga": 36668.4114413765,
+      "profit": 2507.010803830206
+    },
+    {
+      "nov": 115.1,
+      "cogs_rate": 0.3791,
+      "revenue": 63717.84458538022,
+      "cogs": 24155.43488231764,
+      "sga": 36729.71882480019,
+      "profit": 2832.690878262387
+    },
+    {
+      "nov": 117.4,
+      "cogs_rate": 0.3791,
+      "revenue": 63998.92649149011,
+      "cogs": 24261.9930329239,
+      "sga": 36757.36725261872,
+      "profit": 2979.5662059474853
+    },
+    {
+      "nov": 115.1,
+      "cogs_rate": 0.384,
+      "revenue": 63717.84458538022,
+      "cogs": 24467.652320786005,
+      "sga": 36729.71882480019,
+      "profit": 2520.4734397940265
+    },
+    {
+      "nov": 115.1,
+      "cogs_rate": 0.3853,
+      "revenue": 63717.84458538022,
+      "cogs": 24550.485518747,
+      "sga": 36729.71882480019,
+      "profit": 2437.6402418330326
+    }
+  ],
+  "originalPartialScenarios": {
+    "bear": {
+      "revenue": null,
+      "operating_profit": null,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 62422.42362678681,
+      "partial_operating_profit": 1768.7681676623615
+    },
+    "base": {
+      "revenue": null,
+      "operating_profit": null,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 63717.84458538022,
+      "partial_operating_profit": 2832.690878262387
+    },
+    "bull": {
+      "revenue": null,
+      "operating_profit": null,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 63998.926491490114,
+      "partial_operating_profit": 3088.3643809830246
+    }
+  },
+  "ppa": {
+    "fixedConsideration": 3744,
+    "acquisitionFxProxy": 159.7974398649599,
+    "bookNetAssetsProxy": 941.2069208046138,
+    "equityStake": 0.7,
+    "goodwillNeutralCondition": 3085.1551554367707,
+    "earnoutFairValueCondition": 0,
+    "identifiableNetUpliftCondition": 0,
+    "conditionNotEstimate": true
+  },
+  "fee": {
+    "h1Coefficient": 0.5261886993982007,
+    "disclosedApproximation": 317,
+    "notConfirmedCap": true
+  },
+  "attribution": {
+    "newQ3ActualContribution": 0,
+    "novAssumptionChange": 322.62605841753975,
+    "cogsAssumptionChange": 312.21743846836034,
+    "otherCalibrationChange": -22.10773098944628,
+    "total": 612.7357658964538,
+    "order": "新費用モデルで11月110・原価率38.4を基準→11月115.1→37.91。残差は範囲/ウェイト/費用推計方法等の変更。順序依存。"
+  },
+  "netAdjustmentThresholds": [
+    {
+      "cogs_rate": 0.3791,
+      "partial_profit": 2832.690878262387,
+      "netBurdenToEqualPrior": 1712.6908782623868
+    },
+    {
+      "cogs_rate": 0.3853,
+      "partial_profit": 2437.6402418330326,
+      "netBurdenToEqualPrior": 1317.6402418330326
+    }
+  ]
+}
