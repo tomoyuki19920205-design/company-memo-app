@@ -64,6 +64,7 @@ class ImportTests(unittest.TestCase):
         policy=module.forecast_eligibility(detail)
         self.assertTrue(policy['structure']);self.assertFalse(policy['dataComplete']);self.assertFalse(policy['normal'])
         detail['result']['monthly_validation']={'passed':True}
+        detail['result']['scenarios']={t:dict(revenue=100,operating_profit=10) for t in ('bear','base','bull')}
         self.assertTrue(module.forecast_eligibility(detail)['normal'])
         detail['review']['warnings']=[dict(severity='Critical',message='未解決の買収費用')]
         self.assertFalse(module.forecast_eligibility(detail)['normal'])
@@ -73,5 +74,13 @@ class ImportTests(unittest.TestCase):
         policy=module.forecast_eligibility(detail)
         self.assertTrue(detail['valid']);self.assertFalse(policy['normal']);self.assertFalse(policy['dataComplete'])
         self.assertEqual(path.read_bytes(),before)
+    def test_missing_review_is_not_a_confirmed_defect_and_null_profit_is_blocked(self):
+        detail=dict(valid=True,preAnnouncement=True,result=dict(quality='条件付き',machine_passed=True,sources=[]))
+        policy=module.forecast_eligibility(detail)
+        self.assertEqual(policy['reviewState'],'not_reviewed');self.assertEqual(policy['confirmedDefects'],[])
+        detail['review']=dict(executed=True,passed=True,warnings=[])
+        detail['result'].update(sources=[dict(title='月次')],monthly_validation=dict(passed=False,lineage_passed=True,state='consolidation_pending'),scenarios={t:dict(revenue=100,operating_profit=None) for t in ('bear','base','bull')})
+        policy=module.forecast_eligibility(detail)
+        self.assertTrue(policy['dataComplete']);self.assertFalse(policy['numericComplete']);self.assertFalse(policy['normal']);self.assertEqual(policy['confirmedDefects'],[])
 
 if __name__=="__main__":unittest.main()

@@ -72,6 +72,15 @@ test("reviewed scope change vetoes YoY without replacing the Viewer numbers",()=
   {fiscalYearEnd:"2025-07-31",quarter:4,scope:"単体",accountingBasis:"日本基準",unit:"百万円",sourceIds:["S2"]}]);
  assert.equal(p.revenueYoY.label,"—");assert.equal(p.current?.revenue,300);assert.equal(p.profitYoY.label,"—");
 });
+
+test("policy v2 requires a finite final consolidated profit despite review labels",()=>{
+ const v=normalVersion('v2','2026-12-03T08:58:42+09:00');
+ const complete:ForecastVersion={...v,eligibility:{...v.eligibility!,policyVersion:2,numericComplete:true}};
+ assert.equal(latestForecast([complete])?.id,'v2');
+ assert.equal(latestForecast([{...complete,operatingProfit:null}]),null);
+ assert.equal(latestForecast([{...complete,operatingProfit:NaN}]),null);
+ assert.equal(latestForecast([{...complete,eligibility:{...complete.eligibility!,numericComplete:false,monthlyState:'consolidation_pending'}}]),null);
+});
 test("sort retains missing forecasts at end and preserves company tie order",()=>{
   const rows=[{code:"1112",forecast:null},{code:"1113",forecast:{revenueYoY:{rate:.2}}},{code:"1111",forecast:{revenueYoY:{rate:.1}}}] as CalendarRow[];
   assert.deepEqual(sortCalendarRows(rows,"forecastRevenue",false).map(r=>r.code),["1113","1111","1112"]);

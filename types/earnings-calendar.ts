@@ -34,7 +34,7 @@ export interface ForecastVersion {
   target: TargetQuarter; asOf: string; version: string; savedAt: string;
   quality: string; reviewExecuted: boolean; reviewPassed: boolean;
   valid: boolean; preAnnouncement: boolean;
-  eligibility?: {policyVersion:1;normal:boolean;structure:boolean;dataComplete:boolean;machinePassed:boolean;reviewPassed:boolean;reasons:string[]};
+  eligibility?: {policyVersion:1|2;normal:boolean;structure:boolean;dataComplete:boolean;machinePassed:boolean;reviewPassed:boolean;reasons:string[];numericComplete?:boolean;monthlyState?:string;reviewState?:string;confirmedDefects?:string[];defectAssessment?:string};
   revenue: number | null; operatingProfit: number | null;
   revenueYoY: Growth; profitYoY: Growth;
 }

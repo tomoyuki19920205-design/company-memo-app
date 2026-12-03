@@ -1,0 +1,42 @@
+{
+  "forecast/backend.py": {
+    "before": "5b4c5e684d924e9618e73ff8246251fe1b79c40fa9741165add4358ba84e3930",
+    "after": "8232ac9a484e96afea68874dcead06b5b0aef75356dcf70e0e46d74842f6798d"
+  },
+  "forecast/engine.py": {
+    "before": "903ee5db4efb67fbdabd804653e5f3f3b94527e2c55e55fd29c7d410483ab8d2",
+    "after": "3917a16d293aa50cdd96b0acfeaeef9f00582bd9ca5faf697f0d0dc8a484bed9"
+  },
+  "forecast/finance.py": {
+    "before": "ee271e2f6f5910c9b0ccdccd8e98609454ef8e004329f7d4a180e2182403c30b",
+    "after": "9a09dffea69853859e8bfbaaf7ebd35d4e908347bc9482be06faefa3ae545a5d"
+  },
+  "forecast/monthly.py": {
+    "before": "b4195d65f4edd1fe020eaf516f001dcb6a530799d9c86f47a17a02df093e1ab9",
+    "after": "6321631303e05941ca33ee3c80738c1c53d4056572f51b42f1703557c69f7868"
+  },
+  "forecast/output.py": {
+    "before": "23af9232abc4bf7457e39285164d4dd18e5d04e2cd17229bc24a1c778b3fbbec",
+    "after": "6ef23fbf4387d0719174e6aed8ee309e81360da9cef54a74b484b23c83569167"
+  },
+  "forecast/quality.py": {
+    "before": "0cca3d8023640015ae5bcfcafa6cd1b28fd7c1bd6228d3a2769603aae817e322",
+    "after": "f396b8c289a70030a6509f1fa549822794423079df95b68ebc865eabd6b1c4e8"
+  },
+  "forecast/review.py": {
+    "before": "f1d30a184ba1e5f530cae46fd5a7b6d809c1ac3106f994e2f68ed9c0942228dd",
+    "after": "509f3290da20f39d68da34fc55890c26ad3c6e70059a8850d76865876af47624"
+  },
+  "forecast/sources.py": {
+    "before": "b1d86f17c5032842d309331c2c4a8a05dc4b1869909da6a13c85c0b0010df1d6",
+    "after": "4e895efcb9ee75812eb9b94d487499cc7fe32062e5f07733771ed0bd8088e878"
+  },
+  "forecast/util.py": {
+    "before": "6189d5509880c499a8635ad4cd46aaf87432f9d34e445944cc95072a6942ed56",
+    "after": "a7bc41149619861a3e837090151aa9b772a530da60a72f84998d8ff4ae611bc6"
+  },
+  "tests/test_consolidation_repair.py": {
+    "before": null,
+    "after": "f7a256dc660754fb809fcc7d83e3ed3f01bc0900747d9963a4723cede8fafa8f"
+  }
+}

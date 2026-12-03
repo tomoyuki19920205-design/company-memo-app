@@ -28,7 +28,9 @@ export function previousTarget(target: TargetQuarter): TargetQuarter {
 }
 export function isNormalForecast(v: ForecastVersion) {
   return v.valid && v.preAnnouncement && v.reviewExecuted === true && v.reviewPassed === true
-    && v.eligibility?.policyVersion === 1 && v.eligibility.normal === true
+    && (v.eligibility?.policyVersion === 1 || v.eligibility?.policyVersion === 2) && v.eligibility.normal === true
+    && Number.isFinite(v.revenue) && Number.isFinite(v.operatingProfit)
+    && (v.eligibility.policyVersion !== 2 || v.eligibility.numericComplete === true)
     && v.eligibility.structure && v.eligibility.dataComplete && v.eligibility.machinePassed && v.eligibility.reviewPassed
     && ["検証済み","条件付き"].includes(v.quality);
 }

@@ -12,6 +12,7 @@ import os
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 import re
+import math
 
 ROOT = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
@@ -22,18 +23,26 @@ def forecast_eligibility(detail):
     result=detail.get('result',{});review=detail.get('review',{});reasons=[]
     monthly=any(re.search(r'月次|monthly',s.get('title','')+' '+s.get('url',''),re.I) for s in result.get('sources',[]))
     audit=result.get('monthly_validation',{})
-    data_complete=(not monthly or audit.get('passed') is True)
-    if not data_complete:reasons.append('重要月次の取得・対象月・計算利用の検証未了')
+    monthly_state='not_applicable' if not monthly else audit.get('state') or ('complete' if audit.get('passed') is True else 'not_revalidated')
+    data_complete=(not monthly or audit.get('passed') is True or audit.get('lineage_passed') is True)
+    if not data_complete:reasons.append('重要月次の取得・対象月・計算利用の検証未了（個別不具合の確定とは区別）')
+    if monthly_state=='consolidation_pending':reasons.append('月次は売上・部分利益へ接続済み。最終連結調整が未算定')
+    numeric=all(type(result.get('scenarios',{}).get(t,{}).get(k)) in (int,float) and math.isfinite(result['scenarios'][t][k]) for t in ('bear','base','bull') for k in ('revenue','operating_profit'))
+    if not numeric:reasons.append('売上または最終連結営業利益が未算定・数値未検証')
     machine=result.get('machine_passed') is True
     if not machine:reasons.append('計算・原資料の検証未通過')
     critical=[w for w in review.get('warnings',[]) if str(w.get('severity','')).lower() in ('critical','high')]
     reviewed=review.get('executed') is True and review.get('passed') is True and not critical
-    if not reviewed:reasons.append('独立レビュー未通過または重大な未解決事項あり')
+    review_state='not_reviewed' if review.get('executed') is not True else 'passed' if reviewed else 'not_passed'
+    if not reviewed:reasons.append('この版の独立レビュー未実施' if review_state=='not_reviewed' else 'この版の独立レビュー未通過・未解決事項あり')
+    defects=[]
+    if audit.get('state')=='disconnected_or_data_invalid':defects.append('monthly_input_or_lineage')
+    if any('Invalid isoformat string' in s.get('error','') and not s.get('published_at') for s in result.get('sources',[])):defects.append('source_date_parse')
     structure=detail.get('valid') is True
     if not structure:reasons.append('形式検査未通過')
     if result.get('quality') not in ('検証済み','条件付き'):reasons.append('品質状態が通常予測の採用条件を満たしていません')
     if not detail.get('preAnnouncement'):reasons.append('発表前の予測ではありません')
-    return dict(policyVersion=1,normal=not reasons,structure=structure,dataComplete=data_complete,machinePassed=machine,reviewPassed=reviewed,reasons=reasons)
+    return dict(policyVersion=2,normal=not reasons,structure=structure,dataComplete=data_complete,machinePassed=machine,reviewPassed=reviewed,reasons=reasons,numericComplete=numeric,monthlyState=monthly_state,reviewState=review_state,confirmedDefects=defects,defectAssessment='confirmed_specific_defect' if defects else 'not_individually_confirmed')
 
 def refresh_eligibility(store, forecasts):
     assessments={v['id']:forecast_eligibility(read_json(store/'details'/(v['id']+'.json'))) for v in forecasts}
