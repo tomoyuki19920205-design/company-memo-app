@@ -93,6 +93,11 @@ def growth(current, comparison):
             tone = "positive" if rate > 0 else "negative" if rate < 0 else "neutral"
     return {"rate": rate, "label": label, "tone": tone, "note": note}
 
+
+def pre_announcement(result, cutoff, announcement):
+    # A historical cutoff does not make a newly created posthoc correction a forecast made then.
+    return result.get("forecast_classification") != "posthoc_verification" and cutoff < announcement
+
 def import_data(run=None, schedule=None, store=None):
     store = Path(store or ROOT / "server-data/earnings-calendar")
     store.mkdir(parents=True, exist_ok=True)
@@ -183,7 +188,7 @@ def _import(run, schedule, store):
                     "savedAt": datetime.fromtimestamp(report.stat().st_mtime, JST).isoformat(timespec="seconds"),
                     "quality": result["quality"], "reviewExecuted": bool(review.get("executed")),
                     "reviewPassed": bool(review.get("passed")), "valid": True,
-                    "preAnnouncement": instant < datetime.fromisoformat(ann).replace(tzinfo=JST),
+                    "preAnnouncement": pre_announcement(result, instant, datetime.fromisoformat(ann).replace(tzinfo=JST)),
                     "revenue": base["revenue"], "operatingProfit": base["operating_profit"],
                     "revenueYoY": growth(base["revenue"], result["comparisons"]["yoy"]["revenue"]),
                     "profitYoY": growth(base["operating_profit"], result["comparisons"]["yoy"]["operating_profit"])}

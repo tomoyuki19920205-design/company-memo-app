@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-03T19:24:56+09:00",
-  "newCompanyCount": 11,
-  "newVersions": 11,
+  "at": "2026-12-03T19:43:35+09:00",
+  "newCompanyCount": 12,
+  "newVersions": 12,
   "oldVersionsPreserved": 816,
   "companies": [
     {
@@ -171,6 +171,40 @@
           "品質状態が通常予測の採用条件を満たしていません"
         ],
         "numericComplete": false,
+        "monthlyState": "not_applicable",
+        "reviewState": "not_passed",
+        "confirmedDefects": [],
+        "defectAssessment": "not_individually_confirmed"
+      }
+    },
+    {
+      "code": "4645",
+      "companyName": "株式会社市進ホールディングス",
+      "versionId": "4645-db89004eb87fb0ee3aa6224ca17bfa9cfc495983960e6f06b038c59d038574eb",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3
+      },
+      "date": "2027-01-08",
+      "asOf": "2026-12-03T18:27:04+09:00",
+      "revenue": 4445.20025,
+      "operatingProfit": 14.189249999999447,
+      "quality": "保留",
+      "reviewPassed": false,
+      "normal": false,
+      "eligibility": {
+        "policyVersion": 2,
+        "normal": false,
+        "structure": true,
+        "dataComplete": true,
+        "machinePassed": false,
+        "reviewPassed": false,
+        "reasons": [
+          "計算・原資料の検証未通過",
+          "この版の独立レビュー未通過・未解決事項あり",
+          "品質状態が通常予測の採用条件を満たしていません"
+        ],
+        "numericComplete": true,
         "monthlyState": "not_applicable",
         "reviewState": "not_passed",
         "confirmedDefects": [],

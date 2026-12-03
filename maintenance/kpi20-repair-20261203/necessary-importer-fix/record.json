@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-03T19:32:36+09:00",
+  "reason": "旧基準日時を使った事後作成版を発表前予測と誤認する表示を防止。明示フラグのある新規版だけに適用。旧版・共通採用基準は不変。",
+  "file": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-17\\2026-11-3-5-1-api\\outputs\\company-viewer-calendar\\scripts\\import-earnings-calendar.py",
+  "before": "1a55476190441b890b13ca05a1cc6912c9682a05916c1159b3a6793c6e93a339",
+  "after": "e5620bb02fcf45370fde57eab299c33474425ae83206bbcbde4eb013def3d74b",
+  "tests": {
+    "passed": true,
+    "count": 5,
+    "testFile": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\kpi20-cli\\test-posthoc-import.py",
+    "sha256": "fafe2f5bcc7e805a0bb48fbf6b5a583d33bd4950a10d5634df7aeaf97d9599d4"
+  }
+}
