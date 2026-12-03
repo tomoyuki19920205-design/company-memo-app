@@ -1,0 +1,60 @@
+{
+  "code": "8766",
+  "at": "2026-12-03T20:34:52+09:00",
+  "passed": true,
+  "checks": [
+    {
+      "test": "同一対象期・旧基準日時を保持し、非開示営業利益を捏造しない",
+      "passed": true
+    },
+    {
+      "test": "全計算参照が有限数へ到達、条件表3件以上",
+      "passed": true
+    },
+    {
+      "test": "復元KPIの入力摂動が指定条件の税引前利益へ非ゼロで到達",
+      "passed": true
+    },
+    {
+      "test": "税引前利益の科目別比較ブリッジ一致",
+      "passed": true
+    }
+  ],
+  "engineErrors": [
+    "8月12日以降から旧cutoffまでの会社予想改定履歴は網羅未確認。",
+    "DCLの厳密な支配獲得日、取込期間、手数料収益、取得費用、PPAおよび連結消去は未確定。旧日本基準の海外期差を自動適用しない。",
+    "Q1集計差857・Q2集計差1163の原因は未解明。",
+    "R17の旧cutoff時点同一性・公表履歴・詳細脚注は未証明。現在原本の転記一致だけ解消。",
+    "S03・S11・S14は編集案が混在し、公表確定版と整合未確認の数値を主要入力にしない。",
+    "S04の修正純利益・持分割合・民保ベースを連結IFRS会計科目へ直接倍率適用しない。取得原価配分のIFRS確定状態も未確認。",
+    "U_R・Dの実額は未確定。条件付き出力は算定できるが無条件の連結予測ではない。",
+    "予測不足: base",
+    "予測不足: bear",
+    "予測不足: bull",
+    "公式発表予定本文と基準日時点未発表状態の網羅確認は未了。対象日照合警告に限定。",
+    "出典ID不明: R17",
+    "前年Q2単独の同一版IFRSトップライン・連結税前利益は未確認。",
+    "同一会計・連結範囲の比較四半期不足: yoy",
+    "和解の当期追加認識額・既存引当対応は未確認。通期影響軽微から当期0又は数値上限は導けない。",
+    "営業統計保険料とIFRS収益の対象範囲・既経過化・季節性対応は未証明。全面比例は別表の成立条件。",
+    "固定財務の反復・前年費用率への回復は条件付きベンチマーク。対象期災害・準備金・海外為替・金融評価損益の通常中心を支持する情報は不足。",
+    "増減要因エラー: 残差分類不正",
+    "売上・営業利益のYoY/QnQ増減説明不足",
+    "親会社利益に必要な対象期税額・非支配持分は未算定。税前への接続とは別の任意追加課題。",
+    "資料確認未了: already_announced",
+    "資料確認未了: company_guidance",
+    "資料確認未了: historical",
+    "資料確認未了: presentation",
+    "資料確認未了: segments_kpi",
+    "資料確認未了: subsequent_disclosures"
+  ],
+  "sharedOperatingProfitDiagnosticsNotApplicable": true,
+  "appropriateProfitMetric": "IFRS連結税引前四半期利益",
+  "numericCases": 9,
+  "pendingIndependentFinalReview": false,
+  "referenceOnly": true,
+  "referenceTableReviewPassed": true,
+  "reviewHash": "aeebb201c5dad81fe563795f48d1dd9966e1803cb74e76690e7cdf3c268d6a6b",
+  "reportHash": "5e55fd4b5c7eb577171d2aa181d8d7bea0add9148cefea74bb4da7a280304263",
+  "reviewStatusRenderOnly": true
+}
