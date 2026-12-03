@@ -1,0 +1,49 @@
+{
+  "code": "7601",
+  "at": "2026-12-03T19:51:51+09:00",
+  "passed": true,
+  "checks": [
+    {
+      "test": "全シナリオのYoY/QnQ売上・利益ブリッジ一致",
+      "passed": true
+    },
+    {
+      "test": "11月全店売上指数1ポイント変化が全条件の売上と利益に非ゼロで到達",
+      "passed": true
+    },
+    {
+      "test": "対象全月の入力が全3ケースの算定可能な売上・利益へ接続し摂動に反応（連結未算定は別記）",
+      "passed": true
+    },
+    {
+      "test": "前年同期・直前四半期の比較値が取得できる",
+      "passed": true
+    }
+  ],
+  "engineErrors": [
+    "11月指数、前年月別配分、年度店舗売上比率の本部収入への適用は条件であり実績ではない。",
+    "Dの実額は未確認。D=0は包含条件。",
+    "S08のLP全店売上には同一資料内の不整合があり、計算根拠へ使用していない。",
+    "S11は一覧資料であり数値入力根拠から除外。掲載先本文の業績影響と追加開示の網羅性は未確認。",
+    "SS差額費用率は実績に校正した代理だが、有人業務の限界費用や契約別採算は未測定。工場・無人・商品構成変化を含む。",
+    "base/bullのQ2残余採算継続にはLP利益290.026、SS対象外業務、その他事業、全社費82.526の継続が必要。夏季から秋季への変化は確定していない。",
+    "公式発表予定日未確認のためannouncement_date=nullを保持。",
+    "対象期の経常利益・純利益は営業外損益・特別損益・税効果の仮定未設定により算定対象外。連結営業利益の接続未完了を意味しない。",
+    "短信営業利益261と中期計画248の差13は原因未解消。",
+    "資料確認未了: already_announced",
+    "資料確認未了: presentation",
+    "資料確認未了: segments_kpi",
+    "資料確認未了: subsequent_disclosures",
+    "通常中心予測を支持する証拠は不足。reference_onlyを維持する。"
+  ],
+  "monthlyPassed": true,
+  "monthlyLineagePassed": true,
+  "monthlyState": "complete",
+  "numericCases": 5,
+  "pendingIndependentFinalReview": false,
+  "referenceOnly": true,
+  "referenceTableReviewPassed": true,
+  "reviewHash": "69f4725bb6147cbc6908109f911182f08d46536913d726bf387126e2e0193381",
+  "reportHash": "bebfa9bee047260ec05cfe4ce4574b4ae2fa6561bee84f99408eb6f44c3cfc4a",
+  "reviewStatusRenderOnly": true
+}
