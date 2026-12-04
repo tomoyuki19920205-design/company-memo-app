@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T10:34:33+09:00",
+  "passed": true,
+  "example": {
+    "kind": "declared_alternative_not_probability_interval",
+    "value": -0.026,
+    "reason": "部分維持",
+    "operating_profit": 111.59483990999979,
+    "change": -87.92099629040013,
+    "scenario_profit_changes": {
+      "bear": 0.0,
+      "base": 0.0,
+      "bull": -87.92099629040013
+    },
+    "base_operating_profit": -72.6053511096743,
+    "base_change": 0.0,
+    "scenario_operating_profits": {
+      "bear": -348.1621755000001,
+      "base": -72.6053511096743,
+      "bull": 111.59483990999979
+    },
+    "comparison_scenario": "bull"
+  },
+  "nonconsolidatedLabels": 14
+}

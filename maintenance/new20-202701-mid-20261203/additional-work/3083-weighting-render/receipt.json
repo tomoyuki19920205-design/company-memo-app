@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-04T09:31:36+09:00",
+  "phase": "D",
+  "change": "Only weighting description serialized; no numeric or formula changes",
+  "preserved": [
+    {
+      "method": "同一集計範囲の前年9月・10月・11月売上金額による加重が必要",
+      "weights": null,
+      "evidence_status": "保存された月次資料は前年比指標を掲載するが、対応する前年月別売上金額は記載していない。",
+      "alternative_weight_basis": null,
+      "sensitivity_constraint": "月別ウェイトは非負、合計1。同一範囲の前年四半期売上金額も別途必要。",
+      "sensitivity": "全店前年比の加重結果は正のウェイトのもとで各月値の最小値と最大値の間となるが、金額基準と範囲差が不明なため売上・利益の金額感応度を算定できない。",
+      "alternative_cases": [],
+      "unresolved": "暦日数は衣料品の月別需要や重衣料構成を説明しないため代替ウェイトとして採用しない。根拠のない単純平均も採用しない。"
+    }
+  ],
+  "newAiCalls": 0,
+  "rawReview": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\3083\\review\\companies\\3083\\history\\invalid_review_1796344021533348800\\independent_review.json",
+  "quality": "保留"
+}

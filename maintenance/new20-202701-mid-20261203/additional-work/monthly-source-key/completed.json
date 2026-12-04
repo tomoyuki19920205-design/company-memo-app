@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T09:17:38+09:00",
+  "phase": "D",
+  "testsPassed": 6,
+  "paidApiCalls": 0,
+  "quota": {
+    "checkedAt": "2026-12-04T09:17:21+09:00",
+    "minimumRemainingPercent": 70,
+    "windows": [
+      {
+        "limitId": "codex",
+        "window": "primary",
+        "windowDurationMins": 10080,
+        "usedPercent": 30,
+        "remainingPercent": 70,
+        "resetsAt": 1796889560
+      }
+    ],
+    "thresholdRemainingPercent": 30,
+    "pauseRequired": false,
+    "source": "Codex account/rateLimits/read",
+    "readOnly": true,
+    "paidApiCalls": 0
+  },
+  "measurementLimitation": "親チャット修復トークン取得不可。Bの会社分析と時間が重なるため利用枠%差をDへ正確に配分不可。"
+}

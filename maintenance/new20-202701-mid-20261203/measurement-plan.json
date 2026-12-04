@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-astra",
+  "reasoningEffort": "medium",
+  "reasoningBasis": "既存Start-Forecast.ps1/forecast.backend.CodexBackendの既定値。前回修復20社の初回生成・標準レビューと同一。前回の一部追加修復highは今回の標準工程に追加しない。",
+  "companyConcurrency": 4,
+  "companyInternalConcurrency": 1,
+  "phases": {
+    "A": "選定・既存データ照合・計測設定（親チャットの初期CLI前消費は開始計測に含められない）",
+    "B": "会社別資料探索・原本収集・新規予測・検算・独立レビュー・必要な内容修正・レポート",
+    "C": "本番反映と最終報告",
+    "D": "今回固有のプログラム不具合修復。新規計測スクリプトの初期設定はA",
+    "E": "全体"
+  },
+  "stopRemainingPercent": 30,
+  "quotaScope": "アカウント全体。他セッション消費を分離不可。読み取りは30秒間隔。リセットを区切ってポイント差を集計。",
+  "tokenScope": "会社別CLIイベントのみ実測。親チャットトークンは取得不可。キャッシュは入力の内数、推論は出力の内数。",
+  "paidApiCalls": 0,
+  "desktopOperations": 0
+}

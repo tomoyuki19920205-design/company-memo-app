@@ -1,0 +1,337 @@
+{
+  "code": "1419",
+  "at": "2026-12-04T11:17:14+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\result.json": "b3969fd44237b086b1cafe9c117bffaf7d2a5de3bd549cd32e6ddb1086ed9ebe",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\model.json": "5433c5143c4d792917017649fa3aa8a68f78ee42152ba45542c5c9e92a8a8919",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\validation.json": "5a3143bf8c78d61726187a64b49b75fd176ec871510cf553faf146d53d475666",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\quality_review.json": "5948f9921bcba1fd5e37b2e59768c14f5710aa288dee58674cd711723706cd48",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\independent_review.json": "b453641ed99c4aeac1857feae46d30ce9a8303571bf69838ac85b7cea0f596d0",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\focused-review.json": "4b6c386deac39d47f4d02bb9c8048020e2f3831bb20a93f1720bdd3bd863d21a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\conditional-cases.json": "c73c77a44f77da38de054c4b041d9130d5468f606d2cb89b3748f6ff84cd1cb3",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\companies\\1419\\source_manifest.json": "8943379df365b0165097a033aad8fb2c751295eb6203937fe8d240afcac9ec12",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\reports\\1419.md": "e753ff623e315d3eea8840ad2c522055a12263c1435a33776acd5a8e738bca09",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\new20-202701-mid-20261203\\companies\\1419\\final\\reports\\1419_review.md": "b41c16e40ada8936ef2eb2688aa3d25cc5293640a7675cbcef7e10ea276ba932"
+  },
+  "completionReceiptSha256": "ad479695800941edd5527721d0ae0b03c27f90153b9482e3ecccc78dd13ae654",
+  "scenarios": {
+    "bear": {
+      "revenue": 50990.02166963002,
+      "operating_profit": 266.402153704621,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 61499.61136296529,
+      "operating_profit": 3934.0943598017984,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 70277.16334090839,
+      "operating_profit": 6743.57373512238,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "period_type": "四半期単独",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S11",
+        "month": "2026-09",
+        "scope": "戸建分譲",
+        "metric": "受注金額前年同月比（単月）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 134,
+        "input_id": "detached_sep",
+        "input_value": 134,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "detached_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 50990.02166963002,
+            "perturbed_output": 50995.7203509487
+          },
+          {
+            "scenario": "bear",
+            "input_id": "detached_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 266.402153704621,
+            "perturbed_output": 267.8104542966248
+          },
+          {
+            "scenario": "base",
+            "input_id": "detached_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 61499.61136296529,
+            "perturbed_output": 61505.31004428397
+          },
+          {
+            "scenario": "base",
+            "input_id": "detached_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 3934.0943598017984,
+            "perturbed_output": 3935.559647206981
+          },
+          {
+            "scenario": "bull",
+            "input_id": "detached_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 70277.16334090839,
+            "perturbed_output": 70282.86202222707
+          },
+          {
+            "scenario": "bull",
+            "input_id": "detached_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 6743.57373512238,
+            "perturbed_output": 6745.067515934163
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-10",
+        "scope": "戸建分譲",
+        "metric": "受注金額前年同月比（単月）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 161,
+        "input_id": "detached_oct",
+        "input_value": 161,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "detached_oct",
+            "zero_effect_explanation": {
+              "recognition_rate_ref": "bear_oct_recognition_rate",
+              "deferred_amount_ref": "bear_new_contract_carryforward",
+              "source_ids": [
+                "S04"
+              ],
+              "locator": "PDF page 2 A4/A5",
+              "reason": "指定した完成契約の引渡月が四半期末11月30日より後になる。対象期売上・利益には影響せず、新規契約の翌期繰越額が増減する。実際の会社全体受注残ではない。"
+            },
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 50990.02166963002,
+            "perturbed_output": 50990.02166963002
+          },
+          {
+            "scenario": "bear",
+            "input_id": "detached_oct",
+            "zero_effect_explanation": {
+              "recognition_rate_ref": "bear_oct_recognition_rate",
+              "deferred_amount_ref": "bear_new_contract_carryforward",
+              "source_ids": [
+                "S04"
+              ],
+              "locator": "PDF page 2 A4/A5",
+              "reason": "指定した完成契約の引渡月が四半期末11月30日より後になる。対象期売上・利益には影響せず、新規契約の翌期繰越額が増減する。実際の会社全体受注残ではない。"
+            },
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 266.402153704621,
+            "perturbed_output": 266.402153704621
+          },
+          {
+            "scenario": "base",
+            "input_id": "detached_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 61499.61136296529,
+            "perturbed_output": 61506.68651681144
+          },
+          {
+            "scenario": "base",
+            "input_id": "detached_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 3934.0943598017984,
+            "perturbed_output": 3935.9135760802237
+          },
+          {
+            "scenario": "bull",
+            "input_id": "detached_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 70277.16334090839,
+            "perturbed_output": 70284.23849475454
+          },
+          {
+            "scenario": "bull",
+            "input_id": "detached_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 6743.57373512238,
+            "perturbed_output": 6745.428327170041
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-11",
+        "scope": "戸建分譲",
+        "metric": "受注金額前年同月比（単月）",
+        "status": "forecast",
+        "publication_status": "not_published",
+        "observation_limitation": null,
+        "observed_value": null,
+        "input_id": "detached_nov",
+        "input_value": 161,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "detached_nov",
+            "zero_effect_explanation": {
+              "recognition_rate_ref": "bear_nov_recognition_rate",
+              "deferred_amount_ref": "bear_new_contract_carryforward",
+              "source_ids": [
+                "S04"
+              ],
+              "locator": "PDF page 2 A4/A5",
+              "reason": "指定した完成契約の引渡月が四半期末11月30日より後になる。対象期売上・利益には影響せず、新規契約の翌期繰越額が増減する。実際の会社全体受注残ではない。"
+            },
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 50990.02166963002,
+            "perturbed_output": 50990.02166963002
+          },
+          {
+            "scenario": "bear",
+            "input_id": "detached_nov",
+            "zero_effect_explanation": {
+              "recognition_rate_ref": "bear_nov_recognition_rate",
+              "deferred_amount_ref": "bear_new_contract_carryforward",
+              "source_ids": [
+                "S04"
+              ],
+              "locator": "PDF page 2 A4/A5",
+              "reason": "指定した完成契約の引渡月が四半期末11月30日より後になる。対象期売上・利益には影響せず、新規契約の翌期繰越額が増減する。実際の会社全体受注残ではない。"
+            },
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 266.402153704621,
+            "perturbed_output": 266.402153704621
+          },
+          {
+            "scenario": "base",
+            "input_id": "detached_nov",
+            "zero_effect_explanation": {
+              "recognition_rate_ref": "base_nov_recognition_rate",
+              "deferred_amount_ref": "base_new_contract_carryforward",
+              "source_ids": [
+                "S04"
+              ],
+              "locator": "PDF page 2 A4/A5",
+              "reason": "指定した完成契約の引渡月が四半期末11月30日より後になる。対象期売上・利益には影響せず、新規契約の翌期繰越額が増減する。実際の会社全体受注残ではない。"
+            },
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 61499.61136296529,
+            "perturbed_output": 61499.61136296529
+          },
+          {
+            "scenario": "base",
+            "input_id": "detached_nov",
+            "zero_effect_explanation": {
+              "recognition_rate_ref": "base_nov_recognition_rate",
+              "deferred_amount_ref": "base_new_contract_carryforward",
+              "source_ids": [
+                "S04"
+              ],
+              "locator": "PDF page 2 A4/A5",
+              "reason": "指定した完成契約の引渡月が四半期末11月30日より後になる。対象期売上・利益には影響せず、新規契約の翌期繰越額が増減する。実際の会社全体受注残ではない。"
+            },
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 3934.0943598017984,
+            "perturbed_output": 3934.0943598017984
+          },
+          {
+            "scenario": "bull",
+            "input_id": "detached_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 70277.16334090839,
+            "perturbed_output": 70284.01026398531
+          },
+          {
+            "scenario": "bull",
+            "input_id": "detached_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 6743.57373512238,
+            "perturbed_output": 6745.36850162012
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  },
+  "publicationMetadata": {
+    "at": "2026-12-04T11:17:42+09:00",
+    "before": {
+      "date": "2027-01-13",
+      "scope": "連結"
+    },
+    "after": {
+      "date": "2027-01-13",
+      "scope": "連結"
+    },
+    "financialModelUnchanged": true,
+    "numericChange": false,
+    "independentReviewPreserved": true
+  }
+}

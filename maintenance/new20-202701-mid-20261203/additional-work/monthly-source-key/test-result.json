@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-04T11:09:18+09:00",
+  "passed": true,
+  "cases": [
+    "independent monthly primary sources accepted",
+    "wrong source rejected",
+    "wrong value rejected",
+    "zero multiplication rejected",
+    "after-cutoff rejected",
+    "unpublished as fact rejected"
+  ],
+  "quota": {
+    "checkedAt": "2026-12-04T11:08:53+09:00",
+    "minimumRemainingPercent": 53,
+    "windows": [
+      {
+        "limitId": "codex",
+        "window": "primary",
+        "windowDurationMins": 10080,
+        "usedPercent": 47,
+        "remainingPercent": 53,
+        "resetsAt": 1796889560
+      }
+    ],
+    "thresholdRemainingPercent": 30,
+    "pauseRequired": false,
+    "source": "Codex account/rateLimits/read",
+    "readOnly": true,
+    "paidApiCalls": 0
+  }
+}

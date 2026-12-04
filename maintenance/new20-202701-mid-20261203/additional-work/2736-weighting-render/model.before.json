@@ -1,0 +1,880 @@
+{
+  "schema_version": "2.0",
+  "code": "2736",
+  "company_name": "フェスタリアホールディングス株式会社",
+  "as_of": "2026-12-03T23:23:12+09:00",
+  "announcement_date": null,
+  "period": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "forecast_status": "insufficient_evidence",
+  "inputs": [
+    {
+      "id": "monthly_sep",
+      "value": 113.8,
+      "kind": "fact",
+      "unit": "prior_year_100",
+      "source_ids": [
+        "S06",
+        "S05"
+      ],
+      "locator": "各PDF page 1、全店売上高・9月",
+      "qualification": "公表された月次速報値。連結会計売上高の確定実績とは区別する。"
+    },
+    {
+      "id": "monthly_oct",
+      "value": 102.4,
+      "kind": "fact",
+      "unit": "prior_year_100",
+      "source_ids": [
+        "S05"
+      ],
+      "locator": "PDF page 1、全店売上高・10月",
+      "qualification": "公表された月次速報値。連結会計売上高の確定実績とは区別する。"
+    },
+    {
+      "id": "monthly_sep_oct",
+      "value": 106.9,
+      "kind": "fact",
+      "unit": "prior_year_100",
+      "source_ids": [
+        "S05"
+      ],
+      "locator": "PDF page 1、全店売上高・上期計",
+      "qualification": "10月速報掲載時点の9～10月累計。11月実績ではない。"
+    },
+    {
+      "id": "prior_revenue",
+      "value": 2052.218,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S04"
+      ],
+      "locator": "PDF page 8、当第1四半期連結累計期間・売上高、千円から換算"
+    },
+    {
+      "id": "prior_gross_profit",
+      "value": 1260.841,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S04"
+      ],
+      "locator": "PDF page 8、当第1四半期連結累計期間・売上総利益、千円から換算"
+    },
+    {
+      "id": "prior_sga",
+      "value": 1395.142,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S04"
+      ],
+      "locator": "PDF page 8、当第1四半期連結累計期間・販売費及び一般管理費、千円から換算"
+    },
+    {
+      "id": "prior_op",
+      "value": -134.3,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S04"
+      ],
+      "locator": "PDF page 8、当第1四半期連結累計期間・営業損失、千円から換算"
+    },
+    {
+      "id": "annual_revenue",
+      "value": 10315.902,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 10、当連結会計年度・売上高、千円から換算"
+    },
+    {
+      "id": "annual_op",
+      "value": 239.771,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 10、当連結会計年度・営業利益、千円から換算"
+    },
+    {
+      "id": "annual_gross_profit",
+      "value": 6199.358,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 10、当連結会計年度・売上総利益、千円から換算"
+    },
+    {
+      "id": "annual_sga",
+      "value": 5959.587,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 10、当連結会計年度・販売費及び一般管理費、千円から換算"
+    },
+    {
+      "id": "q3_revenue",
+      "value": 7483.016,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S03"
+      ],
+      "locator": "PDF page 8、当第3四半期連結累計期間・売上高、千円から換算"
+    },
+    {
+      "id": "q3_op",
+      "value": 87.648,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S03"
+      ],
+      "locator": "PDF page 8、当第3四半期連結累計期間・営業利益、千円から換算"
+    },
+    {
+      "id": "q3_gross_profit",
+      "value": 4527.283,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S03"
+      ],
+      "locator": "PDF page 8、当第3四半期連結累計期間・売上総利益、千円から換算"
+    },
+    {
+      "id": "q3_sga",
+      "value": 4439.634,
+      "kind": "fact",
+      "unit": "百万円",
+      "source_ids": [
+        "S03"
+      ],
+      "locator": "PDF page 8、当第3四半期連結累計期間・販売費及び一般管理費、千円から換算"
+    },
+    {
+      "id": "guidance_h1_revenue",
+      "value": 5060,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・第2四半期累計"
+    },
+    {
+      "id": "guidance_h1_op",
+      "value": 150,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・第2四半期累計"
+    },
+    {
+      "id": "guidance_h1_ordinary",
+      "value": 120,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・第2四半期累計"
+    },
+    {
+      "id": "guidance_h1_net",
+      "value": 65,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・第2四半期累計"
+    },
+    {
+      "id": "guidance_fy_revenue",
+      "value": 10600,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・通期"
+    },
+    {
+      "id": "guidance_fy_op",
+      "value": 350,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・通期"
+    },
+    {
+      "id": "guidance_fy_ordinary",
+      "value": 280,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・通期"
+    },
+    {
+      "id": "guidance_fy_net",
+      "value": 170,
+      "kind": "company_guidance",
+      "unit": "百万円",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、2027年8月期連結業績予想・通期"
+    }
+  ],
+  "calculations": [
+    {
+      "id": "previous_quarter_revenue",
+      "formula": "annual_revenue-q3_revenue"
+    },
+    {
+      "id": "previous_quarter_op",
+      "formula": "annual_op-q3_op"
+    },
+    {
+      "id": "previous_quarter_gross_profit",
+      "formula": "annual_gross_profit-q3_gross_profit"
+    },
+    {
+      "id": "previous_quarter_sga",
+      "formula": "annual_sga-q3_sga"
+    },
+    {
+      "id": "prior_gross_margin",
+      "formula": "prior_gross_profit/prior_revenue"
+    },
+    {
+      "id": "previous_quarter_gross_margin",
+      "formula": "previous_quarter_gross_profit/previous_quarter_revenue"
+    },
+    {
+      "id": "implied_sep_share_in_two_months",
+      "formula": "(monthly_sep_oct-monthly_oct)/(monthly_sep-monthly_oct)"
+    },
+    {
+      "id": "implied_oct_share_in_two_months",
+      "formula": "(monthly_sep-monthly_sep_oct)/(monthly_sep-monthly_oct)"
+    }
+  ],
+  "monthly_model": {
+    "reporting": "yes",
+    "status": "incomplete",
+    "series": [
+      {
+        "source_id": "S05",
+        "scope": "全店：国内直営店＋EC＋富裕層ビジネス",
+        "metric": "売上高",
+        "segment": "宝飾品の製造及び販売の単一セグメントのうち国内事業",
+        "scope_bridge": "全店月次は国内直営店、EC、富裕層ビジネスを含むため、これらの増収や新店効果を別途加算しない。台湾小売、ベトナム外部販売等の連結外部売上を別途接続し、内部取引を消去する必要がある。FC売上の存在や範囲は提示原文から確認できない。S04 page 4では国内店舗の発生ベース増収と引渡しベースの会計売上減収が併存しており、月次から会計売上への計上時期調整も必要。対象四半期の各調整額は未算定。",
+        "weighting": {
+          "method": "前年同月の同一範囲売上金額による加重が必要",
+          "monthly_amounts_status": "提示月次原文では非開示",
+          "partial_evidence": "S05の9月、10月、累計比率から9～10月内の前年売上構成を代数的に逆算できる。ただし比率が小数第1位に丸められているため概算にとどまる。",
+          "partial_weight_refs": [
+            "implied_sep_share_in_two_months",
+            "implied_oct_share_in_two_months"
+          ],
+          "sensitivity_constraint": "9～10月内の構成比合計は1。四半期全体では9月、10月、11月の前年売上ウェイト合計を1とする必要がある。",
+          "unresolved": "前年11月金額および四半期国内事業金額が不明であり、四半期ウェイトは識別できない。S10の前年同月比だけでは前年月別金額を復元できない。",
+          "alternative_cases": [],
+          "profit_sensitivity_formula": null,
+          "not_estimated_reason": "11月ウェイトと会計売上への接続が未確定のため、根拠のない均等配分や利益感応度の数値化を行わない。"
+        },
+        "months": [
+          {
+            "month": "2026-09",
+            "status": "actual",
+            "input_id": "monthly_sep",
+            "scale": 0.01,
+            "source_ids": [
+              "S06",
+              "S05"
+            ],
+            "locator": "各PDF page 1、全店売上高・9月"
+          },
+          {
+            "month": "2026-10",
+            "status": "actual",
+            "input_id": "monthly_oct",
+            "scale": 0.01,
+            "source_ids": [
+              "S05"
+            ],
+            "locator": "PDF page 1、全店売上高・10月"
+          },
+          {
+            "month": "2026-11",
+            "status": "forecast",
+            "input_id": null,
+            "scale": 1,
+            "publication_status": "unknown",
+            "retrieval_status": "not_established",
+            "reason": "予測対象月として記録するが数値仮定は未設定。保存原文に11月速報はなく、未公表を確定する明示もない。取得失敗とは扱わない。"
+          }
+        ]
+      }
+    ],
+    "calculation_connection_status": "not_completed",
+    "calculation_connection_reason": "月次を売上・営業利益の3ケース実算式へ接続するための会計売上範囲、引渡し調整、11月入力が不足。月次の列挙や構成比の参考計算を予測への計算利用とは扱わず、scenariosを空とする。",
+    "observation_schema_note": "monthly_observations配列は提示されていないため、scopeとmetricには保存原文の表記を使用した。"
+  },
+  "scenarios": {},
+  "cumulative_historicals": [
+    {
+      "fiscal_year_end": "2026-08-31",
+      "quarter": 1,
+      "period_start": "2025-09-01",
+      "period_end": "2025-11-30",
+      "revenue": 2052.218,
+      "operating_profit": -134.3,
+      "ordinary_profit": -131.203,
+      "net_profit": -87.045,
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "accounting_version": "2026年8月期公表原数値・会計方針変更及び修正再表示なし",
+      "source_ids": [
+        "S04"
+      ],
+      "locator": "PDF page 8、当第1四半期連結累計期間。会計版の確認はpage 2"
+    },
+    {
+      "fiscal_year_end": "2026-08-31",
+      "quarter": 3,
+      "period_start": "2025-09-01",
+      "period_end": "2026-05-31",
+      "revenue": 7483.016,
+      "operating_profit": 87.648,
+      "ordinary_profit": 95.325,
+      "net_profit": 21.571,
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "accounting_version": "2026年8月期公表原数値・会計方針変更及び修正再表示なし",
+      "source_ids": [
+        "S03"
+      ],
+      "locator": "PDF page 8、当第3四半期連結累計期間。会計版の確認はpage 2"
+    },
+    {
+      "fiscal_year_end": "2026-08-31",
+      "quarter": 4,
+      "period_start": "2025-09-01",
+      "period_end": "2026-08-31",
+      "revenue": 10315.902,
+      "operating_profit": 239.771,
+      "ordinary_profit": 270.295,
+      "net_profit": 113.477,
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "accounting_version": "2026年8月期公表原数値・会計方針変更及び修正再表示なし",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 10、当連結会計年度。会計版の確認はpage 2"
+    }
+  ],
+  "quarterly_historicals": [],
+  "drivers": [
+    {
+      "name": "国内全店売上と引渡し時期",
+      "mechanism": "高単価ブライダル、富裕層向け販売、EC及び新業態が国内全店指標に含まれる。一方、受注品の会計売上は引渡し時点で認識され、物流遅延は四半期の売上計上時期を左右する。",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "locator": "S04 PDF page 4、S05・S06 PDF page 1",
+      "calculation_ids": [],
+      "not_quantified_reason": "国内事業の前年四半期金額、受注残と引渡しの調整、11月速報が不足。全店伸びに新店効果、客数、客単価を重ねて加算しない。"
+    },
+    {
+      "name": "地金調達と商品構成による粗利率",
+      "mechanism": "価格改定、金・プラチナの先行調達、ブライダルとファッションの構成が粗利率を左右する。ブライダルには原材料相場反映の時間差がある。",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF pages 4・6～7、S02 PDF pages 8～9",
+      "calculation_ids": [
+        "prior_gross_margin",
+        "previous_quarter_gross_margin"
+      ],
+      "not_quantified_reason": "過去の連結粗利率は算出可能だが、当期の販売構成と在庫払出原価が不明。直前四半期の連結粗利率と改善傾向の説明にも整合確認が必要。"
+    },
+    {
+      "name": "新基幹システムの稼働負担",
+      "mechanism": "稼働後の物流・商品手配の混乱が売上計上を阻害し、対応費用や並行運用負担が販管費を押し上げる可能性がある。工数削減目標は直ちに現金費用削減を意味しない。",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "locator": "S01 PDF pages 4・7、S02 PDF pages 11・39、S05 PDF page 1",
+      "calculation_ids": [],
+      "not_quantified_reason": "対象四半期の追加費用、償却開始額、並行運用終了日、実現済み削減額は提示原文で確認できない。"
+    },
+    {
+      "name": "海外小売とベトナム外部受注",
+      "mechanism": "台湾小売とベトナムOEM外販が国内月次外の売上に寄与する。自社商品のベトナム生産額は連結外部売上への追加項目ではない。",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF pages 4～5・7、S02 PDF pages 7～8",
+      "calculation_ids": [],
+      "not_quantified_reason": "外部売上の四半期基準額、受注金額、納期、採算が確認できず、連結増分を独立に積み上げられない。"
+    }
+  ],
+  "bridges": [
+    {
+      "scenario": "bear",
+      "comparison": "yoy",
+      "metric": "revenue",
+      "reference": "prior_revenue",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測売上未算定のため差額全体が未算定。ゼロ残差とはしない。"
+    },
+    {
+      "scenario": "bear",
+      "comparison": "yoy",
+      "metric": "operating_profit",
+      "reference": "prior_op",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測営業利益未算定のため差額全体が未算定。"
+    },
+    {
+      "scenario": "bear",
+      "comparison": "qoq",
+      "metric": "revenue",
+      "reference": "previous_quarter_revenue",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測売上と四半期間の季節要因金額が未算定。"
+    },
+    {
+      "scenario": "bear",
+      "comparison": "qoq",
+      "metric": "operating_profit",
+      "reference": "previous_quarter_op",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測営業利益と粗利・費用差額が未算定。"
+    },
+    {
+      "scenario": "base",
+      "comparison": "yoy",
+      "metric": "revenue",
+      "reference": "prior_revenue",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測売上未算定のため差額全体が未算定。ゼロ残差とはしない。"
+    },
+    {
+      "scenario": "base",
+      "comparison": "yoy",
+      "metric": "operating_profit",
+      "reference": "prior_op",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測営業利益未算定のため差額全体が未算定。"
+    },
+    {
+      "scenario": "base",
+      "comparison": "qoq",
+      "metric": "revenue",
+      "reference": "previous_quarter_revenue",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測売上と四半期間の季節要因金額が未算定。"
+    },
+    {
+      "scenario": "base",
+      "comparison": "qoq",
+      "metric": "operating_profit",
+      "reference": "previous_quarter_op",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測営業利益と粗利・費用差額が未算定。"
+    },
+    {
+      "scenario": "bull",
+      "comparison": "yoy",
+      "metric": "revenue",
+      "reference": "prior_revenue",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測売上未算定のため差額全体が未算定。ゼロ残差とはしない。"
+    },
+    {
+      "scenario": "bull",
+      "comparison": "yoy",
+      "metric": "operating_profit",
+      "reference": "prior_op",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測営業利益未算定のため差額全体が未算定。"
+    },
+    {
+      "scenario": "bull",
+      "comparison": "qoq",
+      "metric": "revenue",
+      "reference": "previous_quarter_revenue",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測売上と四半期間の季節要因金額が未算定。"
+    },
+    {
+      "scenario": "bull",
+      "comparison": "qoq",
+      "metric": "operating_profit",
+      "reference": "previous_quarter_op",
+      "components": [],
+      "residual": null,
+      "residual_type": "unclassified",
+      "residual_explanation": "予測営業利益と粗利・費用差額が未算定。"
+    }
+  ],
+  "guidance_records": [
+    {
+      "id": "guidance_record_h1_revenue",
+      "metric": "revenue",
+      "value_ref": "guidance_h1_revenue",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、第2四半期累計"
+    },
+    {
+      "id": "guidance_record_h1_op",
+      "metric": "operating_profit",
+      "value_ref": "guidance_h1_op",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、第2四半期累計"
+    },
+    {
+      "id": "guidance_record_h1_ordinary",
+      "metric": "ordinary_profit",
+      "value_ref": "guidance_h1_ordinary",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、第2四半期累計"
+    },
+    {
+      "id": "guidance_record_h1_net",
+      "metric": "net_profit",
+      "value_ref": "guidance_h1_net",
+      "period_start": "2026-09-01",
+      "period_end": "2027-02-28",
+      "accounting_basis": "日本基準",
+      "scope": "連結・親会社株主に帰属する当期純利益",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01"
+      ],
+      "locator": "PDF page 2、第2四半期累計"
+    },
+    {
+      "id": "guidance_record_fy_revenue",
+      "metric": "revenue",
+      "value_ref": "guidance_fy_revenue",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF page 2、通期。S02 PDF page 19で同額を再掲"
+    },
+    {
+      "id": "guidance_record_fy_op",
+      "metric": "operating_profit",
+      "value_ref": "guidance_fy_op",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF page 2、通期。S02 PDF page 19で同額を再掲"
+    },
+    {
+      "id": "guidance_record_fy_ordinary",
+      "metric": "ordinary_profit",
+      "value_ref": "guidance_fy_ordinary",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF page 2、通期。S02 PDF page 19で同額を再掲"
+    },
+    {
+      "id": "guidance_record_fy_net",
+      "metric": "net_profit",
+      "value_ref": "guidance_fy_net",
+      "period_start": "2026-09-01",
+      "period_end": "2027-08-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結・親会社株主に帰属する当期純利益",
+      "unit": "百万円",
+      "published_at": "2026-10-13",
+      "revision_status": "latest_confirmed",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF page 2、通期。S02 PDF page 19で同額を再掲"
+    }
+  ],
+  "company_guidance": "保存原文で確認できる最新会社予想は2027年8月期の第2四半期累計及び通期。第1四半期単独予想は確認できない。latest_confirmedは提示資料内での確認を意味し、未提示の追加開示まで網羅した確認ではない。会社予想の均等配分や差引きによる第1四半期推計は行っていない。",
+  "consensus": "未確認。提示保存原文に市場コンセンサスの数値はない。",
+  "independent_forecast": "独自予測は未算定。11月変数が未公表である可能性だけで保留したのではなく、月次の発生・引渡し基準差、前年国内四半期金額、11月加重、物流混乱に伴う費用の裏付けが同時に不足している。過去比率だけではこれらの合理的な範囲を識別できないため、根拠のない中心値と3ケースを設定しない。",
+  "consolidation_bridge": {
+    "scenarios": {
+      "bear": {
+        "partial_operating_profit": null,
+        "kizuki_operating_profit": null,
+        "acquisition_expense": null,
+        "goodwill_amortization": null,
+        "other_adjustments": null
+      },
+      "base": {
+        "partial_operating_profit": null,
+        "kizuki_operating_profit": null,
+        "acquisition_expense": null,
+        "goodwill_amortization": null,
+        "other_adjustments": null
+      },
+      "bull": {
+        "partial_operating_profit": null,
+        "kizuki_operating_profit": null,
+        "acquisition_expense": null,
+        "goodwill_amortization": null,
+        "other_adjustments": null
+      }
+    },
+    "notes": "既存事業の部分利益自体が未算定。指定様式のkizuki_operating_profitに対応する取得事業は対象企業の提示資料に確認できず、他社の取得事業を転用しない。S01 page 16は前期決算の重要な後発事象なしを示すが、当期全期間の取得費用やのれん償却をゼロと確定する根拠にはしない。未確認項目を数値計算へ投入していない。"
+  },
+  "conditional_unknowns": [
+    {
+      "symbol": "D_sep_D_oct_D_nov",
+      "definition": "前年各月の月次全店と同一範囲の売上金額",
+      "unit": "百万円",
+      "profit_coefficient": "月別売上倍率×対応する限界利益率",
+      "source_ids": [
+        "S05",
+        "S06",
+        "S10"
+      ],
+      "locator": "各PDF page 1",
+      "blocking_information": "前年各月金額と前年四半期国内売上額が非開示。月次前年比から絶対額は識別できない。"
+    },
+    {
+      "symbol": "N",
+      "definition": "2026年11月の国内全店売上前年比倍率",
+      "unit": "倍",
+      "profit_coefficient": "D_nov×対応する限界利益率",
+      "source_ids": [
+        "S05",
+        "S12"
+      ],
+      "locator": "S05 PDF page 1、S12 PDF page 1",
+      "blocking_information": "11月速報原文がなく、公表状態は未確定。毎月中旬公表予定は未公表の直接証拠ではない。"
+    },
+    {
+      "symbol": "T",
+      "definition": "月次集計から連結会計売上へ接続する引渡し・計上時期調整の純額",
+      "unit": "百万円",
+      "profit_coefficient": "対応商品の限界利益率",
+      "source_ids": [
+        "S04",
+        "S05"
+      ],
+      "locator": "S04 PDF page 4、S05 PDF page 1",
+      "blocking_information": "受注残、引渡し予定、物流遅延による翌四半期繰越金額が不明。"
+    },
+    {
+      "symbol": "O",
+      "definition": "台湾、ベトナム外販等の月次範囲外外部売上",
+      "unit": "百万円",
+      "profit_coefficient": "各事業の限界利益率",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF pages 4～5・7、S02 PDF page 7",
+      "blocking_information": "対象四半期の外部売上と採算を識別できる数量・受注金額がない。"
+    },
+    {
+      "symbol": "C",
+      "definition": "対象四半期の売上原価",
+      "unit": "百万円",
+      "profit_coefficient": -1,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "locator": "S01 PDF page 4、S02 PDF page 9",
+      "blocking_information": "当期商品構成、調達原価及び在庫払出の情報が不足。"
+    },
+    {
+      "symbol": "S",
+      "definition": "対象四半期の販管費。人件費、販売費、管理費、システム稼働対応費を含む",
+      "unit": "百万円",
+      "profit_coefficient": -1,
+      "source_ids": [
+        "S02",
+        "S05"
+      ],
+      "locator": "S02 PDF pages 10～11・39、S05 PDF page 1",
+      "blocking_information": "前期年間費用内訳はあるが、当期四半期のシステム対応費と固定・変動費区分が不明。"
+    }
+  ],
+  "narrative": [
+    {
+      "heading": "判断",
+      "text": "対象は2027年8月期第1四半期単独。国内月次には増収を支える高単価商品の販売が見られる一方、新基幹システム移行後の物流・商品手配の混乱が確認される。11月実績と引渡し調整を確認できず、通常予測の確定は見送る。",
+      "source_ids": [
+        "S05",
+        "S06"
+      ],
+      "locator": "各PDF page 1"
+    },
+    {
+      "heading": "比較基準",
+      "text": "直前四半期単独の売上高は{{value:previous_quarter_revenue}}、営業利益は{{value:previous_quarter_op}}。いずれも同一会計版の通期実績から第3四半期累計を差し引いた値であり、対象四半期の予測ではない。",
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "locator": "S01 PDF pages 2・10、S03 PDF pages 2・8"
+    },
+    {
+      "heading": "未確定の積上げ式と感応度",
+      "text": "未確定の記号式は、売上高R＝D_sep×9月倍率＋D_oct×10月倍率＋D_nov×N＋T＋O、営業利益P＝R−C−S。Nの変化はD_novに比例して売上へ波及し、利益への波及には対応する限界利益率が必要となる。C及びSの増加は同額だけ営業利益を押し下げる。記号式を数値予測のcalculationsとは扱わない。",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "locator": "S04 PDF page 4、S05・S06 PDF page 1"
+    },
+    {
+      "heading": "四半期単独と累計",
+      "text": "対象は第1四半期なので、当期累計予測は単独予測と同一になる。年度初日前の前期第4四半期実績を当期累計へ加算しない。単独予測が未算定のため、累計予測も未算定とする。"
+    }
+  ],
+  "coverage": {
+    "identity": "reviewed",
+    "schedule": "unknown",
+    "latest_results": "reviewed",
+    "presentation": "reviewed",
+    "company_guidance": "reviewed",
+    "historical": "reviewed",
+    "segments_kpi": "unknown",
+    "subsequent_disclosures": "unknown",
+    "already_announced": "unknown"
+  },
+  "target_already_announced": false,
+  "material_unresolved": [
+    "2027-01-13は対象条件に含まれる暫定日であり、提示保存原文に確定根拠がないためannouncement_dateはnull。S17の本文は未提示。",
+    "2026年11月月次原文がない。未公表の可能性はあるが確定できず、取得失敗とも断定できない。重要月次が欠けるためsegments_kpiをreviewedとしない。",
+    "11月のinput_idはnull。根拠・感応度付き数値仮定を作れる情報が不足し、3ケースの売上・営業利益算式への月次接続要件を満たしていないことを明示する。",
+    "前年月別金額は提示月次で非開示。9～10月累計比率から同期間内の概算構成比は計算できるが、11月を含む四半期加重は復元できない。",
+    "S04 page 4の発生ベース国内店舗売上と会計売上には引渡し時期による差がある。S05 page 1では物流遅延が発生しており、対象四半期の計上時期調整をゼロと置けない。",
+    "単一セグメントのためセグメント別財務数値の省略はS01 page 16で確認できる。一方、国内月次範囲と連結外部売上の対応額は不明であり、非開示のセグメント数値を作らない。",
+    "S01 page 4の粗利増加率、粗利率低下幅、販管費増加率には、page 10の損益計算書及びS02との不一致がある。計算用実績は損益計算書の千円表示を採用し、矛盾する説明数値を補正して創作しない。",
+    "S02 page 11の販管費増加に関する本文と差異図は一致しない。システム費等の内訳を確定した四半期費用として用いない。",
+    "S01とS03の差引きで得る直前四半期の連結粗利率は、期後半の粗利率改善という説明だけでは解釈しきれない。商品・チャネル構成と比較対象の確認が必要。",
+    "S02の店舗数、出退店及び顧客KPIには他資料との不一致や定義差があるため、店舗数×単価による精密な売上復元には使用しない。",
+    "S01～S15はtruncated=falseだが、提示されたのは抽出テキスト。図表画像との照合は未実施。S16～S18は取得済みというメタ情報のみで、本文未確認。",
+    "提示資料に対象四半期決算の公表はないためtarget_already_announcedはfalseとしたが、未提示のIR一覧を含めた網羅確認はできていない。",
+    "経常利益と純利益は、営業利益に加え、為替差損益、支払利息、税効果の見積根拠が不足しているため予測しない。独立レビュー済みとは主張しない。"
+  ],
+  "_truncated_source_ids": []
+}

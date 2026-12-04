@@ -1,0 +1,151 @@
+[
+  {
+    "point": 1,
+    "phase": "A",
+    "description": "作業開始時（初回準備CLI直後）",
+    "usage": {
+      "checkedAt": "2026-12-03T23:16:16+09:00",
+      "minimumRemainingPercent": 80,
+      "windows": [
+        {
+          "limitId": "codex",
+          "window": "primary",
+          "windowDurationMins": 10080,
+          "usedPercent": 20,
+          "remainingPercent": 80,
+          "resetsAt": 1796889560
+        }
+      ],
+      "thresholdRemainingPercent": 30,
+      "pauseRequired": false,
+      "source": "Codex account/rateLimits/read",
+      "readOnly": true,
+      "paidApiCalls": 0
+    }
+  },
+  {
+    "point": 2,
+    "phase": "B",
+    "description": "20社確定後、資料探索・収集・分析開始直前",
+    "recordedAt": "2026-12-03T23:23:35+09:00",
+    "usage": {
+      "checkedAt": "2026-12-03T23:23:07+09:00",
+      "minimumRemainingPercent": 80,
+      "windows": [
+        {
+          "limitId": "codex",
+          "window": "primary",
+          "windowDurationMins": 10080,
+          "usedPercent": 20,
+          "remainingPercent": 80,
+          "resetsAt": 1796889560
+        }
+      ],
+      "thresholdRemainingPercent": 30,
+      "pauseRequired": false,
+      "source": "Codex account/rateLimits/read",
+      "readOnly": true,
+      "paidApiCalls": 0
+    }
+  },
+  {
+    "point": 3,
+    "phase": "B",
+    "description": "5社の分析・レビュー・レポート作成完了時",
+    "recordedAt": "2026-12-04T10:40:26+09:00",
+    "usage": {
+      "checkedAt": "2026-12-04T10:39:59+09:00",
+      "minimumRemainingPercent": 56,
+      "windows": [
+        {
+          "limitId": "codex",
+          "window": "primary",
+          "windowDurationMins": 10080,
+          "usedPercent": 44,
+          "remainingPercent": 56,
+          "resetsAt": 1796889560
+        }
+      ],
+      "thresholdRemainingPercent": 30,
+      "pauseRequired": false,
+      "source": "Codex account/rateLimits/read",
+      "readOnly": true,
+      "paidApiCalls": 0
+    }
+  },
+  {
+    "point": 4,
+    "phase": "B",
+    "description": "10社の分析・レビュー・レポート作成完了時",
+    "recordedAt": "2026-12-04T10:51:29+09:00",
+    "usage": {
+      "checkedAt": "2026-12-04T10:51:08+09:00",
+      "minimumRemainingPercent": 55,
+      "windows": [
+        {
+          "limitId": "codex",
+          "window": "primary",
+          "windowDurationMins": 10080,
+          "usedPercent": 45,
+          "remainingPercent": 55,
+          "resetsAt": 1796889560
+        }
+      ],
+      "thresholdRemainingPercent": 30,
+      "pauseRequired": false,
+      "source": "Codex account/rateLimits/read",
+      "readOnly": true,
+      "paidApiCalls": 0
+    }
+  },
+  {
+    "point": 5,
+    "phase": "B",
+    "description": "15社の分析・レビュー・レポート作成完了時",
+    "recordedAt": "2026-12-04T10:52:26+09:00",
+    "usage": {
+      "checkedAt": "2026-12-04T10:52:10+09:00",
+      "minimumRemainingPercent": 55,
+      "windows": [
+        {
+          "limitId": "codex",
+          "window": "primary",
+          "windowDurationMins": 10080,
+          "usedPercent": 45,
+          "remainingPercent": 55,
+          "resetsAt": 1796889560
+        }
+      ],
+      "thresholdRemainingPercent": 30,
+      "pauseRequired": false,
+      "source": "Codex account/rateLimits/read",
+      "readOnly": true,
+      "paidApiCalls": 0
+    }
+  },
+  {
+    "point": 6,
+    "phase": "B",
+    "description": "20社の分析・レビュー・レポート作成完了時",
+    "recordedAt": "2026-12-04T11:17:14+09:00",
+    "usage": {
+      "checkedAt": "2026-12-04T11:17:00+09:00",
+      "minimumRemainingPercent": 53,
+      "windows": [
+        {
+          "limitId": "codex",
+          "window": "primary",
+          "windowDurationMins": 10080,
+          "usedPercent": 47,
+          "remainingPercent": 53,
+          "resetsAt": 1796889561
+        }
+      ],
+      "thresholdRemainingPercent": 30,
+      "pauseRequired": false,
+      "source": "Codex account/rateLimits/read",
+      "readOnly": true,
+      "paidApiCalls": 0
+    }
+  }
+]

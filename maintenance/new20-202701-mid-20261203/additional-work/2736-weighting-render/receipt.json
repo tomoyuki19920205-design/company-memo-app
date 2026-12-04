@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-04T09:20:02+09:00",
+  "phase": "D",
+  "change": "Only structured weighting description serialized; numeric inputs/formulas unchanged",
+  "preserved": [
+    {
+      "method": "前年同月の同一範囲売上金額による加重が必要",
+      "monthly_amounts_status": "提示月次原文では非開示",
+      "partial_evidence": "S05の9月、10月、累計比率から9～10月内の前年売上構成を代数的に逆算できる。ただし比率が小数第1位に丸められているため概算にとどまる。",
+      "partial_weight_refs": [
+        "implied_sep_share_in_two_months",
+        "implied_oct_share_in_two_months"
+      ],
+      "sensitivity_constraint": "9～10月内の構成比合計は1。四半期全体では9月、10月、11月の前年売上ウェイト合計を1とする必要がある。",
+      "unresolved": "前年11月金額および四半期国内事業金額が不明であり、四半期ウェイトは識別できない。S10の前年同月比だけでは前年月別金額を復元できない。",
+      "alternative_cases": [],
+      "profit_sensitivity_formula": null,
+      "not_estimated_reason": "11月ウェイトと会計売上への接続が未確定のため、根拠のない均等配分や利益感応度の数値化を行わない。"
+    }
+  ],
+  "newAiCalls": 0,
+  "result": "保留"
+}

@@ -1,0 +1,75 @@
+--- forecast/monthly.py (before new20)
++++ forecast/monthly.py (after necessary new20 fixes)
+@@ -108,7 +108,7 @@
+         required=[f'{n//12:04}-{n%12+1:02}' for n in range(y*12+m-1,ey*12+em)]
+     exclusions={x.get('source_id'):x for x in plan.get('excluded_sources',[])}
+     for s in monthly:
+-        if any(row.get('source_id')==s['id'] for row in series):continue
++        if any(row.get('source_id')==s['id'] or any(month.get('source_id')==s['id'] for month in row.get('months',[])) for row in series):continue
+         exclusion=exclusions.get(s['id'],{});period=s.get('data_period',{})
+         try:
+             historical=(date.fromisoformat(period['start'])<=date.fromisoformat(period['end'])<date.fromisoformat(model['period']['start']))
+@@ -143,20 +143,26 @@
+                 errors.append('締め日別月次の対象期間根拠・連続被覆不足: '+str(sid))
+         if sorted(m.get('month','') for m in months)!=row_required:errors.append('対象四半期の月別計画不足・重複: '+str(sid))
+         for month in months:
+-            key=(month.get('month'),row.get('scope'),row.get('metric'));label=str((sid,)+key)
+-            found=[o for o in source.get('monthly_observations',[]) if (o['month'],o['scope'],o['metric'])==key]
++            month_sid=month.get('source_id',sid)
++            month_source=sources.get(month_sid,{})
++            key=(month.get('month'),row.get('scope'),row.get('metric'));label=str((month_sid,)+key)
++            found=[o for o in month_source.get('monthly_observations',[]) if (o['month'],o['scope'],o['metric'])==key]
+             if len(found)!=1:errors.append('月次抽出未了: '+label);continue
+             actual=found[0];iid=month.get('input_id');inp=inputs.get(iid,{});state=month.get('status')
+             if actual.get('cutoff_status')!='eligible':errors.append('月次の基準日時以前の公表状態未確認: '+label)
+             if actual.get('publication_status')=='published':
+                 scale=month.get('scale',1)
+-                if state!='actual' or inp.get('kind')!='fact' or sid not in inp.get('source_ids',[]):errors.append('公表済み月次を実績入力へ接続していません: '+label)
++                if state!='actual' or inp.get('kind')!='fact' or month_sid not in inp.get('source_ids',[]):errors.append('公表済み月次を実績入力へ接続していません: '+label)
+                 if scale not in (1,.01) or not isinstance(inp.get('value'),(int,float)) or not math.isclose(inp['value'],actual['value']*scale,abs_tol=1e-10):errors.append('月次実績と入力値不一致: '+label)
+-            elif actual.get('publication_status')=='not_published':
++            elif actual.get('publication_status') in ('not_published','unobserved'):
+                 if state!='forecast' or inp.get('kind')!='assumption':errors.append('未公表月を実績扱いしています: '+label)
++                if actual.get('publication_status')=='unobserved' and (not actual.get('absence_not_proven') or not actual.get('observation_limitation')):
++                    errors.append('未観測月の公表状態不明の根拠・制約不足: '+label)
+             else:errors.append('月次公表確認未了: '+label)
+             paths=[]
+             for scenario in ('bear','base','bull'):
++                scenario_iid=month.get('scenario_input_ids',{}).get(scenario,iid) if state=='forecast' else iid
++                if scenario_iid!=iid and inputs.get(scenario_iid,{}).get('kind')!='assumption':errors.append('シナリオ別予測月の仮定入力不足: '+label+'/'+scenario)
+                 for metric in ('revenue','operating_profit'):
+                     ref=model.get('scenarios',{}).get(scenario,{}).get(metric)
+                     partial=False
+@@ -164,10 +170,11 @@
+                         ref=model.get('scenarios',{}).get(scenario,{}).get('partial_'+metric)
+                         partial=True
+                         pending.append(scenario)
+-                    if not ref or iid not in dependencies(ref):errors.append('月次入力が予測計算へ届いていません: '+label+'/'+scenario+'/'+metric);continue
++                    if not ref or scenario_iid not in dependencies(ref):errors.append('月次入力が予測計算へ届いていません: '+label+'/'+scenario+'/'+metric);continue
++                    timing={};deferral_proven=False
+                     changed=dict(values)
+-                    if iid not in values:continue
+-                    changed[iid]=values[iid]+max(abs(values[iid])*.001,.001)
++                    if scenario_iid not in values:continue
++                    changed[scenario_iid]=values[scenario_iid]+max(abs(values[scenario_iid])*.001,.001)
+                     try:
+                         # Unrelated unknown consolidation inputs do not invalidate a
+                         # known partial result. Missing dependencies still fail below.
+@@ -175,10 +182,14 @@
+                             changed.pop(calc['id'],None)
+                             try:changed[calc['id']]=calculate(calc['formula'],changed)
+                             except (ValueError,KeyError,TypeError,ZeroDivisionError):pass
+-                        if math.isclose(changed[ref],values[ref],rel_tol=1e-12,abs_tol=1e-9):errors.append('月次入力が数値結果へ影響していません: '+label+'/'+scenario+'/'+metric)
++                        zero_effect=math.isclose(changed[ref],values[ref],rel_tol=1e-12,abs_tol=1e-9)
++                        timing=month.get('recognition_deferral',{}).get(scenario,{})
++                        deferred=timing.get('deferred_amount_ref');rate=timing.get('recognition_rate_ref')
++                        deferral_proven=bool(zero_effect and timing.get('reason') and timing.get('locator') and timing.get('source_ids') and all(s in sources for s in timing['source_ids']) and rate in values and values[rate]==0 and rate in changed and changed[rate]==0 and deferred in values and deferred in changed and scenario_iid in dependencies(deferred) and not math.isclose(values[deferred],changed[deferred],rel_tol=1e-12,abs_tol=1e-9))
++                        if zero_effect and not deferral_proven:errors.append('月次入力が数値結果へ影響していません: '+label+'/'+scenario+'/'+metric)
+                     except Exception as exc:errors.append('月次感応度再計算失敗: '+str(exc))
+-                    paths.append(dict(scenario=scenario,metric='partial_'+metric if partial else metric,output_id=ref,output_value=values.get(ref),perturbed_output=changed.get(ref)))
+-            trace.append(dict(source_id=sid,month=key[0],scope=key[1],metric=key[2],status=state,observed_value=actual.get('value'),input_id=iid,input_value=inp.get('value'),outputs=paths))
++                    paths.append(dict(scenario=scenario,input_id=scenario_iid,zero_effect_explanation=timing if deferral_proven else None,metric='partial_'+metric if partial else metric,output_id=ref,output_value=values.get(ref),perturbed_output=changed.get(ref)))
++            trace.append(dict(source_id=month_sid,month=key[0],scope=key[1],metric=key[2],status=state,publication_status=actual.get('publication_status'),observation_limitation=actual.get('observation_limitation'),observed_value=actual.get('value'),input_id=iid,input_value=inp.get('value'),outputs=paths))
+     return dict(passed=not errors and not pending,applicable=True,errors=sorted(set(errors)),lineage=trace,
+                 lineage_passed=not errors,state='disconnected_or_data_invalid' if errors else 'consolidation_pending' if pending else 'complete',
+                 pending_consolidation_scenarios=sorted(set(pending)),

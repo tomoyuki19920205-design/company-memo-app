@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-04T09:54:27+09:00",
+  "phase": "D",
+  "file": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-17\\2026-11-3-5-1-api\\outputs\\earnings-forecast-system\\forecast\\backend.py",
+  "sha256": "8232ac9a484e96afea68874dcead06b5b0aef75356dcf70e0e46d74842f6798d",
+  "evidence": [
+    {
+      "line": 120,
+      "text": "consolidation_bridgeの構造は{scenarios:{bear:{partial_operating_profit:参照ID,kizuki_operating_profit:参照IDまたはnull,acquisition_expense:参照IDまたはnull,goodwill_amortization:参照IDまたはnull,other_adjustments:参照IDまたはnull},base:{同形式},bull:{同形式}},notes:説明}。連結利益はpartial+kizuki-acquisition_expense-goodwill_amortization+other_adjustments。確実に非該当の項目だけ根拠を添えてゼロにできる。未確定項目が残るなら最終operating_profitはnull、未確定項目はconditional_unknownsと本文の記号式・感応度へ記載する。"
+    }
+  ],
+  "finding": "共通生成プロンプトの連結調整schemaに企業固有kizuki_operating_profitが残存。一部の新規企業モデルが非該当の項目を未知数として扱った。",
+  "action": "共通エンジンを追加改修せず、各社の影響箇所修正において非該当schemaを除去し、企業固有の直接PL・必要な連結範囲調整へ接続。吉野家・旧予測・対象外は不変更。",
+  "usageLimitation": "資料不足の補完・経済的指摘の修正と同一CLIで処理したため、テンプレート非該当対応に相当するトークンをBから厳密分離できない。D専用有料API/CLI追加起動0だがD関連消費0と解釈しない。"
+}

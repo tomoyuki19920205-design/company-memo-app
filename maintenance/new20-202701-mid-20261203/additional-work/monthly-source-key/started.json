@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T09:11:52+09:00",
+  "category": "D",
+  "reason": "Per-month primary source IDs unsupported: monthly PDFs use separate source documents. Preserve all numerical sensitivity and source-value checks.",
+  "quota": {
+    "checkedAt": "2026-12-04T09:11:47+09:00",
+    "minimumRemainingPercent": 71,
+    "windows": [
+      {
+        "limitId": "codex",
+        "window": "primary",
+        "windowDurationMins": 10080,
+        "usedPercent": 29,
+        "remainingPercent": 71,
+        "resetsAt": 1796889560
+      }
+    ],
+    "thresholdRemainingPercent": 30,
+    "pauseRequired": false,
+    "source": "Codex account/rateLimits/read",
+    "readOnly": true,
+    "paidApiCalls": 0
+  },
+  "rootTokenAttribution": "unavailable; overlaps active B workers; no exact account-percent separation"
+}

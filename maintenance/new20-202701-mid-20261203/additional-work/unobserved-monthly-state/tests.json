@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T10:30:04+09:00",
+  "passed": true,
+  "total": 9,
+  "scope": "月別原本6検証+未観測の明示予測/制約欠落拒否/実績偽装拒否3検証",
+  "before": "a0a47032a897dd873a804b0930fe15ebed19368f156e91236736959291cbd85c",
+  "after": "bb439c9601e90ae1f4764f1b92a7012220905ad2a8b014d003b9895847077040",
+  "normalEligibilityChanged": false,
+  "reason": "未観測と未公表確認済みを区別する入力状態が従来schemaにないため必要最小限追加。未取得の実績を許可する変更ではない。",
+  "paidAiCalls": 0
+}

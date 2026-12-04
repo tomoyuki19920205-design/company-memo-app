@@ -1,0 +1,1413 @@
+{
+  "at": "2026-12-04T11:18:16+09:00",
+  "runId": "new20-202701-mid-20261203",
+  "model": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "medium",
+    "reasoningBasis": "既存Start-Forecast.ps1/forecast.backend.CodexBackendの既定値。前回修復20社の初回生成・標準レビューと同一。前回の一部追加修復highは今回の標準工程に追加しない。",
+    "companyConcurrency": 4,
+    "companyInternalConcurrency": 1,
+    "phases": {
+      "A": "選定・既存データ照合・計測設定（親チャットの初期CLI前消費は開始計測に含められない）",
+      "B": "会社別資料探索・原本収集・新規予測・検算・独立レビュー・必要な内容修正・レポート",
+      "C": "本番反映と最終報告",
+      "D": "今回固有のプログラム不具合修復。新規計測スクリプトの初期設定はA",
+      "E": "全体"
+    },
+    "stopRemainingPercent": 30,
+    "quotaScope": "アカウント全体。他セッション消費を分離不可。読み取りは30秒間隔。リセットを区切ってポイント差を集計。",
+    "tokenScope": "会社別CLIイベントのみ実測。親チャットトークンは取得不可。キャッシュは入力の内数、推論は出力の内数。",
+    "paidApiCalls": 0,
+    "desktopOperations": 0
+  },
+  "quota": {
+    "checkedAt": "2026-12-04T11:18:01+09:00",
+    "minimumRemainingPercent": 53,
+    "windows": [
+      {
+        "limitId": "codex",
+        "window": "primary",
+        "windowDurationMins": 10080,
+        "usedPercent": 47,
+        "remainingPercent": 53,
+        "resetsAt": 1796889560
+      }
+    ],
+    "thresholdRemainingPercent": 30,
+    "pauseRequired": false,
+    "source": "Codex account/rateLimits/read",
+    "readOnly": true,
+    "paidApiCalls": 0
+  },
+  "phases": {
+    "A": [
+      {
+        "window": [
+          "codex",
+          "primary",
+          10080
+        ],
+        "segments": [
+          {
+            "startAt": "2026-12-03T23:16:16+09:00",
+            "endAt": "2026-12-03T23:23:07+09:00",
+            "startRemaining": 80,
+            "endRemaining": 80,
+            "percentagePoints": 0,
+            "resetsAt": 1796889560
+          }
+        ],
+        "estimatedPoints": 0,
+        "resetObserved": false
+      }
+    ],
+    "B": [
+      {
+        "window": [
+          "codex",
+          "primary",
+          10080
+        ],
+        "segments": [
+          {
+            "startAt": "2026-12-03T23:23:07+09:00",
+            "endAt": "2026-12-04T11:17:00+09:00",
+            "startRemaining": 80,
+            "endRemaining": 53,
+            "percentagePoints": 27,
+            "resetsAt": 1796889560
+          }
+        ],
+        "estimatedPoints": 27,
+        "resetObserved": false
+      }
+    ],
+    "C": [
+      {
+        "window": [
+          "codex",
+          "primary",
+          10080
+        ],
+        "segments": [
+          {
+            "startAt": "2026-12-04T11:17:00+09:00",
+            "endAt": "2026-12-04T11:18:01+09:00",
+            "startRemaining": 53,
+            "endRemaining": 53,
+            "percentagePoints": 0,
+            "resetsAt": 1796889561
+          }
+        ],
+        "estimatedPoints": 0,
+        "resetObserved": false
+      }
+    ],
+    "D": "月別資料ID接続、未観測/未公表の区分、シナリオ別予測月入力・引渡繰越の検証、表示精度・任意指標null注記・感応度表・レビュー状態の最小修復、および不要な企業固有連結テンプレートの個社内除去。D専用AI呼出は0回だが、修復関連の影響箇所確認が資料補完・経済的修正と同じ会社別CLIに混在しBから正確に分離不可。親トークンも取得不可。B/Eに重複加算しない。今回の測定値を、不具合修復を含まない通常新規20社の純消費とは断定できない。",
+    "E": [
+      {
+        "window": [
+          "codex",
+          "primary",
+          10080
+        ],
+        "segments": [
+          {
+            "startAt": "2026-12-03T23:16:16+09:00",
+            "endAt": "2026-12-04T11:18:01+09:00",
+            "startRemaining": 80,
+            "endRemaining": 53,
+            "percentagePoints": 27,
+            "resetsAt": 1796889560
+          }
+        ],
+        "estimatedPoints": 27,
+        "resetObserved": false
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "point": 1,
+      "phase": "A",
+      "description": "作業開始時（初回準備CLI直後）",
+      "usage": {
+        "checkedAt": "2026-12-03T23:16:16+09:00",
+        "minimumRemainingPercent": 80,
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "usedPercent": 20,
+            "remainingPercent": 80,
+            "resetsAt": 1796889560
+          }
+        ],
+        "thresholdRemainingPercent": 30,
+        "pauseRequired": false,
+        "source": "Codex account/rateLimits/read",
+        "readOnly": true,
+        "paidApiCalls": 0
+      }
+    },
+    {
+      "point": 2,
+      "phase": "B",
+      "description": "20社確定後、資料探索・収集・分析開始直前",
+      "recordedAt": "2026-12-03T23:23:35+09:00",
+      "usage": {
+        "checkedAt": "2026-12-03T23:23:07+09:00",
+        "minimumRemainingPercent": 80,
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "usedPercent": 20,
+            "remainingPercent": 80,
+            "resetsAt": 1796889560
+          }
+        ],
+        "thresholdRemainingPercent": 30,
+        "pauseRequired": false,
+        "source": "Codex account/rateLimits/read",
+        "readOnly": true,
+        "paidApiCalls": 0
+      }
+    },
+    {
+      "point": 3,
+      "phase": "B",
+      "description": "5社の分析・レビュー・レポート作成完了時",
+      "recordedAt": "2026-12-04T10:40:26+09:00",
+      "usage": {
+        "checkedAt": "2026-12-04T10:39:59+09:00",
+        "minimumRemainingPercent": 56,
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "usedPercent": 44,
+            "remainingPercent": 56,
+            "resetsAt": 1796889560
+          }
+        ],
+        "thresholdRemainingPercent": 30,
+        "pauseRequired": false,
+        "source": "Codex account/rateLimits/read",
+        "readOnly": true,
+        "paidApiCalls": 0
+      }
+    },
+    {
+      "point": 4,
+      "phase": "B",
+      "description": "10社の分析・レビュー・レポート作成完了時",
+      "recordedAt": "2026-12-04T10:51:29+09:00",
+      "usage": {
+        "checkedAt": "2026-12-04T10:51:08+09:00",
+        "minimumRemainingPercent": 55,
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "usedPercent": 45,
+            "remainingPercent": 55,
+            "resetsAt": 1796889560
+          }
+        ],
+        "thresholdRemainingPercent": 30,
+        "pauseRequired": false,
+        "source": "Codex account/rateLimits/read",
+        "readOnly": true,
+        "paidApiCalls": 0
+      }
+    },
+    {
+      "point": 5,
+      "phase": "B",
+      "description": "15社の分析・レビュー・レポート作成完了時",
+      "recordedAt": "2026-12-04T10:52:26+09:00",
+      "usage": {
+        "checkedAt": "2026-12-04T10:52:10+09:00",
+        "minimumRemainingPercent": 55,
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "usedPercent": 45,
+            "remainingPercent": 55,
+            "resetsAt": 1796889560
+          }
+        ],
+        "thresholdRemainingPercent": 30,
+        "pauseRequired": false,
+        "source": "Codex account/rateLimits/read",
+        "readOnly": true,
+        "paidApiCalls": 0
+      }
+    },
+    {
+      "point": 6,
+      "phase": "B",
+      "description": "20社の分析・レビュー・レポート作成完了時",
+      "recordedAt": "2026-12-04T11:17:14+09:00",
+      "usage": {
+        "checkedAt": "2026-12-04T11:17:00+09:00",
+        "minimumRemainingPercent": 53,
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "usedPercent": 47,
+            "remainingPercent": 53,
+            "resetsAt": 1796889561
+          }
+        ],
+        "thresholdRemainingPercent": 30,
+        "pauseRequired": false,
+        "source": "Codex account/rateLimits/read",
+        "readOnly": true,
+        "paidApiCalls": 0
+      }
+    }
+  ],
+  "tokenTotals": {
+    "input_tokens": 33418930,
+    "cached_input_tokens": 15844096,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1342088,
+    "reasoning_output_tokens": 44091
+  },
+  "tokenSumInputPlusOutput": 34761018,
+  "averagesPerStarted": {
+    "input_tokens": 1670946.5,
+    "cached_input_tokens": 792204.8,
+    "cache_write_input_tokens": 0.0,
+    "output_tokens": 67104.4,
+    "reasoning_output_tokens": 2204.55
+  },
+  "started": 20,
+  "completed": 20,
+  "numericDrafts": 20,
+  "published": 0,
+  "unfinished": 0,
+  "companies": [
+    {
+      "code": "1377",
+      "companyName": "株式会社サカタのタネ",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "通常予想",
+      "revenue": 24322.914187399998,
+      "operatingProfit": 1174.467297380832,
+      "yoy": {
+        "revenue": {
+          "amount": -418.0858126000021,
+          "rate": -0.016898500974091672,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -1258.532702619168,
+          "rate": -0.5172760799914378,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較値なし"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1546560,
+        "cached_input_tokens": 721920,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 68558,
+        "reasoning_output_tokens": 2373
+      },
+      "aiInvocations": 8,
+      "completedTurns": 7,
+      "reviewInvocations": 5,
+      "additionalStageInvocations": 5,
+      "samplingRetries": 2,
+      "rateLimit429Count": 2
+    },
+    {
+      "code": "1419",
+      "companyName": "タマホーム株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 61499.61136296529,
+      "operatingProfit": 3934.0943598017984,
+      "yoy": {
+        "revenue": {
+          "amount": 2151.61136296529,
+          "rate": 0.036254151158679145,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 622.0943598017984,
+          "rate": 0.18783042264547054,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2712122,
+        "cached_input_tokens": 1228928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 101920,
+        "reasoning_output_tokens": 4559
+      },
+      "aiInvocations": 9,
+      "completedTurns": 9,
+      "reviewInvocations": 5,
+      "additionalStageInvocations": 6,
+      "samplingRetries": 1,
+      "rateLimit429Count": 1
+    },
+    {
+      "code": "189A",
+      "companyName": "株式会社D＆Mカンパニー",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "通常予想",
+      "revenue": 414.6601,
+      "operatingProfit": 62.04326200000003,
+      "yoy": {
+        "revenue": {
+          "amount": -3.415900000000022,
+          "rate": -0.008170524019556305,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -7.681737999999967,
+          "rate": -0.11017193259232654,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1067371,
+        "cached_input_tokens": 289792,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 64834,
+        "reasoning_output_tokens": 2036
+      },
+      "aiInvocations": 8,
+      "completedTurns": 7,
+      "reviewInvocations": 5,
+      "additionalStageInvocations": 5,
+      "samplingRetries": 2,
+      "rateLimit429Count": 2
+    },
+    {
+      "code": "2153",
+      "companyName": "E・Jホールディングス株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 6667.074421072617,
+      "operatingProfit": -696.810500604717,
+      "yoy": {
+        "revenue": {
+          "amount": 715.074421072617,
+          "rate": 0.12014019171246926,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -114.81050060471705,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2259254,
+        "cached_input_tokens": 740992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 67393,
+        "reasoning_output_tokens": 1764
+      },
+      "aiInvocations": 8,
+      "completedTurns": 7,
+      "reviewInvocations": 5,
+      "additionalStageInvocations": 5,
+      "samplingRetries": 2,
+      "rateLimit429Count": 2
+    },
+    {
+      "code": "228A",
+      "companyName": "株式会社オプロ",
+      "target": {
+        "fiscalYearEnd": "2026-11-30",
+        "quarter": 4,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "非連結"
+      },
+      "announcementDate": "2027-01-14",
+      "scheduleStatus": "issuer_confirmed",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 800.4534062756977,
+      "operatingProfit": 120.45737345163371,
+      "yoy": {
+        "revenue": {
+          "amount": 110.03640627569757,
+          "rate": 0.15937673359100016,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 65.31837345163376,
+          "rate": 1.1846129500287241,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1337553,
+        "cached_input_tokens": 415744,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 60443,
+        "reasoning_output_tokens": 1182
+      },
+      "aiInvocations": 7,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 4,
+      "samplingRetries": 1,
+      "rateLimit429Count": 1
+    },
+    {
+      "code": "2300",
+      "companyName": "株式会社きょくとう",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "非連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 1081.7171887966808,
+      "operatingProfit": -148.24355509273505,
+      "yoy": {
+        "revenue": {
+          "amount": -50.257811203319534,
+          "rate": -0.04439834024896267,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -34.92555509273507,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 969574,
+        "cached_input_tokens": 495488,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 66001,
+        "reasoning_output_tokens": 1542
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2338",
+      "companyName": "クオンタムソリューションズ株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 55.21514520547945,
+      "operatingProfit": -179.98685479452055,
+      "yoy": {
+        "revenue": {
+          "amount": -11.938854794520545,
+          "rate": -0.17778322653186027,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 21.130145205479465,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1902481,
+        "cached_input_tokens": 1236096,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 58670,
+        "reasoning_output_tokens": 2247
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2379",
+      "companyName": "ディップ株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 12292.475935445736,
+      "operatingProfit": -415.876874512669,
+      "yoy": {
+        "revenue": {
+          "amount": -1235.2170645542665,
+          "rate": -0.09131025257257584,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -3060.327874512669,
+          "rate": -1.1572639744554423,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2600575,
+        "cached_input_tokens": 1457408,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 57270,
+        "reasoning_output_tokens": 2198
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2437",
+      "companyName": "Shinwa Wise Holdings株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 343.9184875,
+      "operatingProfit": -97.40438649999999,
+      "yoy": {
+        "revenue": {
+          "amount": -55.49951249999998,
+          "rate": -0.138950954889364,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -59.69038649999999,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1061351,
+        "cached_input_tokens": 303488,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 65633,
+        "reasoning_output_tokens": 1948
+      },
+      "aiInvocations": 8,
+      "completedTurns": 8,
+      "reviewInvocations": 5,
+      "additionalStageInvocations": 5,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2462",
+      "companyName": "ライク株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 16550.395263913044,
+      "operatingProfit": 288.5305985652167,
+      "yoy": {
+        "revenue": {
+          "amount": 566.2672639130451,
+          "rate": 0.035426847427213116,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 19.900598565216626,
+          "rate": 0.07408181724013187,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2272120,
+        "cached_input_tokens": 903424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 72377,
+        "reasoning_output_tokens": 1716
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2668",
+      "companyName": "タビオ株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 4489.689478861756,
+      "operatingProfit": 259.5966622973697,
+      "yoy": {
+        "revenue": {
+          "amount": -15.94352113824334,
+          "rate": -0.003538575187602573,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -87.96533770263034,
+          "rate": -0.2530925063805316,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2387944,
+        "cached_input_tokens": 1518208,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 102811,
+        "reasoning_output_tokens": 5754
+      },
+      "aiInvocations": 7,
+      "completedTurns": 7,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 4,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2669",
+      "companyName": "カネ美食品株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "非連結"
+      },
+      "announcementDate": "2027-01-12",
+      "scheduleStatus": "issuer_confirmed",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 22023.72,
+      "operatingProfit": 745.9779021359946,
+      "yoy": {
+        "revenue": {
+          "amount": 773.1640000000043,
+          "rate": 0.036383236278618045,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 149.05090213599465,
+          "rate": 0.2496970352086514,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1374048,
+        "cached_input_tokens": 743168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 71728,
+        "reasoning_output_tokens": 2355
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2722",
+      "companyName": "株式会社ＩＫホールディングス",
+      "target": {
+        "fiscalYearEnd": "2027-05-31",
+        "quarter": 2,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-12",
+      "scheduleStatus": "issuer_confirmed",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "通常予想",
+      "revenue": 3928.454,
+      "operatingProfit": 97.76326699999981,
+      "yoy": {
+        "revenue": {
+          "amount": 163.5600000000004,
+          "rate": 0.043443454184898804,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 44.400266999999815,
+          "rate": 0.8320421827858219,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 765600,
+        "cached_input_tokens": 248320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 55749,
+        "reasoning_output_tokens": 1743
+      },
+      "aiInvocations": 5,
+      "completedTurns": 5,
+      "reviewInvocations": 2,
+      "additionalStageInvocations": 2,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2726",
+      "companyName": "株式会社パルグループホールディングス",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "通常予想",
+      "revenue": 61736.8174,
+      "operatingProfit": 7385.501529599998,
+      "yoy": {
+        "revenue": {
+          "amount": 2466.8174,
+          "rate": 0.04162,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -59.49847040000168,
+          "rate": -0.007991735446608687,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1085666,
+        "cached_input_tokens": 420224,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 63190,
+        "reasoning_output_tokens": 1409
+      },
+      "aiInvocations": 7,
+      "completedTurns": 7,
+      "reviewInvocations": 4,
+      "additionalStageInvocations": 4,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2734",
+      "companyName": "株式会社サーラコーポレーション",
+      "target": {
+        "fiscalYearEnd": "2026-11-30",
+        "quarter": 4,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 66520.0,
+      "operatingProfit": 1614.7999999999993,
+      "yoy": {
+        "revenue": {
+          "amount": 1914.0,
+          "rate": 0.029625731356220784,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 323.7999999999993,
+          "rate": 0.2508133230054216,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1199293,
+        "cached_input_tokens": 353920,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 65460,
+        "reasoning_output_tokens": 2144
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2736",
+      "companyName": "フェスタリアホールディングス株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-08-31",
+        "quarter": 1,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 2150.2376778903995,
+      "operatingProfit": -173.81759264597417,
+      "yoy": {
+        "revenue": {
+          "amount": 98.01967789039963,
+          "rate": 0.04776279999999983,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -39.51759264597416,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1102209,
+        "cached_input_tokens": 605184,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 60728,
+        "reasoning_output_tokens": 2254
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "2975",
+      "companyName": "スター・マイカ・ホールディングス株式会社",
+      "target": {
+        "fiscalYearEnd": "2026-11-30",
+        "quarter": 4,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "通常予想",
+      "revenue": 19039.5,
+      "operatingProfit": 2073.3285000000005,
+      "yoy": {
+        "revenue": {
+          "amount": -1582.573000000004,
+          "rate": -0.07674170293161137,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": 596.2235000000001,
+          "rate": 0.4036432751903215,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2108974,
+        "cached_input_tokens": 568064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 72278,
+        "reasoning_output_tokens": 1191
+      },
+      "aiInvocations": 7,
+      "completedTurns": 7,
+      "reviewInvocations": 4,
+      "additionalStageInvocations": 4,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "3075",
+      "companyName": "株式会社銚子丸",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "非連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "通常予想",
+      "revenue": 5780.5945673999995,
+      "operatingProfit": -72.6053511096743,
+      "yoy": {
+        "revenue": {
+          "amount": 315.86156739999933,
+          "rate": 0.05779999999999987,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -6.1273511096743505,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 2043784,
+        "cached_input_tokens": 1288448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 62566,
+        "reasoning_output_tokens": 1768
+      },
+      "aiInvocations": 7,
+      "completedTurns": 7,
+      "reviewInvocations": 4,
+      "additionalStageInvocations": 4,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "3080",
+      "companyName": "株式会社ジェーソン",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 6837.722207076924,
+      "operatingProfit": -41.224322384614425,
+      "yoy": {
+        "revenue": {
+          "amount": -135.71379292307574,
+          "rate": -0.019461538461538294,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -68.68832238461442,
+          "rate": -2.5010312549014864,
+          "note": ""
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1768233,
+        "cached_input_tokens": 1258496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 49234,
+        "reasoning_output_tokens": 1935
+      },
+      "aiInvocations": 5,
+      "completedTurns": 5,
+      "reviewInvocations": 2,
+      "additionalStageInvocations": 2,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    },
+    {
+      "code": "3083",
+      "companyName": "スターシーズ株式会社",
+      "target": {
+        "fiscalYearEnd": "2027-02-28",
+        "quarter": 3,
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "scope": "連結"
+      },
+      "announcementDate": "2027-01-13",
+      "scheduleStatus": "provisional_mid_january",
+      "asOf": "2026-12-03T23:23:12+09:00",
+      "complete": true,
+      "classification": "条件付き参考",
+      "revenue": 9511.2214514,
+      "operatingProfit": -100.13719132546791,
+      "yoy": {
+        "revenue": {
+          "amount": 8066.303451400001,
+          "rate": 5.582533715684904,
+          "note": ""
+        },
+        "operating_profit": {
+          "amount": -60.666191325467906,
+          "rate": null,
+          "note": "比較利益がゼロ以下のため伸長率非表示。増減額を参照"
+        },
+        "ordinary_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        },
+        "net_profit": {
+          "amount": null,
+          "rate": null,
+          "note": "比較実績あり。今回の必須対象外で営業外・特別損益・税等の予測仮定は未設定。"
+        }
+      },
+      "publicationVersionId": null,
+      "stage": "report_complete",
+      "tokenTotals": {
+        "input_tokens": 1854218,
+        "cached_input_tokens": 1046784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 55245,
+        "reasoning_output_tokens": 1973
+      },
+      "aiInvocations": 6,
+      "completedTurns": 6,
+      "reviewInvocations": 3,
+      "additionalStageInvocations": 3,
+      "samplingRetries": 0,
+      "rateLimit429Count": 0
+    }
+  ],
+  "production": {},
+  "paidApiCalls": 0,
+  "extraApiCostYen": 0,
+  "desktopOperations": 0,
+  "limitations": [
+    "利用枠はアカウント全体の丸められた残量であり、ポイント差は使用量の概算。トークン数へ換算しない。",
+    "会社別CLIイベントのturn.completedのみ実測。親チャット、開始前、usage未出力で中断した呼出のトークンは取得不可。",
+    "入力にはキャッシュ入力、出力には推論出力を内包する。内数を別加算しない。",
+    "今回起動した無関係AIは0。既存の他チャット・他作業の消費混在は分離不可。",
+    "過去の約10%/約20%と比べ、今回は原資料補完・初回指摘対応・必須の影響箇所再レビューが含まれ、モデル/推論/リセット/他作業の統一比較値がないため厳密な増減率は算出しない。"
+  ]
+}
