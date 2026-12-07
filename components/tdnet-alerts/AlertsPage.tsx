@@ -177,6 +177,8 @@ const renderHighlightedCardBody = (text: string, event: EnrichedEvent) => {
 interface AlertsPageProps {
   userId: string;
   userEmail: string;
+  activePage?: "company" | "holdings";
+  children?: React.ReactNode;
 }
 
 export const isEdinetOrderEvent = (eventType: string) => {
@@ -1181,7 +1183,7 @@ const AlertCard = React.memo(function AlertCard({ event, isSelected, isPinned, i
 
 });
 
-export default function AlertsPage({ userId, userEmail }: AlertsPageProps) {
+export default function AlertsPage({ userId, userEmail, activePage = "company", children }: AlertsPageProps) {
   const [events, setEvents] = useState<EnrichedEvent[]>([]);
   const [cardExpansion, dispatchCardExpansion] = useReducer(cardExpansionReducer, undefined, createCardExpansionState);
   const { selectedId, expandedId, pinnedIds } = cardExpansion;
@@ -1700,11 +1702,11 @@ export default function AlertsPage({ userId, userEmail }: AlertsPageProps) {
   void getStrengthDisplay;
 
   return (
-    <div className="alerts-layout" data-mobile-pane={mobilePane}>
+    <div className={activePage === "holdings" ? "holdings-layout" : "alerts-layout"} data-mobile-pane={mobilePane}>
       {/* Header */}
       <header className="alerts-header">
         <div className="alerts-header-left">
-          <TopNavigation active="company" />
+          <TopNavigation active={activePage} />
           <span className="stat-badge unread">{loading ? "未読 —" : `未読 ${unreadCount}`}</span>
           <span className="stat-badge total">{loading ? "取得中…" : loadError && !events.length ? "取得失敗" : `表示件数 ${displayEvents.length}件`}
             {!loading && (filter === "starred" || !selectedDate || allPeriodTickerSearch && search.trim()) &&
@@ -1732,6 +1734,7 @@ export default function AlertsPage({ userId, userEmail }: AlertsPageProps) {
         </div>
       </header>
 
+      {children ?? <>
       <nav className="mobile-pane-switch" aria-label="TDNET表示切り替え">
         <button aria-pressed={mobilePane === "list"} onClick={() => setMobilePane("list")}>通知一覧</button>
         <button aria-pressed={mobilePane === "company"} onClick={() => { setRightPaneTab("company"); setMobilePane("company"); }}>Company Viewer</button>
@@ -1906,6 +1909,7 @@ export default function AlertsPage({ userId, userEmail }: AlertsPageProps) {
           )}
         </div>
       </div>
+      </>}
     </div>
   );
 }

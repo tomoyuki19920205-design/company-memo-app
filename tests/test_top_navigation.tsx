@@ -11,9 +11,10 @@ const expectedLinks = [
   { label: "信用買い残", href: "/margin-interest" },
   { label: "カレンダー", href: "/earnings-calendar" },
   { label: "IV", href: "https://nikkei-iv-snapshot-mikami.beautifulbiscuit16.chatgpt.site" },
+  { label: "保有", href: "/holdings" },
 ] as const;
 
-test("preserves the five shared navigation links and appends IV exactly once", () => {
+test("preserves shared navigation order and appends holdings after IV", () => {
   const markup = renderToStaticMarkup(<TopNavigation active="company" />);
   assert.equal((markup.match(/<a\b/g) ?? []).length, expectedLinks.length);
   assert.equal((markup.match(/>IV<\/a>/g) ?? []).length, 1);
@@ -39,7 +40,7 @@ test("IV uses a native same-tab anchor without router or click interception", ()
   }
 });
 
-for (const active of ["company", "screening", "news", "margin", "calendar"] as const) {
+for (const active of ["company", "screening", "news", "margin", "calendar", "holdings"] as const) {
   test(`marks only ${active} as the active page`, () => {
     const markup = renderToStaticMarkup(<TopNavigation active={active} />);
     assert.equal((markup.match(/aria-current="page"/g) ?? []).length, 1);

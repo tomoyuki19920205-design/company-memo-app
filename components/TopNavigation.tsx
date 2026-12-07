@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 
-type TopNavigationPage = "company" | "screening" | "news" | "margin" | "calendar";
+type TopNavigationPage = "company" | "screening" | "news" | "margin" | "calendar" | "holdings";
 
 const navigationItems: Array<{
   key: TopNavigationPage | "iv";
@@ -15,6 +15,7 @@ const navigationItems: Array<{
   { key: "margin", href: "/margin-interest", label: "信用買い残" },
   { key: "calendar", href: "/earnings-calendar", label: "カレンダー" },
   { key: "iv", href: "https://nikkei-iv-snapshot-mikami.beautifulbiscuit16.chatgpt.site", label: "IV", external: true },
+  { key: "holdings", href: "/holdings", label: "保有" },
 ];
 
 export default function TopNavigation({ active }: { active: TopNavigationPage }) {
