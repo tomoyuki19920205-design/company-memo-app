@@ -1,0 +1,13 @@
+...F
+======================================================================
+FAIL: test_version_mismatch_is_distinguished_from_missing_source (__main__.QuarterComparison.test_version_mismatch_is_distinguished_from_missing_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\takuy\Documents\Codex\2026-11-18\11\work\postmortem-5971-7856-20261207\test_quarterize.py", line 11, in test_version_mismatch_is_distinguished_from_missing_source
+    self.assertTrue(any('比較会計版不一致' in e and '2025-10-31' in e for e in errors),errors)
+AssertionError: False is not true : ['直前累計不足: 2025-07-31', '直前累計不足: 2025-10-31', '直前累計不足: 2026-04-30']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+FAILED (failures=1)

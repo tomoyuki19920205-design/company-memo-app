@@ -1,0 +1,16 @@
+--- forecast/finance.py
++++ forecast/finance.py
+@@ -44,7 +44,12 @@
+         for metric in METRICS:
+             v=h.get(metric);p=prev.get(metric) if prev else None
+             r[metric]=None if v is None or (q>1 and p is None) else number(v)-(0 if q==1 else number(p))
+-        if q>1 and prev is None:errors.append('直前累計不足: '+end)
++        if q>1 and prev is None:
++            # A saved prior cumulative with a different accounting-version key
++            # is not a missing source. Keep subtraction blocked until evidence
++            # confirms compatibility; do not normalize free-text keys here.
++            same_definition=any(k[:5]==(fy,q-1,h.get('accounting_basis'),h.get('scope'),h.get('unit')) for k in index)
++            errors.append(('比較会計版不一致（原資料で同一損益定義の確認が必要）: ' if same_definition else '直前累計不足: ')+end)
+         if prev:r['source_ids']=sorted(set((h.get('source_ids') or [])+(prev.get('source_ids') or [])))
+         out.append(r)
+     return out,errors

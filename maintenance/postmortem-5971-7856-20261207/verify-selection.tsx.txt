@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import EarningsReportMarkdown from '../../../../2026-11-17/2026-11-3-5-1-api/outputs/company-viewer-calendar/components/EarningsReportMarkdown';
+import {readSchedules,readForecastIndex,readForecast} from '../../../../2026-11-17/2026-11-3-5-1-api/outputs/company-viewer-calendar/lib/earnings-calendar-store';
+import {latestForecast,latestReference,relevantVersions,isNormalForecast,growth} from '../../../../2026-11-17/2026-11-3-5-1-api/outputs/company-viewer-calendar/lib/earnings-calendar';
+async function main(){
+ const root=path.resolve(process.argv[2]);const audit=JSON.parse(await fs.readFile(path.join(root,'release-audit.json'),'utf8'));
+ const [schedules,index]=await Promise.all([readSchedules(),readForecastIndex()]);const results=[];
+ for(const item of audit.companies){
+  const matches=schedules.filter(s=>s.code===item.code&&s.target?.fiscalYearEnd===item.target.fiscalYearEnd&&s.target?.quarter===item.target.quarter);assert.equal(matches.length,1);
+  const schedule=matches[0];assert.equal(schedule.date,item.date);
+  const versions=relevantVersions(index,item.code,schedule.date,item.target);assert.equal(latestForecast(versions),null,'Posthoc or failed review must not become a normal forecast');
+  const selected=latestReference(versions);assert.equal(selected?.id,item.versionId);
+  const detail=await readForecast(item.versionId);assert.ok(detail);assert.equal(isNormalForecast(detail),false);assert.equal(detail.preAnnouncement,false);assert.equal(detail.reviewExecuted,false);assert.equal(detail.operatingProfit,item.operatingProfit);
+  assert.match(detail.markdown,/事後検証/);assert.match(detail.markdown,/通常の中心予想には採用しません/);
+  const html=renderToStaticMarkup(React.createElement(EarningsReportMarkdown,{markdown:detail.markdown}));
+  assert.ok((html.match(/<table>/g)||[]).length>=5,'Markdown tables must render');assert.match(html,/実績/);
+  await fs.writeFile(path.join(root,item.code+'-rendered.html'),html);
+  results.push({...item,selected:selected.id,preAnnouncement:false,normal:false,quality:detail.quality,renderedTables:(html.match(/<table>/g)||[]).length});
+ }
+ assert.equal(growth(10,0).rate,null);assert.equal(growth(10,-5).label,'黒転');assert.equal(growth(-10,5).label,'赤転');assert.equal(growth(-10,-5).label,'赤拡');
+ await fs.writeFile(path.join(root,'calendar-selection-proof.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results));
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,80 @@
+{
+  "status": "passed_for_posthoc_publication_only",
+  "reviewer": "root agent analytical and programmatic review; not a new independent AI review",
+  "versions": [
+    {
+      "code": "5971",
+      "versionId": "5971-7734023386cb3d270eaa4be21e1e2297a03191dfeafee36e4e655eb438d06ec1",
+      "reportSha256": "db4bd90c994316e30309d2c9c76b410060c1c9ae38e53763868fb40904106209",
+      "status": "passed_for_posthoc_publication",
+      "originalForecastEconomicValidation": "not_passed",
+      "newIndependentAiReview": false,
+      "checks": [
+        "期間・単位・連結範囲",
+        "当時の全入力・予測式不変",
+        "全ケース保存値再現",
+        "単独化・PL恒等式・全社と事業別の分解を非加算",
+        "前年比・前Q加速とQoQの区別",
+        "原本PDF画像とXBRL期間/PL",
+        "会社対前年説明と独自予測誤差を分離",
+        "当日説明資料の図表と留保",
+        "新規版の事後区分・通常選択除外",
+        "Markdown表のSSR描画"
+      ],
+      "resolved": [
+        "原本復元・公開履歴",
+        "現行取得処理による公開日空欄の再取得",
+        "比較会計版欠落の診断区分",
+        "全ケース誤差分解"
+      ],
+      "unresolvedEconomic": [
+        "当時の係数の経済的な合理性の証拠不足",
+        "数量・価格・費目別の独自予測誤差の因果帰属"
+      ],
+      "pendingOnly": [
+        "本番ファイル・版選択の照合"
+      ]
+    },
+    {
+      "code": "7856",
+      "versionId": "7856-53e08266d06a53d81a36ec4803069e77694a6a582eb6297a8913b39368d13d2b",
+      "reportSha256": "1b463589bccb51596b2f307b25a1d0367a622126aadd53b00d018199ae524f14",
+      "status": "passed_for_posthoc_publication",
+      "originalForecastEconomicValidation": "not_passed",
+      "newIndependentAiReview": false,
+      "checks": [
+        "期間・単位・連結範囲",
+        "当時の全入力・予測式不変",
+        "全ケース保存値再現",
+        "単独化・PL恒等式・全社と事業別の分解を非加算",
+        "前年比・前Q加速とQoQの区別",
+        "原本PDF画像とXBRL期間/PL",
+        "会社対前年説明と独自予測誤差を分離",
+        "当日説明資料の図表と留保",
+        "新規版の事後区分・通常選択除外",
+        "Markdown表のSSR描画"
+      ],
+      "resolved": [
+        "原本復元・公開履歴",
+        "現行取得処理による公開日空欄の再取得",
+        "比較会計版欠落の診断区分",
+        "前年Q4/YoY復旧"
+      ],
+      "unresolvedEconomic": [
+        "当時の係数の経済的な合理性の証拠不足",
+        "数量・価格・費目別の独自予測誤差の因果帰属"
+      ],
+      "pendingOnly": [
+        "本番ファイル・版選択の照合"
+      ]
+    }
+  ],
+  "sourceVerification": "xbrl-pl-verification.json",
+  "selectionProof": "calendar-selection-proof.json",
+  "regression": "regression-after.log",
+  "sourceRecovery": "source-recovery-proof.json",
+  "unchangedOldVersions": 856,
+  "unchangedOldEligibility": 856,
+  "originalForecastValuesChanged": false,
+  "normalAdoption": false
+}

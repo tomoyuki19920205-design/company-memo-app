@@ -1,0 +1,174 @@
+{
+  "kyowa-h1": {
+    "context": "InterimDuration",
+    "period": [
+      {
+        "file": "XBRLData/Attachment/0101010-scbs15-tse-scedjpfr-59710-2026-10-31-01-2026-12-07-ixbrl.htm",
+        "start": "2026-05-01",
+        "end": "2026-10-31"
+      }
+    ],
+    "metrics": {
+      "NetSales": {
+        "value": 5983.698,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:NetSales",
+            "contextRef": "InterimDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-scpl15-tse-scedjpfr-59710-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "5,983,698"
+          }
+        ]
+      },
+      "GrossProfit": {
+        "value": 1205.392,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:GrossProfit",
+            "contextRef": "InterimDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-scpl15-tse-scedjpfr-59710-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "1,205,392"
+          }
+        ]
+      },
+      "SellingGeneralAndAdministrativeExpenses": {
+        "value": 686.132,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:SellingGeneralAndAdministrativeExpenses",
+            "contextRef": "InterimDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-scpl15-tse-scedjpfr-59710-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "686,132"
+          }
+        ]
+      },
+      "OperatingIncome": {
+        "value": 519.26,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:OperatingIncome",
+            "contextRef": "InterimDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-scpl15-tse-scedjpfr-59710-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "519,260"
+          }
+        ]
+      }
+    }
+  },
+  "hagihara-fy": {
+    "context": "CurrentYearDuration",
+    "period": [
+      {
+        "file": "XBRLData/Attachment/0101010-acbs01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+        "start": "2025-11-01",
+        "end": "2026-10-31"
+      }
+    ],
+    "metrics": {
+      "NetSales": {
+        "value": 34509.001,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:NetSales",
+            "contextRef": "CurrentYearDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0105010-acsg01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "34,509,001"
+          },
+          {
+            "name": "jppfs_cor:NetSales",
+            "contextRef": "CurrentYearDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-acpl01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "34,509,001"
+          }
+        ]
+      },
+      "GrossProfit": {
+        "value": 9465.512,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:GrossProfit",
+            "contextRef": "CurrentYearDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-acpl01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "9,465,512"
+          }
+        ]
+      },
+      "SellingGeneralAndAdministrativeExpenses": {
+        "value": 7068.238,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:SellingGeneralAndAdministrativeExpenses",
+            "contextRef": "CurrentYearDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-acpl01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "7,068,238"
+          }
+        ]
+      },
+      "OperatingIncome": {
+        "value": 2397.273,
+        "unit": "百万円",
+        "sourceFacts": [
+          {
+            "name": "jppfs_cor:OperatingIncome",
+            "contextRef": "CurrentYearDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0105010-acsg01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "2,397,273"
+          },
+          {
+            "name": "jppfs_cor:OperatingIncome",
+            "contextRef": "CurrentYearDuration",
+            "unitRef": "JPY",
+            "decimals": "-3",
+            "scale": "3",
+            "format": "ixt:numdotdecimal",
+            "file": "XBRLData/Attachment/0102010-acpl01-tse-acedjpfr-78560-2026-10-31-01-2026-12-07-ixbrl.htm",
+            "text": "2,397,273"
+          }
+        ]
+      }
+    }
+  }
+}

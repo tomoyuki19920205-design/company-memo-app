@@ -1,0 +1,9 @@
+--- forecast/backend.py
++++ forecast/backend.py
+@@ -129,5 +129,6 @@
+ residual_typeはnone/rounding/accounting_reclassification/economic_unexplained/unclassified。丸め差にはrounding_evidenceとrounding_tolerance、会計組替え差には原資料の出典を必須とする。
+ 会社予想はguidance_recordsに{id,metric,value_ref,period_start,period_end,accounting_basis,scope,unit,published_at,revision_status,source_ids,locator}を保存。revision_statusはlatest_confirmedまたはunverified。期間・定義を推測で確定しない。
+ 累計実績のaccounting_versionで取得原価配分確定前後・会計組替え前後を区別。同一会計版の累計差引ができない場合、明確な会社の直接四半期開示をquarterly_historicalsへ保存し、期間、会計版、source_ids、locator、selection_reason、selection_status=source_confirmedを記載する。原文確認できない場合は追加しない。
++accounting_versionは累計差引で完全一致を判定する識別子であり、自由な説明文ではない。同じ損益定義と原文で確認できた年度内の累計には同じ識別子を使う。資料の日付や説明文の言い換え、損益に影響しないCFのみの訂正を理由に別識別子を作らない。訂正範囲・同一性はsource_idsとlocatorで根拠を残し、不明なら同一と推測しない。
+ 出力の構造は次の見本に従い、内容を対象企業に置き換える。source_idsは提示された資料IDのみ。
+ '''

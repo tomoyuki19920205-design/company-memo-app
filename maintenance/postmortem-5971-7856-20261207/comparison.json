@@ -1,0 +1,290 @@
+{
+  "5971": {
+    "originalVersion": "5971-f66138cdb742853a0201f02069d29f4658bb7d5106b45f60c758f2c651360ffb",
+    "asOf": "2026-11-18T14:33:00+09:00",
+    "forecastPeriod": {
+      "fiscal_year_end": "2027-04-30",
+      "quarter": 2,
+      "start": "2026-08-01",
+      "end": "2026-10-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円"
+    },
+    "actualSource": "kyowa-h1.pdf p8",
+    "actualStatus": "PDF損益表画像、XBRL添付PL、保存済み直前累計短信を照合",
+    "centerAdoption": "not established; scenarios only",
+    "scenarios": {
+      "bear": {
+        "revenue": 2471.098,
+        "operating_profit": 65.75919606193935,
+        "actual": {
+          "revenue": 2999.6000000000004,
+          "operating_profit": 239.868,
+          "gross_profit": 549.731,
+          "sga": 309.86299999999994
+        },
+        "op_error": 174.10880393806065,
+        "op_error_rate": 2.647672331244219,
+        "revenue_error": 528.5020000000004,
+        "sales_component": 14.064139357130756,
+        "margin_component": 160.0446645809299,
+        "predictedGrossProfit": 457.79719606193936,
+        "predictedSga": 392.038,
+        "plSalesContribution": 97.91061856434963,
+        "plMarginContribution": -5.976814626289007,
+        "plSgaContribution": 82.17500000000007,
+        "displayRoundingResidual": -5.684341886080802e-14,
+        "recomputedYoy": -0.6319248836488951,
+        "recomputedAcceleration": -0.42676312346136025
+      },
+      "base": {
+        "revenue": 2654.690538405267,
+        "operating_profit": 150.50784593740457,
+        "actual": {
+          "revenue": 2999.6000000000004,
+          "operating_profit": 239.868,
+          "gross_profit": 549.731,
+          "sga": 309.86299999999994
+        },
+        "op_error": 89.36015406259543,
+        "op_error_rate": 0.5937242241827038,
+        "revenue_error": 344.90946159473333,
+        "sales_component": 19.554663474725665,
+        "margin_component": 69.80549058786977,
+        "predictedGrossProfit": 542.5458459374046,
+        "predictedSga": 392.038,
+        "plSalesContribution": 70.49002243596428,
+        "plMarginContribution": -63.30486837336885,
+        "plSgaContribution": 82.17500000000007,
+        "displayRoundingResidual": -7.105427357601002e-14,
+        "recomputedYoy": -0.15755976011348805,
+        "recomputedAcceleration": 0.0476020000740468
+      },
+      "bull": {
+        "revenue": 2870.098,
+        "operating_profit": 238.57511149231698,
+        "actual": {
+          "revenue": 2999.6000000000004,
+          "operating_profit": 239.868,
+          "gross_profit": 549.731,
+          "sga": 309.86299999999994
+        },
+        "op_error": 1.292888507683017,
+        "op_error_rate": 0.005419209487510406,
+        "revenue_error": 129.5020000000004,
+        "sales_component": 10.764773219757002,
+        "margin_component": -9.47188471207399,
+        "predictedGrossProfit": 630.613111492317,
+        "predictedSga": 392.038,
+        "plSalesContribution": 28.45396190808756,
+        "plMarginContribution": -109.33607340040454,
+        "plSgaContribution": 82.17500000000007,
+        "displayRoundingResidual": -7.105427357601002e-14,
+        "recomputedYoy": 0.33538070992078106,
+        "recomputedAcceleration": 0.5405424701083159
+      }
+    },
+    "arithmeticErrors": [],
+    "formulaReplay": "saved model only; no LLM regeneration",
+    "publishedAt": "2026-12-07T15:40:00+09:00",
+    "oldDisplayedYoy": {
+      "rate": -0.15755976011348796,
+      "label": "-15.8%",
+      "tone": "negative",
+      "note": ""
+    },
+    "recomputedSavedModelYoy": -0.15755976011348805,
+    "actualYoy": 0.342617417733422,
+    "previousQuarterYoy": -0.20516176018753485,
+    "forecastAcceleration": 0.0476020000740468,
+    "actualAcceleration": 0.5477791779209569,
+    "oldRangeFixed": true,
+    "contemporaneousCompanyGuidanceResidualOp": 50.608,
+    "correctionEffectOnForecastOp": 0,
+    "posthocCreatedAt": "2026-12-07T17:15:09+09:00",
+    "definition": {
+      "currency": "JPY",
+      "sourceUnit": "千円",
+      "reportUnit": "百万円",
+      "conversion": "原資料千円 / 1000",
+      "scope": "連結",
+      "accountingBasis": "日本基準"
+    },
+    "actualFormula": {
+      "revenue": "5983.698 - 2984.098",
+      "operating_profit": "519.260 - 279.392",
+      "gross_profit": "1205.392 - 655.661",
+      "sga": "686.132 - 376.269"
+    },
+    "cumulativeReconstruction": {
+      "label": "中間累計",
+      "forecastSales": 5638.788538405267,
+      "forecastOp": 429.89984593740456,
+      "actualSales": 5983.698,
+      "actualOp": 519.26,
+      "method": "同年度の確定直前累計＋保存Q単独モデル。元レポートの独立した累計中心予想ではない。"
+    }
+  },
+  "7856": {
+    "originalVersion": "7856-65ca52fb82fb653d7fc4d3ce00b7175c7df63df0f3d83332569f0ad736affd0d",
+    "asOf": "2026-11-18T14:33:00+09:00",
+    "forecastPeriod": {
+      "fiscal_year_end": "2026-10-31",
+      "quarter": 4,
+      "start": "2026-08-01",
+      "end": "2026-10-31",
+      "accounting_basis": "日本基準",
+      "scope": "連結",
+      "unit": "百万円"
+    },
+    "actualSource": "hagihara-fy.pdf p10",
+    "actualStatus": "PDF損益表画像、XBRL添付PL、保存済み直前累計短信を照合",
+    "centerAdoption": "not established; scenarios only",
+    "scenarios": {
+      "bear": {
+        "revenue": 8249.723250000003,
+        "operating_profit": 316.47081250000065,
+        "actual": {
+          "revenue": 9398.249999999996,
+          "operating_profit": 555.7800000000002,
+          "gross_profit": 2455.5790000000006,
+          "sga": 1899.799
+        },
+        "op_error": 239.30918749999955,
+        "op_error_rate": 0.7561809116283008,
+        "revenue_error": 1148.5267499999936,
+        "sales_component": 44.05907722425512,
+        "margin_component": 195.25011027574445,
+        "predictedGrossProfit": 2116.4708125000006,
+        "predictedSga": 1800,
+        "plSalesContribution": 294.65513812847854,
+        "plMarginContribution": 44.45304937152113,
+        "plSgaContribution": -99.79899999999998,
+        "displayRoundingResidual": -1.1368683772161603e-13,
+        "recomputedYoy": 1.3422676759453247,
+        "recomputedAcceleration": 0.20289430695569255
+      },
+      "base": {
+        "revenue": 9250.173400000003,
+        "operating_profit": 816.8802850000011,
+        "actual": {
+          "revenue": 9398.249999999996,
+          "operating_profit": 555.7800000000002,
+          "gross_profit": 2455.5790000000006,
+          "sga": 1899.799
+        },
+        "op_error": -261.1002850000009,
+        "op_error_rate": -0.31963102769703955,
+        "revenue_error": 148.07659999999305,
+        "sales_component": 13.076604078559807,
+        "margin_component": -274.17688907856063,
+        "predictedGrossProfit": 2641.880285000001,
+        "predictedSga": 1825,
+        "plSalesContribution": 42.29116939686911,
+        "plMarginContribution": -228.59245439686987,
+        "plSgaContribution": -74.79899999999998,
+        "displayRoundingResidual": -1.7053025658242404e-13,
+        "recomputedYoy": 5.045904428145338,
+        "recomputedAcceleration": 3.906531059155706
+      },
+      "bull": {
+        "revenue": 10385.825000000003,
+        "operating_profit": 1286.7216500000004,
+        "actual": {
+          "revenue": 9398.249999999996,
+          "operating_profit": 555.7800000000002,
+          "gross_profit": 2455.5790000000006,
+          "sga": 1899.799
+        },
+        "op_error": -730.9416500000002,
+        "op_error_rate": -0.5680650900682366,
+        "revenue_error": -987.5750000000062,
+        "sales_component": -122.35273880493443,
+        "margin_component": -608.5889111950659,
+        "predictedGrossProfit": 3136.7216500000004,
+        "predictedSga": 1850,
+        "plSalesContribution": -298.26690546959617,
+        "plMarginContribution": -382.8757445304035,
+        "plSgaContribution": -49.79899999999998,
+        "displayRoundingResidual": -5.684341886080801e-13,
+        "recomputedYoy": 8.523300126560734,
+        "recomputedAcceleration": 7.383926757571102
+      }
+    },
+    "arithmeticErrors": [],
+    "formulaReplay": "saved model only; no LLM regeneration",
+    "publishedAt": "2026-12-07T12:40:00+09:00",
+    "oldDisplayedYoy": {
+      "rate": null,
+      "label": "—",
+      "tone": "neutral",
+      "note": "比較値なし"
+    },
+    "recomputedSavedModelYoy": 5.045904428145338,
+    "actualYoy": 3.113445782419162,
+    "previousQuarterYoy": 1.1393733689896322,
+    "forecastAcceleration": 3.906531059155706,
+    "actualAcceleration": 1.9740724134295298,
+    "oldRangeFixed": true,
+    "contemporaneousCompanyGuidanceResidualOp": 258.507,
+    "correctionEffectOnForecastOp": 0,
+    "posthocCreatedAt": "2026-12-07T17:15:09+09:00",
+    "definition": {
+      "currency": "JPY",
+      "sourceUnit": "千円",
+      "reportUnit": "百万円",
+      "conversion": "原資料千円 / 1000",
+      "scope": "連結",
+      "accountingBasis": "日本基準"
+    },
+    "actualFormula": {
+      "revenue": "34509.001 - 25110.751",
+      "operating_profit": "2397.273 - 1841.493",
+      "gross_profit": "9465.512 - 7009.933",
+      "sga": "7068.238 - 5168.439"
+    },
+    "presentationAnalysis": {
+      "source": "https://www.hagihara.co.jp/cms/wp-content/uploads/2604Q_setsumei_jp.pdf",
+      "publishedDate": "2026-12-07",
+      "publicationTime": null,
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "annualCompanyRevenueContributions": {
+        "price": 2431,
+        "volume": 512,
+        "fx": 145,
+        "machine": -517
+      },
+      "annualCompanyOpContributions": {
+        "resinGrossProfit": 947,
+        "resinSga": -159,
+        "machine": 140
+      },
+      "annualOpChartSum": 2395,
+      "annualOpChartEndpoint": 2397,
+      "quarterSegmentSalesEffectsAtForecastGrossMargins": {
+        "resin": 125.31573999999965,
+        "machine": -101.51394000000006
+      },
+      "quarterUnallocatedGrossProfitDifference": -210.10308500000008,
+      "conditionalProxy": {
+        "assumption": "機械粗利率の分母が各期外部売上で同一、表示率34.0%/34.5%をそのまま用いる場合のみ",
+        "machineGrossProfit": 483.4904150000002,
+        "resinGrossMargin": 0.24892103322328044,
+        "status": "proxy, not confirmed segment gross profit"
+      }
+    },
+    "cumulativeReconstruction": {
+      "label": "通期",
+      "forecastSales": 34360.9244,
+      "forecastOp": 2658.373285000001,
+      "actualSales": 34509.001,
+      "actualOp": 2397.273,
+      "method": "同年度の確定直前累計＋保存Q単独モデル。元レポートの独立した累計中心予想ではない。"
+    }
+  }
+}
