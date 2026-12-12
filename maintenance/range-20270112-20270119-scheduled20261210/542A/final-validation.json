@@ -1,0 +1,65 @@
+{
+  "code": "542A",
+  "at": "2026-12-12T17:09:11+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\result.json": "cbfc565d7d59386744d0c82323350c50922aef1a30718bf34a3ffdff8eeacfad",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\model.json": "a4151c8b178f76224ffb0a79a8e72957412947d908a199e9e2c5aeb877d35b6f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\validation.json": "5354664155b5c2164a0430861e3851c628a8e6d1871bfdd98fd0bd2b2cc1901e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\quality_review.json": "ba9b8982ecd7c3f5c1cebeebe6c0269f8552903358e894438aae22b4e6f81ebb",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\independent_review.json": "eeeca8351b3170f1490569ec6877c9186380ee03b4d5de1c4f251721fc612114",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\focused-review.json": "29f1d9c27f11013e38e9dfaffc4098c892be3f6232ca3dda8a84d27899bb4aa4",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\conditional-cases.json": "de25b874140b0905d7ed300e4dd22e6306200d8b68a05e1a2f902027617c6076",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\companies\\542A\\source_manifest.json": "50dc5667df9c8b15acbe3854b9aa9727139927bd7163f556031d1c5e1faead84",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\reports\\542A.md": "742131409c210804310a027caf23cb79da9199bcc6806cb976808d2857a495f1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\542A\\final-coverage-v2\\reports\\542A_review.md": "c66d4c25e389c37e5189970a91f43d264dad0d3c19b2ad16506e0270ad01cfb7"
+  },
+  "completionReceiptSha256": "86480ba297538306c02ceee3ce71c74b1d615ce3a3074224a5a2b864c29068be",
+  "scenarios": {
+    "bear": {
+      "revenue": 4320.858783333333,
+      "operating_profit": 151.39457335000043,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 4470.775796666667,
+      "operating_profit": 480.78955319000033,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 4620.6928100000005,
+      "operating_profit": 695.1845330300007,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}

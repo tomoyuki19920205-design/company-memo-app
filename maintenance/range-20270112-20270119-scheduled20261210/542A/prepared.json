@@ -1,0 +1,78 @@
+{
+  "code": "542A",
+  "sourceName": "ビタブリッドＪ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "6b0fa3dfe49f29907a86477c9b335cb2e33735c0a7bde04fa5bd8c88a05ce1cf",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ビタブリッドジャパン",
+  "registryCompany": {
+    "code": "542A",
+    "companyName": "ビタブリッドジャパン",
+    "market": "グロース",
+    "fiscalEndLabel": "2月末日",
+    "industry": "化学",
+    "companyId": "tse:542A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2026-04-02",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:48:17.060754+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:51:51.859560+00:00",
+        "before": {
+          "fiscalEndLabel": "2月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "name_mismatch",
+    "viewerCode": "542A",
+    "viewerName": "Ｇ－ビタブリッドＪ",
+    "viewerDuplicateAlias": false,
+    "viewerIdentityReview": {
+      "code": "542A",
+      "companyName": "ビタブリッドジャパン",
+      "viewerCode": "542A",
+      "viewerName": "Ｇ－ビタブリッドＪ",
+      "status": "verified",
+      "reason": "JPX公式相場表で542Aの略称G-ビタブリッドJを確認",
+      "sourceUrls": [
+        "https://www.jpx.co.jp/automation/markets/statistics-equities/daily/files/202611/stq_20261106.pdf",
+        "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show"
+      ],
+      "checkedAt": "2026-11-18T02:17:19.527011+00:00"
+    }
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://corporate.vitabrid.co.jp/ir/stock/ に事業年度は毎年3月1日から翌年2月末日と記載。https://www2.jpx.co.jp/disc/542A0/140120261014550508.pdf に2027年2月期中間期は2026年3月1日～8月31日、通期は2026年3月1日～2027年2月28日、日本基準・非連結・百万円表示と記載。https://www2.jpx.co.jp/disc/542A0/140120260331594244.pdf に前年第3四半期累計は2025年3月1日～11月30日と記載。候補の第3四半期単独は2026年9月1日～11月30日に対応する。確認した公式資料に決算期変更・変則決算・20日締めの記載はなく、候補期間を変更していない。",
+  "scheduleSource": "https://corporate.vitabrid.co.jp/ir/ のIRカレンダーは画像で、検索・取得結果から具体的な発表日を確認できなかった。2027-01-13は第三者サイトでは確認できるが、会社・取引所の原本による確認ができないため採用しない。"
+}
