@@ -1,0 +1,94 @@
+{
+  "code": "5243",
+  "at": "2026-12-12T16:33:11+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\result.json": "88949eec41ef93e1cfede4716bc1ac7a4c48fcab718798c4f54de5183e12b9d1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\model.json": "8451855518ab18eacdafe8568d651bbb687b3c6b1a03a3a09d95873692781ef7",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\validation.json": "77bc7d2af3821dfc454683822e2bcf12fbab18217eca896b346982dde587157a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\quality_review.json": "7cd310db39a8440db3944abb61f638783d267242ae803d0a452bc22ef186bc47",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\independent_review.json": "03676839100f2753c79d366ec11fa84950fc0de783b9ba32170fc7c7053761f5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\focused-review.json": "6ad8f9f7d7f0ac41803cc6523302db5ec69853e21fc21f49291ba48c557bea0e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\conditional-cases.json": "69a3350e0ccc3840ab8813ebb16368ccdf0117235f2a622edeb727938ba3ba31",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\companies\\5243\\source_manifest.json": "7bc3a7a85f9f1321a9cdb2a111ff3c6f7f663b6d3e4f29606ef00a2acdf2df60",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\reports\\5243.md": "46e891344d1f8b31c81fe5dad83a6675352240bf17d18cdaaecd08403190e00a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\final-coverage-v2\\reports\\5243_review.md": "11bc49be8618c050b9e38aed1cc47bd937bc4b05ff3035e2831035584ba3d308"
+  },
+  "completionReceiptSha256": "623a9542459c055838523e2ef549c967a00c68ef2747b383abeee12df5baad92",
+  "scenarios": {
+    "bear": {
+      "revenue": 1441.7771239127114,
+      "operating_profit": 225.48480131237602,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 1510.2745796033787,
+      "operating_profit": 279.27608970371466,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 1601.5205352940457,
+      "operating_profit": 349.14664309505315,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": [],
+    "narrative_sources": [
+      {
+        "source_id": "S11",
+        "reason": "NAVER利用者は提携先サービス全体の規模、投稿企画・レビュー記事は累積、学校数は導入範囲であり、当社の単月課金実績ではない。有償範囲と単価が不明な学校数をpro契約数へ換算しない。本文のレビュー記事は累計約200万件であり、2億件とは読まない。",
+        "review": {
+          "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\narrative-monthly-evidence\\S11-classification.json",
+          "sha256": "e010e541257b2b2579f374047de4903b32d52e43650e5b5482552d200eb759c4"
+        },
+        "classification": "business_activity_report_without_periodic_numeric_series"
+      },
+      {
+        "source_id": "S12",
+        "reason": "自己株式取得は資本取引、増収増益率はQ3再掲、対応作品数と累積記事数は提供範囲を示す。APIは追加料金不要であり独立増収を計上しない。市場変更準備はA01とS08で費用面を評価する。",
+        "review": {
+          "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\narrative-monthly-evidence\\S12-classification.json",
+          "sha256": "ba34b9722451e26ba9d9a04fe187b85ff3c39a4a82380e7b21e96b1e773008f9"
+        },
+        "classification": "business_activity_report_without_periodic_numeric_series"
+      },
+      {
+        "source_id": "S13",
+        "reason": "応募作品・参加メディア・作家・IRフォロワーは売上数量ではない。NAVER表示回数は10月の一部期間の露出で、購入率・購入額がなくGMVへ変換しない。MCPは追加料金不要。AI参照対価はA02と照合し、参照期間、分配日、会計認識日を区別する。",
+        "review": {
+          "path": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\5243\\narrative-monthly-evidence\\S13-classification.json",
+          "sha256": "835ca7a17e3c6926a2603e840a56613cb6d565f44dfda07c2bbae425f20e650a"
+        },
+        "classification": "business_activity_report_without_periodic_numeric_series"
+      }
+    ]
+  }
+}

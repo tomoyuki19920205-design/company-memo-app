@@ -1,0 +1,65 @@
+{
+  "code": "505A",
+  "sourceName": "ギークリー",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "2Q",
+  "quarter": 2,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "6b0fa3dfe49f29907a86477c9b335cb2e33735c0a7bde04fa5bd8c88a05ce1cf",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ギークリー",
+  "registryCompany": {
+    "code": "505A",
+    "companyName": "ギークリー",
+    "market": "スタンダード",
+    "fiscalEndLabel": "5月31日",
+    "industry": "サービス業",
+    "companyId": "tse:505A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2026-02-27",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:46:28.985911+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:51:51.859560+00:00",
+        "before": {
+          "fiscalEndLabel": "5月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "505A",
+    "viewerName": "ギークリー",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-05-31",
+    "quarter": 2
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://fs2.magicalir.net/tdnet/2026/505A/20261009549025.pdf に2027年5月期の年度期間を2026年6月1日～2027年5月31日、第1四半期を2026年6月1日～8月31日、日本基準・非連結と明記。前年中間期資料 https://www.jpx.co.jp/listing/stocks/new/t13vrt000000h7zy-att/02Geekly.pdf は2025年6月1日～11月30日を第2四半期累計としている。したがって指定候補の2027年5月期第2四半期単独は2026年9月1日～11月30日。対象年度は通常の12か月決算で、20日締めではない。最新短信は第1四半期から財務諸表の表示単位を千円から百万円へ変更した旨を記載。",
+  "scheduleSource": "公式IRカレンダー https://corp.geekly.co.jp/ir/calendar/ を探索したが、2027年1月13日の発表予定を確認できなかった。第三者サイトの日付は公式確認として採用していない。"
+}
