@@ -1,0 +1,65 @@
+{
+  "code": "8095",
+  "sourceName": "アステナＨ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-12T08:34:33+09:00",
+  "sourceSha256": "35456713cb7e9b2fd96b0dd044528b6e024bca26d2249f260738fe69446cccb2",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "アステナホールディングス株式会社",
+  "registryCompany": {
+    "code": "8095",
+    "companyName": "アステナホールディングス",
+    "market": "プライム",
+    "fiscalEndLabel": "11月30日",
+    "industry": "卸売業",
+    "companyId": "tse:8095",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1963-07-02",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:15:28.366084+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "11月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "8095",
+    "viewerName": "アステナホールディングス",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-11-30",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/80950/140120261013549604.pdf に第3四半期累計期間「2025年12月1日～2026年8月31日」、通期予想対象期間「2025年12月1日～2026年11月30日」、日本基準・連結・百万円の記載を確認。差分となる第4四半期単独は2026年9月1日～11月30日。候補の2026年11月期第4四半期と一致し、対象年度は12か月・月末締め。公式カレンダーの次回発表対象も2026年11月期であり、次年度第1四半期へ変更していない。",
+  "scheduleSource": "https://www.astena-hd.com/ir/ir_calendar.html の公式IRカレンダーに「2027/1/13 2026年11月期 決算発表」と記載。ページ自体の公開・更新日は不明。"
+}
