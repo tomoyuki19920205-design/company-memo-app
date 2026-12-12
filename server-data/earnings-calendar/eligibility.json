@@ -2906,6 +2906,24 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
+  "2791-f952d10a890f3923c98fc38d2a7ffc8f3f7bc4eabc931cdba14110172e2a8395": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": true,
+    "monthlyState": "complete",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "2792-01bafa204440bbf2fe0b7cd4d20ea8ec04915870c6309f0784e4ed71a9fa9f56": {
     "policyVersion": 2,
     "normal": false,
@@ -4632,6 +4650,24 @@
     "confirmedDefects": [],
     "defectAssessment": "not_individually_confirmed"
   },
+  "3223-84e8ba1f07733af8ee138b2f8b23db93c753956d4fe9a2ff00eee546fe3b1b49": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": true,
+    "monthlyState": "not_applicable",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "3236-049c68f9159543f4b47472248dd0b4ba76d54f6df3cd34ffb201ef31368b11b4": {
     "policyVersion": 2,
     "normal": false,
@@ -5886,6 +5922,20 @@
       "source_date_parse"
     ],
     "defectAssessment": "confirmed_specific_defect"
+  },
+  "3543-3cdf84a11715d41703169d813bdd69f60052aeb0b094b3386b1662ab237f5759": {
+    "policyVersion": 2,
+    "normal": true,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": true,
+    "reviewPassed": true,
+    "reasons": [],
+    "numericComplete": true,
+    "monthlyState": "complete",
+    "reviewState": "passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
   },
   "3549-fd99ff90c93e2f40cfea7a575fa13cbf04396e7a2419ea7098438cd2b6c08db6": {
     "policyVersion": 2,
@@ -17443,7 +17493,7 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
-  "3543-3cdf84a11715d41703169d813bdd69f60052aeb0b094b3386b1662ab237f5759": {
+  "3377-36514a9047c6ddbaf8c92428d91470b6174135f2f8f3fa86ee5360d8f382509b": {
     "policyVersion": 2,
     "normal": true,
     "structure": true,
@@ -17452,7 +17502,7 @@
     "reviewPassed": true,
     "reasons": [],
     "numericComplete": true,
-    "monthlyState": "complete",
+    "monthlyState": "not_applicable",
     "reviewState": "passed",
     "confirmedDefects": [],
     "defectAssessment": "not_individually_confirmed"
