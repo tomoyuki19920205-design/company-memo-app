@@ -1,0 +1,64 @@
+{
+  "code": "4015",
+  "sourceName": "ペイクラウドＨ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-12T08:34:33+09:00",
+  "sourceSha256": "237babb20b3857334e0e5c1114dd22e5d2bfcc7f3fe18a9b153804c5d62ce460",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "ペイクラウドホールディングス株式会社",
+  "registryCompany": {
+    "code": "4015",
+    "companyName": "ペイクラウドホールディングス",
+    "market": "グロース",
+    "fiscalEndLabel": "8月31日",
+    "industry": "情報・通信業",
+    "companyId": "tse:4015",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2020-11-19",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:35:47.596702+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "8月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "4015",
+    "viewerName": "ペイクラウドホールディングス",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/40150/140120261015551091.pdf に2027年8月期の連結業績予想対象期間を2026年9月1日～2027年8月31日と明記。日本基準・連結、業績概要の単位は百万円。https://www2.jpx.co.jp/disc/40150/140120261029560030.pdf に1Q＝9～11月と明記。https://www2.jpx.co.jp/disc/40150/140120260114533260.pdf でも前年第1四半期は9月1日～11月30日。対象年度に決算期変更・変則決算・20日締めを示す開示は確認されず、元の候補を維持した。",
+  "scheduleSource": "https://www.paycloud.inc/ir/calendar/ を確認したが、日付一覧はJavaScript表示で、検索・取得できた公式情報から2027-01-14の発表予定を確認できなかった。カレンダー候補および非公式サイトの日付は正式確認に採用しない。"
+}

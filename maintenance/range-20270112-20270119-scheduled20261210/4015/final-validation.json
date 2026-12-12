@@ -1,0 +1,682 @@
+{
+  "code": "4015",
+  "at": "2026-12-12T20:43:31+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\result.json": "46c2ac2a287286498f842c3f8d47e860230ffbf0a029f53db74acea1fbac3202",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\model.json": "d8bb8b8f5cb6fba04301618b564795bdc2e37c58abf9db845bf8b2f0dd1ade7c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\validation.json": "81f7a0dd54175c376bb9f5b07b76177e7402174251aa9de0552f48b81be350eb",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\quality_review.json": "e54318a90471381a846991ff6dac74f03469647c28e5ff674c2a5f5c3869c82f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\independent_review.json": "0f2d5a325c78d591ce49a51150ad48b7a88e0db75a1b1885fbd7a15740e45d6e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\focused-review.json": "5afd9adf85cb3f38649676ee69e1132461b757da6ca40179a59c12bab4e4f007",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\conditional-cases.json": "738cb9f16805153b823b572a6d5314bcf4ad8d934c1f433a791f25983f165318",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\companies\\4015\\source_manifest.json": "7728a04f55de53cdf9ef3c4fc1100c06ee40a349f751336d0e59ea6a3a6086ff",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\reports\\4015.md": "b548074d836fdd6a21f2b907dd87da49c9028d9301a64d98e0dbe093077e6fd5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4015\\final-monthly-scale-v2\\reports\\4015_review.md": "2e80f80c4d5f242f4d462e722332fd98b843c215ad2609c3fd0689261abb3881"
+  },
+  "completionReceiptSha256": "0be931a329dc48b8fba427dda87b63aca3ca2bd7044f4f8ab6213dfc0364678e",
+  "scenarios": {
+    "bear": {
+      "revenue": 2199.00141885072,
+      "operating_profit": -111.77673241403818,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 2296.2011399916487,
+      "operating_profit": -18.560978776925822,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 2364.017559672406,
+      "operating_profit": 40.009870539343865,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S09",
+        "month": "2026-09",
+        "scope": "バリューデザインのキャッシュレスサービス事業、アララのメッセージングサービス・データセキュリティサービス等の月次経常収益",
+        "metric": "MRR前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 102,
+        "input_id": "mrr_all_sep",
+        "input_value": 102,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "mrr_all_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.275554573595
+          },
+          {
+            "scenario": "bear",
+            "input_id": "mrr_all_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.51630347730679
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_all_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.4752757145243
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_all_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.30054984019398
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_all_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.2916953952813
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_all_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 40.27029947607525
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "バリューデザインのキャッシュレスサービス事業、アララのメッセージングサービス・データセキュリティサービス等の月次経常収益",
+        "metric": "MRR前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 97,
+        "input_id": "mrr_all_oct",
+        "input_value": 97,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "mrr_all_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.27679448554
+          },
+          {
+            "scenario": "bear",
+            "input_id": "mrr_all_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.51512556095895
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_all_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.476515626469
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_all_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.299371923847048
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_all_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.2929353072263
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_all_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 40.271477392423094
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "バリューデザインのキャッシュレスサービス事業、アララのメッセージングサービス・データセキュリティサービス等の月次経常収益",
+        "metric": "MRR前年同月比",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "提供資料は2026年10月分までで、2026年11月の値は確認できない。11月分の発表予定日の明示もなく、基準日時点の未公表は断定できない。",
+        "observed_value": null,
+        "input_id": "mrr_all_nov",
+        "input_value": 0.86,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "mrr_all_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.296388631066
+          },
+          {
+            "scenario": "bear",
+            "input_id": "mrr_all_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.49651112270976
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_all_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.4961097719947
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_all_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.280757485597405
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_all_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.312529452752
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_all_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 40.290091830672736
+          }
+        ]
+      },
+      {
+        "source_id": "S09",
+        "month": "2026-09",
+        "scope": "キャッシュレスサービスのみの月次経常収益",
+        "metric": "MRR前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 103,
+        "input_id": "mrr_cash_sep",
+        "input_value": 103,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "mrr_cash_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.0261506021657
+          },
+          {
+            "scenario": "bear",
+            "input_id": "mrr_cash_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.79033487733295
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_cash_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.2258717430946
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_cash_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.574581240220596
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_cash_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.0422914238516
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_cash_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 39.996268076048636
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "キャッシュレスサービスのみの月次経常収益",
+        "metric": "MRR前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 97,
+        "input_id": "mrr_cash_oct",
+        "input_value": 97,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "mrr_cash_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.026021263398
+          },
+          {
+            "scenario": "bear",
+            "input_id": "mrr_cash_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.79026374101159
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_cash_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.2257424043273
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_cash_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.574510103898774
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_cash_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.0421620850843
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_cash_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 39.99633921237046
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "キャッシュレスサービスのみの月次経常収益",
+        "metric": "MRR前年同月比",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "記載された97％は2026年10月値であり、11月へ転用できない。提供資料に11月値や発表予定日の明示はなく、未公表は断定できない。",
+        "observed_value": null,
+        "input_id": "mrr_cash_nov",
+        "input_value": 1.03,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "mrr_cash_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.0285624188737
+          },
+          {
+            "scenario": "bear",
+            "input_id": "mrr_cash_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.79166137652282
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_cash_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.228283559803
+          },
+          {
+            "scenario": "base",
+            "input_id": "mrr_cash_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.575907739410013
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_cash_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.0447032405596
+          },
+          {
+            "scenario": "bull",
+            "input_id": "mrr_cash_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 39.994941576858764
+          }
+        ]
+      },
+      {
+        "source_id": "S09",
+        "month": "2026-09",
+        "scope": "月次報告記載のデジタルサイネージ設置面（国内・海外の区分記載なし）",
+        "metric": "累計デジタルサイネージ設置面数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 75149,
+        "input_id": "sign_sep_faces",
+        "input_value": 75149,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sign_sep_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2199.0506259723857
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sign_sep_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -111.75950992145545
+          },
+          {
+            "scenario": "base",
+            "input_id": "sign_sep_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.250347113315
+          },
+          {
+            "scenario": "base",
+            "input_id": "sign_sep_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.543756284342635
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sign_sep_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2364.066766794072
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sign_sep_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 40.0270930319266
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "月次報告記載のデジタルサイネージ設置面（国内・海外の区分記載なし）",
+        "metric": "累計デジタルサイネージ設置面数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 75651,
+        "input_id": "sign_oct_faces",
+        "input_value": 75651,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sign_oct_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2210.7934901789204
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sign_oct_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -107.64950744916814
+          },
+          {
+            "scenario": "base",
+            "input_id": "sign_oct_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2296.250675819952
+          },
+          {
+            "scenario": "base",
+            "input_id": "sign_oct_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -18.543641237019983
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sign_oct_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2355.2601938757834
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sign_oct_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 36.94479251052553
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "月次報告記載のデジタルサイネージ設置面（国内・海外の区分記載なし）",
+        "metric": "累計デジタルサイネージ設置面数",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "2026年11月の累計設置面数は提供資料から確認できない。10月値の据え置きや純増からの推計は行わない。発表予定日の明示がなく、未公表は断定できない。",
+        "observed_value": null,
+        "input_id": "sign_nov_faces",
+        "input_value": 76153,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sign_nov_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 2199.00141885072,
+            "perturbed_output": 2216.7321026339555
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sign_nov_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -111.77673241403818,
+            "perturbed_output": -105.57099308990564
+          },
+          {
+            "scenario": "base",
+            "input_id": "sign_nov_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 2296.2011399916487,
+            "perturbed_output": 2325.7522796303765
+          },
+          {
+            "scenario": "base",
+            "input_id": "sign_nov_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -18.560978776925822,
+            "perturbed_output": -8.21807990337129
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sign_nov_faces",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 2364.017559672406,
+            "perturbed_output": 2402.4340412027514
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sign_nov_faces",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.009870539343865,
+            "perturbed_output": 53.45563907496444
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
