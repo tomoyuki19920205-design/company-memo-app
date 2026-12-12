@@ -179768,18 +179768,18 @@
         "quarter": 3
       },
       "quarter": 3,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "status": "exchange",
-      "confirmationStatus": "exchange",
-      "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
-      "checkedAt": "2026-11-17T23:44:03.405827+00:00",
+      "targetConfirmed": true,
+      "periodBasis": "issuer_document_verified",
+      "status": "official",
+      "confirmationStatus": "official",
+      "source": "https://group.kyoshin.co.jp/ir/calendar/ に「2027年１月12日」「2027年２月期第３四半期決算発表」と記載。",
+      "checkedAt": "2026-12-12T10:48:49+09:00",
       "sourcePublishedAt": null,
-      "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+      "updatedAt": "2026-12-12T10:48:49+09:00",
       "actualDate": null,
       "codeAliases": [],
       "sourceHash": "72405fc58eab49f60405c896a49562be48236fc9c6cf75a573bbbf8d3b4eaec3",
-      "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+      "note": "発行会社の公式IRで対象期と日程を確認。取得日時は公表日時ではない。",
       "firstRegisteredAt": "2026-11-17T23:51:51.859560+00:00",
       "previousRegisteredAt": "2026-11-17T23:51:51.859560+00:00",
       "history": [
@@ -179802,6 +179802,36 @@
             "sourcePublishedAt": null,
             "updatedAt": "2026-11-17T23:51:51.859560+00:00"
           }
+        },
+        {
+          "changedAt": "2026-12-12T10:48:49+09:00",
+          "before": {
+            "id": "4735:2027-02-28:Q3",
+            "code": "4735",
+            "companyName": "京進",
+            "date": "2027-01-12",
+            "announcementTime": null,
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "status": "exchange",
+            "confirmationStatus": "exchange",
+            "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+            "checkedAt": "2026-11-17T23:44:03.405827+00:00",
+            "sourcePublishedAt": null,
+            "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+            "actualDate": null,
+            "codeAliases": [],
+            "sourceHash": "72405fc58eab49f60405c896a49562be48236fc9c6cf75a573bbbf8d3b4eaec3",
+            "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+            "firstRegisteredAt": "2026-11-17T23:51:51.859560+00:00",
+            "previousRegisteredAt": "2026-11-17T23:51:51.859560+00:00"
+          },
+          "reason": "今回保存した発行会社IRの対象期・発表予定日を照合。過去の取引所届出記録は履歴に保持。"
         }
       ]
     },

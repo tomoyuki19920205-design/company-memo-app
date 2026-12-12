@@ -1,0 +1,277 @@
+{
+  "code": "7085",
+  "at": "2026-12-12T10:46:55+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\result.json": "751f30c52c859010f2bd4e3e13fc98962fea4b1e147b664d592b5b139e6ce44a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\model.json": "3067e3c1ca66971bb4ccbbf85f86521101bfa5c37db16bbdffecd8ba003eae8c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\validation.json": "38633aa9b15b470183c81e0329332644557a7542c5c91262ceaab7dc9203e3b6",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\quality_review.json": "1ed9c522e53e092e24d12331de531aa50ab36d6ffd9f1156aac20a5f4d4fecdd",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\independent_review.json": "caf1fac749baecdb4322275cdac169aca5ab59fe2107987acefb16e67b2eef99",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\focused-review.json": "71d73cd0c3981e2db27c3e16c5e29af87c12cdfc159666ddf902a61ea21fbcf3",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\conditional-cases.json": "d04b587511cf2574a922a07b8cfcdb533196996353577fcb66ce16f31df8360d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\companies\\7085\\source_manifest.json": "58816443a5436af7c13338c9e86e02fc43930ad96eccf154bd67dc00b4966ab3",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\reports\\7085.md": "2a3a32acf22650e86f500169bd787732c5db178a4feb65c720d133b84b852e0c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\7085\\final-conditional-v2\\reports\\7085_review.md": "f26c93bdfc55d0effccf1645b41411aa177f9ede7dcd752803d98fb7a8eb2003"
+  },
+  "completionReceiptSha256": "0fce93c38b14f25cb4463bc5ccc7b434432fedd15c287a5e62de8a355ee3b496",
+  "scenarios": {
+    "bear": {
+      "revenue": 10431.489240223464,
+      "operating_profit": 1424.6792348446174,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_operating_profit": 1424.6792348446174
+    },
+    "base": {
+      "revenue": 10799.557411545626,
+      "operating_profit": 1926.4129206770208,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_operating_profit": 1926.4129206770208
+    },
+    "bull": {
+      "revenue": 11171.657039106145,
+      "operating_profit": 2231.527633526182,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_operating_profit": 2231.527633526182
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S02",
+        "month": "2026-09",
+        "scope": "女性だけの30分健康フィットネス カーブス",
+        "metric": "月末会員数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 918000,
+        "input_id": "sep_members",
+        "input_value": 918000,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sep_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 10431.489240223464,
+            "perturbed_output": 10434.800741452513
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sep_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op_no_additional",
+            "output_value": 1424.6792348446174,
+            "perturbed_output": 1426.0336388472983
+          },
+          {
+            "scenario": "base",
+            "input_id": "sep_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 10799.557411545626,
+            "perturbed_output": 10802.968131992555
+          },
+          {
+            "scenario": "base",
+            "input_id": "sep_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op_no_additional",
+            "output_value": 1926.4129206770208,
+            "perturbed_output": 1927.8556554260717
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sep_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 11171.657039106145,
+            "perturbed_output": 11175.166978770947
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sep_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op_no_additional",
+            "output_value": 2231.527633526182,
+            "perturbed_output": 2233.0474374010405
+          }
+        ]
+      },
+      {
+        "source_id": "S02",
+        "month": "2026-10",
+        "scope": "女性だけの30分健康フィットネス カーブス",
+        "metric": "月末会員数",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "S02は9月観測のみ。現在公式IR58件とBusiness Reportを照合した保存範囲に同一定義の当月実績がなく、公表有無は断定しない。値をnullのまま仮定入力で推計。",
+        "observed_value": null,
+        "input_id": "oct_members",
+        "input_value": 935000,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "oct_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 10431.489240223464,
+            "perturbed_output": 10434.828337296089
+          },
+          {
+            "scenario": "bear",
+            "input_id": "oct_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op_no_additional",
+            "output_value": 1424.6792348446174,
+            "perturbed_output": 1426.0449255473209
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 10799.557411545626,
+            "perturbed_output": 10803.031293482309
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op_no_additional",
+            "output_value": 1926.4129206770208,
+            "perturbed_output": 1927.8823727362374
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 11171.657039106145,
+            "perturbed_output": 11175.267727039107
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op_no_additional",
+            "output_value": 2231.527633526182,
+            "perturbed_output": 2233.091061401154
+          }
+        ]
+      },
+      {
+        "source_id": "S02",
+        "month": "2026-11",
+        "scope": "女性だけの30分健康フィットネス カーブス",
+        "metric": "月末会員数",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "S02は9月観測のみ。現在公式IR58件とBusiness Reportを照合した保存範囲に同一定義の当月実績がなく、公表有無は断定しない。値をnullのまま仮定入力で推計。",
+        "observed_value": null,
+        "input_id": "nov_members",
+        "input_value": 930000,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nov_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 10431.489240223464,
+            "perturbed_output": 10434.810481162012
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nov_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op_no_additional",
+            "output_value": 1424.6792348446174,
+            "perturbed_output": 1426.0376223884837
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 10799.557411545626,
+            "perturbed_output": 10803.012716573558
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op_no_additional",
+            "output_value": 1926.4129206770208,
+            "perturbed_output": 1927.8745147038358
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_members",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 11171.657039106145,
+            "perturbed_output": 11175.248418547484
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_members",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op_no_additional",
+            "output_value": 2231.527633526182,
+            "perturbed_output": 2233.082700824282
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
