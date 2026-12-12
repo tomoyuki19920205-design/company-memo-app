@@ -1,0 +1,64 @@
+{
+  "code": "3440",
+  "sourceName": "日創Ｇ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "日創グループ株式会社",
+  "registryCompany": {
+    "code": "3440",
+    "companyName": "日創グループ",
+    "market": "スタンダード",
+    "fiscalEndLabel": "8月31日",
+    "industry": "金属製品",
+    "companyId": "tse:3440",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2019-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:30:53.082998+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "8月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3440",
+    "viewerName": "日創グループ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/34400/140120261015551237.pdf の表紙に2027年8月期の連結業績予想期間を2026年9月1日～2027年8月31日と記載。https://www.fse.or.jp/files/lis_tkj/26011434401.pdf に前年第1四半期を2025年9月1日～2025年11月30日、日本基準・連結・百万円と記載。福証の会社情報の決算期0831とも整合し、候補の2027年8月期第1四半期は2026年9～11月の3か月。確認資料に決算期変更・変則決算・20日締めの記載は見当たらない。",
+  "scheduleSource": "https://nissogroup.com/ir/ir_calendar および福証の開示一覧を確認したが、基準日時以前の公式資料で2027年1月14日の発表予定を確認できなかった。カレンダー候補の日付は未採用。"
+}

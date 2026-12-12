@@ -1,0 +1,65 @@
+{
+  "code": "8247",
+  "sourceName": "大和",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/中旬(前年：2026/01/13)",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-12T08:34:33+09:00",
+  "sourceSha256": "35456713cb7e9b2fd96b0dd044528b6e024bca26d2249f260738fe69446cccb2",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社大和",
+  "registryCompany": {
+    "code": "8247",
+    "companyName": "大和",
+    "market": "スタンダード",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:8247",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2000-03-01",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:16:35.236844+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "2月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "8247",
+    "viewerName": "大和",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.daiwa-dp.co.jp/company/ir/pdf/39179.pdf は2027年2月期の日本基準・連結短信で、通期を2026年3月1日～2027年2月28日、中間期を2026年3月1日～8月31日と記載。https://www.daiwa-dp.co.jp/company/ir-info/calendar/ は第3四半期を9～11月と表示。https://www.daiwa-dp.co.jp/company/ir-info/stock-info/ の事業年度は毎年3月1日から翌年2月末日。これらから候補の第3四半期単独は2026年9月1日～11月30日と確認。決算期変更・20日締め・変則決算を示す記載は確認されない。",
+  "scheduleSource": "https://www.daiwa-dp.co.jp/company/ir-info/calendar/ は第3四半期決算発表を1月と表示するが、具体的な日付は未確認。https://www.daiwa-dp.co.jp/company/ir/pdf/96962.pdf の2026年1月13日は前年の発表日であり、今回の予定日には採用しない。"
+}
