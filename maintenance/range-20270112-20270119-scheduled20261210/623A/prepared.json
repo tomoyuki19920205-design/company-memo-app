@@ -1,0 +1,75 @@
+{
+  "code": "623A",
+  "sourceName": "ベルテックス",
+  "sourceDateBucket": "2027-01-12",
+  "announcementLabel": "2027/01/12",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270112&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:33:36+09:00",
+  "sourceSha256": "a59a15b8bd954cb9ac1e57b572bebfeac557e71b191ff7e2aabdbaa8c213deca",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ベルテックス",
+  "registryCompany": {
+    "code": "623A",
+    "companyName": "ベルテックス",
+    "market": "スタンダード",
+    "fiscalEndLabel": "11月30日",
+    "industry": "不動産業",
+    "companyId": "tse:623A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2026-09-18",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:54:34.473320+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "11月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "name_mismatch",
+    "viewerCode": "623A",
+    "viewerName": null,
+    "viewerDuplicateAlias": false,
+    "viewerIdentityReview": {
+      "code": "623A",
+      "companyName": "ベルテックス",
+      "viewerCode": "623A",
+      "viewerName": null,
+      "status": "hold",
+      "reason": "一次資料で既存財務企業名との同一性を確認できないため、カレンダーからの財務連動を保留",
+      "sourceUrls": [],
+      "checkedAt": "2026-11-18T02:17:19.527011+00:00"
+    }
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-11-30",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-12",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/623A0/140120261015551275.pdf は日本基準・非連結で、第3四半期累計期間を2025年12月1日～2026年8月31日、通期予想期間を2025年12月1日～2026年11月30日と明記。https://www.jpx.co.jp/listing/stocks/new/t13vrt000001u6j2-att/09Vertex-Outline.pdf の事業年度も12月1日～11月30日。公式カレンダーの次回対象は同年度通期であり、対象単独四半期は2026年9月1日～11月30日。候補期の変更はしていない。短信冒頭の金額単位は百万円、詳細財務諸表は千円。",
+  "scheduleSource": "https://vertex-c.co.jp/ir/calendar は「2027年1月：2026年11月期 通期決算発表」と記載。候補日の2027年1月12日は会社・取引所資料で確認できないため採用しない。"
+}

@@ -1,0 +1,71 @@
+{
+  "code": "463A",
+  "at": "2026-12-12T10:22:55+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\result.json": "3da9b229cd53bb0f8a6f7b915fd9c857781baa22bf917d7fcec65aa154dc4c2a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\model.json": "daaa1704aa96891ac4fc4cca4e637a914e24690d4cce311573c989006b38c29e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\validation.json": "019581bbc400ea3ded7ee796f91134563b9c55cd98102fb7927ecf7d66888fec",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\quality_review.json": "eaf7358461676eb76dac729ec67cbc40e18eb94bc61e49c42a55c46c80e3e42d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\independent_review.json": "2ec8046c89c61194548335b952aae9cd25b143574f25b07087a26e670fe4272a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\focused-review.json": "83990db92210ffd86ba764bc48203aded47ea0f771a868c64610aac04e9f25d0",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\conditional-cases.json": "dad9becd1fb96d99ad6d5ec7a52245c050f7e88a7f95389c6db1115f7cfb6b03",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\companies\\463A\\source_manifest.json": "d54365773b7487b55234ca6b7540d9001e66b537557b3780f14320f2d7584e2e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\reports\\463A.md": "ba3f663f12ea567cf712f3b60c1890203ed7e93b100272f34ab2a4bb13dee959",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\463A\\final-source-precision-v2\\reports\\463A_review.md": "e57dfaa91e73d0cf46c4917e03d4a2273ff3af8e1f8f2f1d91d56137e485ac64"
+  },
+  "completionReceiptSha256": "b061008611e2d87fad04eeaaf36cd7defb85a8d5794393546b0e4fd66e94b8a9",
+  "scenarios": {
+    "bear": {
+      "revenue": 15820.32,
+      "operating_profit": 800.40976,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 11609.32,
+      "partial_operating_profit": 53.99875999999995
+    },
+    "base": {
+      "revenue": 17976.0,
+      "operating_profit": 1102.91776,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 13765.0,
+      "partial_operating_profit": 356.50676
+    },
+    "bull": {
+      "revenue": 23614.53,
+      "operating_profit": 2120.49312,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 15763.53,
+      "partial_operating_profit": 642.4421200000002
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}

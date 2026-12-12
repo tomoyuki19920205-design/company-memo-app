@@ -1,0 +1,65 @@
+{
+  "code": "463A",
+  "sourceName": "インテリックスＨ",
+  "sourceDateBucket": "2027-01-12",
+  "announcementLabel": "2027/01/12",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "2Q",
+  "quarter": 2,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270112&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:33:36+09:00",
+  "sourceSha256": "a59a15b8bd954cb9ac1e57b572bebfeac557e71b191ff7e2aabdbaa8c213deca",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社インテリックスホールディングス",
+  "registryCompany": {
+    "code": "463A",
+    "companyName": "インテリックスホールディングス",
+    "market": "スタンダード",
+    "fiscalEndLabel": "5月31日",
+    "industry": "不動産業",
+    "companyId": "tse:463A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2025-12-01",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:43:12.201500+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:51:51.859560+00:00",
+        "before": {
+          "fiscalEndLabel": "5月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "463A",
+    "viewerName": "インテリックスホールディングス",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-05-31",
+    "quarter": 2
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-12",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "公式の株式概要 https://intellex-hd.co.jp/ir/stockinfo/stockbasicinfo/ は事業年度を6月1日から翌年5月31日と記載。取引所掲載の決算短信 https://www2.jpx.co.jp/disc/463A0/140120260710591644.pdf は2027年5月期の予想対象期間を2026年6月1日～2027年5月31日とし、第2四半期累計予想を掲載。最新第1四半期短信の原文転載 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261009/20261007547333.pdf で日本基準・連結、2026年6月1日～8月31日、百万円表示を確認。したがって候補の第2四半期単独は2026年9月1日～11月30日。持株会社は2025年12月1日設立だが、当期の変則決算・20日締めを示す記載は確認されない。",
+  "scheduleSource": "公式IRカレンダー https://intellex-hd.co.jp/ir/calender/ を確認したが、取得できた本文には対象決算の発表予定日がない。候補の2027-01-12は外部情報サイトでは確認できるものの、会社・取引所による正式確認はできず、採用しない。"
+}
