@@ -1,0 +1,35 @@
+{
+  "scheduledAt": "2026-12-10T21:00:00+09:00",
+  "actualTriggerAt": "2026-12-12T08:31:27+09:00",
+  "informationCutoff": "2026-12-12T08:31:27+09:00",
+  "delayReason": "scheduler trigger arrived late; underlying cause not investigated",
+  "automationId": "14fc7cd0-6156-476d-a1c9-a119f1ff16ee",
+  "recordedAt": "2026-12-12T08:35:56+09:00",
+  "model": "gpt-6-astra",
+  "reasoningEffort": "medium",
+  "parallel": 4,
+  "thresholdRemainingPercent": 30,
+  "stopComparison": "strictly_less_than",
+  "initialQuota": {
+    "checkedAt": "2026-12-12T08:32:29+09:00",
+    "minimumRemainingPercent": 99,
+    "windows": [
+      {
+        "limitId": "codex",
+        "window": "primary",
+        "windowDurationMins": 10080,
+        "usedPercent": 1,
+        "remainingPercent": 99,
+        "resetsAt": 1797513123
+      }
+    ],
+    "thresholdRemainingPercent": 30,
+    "pauseRequired": false,
+    "source": "Codex account/rateLimits/read",
+    "readOnly": true,
+    "paidApiCalls": 0,
+    "stopComparison": "strictly_less_than"
+  },
+  "paidApiCalls": 0,
+  "desktopOperations": 0
+}

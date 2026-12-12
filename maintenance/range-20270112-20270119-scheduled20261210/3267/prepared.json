@@ -1,0 +1,64 @@
+{
+  "code": "3267",
+  "sourceName": "フィルカンパニー",
+  "sourceDateBucket": "2027-01-12",
+  "announcementLabel": "2027/01/12",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270112&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:33:36+09:00",
+  "sourceSha256": "a59a15b8bd954cb9ac1e57b572bebfeac557e71b191ff7e2aabdbaa8c213deca",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社フィル・カンパニー",
+  "registryCompany": {
+    "code": "3267",
+    "companyName": "フィル・カンパニー",
+    "market": "スタンダード",
+    "fiscalEndLabel": "11月30日",
+    "industry": "建設業",
+    "companyId": "tse:3267",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2016-11-18",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:28:39.129747+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "11月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3267",
+    "viewerName": "フィル・カンパニー",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-11-30",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-12",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "取引所掲載の2026年11月期第3四半期決算短信 https://www2.jpx.co.jp/disc/32670/140120261012549072.pdf は日本基準・連結で、第3四半期累計を2025-12-01～2026-08-31、通期予想を2025-12-01～2026-11-30と明記。公式IRカレンダー https://philcompany.jp/ir/calendar/ は第4四半期を9～11月と表示。したがって候補の対象は2026-09-01～2026-11-30の第4四半期単独。確認資料では決算期変更・変則決算・20日締めは認められない。短信冒頭の業績表示単位は百万円、詳細財務諸表・一部KPIは千円。",
+  "scheduleSource": "公式IRカレンダー https://philcompany.jp/ir/calendar/ は本決算発表を1月と表示しているが、具体的な日付は記載していない。候補2027-01-12は第三者サイトに掲載があるものの、基準日時以前の会社・取引所による正式日付を確認できなかった。"
+}
