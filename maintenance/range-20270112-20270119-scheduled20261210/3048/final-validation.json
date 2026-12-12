@@ -1,0 +1,274 @@
+{
+  "code": "3048",
+  "at": "2026-12-13T04:06:19+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\result.json": "573919ef8fa41897ea363e8fcd74f059804e5aeae3cc7e643f9acec838ebc6ad",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\model.json": "851cd5e817609c8e499ec7efc6492eb60c1baf3fbeac5fbac1f9c9b1f22222b5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\validation.json": "0569ede956d3aded527c8db10de10d706565bb13de9d90209b31ea8098724576",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\quality_review.json": "413db0f8a9c8ba017e387b068c2e6fa7e5ac24904cbc9d71f6e3e1bb1e089224",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\independent_review.json": "076d851f88f7639f1f4d525d9f78e96dc22566189e372abf318b53a03b6a8015",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\focused-review.json": "f626a820e6712690dbbe0c1e383cbb3e827c5baa65609622e6e5fe06b85ff43e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\conditional-cases.json": "e4cfab8acc7421b56959d31fe064535a1c5f8f22d086420ddd9017d50ff7191b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\companies\\3048\\source_manifest.json": "0661a88cfdb2e7cbf43053b0ce21c95c1ada410b22d78cb996838ae6da46763c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\reports\\3048.md": "a54a8f6c3192bab86fc25e7fe99676744c8e64f2d1883647fe68b28ec39e3e05",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3048\\final-reference-v2\\reports\\3048_review.md": "0d276416b452e21005066f439b7cd293fee7235d779c50cc4ae5617e7c672b5f"
+  },
+  "completionReceiptSha256": "6f23760c5df12a80ed49c19ac5f5fe3c299a743dfb8b63f326c62706f7d29ebd",
+  "scenarios": {
+    "bear": {
+      "revenue": 239695.2852052,
+      "operating_profit": 3193.3675370795245,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 241780.6341052,
+      "operating_profit": 5745.76576155638,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 244561.09930519998,
+      "operating_profit": 8370.066270318515,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "ビックカメラ＋コジマ（全店POS・EC、手数料・卸除外）",
+        "metric": "全店売上高前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 102.0,
+        "input_id": "pos_sep",
+        "input_value": 102.0,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pos_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 239695.2852052,
+            "perturbed_output": 239755.68081229
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pos_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3193.3675370795245,
+            "perturbed_output": 3208.46291891468
+          },
+          {
+            "scenario": "base",
+            "input_id": "pos_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 241780.6341052,
+            "perturbed_output": 241841.02971228998
+          },
+          {
+            "scenario": "base",
+            "input_id": "pos_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 5745.76576155638,
+            "perturbed_output": 5761.102725819859
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pos_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 244561.09930519998,
+            "perturbed_output": 244621.49491229
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pos_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 8370.066270318515,
+            "perturbed_output": 8385.64481701039
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-10",
+        "scope": "ビックカメラ＋コジマ（全店POS・EC、手数料・卸除外）",
+        "metric": "全店売上高前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 102.8,
+        "input_id": "pos_oct",
+        "input_value": 102.8,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pos_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 239695.2852052,
+            "perturbed_output": 239743.98064370078
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pos_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3193.3675370795245,
+            "perturbed_output": 3205.5385586689517
+          },
+          {
+            "scenario": "base",
+            "input_id": "pos_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 241780.6341052,
+            "perturbed_output": 241829.3295437008
+          },
+          {
+            "scenario": "base",
+            "input_id": "pos_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 5745.76576155638,
+            "perturbed_output": 5758.131564899799
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pos_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 244561.09930519998,
+            "perturbed_output": 244609.79474370077
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pos_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 8370.066270318515,
+            "perturbed_output": 8382.626855415925
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-11",
+        "scope": "ビックカメラ＋コジマ（全店POS・EC、手数料・卸除外）",
+        "metric": "全店売上高前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 97.6,
+        "input_id": "pos_nov",
+        "input_value": 97.6,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pos_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 239695.2852052,
+            "perturbed_output": 239756.3778148144
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pos_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3193.3675370795245,
+            "perturbed_output": 3208.6371289235103
+          },
+          {
+            "scenario": "base",
+            "input_id": "pos_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 241780.6341052,
+            "perturbed_output": 241841.72671481437
+          },
+          {
+            "scenario": "base",
+            "input_id": "pos_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 5745.76576155638,
+            "perturbed_output": 5761.279723838787
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pos_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 244561.09930519998,
+            "perturbed_output": 244622.1919148144
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pos_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 8370.066270318515,
+            "perturbed_output": 8385.82460303943
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
