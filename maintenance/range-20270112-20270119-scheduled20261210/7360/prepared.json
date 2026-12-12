@@ -1,0 +1,65 @@
+{
+  "code": "7360",
+  "sourceName": "オンデック",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "6b0fa3dfe49f29907a86477c9b335cb2e33735c0a7bde04fa5bd8c88a05ce1cf",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社オンデック",
+  "registryCompany": {
+    "code": "7360",
+    "companyName": "オンデック",
+    "market": "グロース",
+    "fiscalEndLabel": "11月30日",
+    "industry": "サービス業",
+    "companyId": "tse:7360",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2020-12-29",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:07:27.791673+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "11月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "7360",
+    "viewerName": "オンデック",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-11-30",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/73600/140120261015551550.pdf に日本基準・連結、第3四半期累計期間2025年12月1日～2026年8月31日、通期予想期間2025年12月1日～2026年11月30日と記載。したがって候補の2026年11月期第4四半期単独は2026年9月1日～11月30日。https://contents.xj-storage.jp/xcontents/AS04983/f010c801/5335/4121/8be3/2200fdc6b199/140120261130589262.pdf の12月1日付予想修正でも同じ通期期間を確認。20日締め・変則決算に該当する期間表記ではない。12月1日資料は業績予想修正であり、対象期の決算実績発表とは扱わない。",
+  "scheduleSource": "公式IR https://www.ondeck.jp/ir と取引所資料を探索したが、基準日時以前に公表された2027年1月13日の正式な発表予定日の根拠は確認できず。第三者サイトの予定日表記は公式確認として採用しない。"
+}
