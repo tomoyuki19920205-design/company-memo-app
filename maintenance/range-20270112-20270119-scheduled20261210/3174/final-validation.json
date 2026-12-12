@@ -1,0 +1,568 @@
+{
+  "code": "3174",
+  "at": "2026-12-13T02:09:35+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\result.json": "84f6ceaad87066bdaac25fff34307478ad5a3d316d2620d33aebbe3ae8cee207",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\model.json": "acefc4a43a0cb6170bd24032756b887bc7ed197cb2920d83cf3c1b552dcf504e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\validation.json": "cb75727658817bda3599705b62426b2a457584905390a83fafa5ac4bb9ea51cd",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\quality_review.json": "ee00d2ae058bfda48e8cfcf7dffe677a85528ee4bc66f68da55afb669a2c5124",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\independent_review.json": "1acca9c1ae10d912112cff9d27bab905f360c3911c98d97babc78613d3c3d23b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\focused-review.json": "de763595132d155d178a46b112defded4dd707bcf0e232e3ac9cdbab4bd9248a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\conditional-cases.json": "79adcf2cb59ea42a6693d02e7a6420d41949813a103d24e8e6030e77c2628763",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\companies\\3174\\source_manifest.json": "f4f00811d95eb89b75501ba9e18ed6fd6a17531e89d8732b8129dd6c79308655",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\reports\\3174.md": "5f4b032e13e289da06fc5a203a4efac1fc7694e1d4a796fe89b8fa1b6dec2217",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3174\\final-metric-contract-v2\\reports\\3174_review.md": "86e59dd66934f5bf98fa38514766c11eb738cd04f72fe220684ae62e0d3f1c59"
+  },
+  "completionReceiptSha256": "e9d6d31a39c7e5517539f3782ca8519bbedde162c69c47c8c10416cadadf1771",
+  "scenarios": {
+    "bear": {
+      "revenue": 1439.6365748844394,
+      "operating_profit": -303.0814805911705,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 1457.9675806270136,
+      "operating_profit": -253.00879957501581,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 1586.9353703439558,
+      "operating_profit": -196.7037800264245,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "株式会社ハピネス・アンド・ディ（単体）の既存店（13ヵ月以上稼働している店舗）。国内・海外の区分記載なし",
+        "metric": "売上高（既存店前年比、単月、総額売上高ベースの店頭速報値）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値。収益認識基準適用の影響を含まず、決算短信等の開示とは合致しない。連結売上高や百万円単位の金額ではない。",
+        "observed_value": 84.3,
+        "input_id": "sales_sep",
+        "input_value": 84.3,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 1439.6365748844394,
+            "perturbed_output": 1440.0728200362216
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -303.0814805911705,
+            "perturbed_output": -303.08153659835045
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 1457.9675806270136,
+            "perturbed_output": 1458.4038257787959
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -253.00879957501581,
+            "perturbed_output": -253.00885558219568
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 1586.9353703439558,
+            "perturbed_output": 1587.4095498567626
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -196.7037800264245,
+            "perturbed_output": -196.703840903794
+          }
+        ]
+      },
+      {
+        "source_id": "S07",
+        "month": "2026-10",
+        "scope": "株式会社ハピネス・アンド・ディ（単体）の既存店（13ヵ月以上稼働している店舗）。国内・海外の区分記載なし",
+        "metric": "売上高（既存店前年比、単月、総額売上高ベースの店頭速報値）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値。収益認識基準適用の影響を含まず、決算短信等の開示とは合致しない。連結売上高や百万円単位の金額ではない。",
+        "observed_value": 82.5,
+        "input_id": "sales_oct",
+        "input_value": 82.5,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 1439.6365748844394,
+            "perturbed_output": 1440.0777362034125
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -303.0814805911705,
+            "perturbed_output": -303.0815372295108
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 1457.9675806270136,
+            "perturbed_output": 1458.4087419459868
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -253.00879957501581,
+            "perturbed_output": -253.00885621335613
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 1586.9353703439558,
+            "perturbed_output": 1587.4148935167527
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -196.7037800264245,
+            "perturbed_output": -196.7038415898379
+          }
+        ]
+      },
+      {
+        "source_id": "S06",
+        "month": "2026-11",
+        "scope": "株式会社ハピネス・アンド・ディ（単体）の既存店（13ヵ月以上稼働している店舗）。国内・海外の区分記載なし",
+        "metric": "売上高（既存店前年比、単月、総額売上高ベースの店頭速報値）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値。収益認識基準適用の影響を含まず、決算短信等の開示とは合致しない。連結売上高や百万円単位の金額ではない。",
+        "observed_value": 87.6,
+        "input_id": "sales_nov",
+        "input_value": 87.6,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 1439.6365748844394,
+            "perturbed_output": 1440.0898972485688
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -303.0814805911705,
+            "perturbed_output": -303.08153879080237
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 1457.9675806270136,
+            "perturbed_output": 1458.420902991143
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -253.00879957501581,
+            "perturbed_output": -253.0088577746476
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 1586.9353703439558,
+            "perturbed_output": 1587.4281120440965
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -196.7037800264245,
+            "perturbed_output": -196.70384328689386
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "株式会社ハピネス・アンド・ディ（単体）の既存店（13ヵ月以上稼働している店舗）。国内・海外の区分記載なし",
+        "metric": "売上総利益（既存店前年比、単月、店頭速報値）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 87.2,
+        "input_id": "gp_sep",
+        "input_value": 87.2,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "gp_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -303.0814805911705,
+            "perturbed_output": -302.8956046334456
+          },
+          {
+            "scenario": "base",
+            "input_id": "gp_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -253.00879957501581,
+            "perturbed_output": -252.82292361729094
+          },
+          {
+            "scenario": "bull",
+            "input_id": "gp_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -196.7037800264245,
+            "perturbed_output": -196.50174094194097
+          },
+          {
+            "scenario": "bear",
+            "input_id": "gp_sep",
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 1439.6365748844394,
+            "perturbed_output": 1439.6365748844394,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S08"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.1316050197801815,
+            "cost_change": -2.1316050197801815,
+            "sales_input_revenue_change": 5.1749128325277525
+          },
+          {
+            "scenario": "base",
+            "input_id": "gp_sep",
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 1457.9675806270136,
+            "perturbed_output": 1457.9675806270136,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S08"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.1316050197801815,
+            "cost_change": -2.1316050197801815,
+            "sales_input_revenue_change": 5.1749128325277525
+          },
+          {
+            "scenario": "bull",
+            "input_id": "gp_sep",
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 1586.9353703439558,
+            "perturbed_output": 1586.9353703439558,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S08"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.3169619780219364,
+            "cost_change": -2.3169619780219364,
+            "sales_input_revenue_change": 5.624905252747567
+          }
+        ]
+      },
+      {
+        "source_id": "S07",
+        "month": "2026-10",
+        "scope": "株式会社ハピネス・アンド・ディ（単体）の既存店（13ヵ月以上稼働している店舗）。国内・海外の区分記載なし",
+        "metric": "売上総利益（既存店前年比、単月、店頭速報値）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 80.7,
+        "input_id": "gp_oct",
+        "input_value": 80.7,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "gp_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -303.0814805911705,
+            "perturbed_output": -302.9037260485711
+          },
+          {
+            "scenario": "base",
+            "input_id": "gp_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -253.00879957501581,
+            "perturbed_output": -252.83104503241645
+          },
+          {
+            "scenario": "bull",
+            "input_id": "gp_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -196.7037800264245,
+            "perturbed_output": -196.51056856707737
+          },
+          {
+            "scenario": "bear",
+            "input_id": "gp_oct",
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 1439.6365748844394,
+            "perturbed_output": 1439.6365748844394,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S07"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.2026585204395133,
+            "cost_change": -2.2026585204395133,
+            "sales_input_revenue_change": 5.347409926945147
+          },
+          {
+            "scenario": "base",
+            "input_id": "gp_oct",
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 1457.9675806270136,
+            "perturbed_output": 1457.9675806270136,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S07"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.2026585204395133,
+            "cost_change": -2.2026585204395133,
+            "sales_input_revenue_change": 5.347409926945147
+          },
+          {
+            "scenario": "bull",
+            "input_id": "gp_oct",
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 1586.9353703439558,
+            "perturbed_output": 1586.9353703439558,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S07"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.394194043955963,
+            "cost_change": -2.394194043955963,
+            "sales_input_revenue_change": 5.8124020945056145
+          }
+        ]
+      },
+      {
+        "source_id": "S06",
+        "month": "2026-11",
+        "scope": "株式会社ハピネス・アンド・ディ（単体）の既存店（13ヵ月以上稼働している店舗）。国内・海外の区分記載なし",
+        "metric": "売上総利益（既存店前年比、単月、店頭速報値）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 82.0,
+        "input_id": "gp_nov",
+        "input_value": 82,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "gp_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -303.0814805911705,
+            "perturbed_output": -302.90668897954856
+          },
+          {
+            "scenario": "base",
+            "input_id": "gp_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -253.00879957501581,
+            "perturbed_output": -252.8340079633939
+          },
+          {
+            "scenario": "bull",
+            "input_id": "gp_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -196.7037800264245,
+            "perturbed_output": -196.51378914422673
+          },
+          {
+            "scenario": "bear",
+            "input_id": "gp_nov",
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 1439.6365748844394,
+            "perturbed_output": 1439.6365748844394,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S06"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.1316050197801815,
+            "cost_change": -2.1316050197801815,
+            "sales_input_revenue_change": 5.1749128325277525
+          },
+          {
+            "scenario": "base",
+            "input_id": "gp_nov",
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 1457.9675806270136,
+            "perturbed_output": 1457.9675806270136,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S06"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.1316050197801815,
+            "cost_change": -2.1316050197801815,
+            "sales_input_revenue_change": 5.1749128325277525
+          },
+          {
+            "scenario": "bull",
+            "input_id": "gp_nov",
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 1586.9353703439558,
+            "perturbed_output": 1586.9353703439558,
+            "input_perturbation": 1,
+            "zero_effect_explanation": {
+              "reason": "独立に公表された売上高系列で売上を算定する。粗利益系列の単独変更は原価と営業利益へ接続し、売上は変えない。営業利益への未接続やゼロ掛けは認めない。",
+              "source_ids": [
+                "S06"
+              ],
+              "locator": "PDF page 1 売上高・売上総利益の別行"
+            },
+            "operating_profit_change": 2.3169619780219364,
+            "cost_change": -2.3169619780219364,
+            "sales_input_revenue_change": 5.624905252747567
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

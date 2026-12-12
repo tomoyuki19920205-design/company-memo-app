@@ -1,0 +1,64 @@
+{
+  "code": "304A",
+  "sourceName": "フォルシア",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "フォルシア株式会社",
+  "registryCompany": {
+    "code": "304A",
+    "companyName": "フォルシア",
+    "market": "グロース",
+    "fiscalEndLabel": "2月末日",
+    "industry": "情報・通信業",
+    "companyId": "tse:304A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2024-12-26",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:24:25.922939+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "304A",
+    "viewerName": "フォルシア",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.forcia.com/ir/stock/ は事業年度を毎年3月1日から翌年2月末日と明記。https://fs2.magicalir.net/tdnet/2026/304A/20261015551600.pdf は2027年2月期中間期を2026年3月1日～8月31日、日本基準・非連結と記載。https://fs2.magicalir.net/tdnet/2026/304A/20260114534034.pdf は前年第3四半期累計を2025年3月1日～11月30日と記載。公式カレンダーの2027年2月期第3四半期と照合し、対象単独期間は2026年9月1日～11月30日。決算期変更・変則決算・20日締めを示す記載は確認されなかった。短信サマリーは百万円、財務諸表本表は千円のため後工程で単位換算が必要。",
+  "scheduleSource": "https://www.forcia.com/ir/calendar/ に「2027年1月14日｜2027年2月期第3四半期決算発表」と記載。予定は変更される場合がある旨の注記あり。"
+}

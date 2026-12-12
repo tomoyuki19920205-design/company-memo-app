@@ -1,0 +1,682 @@
+{
+  "code": "3087",
+  "at": "2026-12-13T02:08:47+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "条件付き",
+  "centerAdoption": true,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\result.json": "682d4f5085348367177dbcf937bc26d479476cfdad470e536bec013275d8077f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\model.json": "80e3331b31b934adafdd04304cc76d07e337a6b6282c27b0b99bf957deeae692",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\validation.json": "e06d7841b1dd761d37f00f81266a3ce260af7316043d041eb0262679b6aa3eba",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\quality_review.json": "bbff3a710777f6a4a9d139b8175eb15fa7548ab2c65612200acb5e69d719f52b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\independent_review.json": "df4805dc588a94e796f56d3c19f94f5f9b056db18ebe5cf9e683c2272b9cedb5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\focused-review.json": "d77ad38a9a9ba6659bbd257897d6b402f5f13974eca98324984084e41e316223",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\conditional-cases.json": "98e9fde58cf2eea7a1e1f17d6bd70fbf7bf39344e6d8008acad617ece9fd42e9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\companies\\3087\\source_manifest.json": "3b6ce1f47a76bc0b47fc7e934f6a197239517905a6ab54f00b4bdc6cdaf186a1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\reports\\3087.md": "e2e5322874e41b4cade686c51813fd3ecaf1a0f527fd98bdd3b7006096744595",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3087\\final\\reports\\3087_review.md": "e4b9829cf0da15aad5e812194feb406ba9297b9d2b51c91fb9e178593fc2de78"
+  },
+  "completionReceiptSha256": "99598a996a14b07863b9cb7cfaf2d6077c29472100345e3fa0fe4052af4035f9",
+  "scenarios": {
+    "bear": {
+      "revenue": 43154.20238901099,
+      "operating_profit": 3123.023790404397,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 43780.142389010995,
+      "operating_profit": 4291.266009516485,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 44227.24238901099,
+      "operating_profit": 4968.141221461539,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "A02",
+        "month": "2026-09",
+        "scope": "ドトールコーヒー・直営店全業態・新店を含む全店",
+        "metric": "単月直営店売上高の前年対比伸び率",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 3.7,
+        "input_id": "dc_direct_sep",
+        "input_value": 3.7,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dc_direct_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43154.33089285715
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dc_direct_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3123.0985796428613
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_direct_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43780.270892857145
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_direct_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4291.341826785714
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_direct_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44227.37089285714
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_direct_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4968.217681249998
+          }
+        ]
+      },
+      {
+        "source_id": "S12",
+        "month": "2026-10",
+        "scope": "ドトールコーヒー・直営店全業態・新店を含む全店",
+        "metric": "単月直営店売上高の前年対比伸び率",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 7.9,
+        "input_id": "dc_direct_oct",
+        "input_value": 7.9,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dc_direct_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43154.485907857146
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dc_direct_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3123.1887983728593
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_direct_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43780.42590785714
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_direct_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4291.433285635716
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_direct_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44227.52590785714
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_direct_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4968.3099151749975
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-11",
+        "scope": "ドトールコーヒー・直営店全業態・新店を含む全店",
+        "metric": "単月直営店売上高の前年対比伸び率",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 7.8,
+        "input_id": "dc_direct_nov",
+        "input_value": 7.8,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dc_direct_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43154.47328901099
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dc_direct_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3123.181454204394
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_direct_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43780.41328901099
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_direct_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4291.425840516482
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_direct_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44227.513289010996
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_direct_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4968.30240696154
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-09",
+        "scope": "ドトールコーヒー・全社全業態（加盟店含む）・新店を含む全店",
+        "metric": "単月チェーン店売上高の前年対比伸び率",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 2.1,
+        "input_id": "dc_sep",
+        "input_value": 2.1,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dc_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43154.23654193407
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dc_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3123.043667405629
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43780.17654193407
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4291.286159741105
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44227.27654193407
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4968.161542450771
+          }
+        ]
+      },
+      {
+        "source_id": "S12",
+        "month": "2026-10",
+        "scope": "ドトールコーヒー・全社全業態（加盟店含む）・新店を含む全店",
+        "metric": "単月チェーン店売上高の前年対比伸び率",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 6.7,
+        "input_id": "dc_oct",
+        "input_value": 6.7,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dc_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43154.31498523516
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dc_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3123.0893214068637
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43780.254985235166
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4291.332441288747
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44227.35498523517
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4968.208216214925
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-11",
+        "scope": "ドトールコーヒー・全社全業態（加盟店含む）・新店を含む全店",
+        "metric": "単月チェーン店売上高の前年対比伸び率",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 6.0,
+        "input_id": "dc_nov",
+        "input_value": 6.0,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dc_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43154.29996879121
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dc_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3123.0805818364825
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43780.23996879121
+          },
+          {
+            "scenario": "base",
+            "input_id": "dc_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4291.323581586812
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44227.33996879122
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dc_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4968.199281430772
+          }
+        ]
+      },
+      {
+        "source_id": "S15",
+        "month": "2026-09",
+        "scope": "日本レストランシステム・全店合計",
+        "metric": "単月店舗売上高の前期比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 107.6,
+        "input_id": "nrs_sep",
+        "input_value": 107.6,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nrs_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43159.02949054945
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nrs_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3125.833163499781
+          },
+          {
+            "scenario": "base",
+            "input_id": "nrs_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43784.969490549454
+          },
+          {
+            "scenario": "base",
+            "input_id": "nrs_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4294.113999424177
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nrs_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44232.06949054946
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nrs_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4971.013346876925
+          }
+        ]
+      },
+      {
+        "source_id": "S14",
+        "month": "2026-10",
+        "scope": "日本レストランシステム・全店合計",
+        "metric": "単月店舗売上高の前期比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 110.0,
+        "input_id": "nrs_oct",
+        "input_value": 110.0,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nrs_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43159.30165054946
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nrs_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3125.9915606197865
+          },
+          {
+            "scenario": "base",
+            "input_id": "nrs_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43785.241650549455
+          },
+          {
+            "scenario": "base",
+            "input_id": "nrs_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4294.274573824181
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nrs_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44232.34165054945
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nrs_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4971.175282076923
+          }
+        ]
+      },
+      {
+        "source_id": "S13",
+        "month": "2026-11",
+        "scope": "日本レストランシステム・全店合計",
+        "metric": "単月店舗売上高の前期比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 106.4,
+        "input_id": "nrs_nov",
+        "input_value": 106.4,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nrs_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 43154.20238901099,
+            "perturbed_output": 43158.975656703304
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nrs_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3123.023790404397,
+            "perturbed_output": 3125.801832201323
+          },
+          {
+            "scenario": "base",
+            "input_id": "nrs_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 43780.142389010995,
+            "perturbed_output": 43784.9156567033
+          },
+          {
+            "scenario": "base",
+            "input_id": "nrs_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 4291.266009516485,
+            "perturbed_output": 4294.082237454948
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nrs_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 44227.24238901099,
+            "perturbed_output": 44232.0156567033
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nrs_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 4968.141221461539,
+            "perturbed_output": 4970.981315738458
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

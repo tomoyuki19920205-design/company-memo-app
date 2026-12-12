@@ -1,0 +1,64 @@
+{
+  "code": "3089",
+  "sourceName": "テクノアルファ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "テクノアルファ株式会社",
+  "registryCompany": {
+    "code": "3089",
+    "companyName": "テクノアルファ",
+    "market": "スタンダード",
+    "fiscalEndLabel": "11月30日",
+    "industry": "卸売業",
+    "companyId": "tse:3089",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:26:38.880170+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "11月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3089",
+    "viewerName": "テクノアルファ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-11-30",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/30890/140120260929542396.pdf の表紙に2026年11月期第3四半期の連結累計期間を2025年12月1日～2026年8月31日、通期の対象期間を2025年12月1日～2026年11月30日と記載。したがって候補の2026年11月期第4四半期単独は2026年9月1日～11月30日。日本基準・連結、要約表の単位は百万円。記載期間は通常の12か月決算・月末締めと整合する。",
+  "scheduleSource": "公式IRカレンダー https://www.technoalpha.co.jp/ir/calendar.html を確認したが、取得できた本文では具体的な発表予定日を確認できなかった。候補の2027-01-14は公式確認未了のため採用しない。"
+}
