@@ -1,0 +1,281 @@
+{
+  "code": "8194",
+  "at": "2026-12-12T12:42:11+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\result.json": "a99a16541786f0b8f639960f49c0dff268d0bac80f593043d76a31b268e5d2be",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\model.json": "d53296646c5bc189c8bf1f9c69f01e2615d73a3215bd0f39c005d239c966de04",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\validation.json": "7b144128c795fdbe0c9eda001271d34f9c74881b9b68aeb2e2a2715333767b46",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\quality_review.json": "56ed01b14ea88b735b2d7ac97b2b4415336759d32bfef5da9fc184170f155e6b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\independent_review.json": "0db09f8bf4432a22d5abda0ec4caba49c012b1cdfe363ed6899d61c8c8844860",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\focused-review.json": "509d957b8165717384925443b403640a254d137f95d6c3d346d2e7e762524c47",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\conditional-cases.json": "414d59425063e99d4ef63fdb5030cbed25bb4815cf5db25510c7cfb7ec17f40f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\companies\\8194\\source_manifest.json": "47cea071c0a911c53bb6e66e4dc8f4fe77d07c937eb6dc61e46012da735f12c1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\reports\\8194.md": "f89a75c714e469183839a6ff3c4439f2116ab77de2f49782b4dbca49d6c65eb9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8194\\final-display-v3\\reports\\8194_review.md": "f883da08bb8fff29fcc80ec9c4bdb44b4690f748a5216d477ac840cdb405d278"
+  },
+  "completionReceiptSha256": "eaf42e8c0bae98f3be2521ebad6cea200671955f517e6eae26dc6b3f19e898b3",
+  "scenarios": {
+    "bear": {
+      "revenue": 223762.65681519997,
+      "operating_profit": 3287.4318931591697,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 223762.65681519997,
+      "partial_operating_profit": 3887.4318931591843
+    },
+    "base": {
+      "revenue": 228017.59096521736,
+      "operating_profit": 5094.817292156513,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 224194.22139999998,
+      "partial_operating_profit": 5350.991205199985
+    },
+    "bull": {
+      "revenue": 228443.11931813334,
+      "operating_profit": 6713.707147164707,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 224625.7859848,
+      "partial_operating_profit": 6761.302775579999
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円",
+    "revenue_definition": "営業収益。商品売上高と営業収入の合計。"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S13",
+        "month": "2026-09",
+        "scope": "ライフコーポレーションの全店（原表表記）",
+        "metric": "売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 101.4,
+        "input_id": "monthly_sep",
+        "input_value": 101.4,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "monthly_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_consolidated_revenue",
+            "output_value": 223762.65681519997,
+            "perturbed_output": 223833.1738576816
+          },
+          {
+            "scenario": "bear",
+            "input_id": "monthly_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_consolidated_op",
+            "output_value": 3287.4318931591697,
+            "perturbed_output": 3309.4614092156407
+          },
+          {
+            "scenario": "base",
+            "input_id": "monthly_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_consolidated_revenue",
+            "output_value": 228017.59096521736,
+            "perturbed_output": 228088.24932441738
+          },
+          {
+            "scenario": "base",
+            "input_id": "monthly_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_consolidated_op",
+            "output_value": 5094.817292156513,
+            "perturbed_output": 5117.032272258104
+          },
+          {
+            "scenario": "bull",
+            "input_id": "monthly_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_consolidated_revenue",
+            "output_value": 228443.11931813334,
+            "perturbed_output": 228513.91899405175
+          },
+          {
+            "scenario": "bull",
+            "input_id": "monthly_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_consolidated_op",
+            "output_value": 6713.707147164707,
+            "perturbed_output": 6736.108156578353
+          }
+        ]
+      },
+      {
+        "source_id": "S13",
+        "month": "2026-10",
+        "scope": "ライフコーポレーションの全店（原表表記）",
+        "metric": "売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 104.4,
+        "input_id": "monthly_oct",
+        "input_value": 104.4,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "monthly_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_consolidated_revenue",
+            "output_value": 223762.65681519997,
+            "perturbed_output": 223837.4602620928
+          },
+          {
+            "scenario": "bear",
+            "input_id": "monthly_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_consolidated_op",
+            "output_value": 3287.4318931591697,
+            "perturbed_output": 3310.8004814665182
+          },
+          {
+            "scenario": "base",
+            "input_id": "monthly_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_consolidated_revenue",
+            "output_value": 228017.59096521736,
+            "perturbed_output": 228092.54431881738
+          },
+          {
+            "scenario": "base",
+            "input_id": "monthly_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_consolidated_op",
+            "output_value": 5094.817292156513,
+            "perturbed_output": 5118.3826180093165
+          },
+          {
+            "scenario": "bull",
+            "input_id": "monthly_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_consolidated_revenue",
+            "output_value": 228443.11931813334,
+            "perturbed_output": 228518.22257844056
+          },
+          {
+            "scenario": "bull",
+            "input_id": "monthly_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_consolidated_op",
+            "output_value": 6713.707147164707,
+            "perturbed_output": 6737.469810189854
+          }
+        ]
+      },
+      {
+        "source_id": "S13",
+        "month": "2026-11",
+        "scope": "ライフコーポレーションの全店（原表表記）",
+        "metric": "売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 100.7,
+        "input_id": "monthly_nov",
+        "input_value": 100.7,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "monthly_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_consolidated_revenue",
+            "output_value": 223762.65681519997,
+            "perturbed_output": 223832.68705364078
+          },
+          {
+            "scenario": "bear",
+            "input_id": "monthly_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_consolidated_op",
+            "output_value": 3287.4318931591697,
+            "perturbed_output": 3309.3093316885934
+          },
+          {
+            "scenario": "base",
+            "input_id": "monthly_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_consolidated_revenue",
+            "output_value": 228017.59096521736,
+            "perturbed_output": 228087.76154481736
+          },
+          {
+            "scenario": "base",
+            "input_id": "monthly_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_consolidated_op",
+            "output_value": 5094.817292156513,
+            "perturbed_output": 5116.878914407309
+          },
+          {
+            "scenario": "bull",
+            "input_id": "monthly_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_consolidated_revenue",
+            "output_value": 228443.11931813334,
+            "perturbed_output": 228513.43023889253
+          },
+          {
+            "scenario": "bull",
+            "input_id": "monthly_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_consolidated_op",
+            "output_value": 6713.707147164707,
+            "perturbed_output": 6735.95351450154
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

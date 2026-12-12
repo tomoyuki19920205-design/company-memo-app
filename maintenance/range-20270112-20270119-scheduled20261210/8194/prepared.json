@@ -1,0 +1,65 @@
+{
+  "code": "8194",
+  "sourceName": "ライフＣ",
+  "sourceDateBucket": "2027-01-12",
+  "announcementLabel": "2027/01/12",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270112&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "94f23e93db03678e1458e914be2821127a1f942c2c6971a808880fefbb933720",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ライフコーポレーション",
+  "registryCompany": {
+    "code": "8194",
+    "companyName": "ライフコーポレーション",
+    "market": "プライム",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:8194",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1983-11-01",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:16:17.487000+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "2月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "8194",
+    "viewerName": "ライフコーポレーション",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-12",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.lifecorp.jp/company/ir/vc-files/IR/pdf/library/2026/2Q/2027_2Q.pdf に日本基準・連結・百万円表示、中間期2026年3月1日～8月31日、通期2026年3月1日～2027年2月28日と記載。https://www.lifecorp.jp/company/ir/financial/monthly/index.html も2027年2月期を2026年3月～2027年2月として掲載。公式IRカレンダーの次回対象は同年度第3四半期のため、単独対象は2026年9月1日～11月30日。確認した公式資料に決算期変更・20日締め・変則決算の記載はない。候補の年度・四半期を維持。",
+  "scheduleSource": "https://www.lifecorp.jp/company/ir/info/calendar/ に「2027/1/12　2027年2月期　第3四半期決算発表（予定）」と記載。"
+}
