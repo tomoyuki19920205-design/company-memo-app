@@ -1,0 +1,65 @@
+{
+  "code": "7581",
+  "sourceName": "サイゼリヤ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "6b0fa3dfe49f29907a86477c9b335cb2e33735c0a7bde04fa5bd8c88a05ce1cf",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社サイゼリヤ",
+  "registryCompany": {
+    "code": "7581",
+    "companyName": "サイゼリヤ",
+    "market": "プライム",
+    "fiscalEndLabel": "8月31日",
+    "industry": "小売業",
+    "companyId": "tse:7581",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1999-07-06",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:10:48.574721+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "8月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "7581",
+    "viewerName": "サイゼリヤ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.saizeriya.co.jp/files/544q決算短信7.pdf に2027年8月期の連結業績予想期間を2026年9月1日～2027年8月31日と記載。https://www.saizeriya.co.jp/files/260114-541q決算短信6.pdf に前年第1四半期の期間を2025年9月1日～2025年11月30日と記載。https://www.saizeriya.co.jp/files/【7581】Saizeriya-Monthly-Sales-Data-2611.pdf は2027年8月期の9～11月月次を掲載。これらを照合し、候補の2027年8月期第1四半期単独を特定。20日締め・変則決算を示す記載は確認されなかった。",
+  "scheduleSource": "unknown。候補日2027-01-13について、会社IR・取引所の公開資料による直接確認ができなかったため採用しない。"
+}
