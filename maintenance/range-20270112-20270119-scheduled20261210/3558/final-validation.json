@@ -1,0 +1,274 @@
+{
+  "code": "3558",
+  "at": "2026-12-13T00:45:45+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\result.json": "02ec1f6f685bdebd5121e8e722df27f4794d210ea821247143d9a3b45b097ebc",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\model.json": "03e77455fe85ea4b9d54dd0bfdf156544119a052b78eefa9b8669c7cda80ca31",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\validation.json": "3f6b92349365a1009a40cfed8d125701ead016acd33192e665c91968a46ae301",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\quality_review.json": "04de249c409ad57c072d4bdc1ca403a27bea23add1c9c2dc52188138f32c9c8c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\independent_review.json": "4b1f9b2ba3585324b3e0b7ab531f8e7f6d13e6d5198e8f4ad98150b7b9a2b008",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\focused-review.json": "efaa736d8028fd6a07eaba274522c84608cf93351347c212698e0af34a25f950",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\conditional-cases.json": "39f6196f37abe0deba688f5347ba0e27919e2659381171cc372afd28315577df",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\companies\\3558\\source_manifest.json": "641320c040cf0e85d38860f9ed9e7113458972d177db7c27fe553be224887bf2",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\reports\\3558.md": "9f1b43bd1653f70133985f3fd016880ff07e49db04097d1651a0fb2d76a0a971",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3558\\final-observation-state-v2\\reports\\3558_review.md": "9eab973574d03008d14168b4f343a6f277820ebfaa321204dffe6856123e0af3"
+  },
+  "completionReceiptSha256": "6a0e58193c21aee579469a2d009a04c8bdc4697b4be9a55ee8f64057d8af741d",
+  "scenarios": {
+    "bear": {
+      "revenue": 5279.351070771881,
+      "operating_profit": 265.2223459221145,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 5775.855665450358,
+      "operating_profit": 590.0872776436422,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 6151.95050252946,
+      "operating_profit": 767.9044029701822,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S11",
+        "month": "2026-09",
+        "scope": "ECモール事業 = ロコンド、d fashion、マガシーク、Fashion Walker、Brandeli、waja、LOCOMALL",
+        "metric": "取扱高 推移（受注高ベース、キャンセル差引後、昨年同月比）",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "S11は2026年7月までの過去定義資料。9～11月の原本値を含まない。S10の継続開示停止方針と現在一覧の確認範囲では対象3月原本を特定していないが、過去時点の非公表・不存在を証明しない。nullは0でも公表済み実績でもない。eligibleは基準日時前のS11定義資料への適格性のみで、対象月値を基準日時時点で観測した認定ではない。",
+        "observed_value": null,
+        "input_id": "sep_gmv_yoy",
+        "input_value": 1.13,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sep_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 5279.351070771881,
+            "perturbed_output": 5279.996846683969
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sep_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 265.2223459221145,
+            "perturbed_output": 265.36975008953095
+          },
+          {
+            "scenario": "base",
+            "input_id": "sep_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 5775.855665450358,
+            "perturbed_output": 5776.593500306358
+          },
+          {
+            "scenario": "base",
+            "input_id": "sep_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 590.0872776436422,
+            "perturbed_output": 590.2556950940339
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sep_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 6151.95050252946,
+            "perturbed_output": 6152.72098494546
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sep_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 767.9044029701822,
+            "perturbed_output": 768.0802725201511
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-10",
+        "scope": "ECモール事業 = ロコンド、d fashion、マガシーク、Fashion Walker、Brandeli、waja、LOCOMALL",
+        "metric": "取扱高 推移（受注高ベース、キャンセル差引後、昨年同月比）",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "S11は2026年7月までの過去定義資料。9～11月の原本値を含まない。S10の継続開示停止方針と現在一覧の確認範囲では対象3月原本を特定していないが、過去時点の非公表・不存在を証明しない。nullは0でも公表済み実績でもない。eligibleは基準日時前のS11定義資料への適格性のみで、対象月値を基準日時時点で観測した認定ではない。",
+        "observed_value": null,
+        "input_id": "oct_gmv_yoy",
+        "input_value": 1.13,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "oct_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 5279.351070771881,
+            "perturbed_output": 5280.016415651002
+          },
+          {
+            "scenario": "bear",
+            "input_id": "oct_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 265.2223459221145,
+            "perturbed_output": 265.3742168824824
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 5775.855665450358,
+            "perturbed_output": 5776.6158589383585
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 590.0872776436422,
+            "perturbed_output": 590.260798653138
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 6151.95050252946,
+            "perturbed_output": 6152.7443328974605
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 767.9044029701822,
+            "perturbed_output": 768.0856019004523
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-11",
+        "scope": "ECモール事業 = ロコンド、d fashion、マガシーク、Fashion Walker、Brandeli、waja、LOCOMALL",
+        "metric": "取扱高 推移（受注高ベース、キャンセル差引後、昨年同月比）",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "S11は2026年7月までの過去定義資料。9～11月の原本値を含まない。S10の継続開示停止方針と現在一覧の確認範囲では対象3月原本を特定していないが、過去時点の非公表・不存在を証明しない。nullは0でも公表済み実績でもない。eligibleは基準日時前のS11定義資料への適格性のみで、対象月値を基準日時時点で観測した認定ではない。",
+        "observed_value": null,
+        "input_id": "nov_gmv_yoy",
+        "input_value": 1.13,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nov_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 5279.351070771881,
+            "perturbed_output": 5279.996846683969
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nov_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 265.2223459221145,
+            "perturbed_output": 265.36975008953095
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 5775.855665450358,
+            "perturbed_output": 5776.593500306358
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 590.0872776436422,
+            "perturbed_output": 590.2556950940339
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 6151.95050252946,
+            "perturbed_output": 6152.72098494546
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_gmv_yoy",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 767.9044029701822,
+            "perturbed_output": 768.0802725201511
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
