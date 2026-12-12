@@ -1,0 +1,64 @@
+{
+  "code": "274A",
+  "sourceName": "ガーデン",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "22c1b912958364e68b2f0488cab7090e76f3a55fe39f98a267ae4dc4cccdf942",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ガーデン",
+  "registryCompany": {
+    "code": "274A",
+    "companyName": "ガーデン",
+    "market": "スタンダード",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:274A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2024-11-22",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:21:57.680828+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:23:16.424434+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "274A",
+    "viewerName": "ガーデン",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://ir-gardengroup.jp/stock.html に事業年度は毎年3月1日から翌年2月末日までと記載。https://pdf.irpocket.com/C274A/xoA3/IjHJ/Jf7C/HwCs.pdf は2027年2月期中間期を2026年3月1日～8月31日、通期を2026年3月1日～2027年2月28日と明記し、日本基準・非連結・百万円表示を確認できる。この年度区分における候補の第3四半期単独は2026年9月1日～11月30日。決算期変更・20日締め・変則決算の記載は確認されず、候補期間を変更していない。",
+  "scheduleSource": "https://ir-gardengroup.jp/calendar.html を確認したが、取得できた本文に具体的な発表日の記載がなく、カレンダー画像も取得できなかった。候補日2027-01-14は公式資料による確認に至らず、未採用。"
+}

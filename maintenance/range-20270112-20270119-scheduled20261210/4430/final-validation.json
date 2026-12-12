@@ -1,0 +1,65 @@
+{
+  "code": "4430",
+  "at": "2026-12-13T03:57:20+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "条件付き",
+  "centerAdoption": true,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\result.json": "9b8e484c062ccfd5bff1b678b7e8c2396e1519ffb8b51bf3745122ca4b656887",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\model.json": "016c0b89f7c6e8c64fe875fa0f48f9bb10e5c1fb90402f62f4535d148690a042",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\validation.json": "7bfc5c5e393a98c4b130120c60c4f236729511846f119c93f4b50b64d58c1563",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\quality_review.json": "a4cb924c067ab9d67a4d211f52231e70c967a3256a94f28e36f8f2c59cb568f9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\independent_review.json": "1683fb94743a084f1d9159f2e50e4c37daeece1c4f7f372532f4a3752d95e527",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\focused-review.json": "7ea5aabff1d93f5251a699905d8e9e2d38e9da6dd5a2bc39725f1e629efb5f94",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\conditional-cases.json": "9f4d20320881689fda12bdae76e84cac94c4117f3d0347c51724fd12d6016b1c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\companies\\4430\\source_manifest.json": "4b39b6d4ff168eb351e95bb23f466367f47bdef796806ef7bcc9f157f5850e49",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\reports\\4430.md": "c36ed4237c6fc1d8e742effc5bda9e7954c47acf39ac1e9129f7cfef96e5032b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\4430\\final-compensation-provenance-v5\\reports\\4430_review.md": "ba7537e8ba4c9d9a3f81e4bd13345b23ce3c53924928fad50ecc64177b0cf83e"
+  },
+  "completionReceiptSha256": "76ad262537eb59474052b6dbc8a627413980fdcf30f7f372a57611ea82935292",
+  "scenarios": {
+    "bear": {
+      "revenue": 3035.017,
+      "operating_profit": 233.75210600000003,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 3208.6114999999995,
+      "operating_profit": 336.7362392500002,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 3382.206,
+      "operating_profit": 444.0010790000001,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}
