@@ -1,0 +1,274 @@
+{
+  "code": "138A",
+  "at": "2026-12-13T02:24:24+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "条件付き",
+  "centerAdoption": true,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\result.json": "6fcfb6759eac7f5089781a73118a88312142f901f296ddbca687d87d75a84eec",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\model.json": "c5da88a761c9020fc76be8a4d60143b6c9e6f9ce302ee076a92e3dbff19fb995",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\validation.json": "b74240722050a911a22ab7aa47fcb4629bd1534a903454e48d2420054d54a3ca",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\quality_review.json": "61fc213c2088d132768c28c3fa278bca706ee02a723a46717da74a9fbaae2f5e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\independent_review.json": "3154c6d9425f0d0e6b1e86a8869f8e8b4a26dad35ff207966313b9e492be04ea",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\focused-review.json": "cd49ac205871fbf92b142419f381b951a3b621e8d7423fcfa52f8b278d56c1c5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\conditional-cases.json": "330a8487f6592dc2f2294717619836fa82fec44574b5dfbbee8beae9b706363e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\companies\\138A\\source_manifest.json": "ba3a399575984b2cc9a39482c8e8e96b7b0dbb1635341d0804fd215811c7b63d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\reports\\138A.md": "a89610e5af47d892e3b319baf3cbb74571c044ddae6e1659e1a05ffa528b29f3",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\138A\\final-reviewed-state-v3\\reports\\138A_review.md": "b3c7afeea3195834241229c65532cb81eb9be9ee5fca982e4ccb6d1e46638156"
+  },
+  "completionReceiptSha256": "48ea5c03f517352175eb8f170fe12e2d3e1933012ced36dd2d067d468e29a341",
+  "scenarios": {
+    "bear": {
+      "revenue": 758.078763,
+      "operating_profit": -2.001053009999964,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 767.070513,
+      "operating_profit": 19.32084051600009,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 776.3122629999999,
+      "operating_profit": 40.862201041999924,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S10",
+        "month": "2026-09",
+        "scope": "大黒・魚椿 直営店・全店（店舗売上、国内外の区分記載なし）",
+        "metric": "売上高前年同月比（単月）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 106.1,
+        "input_id": "sep_sales_index",
+        "input_value": 106.1,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sep_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 758.078763,
+            "perturbed_output": 758.294990556
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sep_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -2.001053009999964,
+            "perturbed_output": -1.8432068941200441
+          },
+          {
+            "scenario": "base",
+            "input_id": "sep_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 767.070513,
+            "perturbed_output": 767.2867405559999
+          },
+          {
+            "scenario": "base",
+            "input_id": "sep_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 19.32084051600009,
+            "perturbed_output": 19.479119086992
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sep_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 776.3122629999999,
+            "perturbed_output": 776.528490556
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sep_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.862201041999924,
+            "perturbed_output": 41.02091206810394
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-10",
+        "scope": "大黒・魚椿 直営店・全店（店舗売上、国内外の区分記載なし）",
+        "metric": "売上高前年同月比（単月）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 114.8,
+        "input_id": "oct_sales_index",
+        "input_value": 114.8,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "oct_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 758.078763,
+            "perturbed_output": 758.28455922
+          },
+          {
+            "scenario": "bear",
+            "input_id": "oct_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -2.001053009999964,
+            "perturbed_output": -1.8508217693999995
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 767.070513,
+            "perturbed_output": 767.31241382
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 19.32084051600009,
+            "perturbed_output": 19.497911916240014
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 776.3122629999999,
+            "perturbed_output": 776.59026842
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.862201041999924,
+            "perturbed_output": 41.06625702027998
+          }
+        ]
+      },
+      {
+        "source_id": "S12",
+        "month": "2026-11",
+        "scope": "大黒・魚椿 直営店・全店（店舗売上、国内外の区分記載なし）",
+        "metric": "売上高前年同月比（単月）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 103.3,
+        "input_id": "nov_sales_index",
+        "input_value": 103.3,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nov_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 758.078763,
+            "perturbed_output": 758.332817987
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nov_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -2.001053009999964,
+            "perturbed_output": -1.8155928694900467
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 767.070513,
+            "perturbed_output": 767.292080137
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 19.32084051600009,
+            "perturbed_output": 19.48302766028405
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 776.3122629999999,
+            "perturbed_output": 776.501342287
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_sales_index",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 40.862201041999924,
+            "perturbed_output": 41.00098523865802
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

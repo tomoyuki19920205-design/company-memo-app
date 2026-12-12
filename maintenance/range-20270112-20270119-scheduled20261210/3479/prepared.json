@@ -1,0 +1,83 @@
+{
+  "code": "3479",
+  "sourceName": "ＴＫＰ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-12T08:34:33+09:00",
+  "sourceSha256": "237babb20b3857334e0e5c1114dd22e5d2bfcc7f3fe18a9b153804c5d62ce460",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社TKP",
+  "registryCompany": {
+    "code": "3479",
+    "companyName": "ＴＫＰ",
+    "market": "グロース",
+    "fiscalEndLabel": "2月末日",
+    "industry": "不動産業",
+    "companyId": "tse:3479",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2017-03-27",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:31:11.078701+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "name_mismatch",
+    "viewerCode": "3479",
+    "viewerName": "ティーケーピー",
+    "viewerDuplicateAlias": true,
+    "viewerIdentityReview": {
+      "code": "3479",
+      "companyName": "ＴＫＰ",
+      "viewerCode": "3479",
+      "viewerName": "ティーケーピー",
+      "status": "verified",
+      "reason": "JPX公式商号変更一覧で同一証券コードの旧商号から新商号への変更を照合",
+      "sourceUrls": [
+        "https://www.jpx.co.jp/listing/others/changed/tvdivq0000001hyn-att/tvdivq000000twmr.xlsx"
+      ],
+      "checkedAt": "2026-11-18T02:17:19.527011+00:00",
+      "renameEvidence": [
+        {
+          "new": "ＴＫＰ",
+          "old": "ティーケーピー",
+          "date": "20260601"
+        }
+      ]
+    }
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://pdf.irpocket.com/C3479/xoA3/IjHJ/Jf7C/d2tn.pdf に今期の通期期間を2026年3月1日～2027年2月28日、中間期を2026年3月1日～2026年8月31日、日本基準・連結・百万円と記載。https://www.tkp.jp/ir/calendar.html が次回発表を同年度第3四半期と明示しているため、対象は2026年9月1日～11月30日の四半期単独。候補の2027年2月期3Qと一致し、確認した資料に決算期変更・20日締め・変則決算の記載はない。",
+  "scheduleSource": "https://www.tkp.jp/ir/calendar.html の公式IRカレンダーに、2027年1月14日「2027年２月期 第３四半期決算発表・説明会」と記載。予定は変更される可能性がある旨の注記あり。"
+}

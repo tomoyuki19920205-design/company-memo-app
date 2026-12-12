@@ -1,0 +1,64 @@
+{
+  "code": "3498",
+  "sourceName": "霞ヶ関キャピタル",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-12T08:34:33+09:00",
+  "sourceSha256": "237babb20b3857334e0e5c1114dd22e5d2bfcc7f3fe18a9b153804c5d62ce460",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "霞ヶ関キャピタル株式会社",
+  "registryCompany": {
+    "code": "3498",
+    "companyName": "霞ヶ関キャピタル",
+    "market": "プライム",
+    "fiscalEndLabel": "8月31日",
+    "industry": "不動産業",
+    "companyId": "tse:3498",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2018-11-28",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:31:23.421869+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "8月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3498",
+    "viewerName": "霞ヶ関キャピタル",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/34980/081220261002545556_tse-acedjpsm-34980-20261005334980-ixbrl.htm に「2027年8月期の連結業績予想（2026年9月1日～2027年8月31日）」と記載。前年第1四半期短信 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260113/20260113532235.pdf は第1四半期を9月1日～11月30日とし、日本基準・連結・百万円未満切捨てと記載。これらを候補の2027年8月期第1四半期・2026年11月末と照合した。確認資料に決算期変更や20日締めの記載は見当たらず、候補を次四半期へ変更していない。",
+  "scheduleSource": "https://ssl4.eir-parts.net/V4Public/eir/3498/ja/announcement/announcement_0.js"
+}
