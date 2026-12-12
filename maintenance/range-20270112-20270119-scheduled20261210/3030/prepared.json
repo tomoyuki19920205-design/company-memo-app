@@ -1,0 +1,64 @@
+{
+  "code": "3030",
+  "sourceName": "ハブ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "805073226817c94293b2f05e222b78a0d2d1e0e72365afee40539e29e9972e89",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ハブ",
+  "registryCompany": {
+    "code": "3030",
+    "companyName": "ハブ",
+    "market": "スタンダード",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:3030",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:24:12.933030+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3030",
+    "viewerName": "ハブ",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/30300/140120261014550365.pdf は日本基準・非連結で、中間期を2026年3月1日～8月31日、通期を2026年3月1日～2027年2月28日と明記。https://ircms.irstreet.com/contents/data_file.php?brand=87&data=477002&filename=pdf_file.pdf&template=1573 は前年第3四半期累計を2025年3月1日～11月30日と明記。当期11月月次資料も2027年2月期11月度と明記しており、候補の第3四半期単独は2026年9月1日～11月30日と整合する。確認資料に決算期変更・変則決算・20日締めの記載はない。短信表紙は百万円単位、添付財務諸表は千円単位。",
+  "scheduleSource": "https://www.pub-hub.co.jp/ir/calendar.html を探索したが、候補日2027年1月13日を公式発表日として確定できなかった。検索結果には第3四半期開示の記載があるものの、取得本文では具体的日付を確認できないため採用しない。"
+}

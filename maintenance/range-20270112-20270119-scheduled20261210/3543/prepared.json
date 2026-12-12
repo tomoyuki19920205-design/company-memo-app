@@ -1,0 +1,64 @@
+{
+  "code": "3543",
+  "sourceName": "コメダＨ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "805073226817c94293b2f05e222b78a0d2d1e0e72365afee40539e29e9972e89",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社コメダホールディングス",
+  "registryCompany": {
+    "code": "3543",
+    "companyName": "コメダホールディングス",
+    "market": "プライム",
+    "fiscalEndLabel": "2月末日",
+    "industry": "卸売業",
+    "companyId": "tse:3543",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2016-06-29",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:31:37.416710+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3543",
+    "viewerName": "コメダホールディングス",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "IFRS",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.release.tdnet.info/inbs/140120261014550540.pdf は2027年2月期中間短信で、中間累計期間を2026年3月1日～8月31日、通期を2026年3月1日～2027年2月28日、IFRS・連結・百万円と明記。https://www2.jpx.co.jp/disc/35430/140120260114533391.pdf は前年第3四半期累計を2025年3月1日～11月30日と記載。https://komeda-holdings.co.jp/faq2/ は決算期を毎年2月末日と明記。これらから候補の2027年2月期第3四半期単独は2026年9月1日～11月30日と特定した。決算期変更・20日締め・変則決算を示す記載は確認されなかった。",
+  "scheduleSource": "https://komeda-holdings.co.jp/calendar/ を確認したが、取得できた本文では2027年1月13日の正式な発表予定を確認できなかった。カレンダー候補日および第三者サイトの予定日は公式確認として採用しない。"
+}

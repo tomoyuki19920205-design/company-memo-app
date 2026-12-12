@@ -1,0 +1,274 @@
+{
+  "code": "3030",
+  "at": "2026-12-12T13:27:25+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\result.json": "05217fc246fbfb191e9275e1c30126c6bc0099bb689c83cff1a8b08fa4d8642f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\model.json": "7d7b610bed52d2b63fd989be6d8bc6b7b8e6cd8276786463eb8ecb6007f62b7c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\validation.json": "c38219cc1c555644aacdd1518e8f134d890f0cb8d651f743c3d03e6238e755fd",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\quality_review.json": "37bcea30bd110405e9f4a7621b25a232c7a1c181f8e75cc786673ac20f42956a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\independent_review.json": "d7a2d074ada7bc9a6903213d117b0b37413c891bafaa4e10e1a7849fbc6d6bc1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\focused-review.json": "f6b4d3dd70c97108f9b9955202ac81a8557d0ac620102e4795e904ee4c476732",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\conditional-cases.json": "b8e1892634f3fecdf44565f780db68251a81f609853808e253f4c3e66e8a7c5f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\companies\\3030\\source_manifest.json": "66065bb6a456d9370e8a793e0f7e3df6e2c4bc20ec32aeb8f7a502b8a81eef01",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\reports\\3030.md": "1ac96c478b01af9d33d1fba2ff458a6ee4f70ce428e48a645977f9e1e804c4b1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3030\\final-materialized-v3\\reports\\3030_review.md": "ccedaa57b7b3a33dd6f1d492bb35acb7411f895db5c31cf255852446ebb752a5"
+  },
+  "completionReceiptSha256": "382e55e18881b095f25d99d52eac8a74fb04ef4e3aee9b51e4e19cb3d29a7abd",
+  "scenarios": {
+    "bear": {
+      "revenue": 3007.1041585841303,
+      "operating_profit": 35.079929515941785,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 3009.1022967920653,
+      "operating_profit": 85.30651931607827,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 3011.1004350000003,
+      "operating_profit": 119.62787772365118,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S09",
+        "month": "2026-09",
+        "scope": "株式会社ハブ・全店（国内／海外の区分記載なし）",
+        "metric": "単月売上高・対前年比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 107.1,
+        "input_id": "all_sep",
+        "input_value": 107.1,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "all_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 3007.1041585841303,
+            "perturbed_output": 3008.1501078566816
+          },
+          {
+            "scenario": "bear",
+            "input_id": "all_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 35.079929515941785,
+            "perturbed_output": 35.7533183873943
+          },
+          {
+            "scenario": "base",
+            "input_id": "all_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 3009.1022967920653,
+            "perturbed_output": 3010.1489410692107
+          },
+          {
+            "scenario": "base",
+            "input_id": "all_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 85.30651931607827,
+            "perturbed_output": 85.9854199744268
+          },
+          {
+            "scenario": "bull",
+            "input_id": "all_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 3011.1004350000003,
+            "perturbed_output": 3012.1477742817397
+          },
+          {
+            "scenario": "bull",
+            "input_id": "all_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 119.62787772365118,
+            "perturbed_output": 120.31222021514532
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "株式会社ハブ・全店（国内／海外の区分記載なし）",
+        "metric": "単月売上高・対前年比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 108.5,
+        "input_id": "all_oct",
+        "input_value": 108.5,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "all_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 3007.1041585841303,
+            "perturbed_output": 3008.163780396192
+          },
+          {
+            "scenario": "bear",
+            "input_id": "all_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 35.079929515941785,
+            "perturbed_output": 35.76212085630277
+          },
+          {
+            "scenario": "base",
+            "input_id": "all_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 3009.1022967920653,
+            "perturbed_output": 3010.1626226937487
+          },
+          {
+            "scenario": "base",
+            "input_id": "all_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 85.30651931607827,
+            "perturbed_output": 85.99429449283707
+          },
+          {
+            "scenario": "bull",
+            "input_id": "all_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 3011.1004350000003,
+            "perturbed_output": 3012.161464991305
+          },
+          {
+            "scenario": "bull",
+            "input_id": "all_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 119.62787772365118,
+            "perturbed_output": 120.32116586862867
+          }
+        ]
+      },
+      {
+        "source_id": "S11",
+        "month": "2026-11",
+        "scope": "株式会社ハブ・全店（国内／海外の区分記載なし）",
+        "metric": "単月売上高・対前年比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 105.5,
+        "input_id": "all_nov",
+        "input_value": 105.5,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "all_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 3007.1041585841303,
+            "perturbed_output": 3008.0056916581025
+          },
+          {
+            "scenario": "bear",
+            "input_id": "all_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 35.079929515941785,
+            "perturbed_output": 35.66034230955529
+          },
+          {
+            "scenario": "base",
+            "input_id": "all_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 3009.1022967920653,
+            "perturbed_output": 3010.00442891003
+          },
+          {
+            "scenario": "base",
+            "input_id": "all_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 85.30651931607827,
+            "perturbed_output": 85.89168287372377
+          },
+          {
+            "scenario": "bull",
+            "input_id": "all_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 3011.1004350000003,
+            "perturbed_output": 3012.0031661619573
+          },
+          {
+            "scenario": "bull",
+            "input_id": "all_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 119.62787772365118,
+            "perturbed_output": 120.21773175022508
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
