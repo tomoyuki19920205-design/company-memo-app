@@ -1,0 +1,886 @@
+{
+  "code": "3547",
+  "at": "2026-12-13T01:47:24+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\result.json": "3bae655266624d08eef1a71335b0b78c589e369319c1a6c9c5ea31341abc841c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\model.json": "6b16997afb8faa5ec70baa05b7537c2c15a0e07361a736776fff635eaec0555f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\validation.json": "464731eafc2496da0ac50e9259b67359fa7e56b55d69f2208e730dd0269a1492",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\quality_review.json": "7394c5367407853a6649031247b79e3f58409999461dc0214ff1dab79ccd6e7a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\independent_review.json": "ddc5d028c6f18a336fcfb49ac80136a0481eca35c6514ab4ac747c09f655c035",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\focused-review.json": "5ec6c62b43c1f5084d3e5cb0ae28779ab77b95b9a5ea548ae92fc05e1710abef",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\conditional-cases.json": "fd0942852bee40db59661c584d5a5b67b6c20bdb2c01a4f02e9afe968af97075",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\companies\\3547\\source_manifest.json": "0fbe03d0b1eeb44c6fcb503e5db87af3f69e6b353c59098940538118e44a70be",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\reports\\3547.md": "5bc9b5867b778e1ebd13018412e43dc92ae765e2e7cb67858b1f28c9d86006eb",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3547\\final-direct-quarter-v5\\reports\\3547_review.md": "5d0e0b156e86180fc28a22016550584f0ef2eec5513f2c277af9cc66aac0b9b8"
+  },
+  "completionReceiptSha256": "2d6db871fcfd921594eea69d0f0fe0028fbd4de5ddb6813ac9d5082a902b0142",
+  "scenarios": {
+    "bear": {
+      "revenue": 9209.558864222172,
+      "operating_profit": -92.1311387337355,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 9422.12333604607,
+      "operating_profit": 143.6501921034269,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 9634.687807869968,
+      "operating_profit": 318.1756520668823,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S10",
+        "month": "2026-09",
+        "scope": "串カツ田中グループ・直営全店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 120.2,
+        "input_id": "kt_sep_all",
+        "input_value": 120.2,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "kt_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9210.975094415087
+          },
+          {
+            "scenario": "bear",
+            "input_id": "kt_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -91.70056683148869
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9423.539566238986
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 144.09511825262598
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9636.104038062884
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.6301477140478
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "串カツ田中グループ・直営全店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 121.0,
+        "input_id": "kt_oct_all",
+        "input_value": 121.0,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "kt_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9211.03996241847
+          },
+          {
+            "scenario": "bear",
+            "input_id": "kt_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -91.68084522143545
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9423.604434242368
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 144.11549733442735
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9636.168906066267
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.6509651103479
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "串カツ田中グループ・直営全店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 105.4,
+        "input_id": "kt_nov_all",
+        "input_value": 105.4,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "kt_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9210.939590474589
+          },
+          {
+            "scenario": "bear",
+            "input_id": "kt_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -91.71136098011993
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9423.504062298487
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 144.0839642526571
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9636.068534122385
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.6187538131853
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "串カツ田中グループ・直営既存店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 103.0,
+        "input_id": "kt_sep_existing",
+        "input_value": 103.0,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "kt_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9209.917875374225
+          },
+          {
+            "scenario": "bear",
+            "input_id": "kt_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -92.01567443658678
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9422.482347198124
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.76920319943565
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9635.046819022022
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.2970276954602
+          }
+        ]
+      },
+      {
+        "source_id": "S09",
+        "month": "2026-10",
+        "scope": "串カツ田中グループ・直営既存店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 104.3,
+        "input_id": "kt_oct_existing",
+        "input_value": 104.3,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "kt_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9209.936544341415
+          },
+          {
+            "scenario": "bear",
+            "input_id": "kt_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -92.00967016857794
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9422.501016165314
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.77539190481002
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9635.065487989212
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.3033393590813
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "串カツ田中グループ・直営既存店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 89.8,
+        "input_id": "kt_nov_existing",
+        "input_value": 89.8,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "kt_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9209.9068685473
+          },
+          {
+            "scenario": "bear",
+            "input_id": "kt_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -92.01921442560342
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9422.471340371196
+          },
+          {
+            "scenario": "base",
+            "input_id": "kt_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.76555447005921
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9635.035812195094
+          },
+          {
+            "scenario": "bull",
+            "input_id": "kt_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.293306472513
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "ピソラグループ・直営全店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 125.8,
+        "input_id": "pisola_sep_all",
+        "input_value": 125.8,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pisola_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9210.516481037605
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pisola_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -91.85882702006529
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9423.1462449171
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.95173116246224
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9635.776008796596
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_sep_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.5039990357982
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "ピソラグループ・直営全店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 118.7,
+        "input_id": "pisola_oct_all",
+        "input_value": 118.7,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pisola_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9210.492553304246
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pisola_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -91.86563120517349
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9423.120685747375
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.94419668094088
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9635.748818190506
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_oct_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.4957947116927
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "ピソラグループ・直営全店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 133.0,
+        "input_id": "pisola_nov_all",
+        "input_value": 133.0,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pisola_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9210.591537490705
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pisola_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -91.83748366953478
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9423.22641885564
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.97536530492835
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9635.861300220575
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_nov_all",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.5297343387665
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "ピソラグループ・直営既存店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 108.1,
+        "input_id": "pisola_sep_existing",
+        "input_value": 108.1,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pisola_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9209.622847734196
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pisola_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -92.11294412862298
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9422.191682070277
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.67033954413637
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9634.760516406359
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_sep_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.1975906877342
+          }
+        ]
+      },
+      {
+        "source_id": "S09",
+        "month": "2026-10",
+        "scope": "ピソラグループ・直営既存店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 103.1,
+        "input_id": "pisola_oct_existing",
+        "input_value": 103.1,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pisola_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9209.621922409893
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pisola_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -92.1132072575092
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9422.19069365568
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.67004817350062
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9634.759464901468
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_oct_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.19727341319776
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "ピソラグループ・直営既存店（国内外の区分記載なし）",
+        "metric": "店舗売上高・単月前年同月比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "",
+        "observed_value": 110.3,
+        "input_id": "pisola_nov_existing",
+        "input_value": 110.3,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "pisola_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 9209.558864222172,
+            "perturbed_output": 9209.62545560981
+          },
+          {
+            "scenario": "bear",
+            "input_id": "pisola_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -92.1311387337355,
+            "perturbed_output": -92.11220254277396
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 9422.12333604607,
+            "perturbed_output": 9422.194467755593
+          },
+          {
+            "scenario": "base",
+            "input_id": "pisola_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 143.6501921034269,
+            "perturbed_output": 143.67116072474346
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 9634.687807869968,
+            "perturbed_output": 9634.763479901374
+          },
+          {
+            "scenario": "bull",
+            "input_id": "pisola_nov_existing",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 318.1756520668823,
+            "perturbed_output": 318.1984848742577
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
