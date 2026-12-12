@@ -1,0 +1,274 @@
+{
+  "code": "8260",
+  "at": "2026-12-13T01:22:12+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\result.json": "e4a130c10d814a3326f72e52230fceafb4fc42f637a54f431600b40e84741ead",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\model.json": "1959f72034b9baff309a7393627558cb0ea25d92f250fe46c500948f2f654e96",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\validation.json": "0649b9348fddaba7a3290c1e7455c39ea09bd6f9c7ad7b17c29d1ac413facc4c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\quality_review.json": "774a74dfb7d7026307066a947aa4868eb6e6abf770a2dd777fc1e86b655350d7",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\independent_review.json": "932b39e2cd75689a12f8992e72f05b81c2f7859613027e5cfa8a43c70e86c5e8",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\focused-review.json": "ecc47900f9adaac0ae5435ca734ea8d4b436704df7d9142bbeb038c3863ecd37",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\conditional-cases.json": "e9f310483e90289faf50d3749dc9bb92cc7a9042b066cfbdefa75cf0bc6571ba",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\companies\\8260\\source_manifest.json": "6b3de205ca5a7617077202618a56156b1d2f188ad711ee564081ff1100abbb39",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\reports\\8260.md": "a8941deebf503851c4075ba2f796e80509bdcfcff244010826063ffa4c06fcc8",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\8260\\final-adoption-text-v4\\reports\\8260_review.md": "79c12d41103b21a80712440a0692468bb68724ae762f6239049151525265e55d"
+  },
+  "completionReceiptSha256": "6030f8507bb814c344cafa9ed03821c50549a935800828d9c69c7fb5c06f9680",
+  "scenarios": {
+    "bear": {
+      "revenue": 4671.26029544022,
+      "operating_profit": -123.64902682541333,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 4718.016118540552,
+      "operating_profit": -56.264755277637505,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 4764.7719416408845,
+      "operating_profit": -26.880483729862135,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S06",
+        "month": "2026-09",
+        "scope": "店舗売上・全店計（「ロピア 山口井筒屋店」を除外、従来基準の総売上高）",
+        "metric": "単月売上高前年比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値。従来基準の総売上高による店舗売上前年比であり、連結売上高の金額ではない。",
+        "observed_value": 103.3,
+        "input_id": "sales_sep",
+        "input_value": 103.3,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 4671.26029544022,
+            "perturbed_output": 4672.859179491008
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -123.64902682541333,
+            "perturbed_output": -122.79833819316173
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 4718.016118540552,
+            "perturbed_output": 4719.631006225287
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -56.264755277637505,
+            "perturbed_output": -55.40589151096219
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 4764.7719416408845,
+            "perturbed_output": 4766.402832959565
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -26.880483729862135,
+            "perturbed_output": -26.013444828763113
+          }
+        ]
+      },
+      {
+        "source_id": "S07",
+        "month": "2026-10",
+        "scope": "店舗売上・全店計（「ロピア 山口井筒屋店」を除外、従来基準の総売上高）",
+        "metric": "単月売上高前年比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値。従来基準の総売上高による店舗売上前年比であり、連結売上高の金額ではない。",
+        "observed_value": 101.7,
+        "input_id": "sales_oct",
+        "input_value": 101.7,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 4671.26029544022,
+            "perturbed_output": 4670.262342718408
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -123.64902682541333,
+            "perturbed_output": -124.17998905219383
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 4718.016118540552,
+            "perturbed_output": 4717.008177058112
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -56.264755277637505,
+            "perturbed_output": -56.80082006182056
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 4764.7719416408845,
+            "perturbed_output": 4763.754011397816
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -26.880483729862135,
+            "perturbed_output": -27.421651071447286
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-11",
+        "scope": "店舗売上・全店計（「ロピア 山口井筒屋店」を除外、従来基準の総売上高）",
+        "metric": "単月売上高前年比",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値。従来基準の総売上高による店舗売上前年比であり、連結売上高の金額ではない。",
+        "observed_value": 94.2,
+        "input_id": "sales_nov",
+        "input_value": 94.2,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 4671.26029544022,
+            "perturbed_output": 4671.702514963659
+          },
+          {
+            "scenario": "bear",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -123.64902682541333,
+            "perturbed_output": -123.41374327163476
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 4718.016118540552,
+            "perturbed_output": 4718.4627643507965
+          },
+          {
+            "scenario": "base",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -56.264755277637505,
+            "perturbed_output": -56.027210644297156
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 4764.7719416408845,
+            "perturbed_output": 4765.223013737934
+          },
+          {
+            "scenario": "bull",
+            "input_id": "sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": -26.880483729862135,
+            "perturbed_output": -26.64067801696001
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

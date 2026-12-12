@@ -1,0 +1,65 @@
+{
+  "code": "8260",
+  "sourceName": "井筒屋",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-12T08:34:33+09:00",
+  "sourceSha256": "35456713cb7e9b2fd96b0dd044528b6e024bca26d2249f260738fe69446cccb2",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社井筒屋",
+  "registryCompany": {
+    "code": "8260",
+    "companyName": "井筒屋",
+    "market": "スタンダード",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:8260",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1972-09-01",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:16:40.279603+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "2月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "8260",
+    "viewerName": "井筒屋",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://corp.izutsuya.co.jp/assets/2026/10/261014_info.pdf に当期通期を2026年3月1日～2027年2月28日、中間期を2026年3月1日～8月31日、日本基準・連結・百万円単位と記載。https://corp.izutsuya.co.jp/assets/2022/10/2210_ircalendar.pdf の第3四半期は9～11月。https://corp.izutsuya.co.jp/assets/2026/01/260114_info2.pdf の前年第3四半期累計も3月1日～11月30日。これらから候補の2027年2月期第3四半期単独は2026年9月1日～11月30日と照合。確認資料に決算期変更・変則決算・20日締めの記載はない。公式決算一覧の最新掲載は当期中間期で、対象第3四半期決算の発表は確認されない。",
+  "scheduleSource": "https://corp.izutsuya.co.jp/assets/2022/10/2210_ircalendar.pdf は第3四半期決算発表を1月に配置した年間カレンダー。候補日2027-01-13を明記した会社・取引所の公式資料は確認できず、正式日付はunknown。"
+}
