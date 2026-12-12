@@ -1,0 +1,64 @@
+{
+  "code": "3093",
+  "sourceName": "トレジャーファク",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "805073226817c94293b2f05e222b78a0d2d1e0e72365afee40539e29e9972e89",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社トレジャー・ファクトリー",
+  "registryCompany": {
+    "code": "3093",
+    "companyName": "トレジャー・ファクトリー",
+    "market": "プライム",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:3093",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2007-12-26",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:26:41.906615+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3093",
+    "viewerName": "トレジャー・ファクトリー",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "公式カレンダー https://www.treasurefactory.co.jp/ir/calendar.html が次回対象を2027年2月期第3四半期と明記。最新短信 https://fs2.magicalir.net/tdnet/2026/3093/20261013549369.pdf は日本基準・連結・百万円表示で、中間期を2026年3月1日～8月31日、通期を2026年3月1日～2027年2月28日と記載。前年第3四半期短信 https://www2.jpx.co.jp/disc/30930/140120260113532102.pdf は第3四半期累計を3月1日～11月30日と記載。これらを照合し、候補どおり2026年9月1日～11月30日の単独四半期を対象とする。確認資料に決算期変更・変則決算・20日締めの記載なし。",
+  "scheduleSource": "https://www.treasurefactory.co.jp/ir/calendar.html の2027年欄に、1月13日「2027年2月期第3四半期決算発表」（15時30分予定）と記載。"
+}
