@@ -1,0 +1,71 @@
+{
+  "code": "3562",
+  "at": "2026-12-13T02:49:37+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\result.json": "e811a677485764e2f26ba3f273b58777e1c76866a80c1392fee1a182fd481913",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\model.json": "0c576ec63ed9ff4d6dc059e9a7da1b9af67cd8380ef39fc166832cd9deaf2e80",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\validation.json": "23edd17c704be7e53f78aeb678061d69efe131f7db030df05c9f278ab92bebd9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\quality_review.json": "1c5b6bc51c53e0f3c8ed5228e2cd2932d59fc6366f2d76410e1eefb0e128714d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\independent_review.json": "f5aa640b9847b42e805fb274f911963cafaa3bab2b9a4ff31ad05a3a2d359a8f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\focused-review.json": "204410b8b0304316f455c0db6ecaf96a8d46c6c8e950cc7ae1f28ae5e53f4c6a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\conditional-cases.json": "56ee2ada0ffd9504bf1ac8df64076c2a1212b9c73b26444fda8774640451e680",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\companies\\3562\\source_manifest.json": "940ceadb3d2f8d64da4650757b42586640ac94193e5f79ce6bf1aaa7c5c212b9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\reports\\3562.md": "fb8d71b4fa44bd7d4edf22b7c1ed1175f6c0be533a26962bea2b453ac533bc9f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\3562\\final-qualified-comparison-v2\\reports\\3562_review.md": "20ced95307447335e3fcca48cc22f4b99c38bbaca6b046ff4a90f8828abf1ec4"
+  },
+  "completionReceiptSha256": "40657670e20b18a1ab8c3867567010b18526f42568a3e73b71ed9210dcc3bd21",
+  "scenarios": {
+    "bear": {
+      "revenue": 4728.892833024957,
+      "operating_profit": 115.89226113271707,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 4728.892833024957,
+      "partial_operating_profit": 173.89226113271707
+    },
+    "base": {
+      "revenue": 4998.444914861426,
+      "operating_profit": 276.54008437779976,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 4998.444914861426,
+      "partial_operating_profit": 313.54008437779976
+    },
+    "bull": {
+      "revenue": 5162.303819818275,
+      "operating_profit": 361.43106069913756,
+      "ordinary_profit": null,
+      "net_profit": null,
+      "partial_revenue": 5162.303819818275,
+      "partial_operating_profit": 398.43106069913756
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}

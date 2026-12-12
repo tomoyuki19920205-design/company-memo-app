@@ -1,0 +1,64 @@
+{
+  "code": "280A",
+  "sourceName": "ＴＭＨ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ＴＭＨ",
+  "registryCompany": {
+    "code": "280A",
+    "companyName": "ＴＭＨ",
+    "market": "グロース",
+    "fiscalEndLabel": "11月30日",
+    "industry": "卸売業",
+    "companyId": "tse:280A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2024-12-04",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:22:43.810326+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:23:16.424434+00:00",
+        "before": {
+          "fiscalEndLabel": "11月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "280A",
+    "viewerName": "ＴＭＨ",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-11-30",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2026-11-30",
+    "quarter": 4,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.fse.or.jp/files/lis_tkj/261015280A0.pdf の表紙で、2026年11月期の通期対象期間は2025年12月1日～2026年11月30日、第3四半期累計は2025年12月1日～2026年8月31日、日本基準・連結と確認。差分となる第4四半期単独は2026年9月1日～11月30日。候補の年度・四半期を維持した。親会社の変則決算・20日締めは認められない。表紙は百万円、詳細財務諸表は千円のため後工程で単位統一が必要。",
+  "scheduleSource": "https://www.tmh-inc.co.jp/ir/calendar/index.html を確認したが、2027年1月14日という個別の発表予定日を公式情報から確認できなかった。第三者サイトの日付は公式確認として採用していない。"
+}

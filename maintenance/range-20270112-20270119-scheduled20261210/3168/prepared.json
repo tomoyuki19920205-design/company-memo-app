@@ -1,0 +1,64 @@
+{
+  "code": "3168",
+  "sourceName": "ＭＥＲＦ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ＭＥＲＦ",
+  "registryCompany": {
+    "code": "3168",
+    "companyName": "ＭＥＲＦ",
+    "market": "スタンダード",
+    "fiscalEndLabel": "8月31日",
+    "industry": "卸売業",
+    "companyId": "tse:3168",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2011-06-09",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:27:48.040830+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "8月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3168",
+    "viewerName": "ＭＥＲＦ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://merf.co.jp/ir/calendar.html が次回対象を2027年8月期第1四半期と明記。https://merf.co.jp/ir/stock.html は事業年度を毎年9月1日から翌年8月31日と記載。https://www2.jpx.co.jp/disc/31680/140120261013549465.pdf は2027年8月期の連結業績予想期間を2026年9月1日～2027年8月31日とし、日本基準・連結・百万円表示を確認。https://www2.jpx.co.jp/disc/31680/140120251224525914.pdf は前年第1四半期を2025年9月1日～11月30日と記載。これらから対象単独四半期は2026年9月1日～11月30日と照合。決算期変更・変則決算・20日締めを示す記載は確認されなかった。",
+  "scheduleSource": "https://ssl4.eir-parts.net/doc/3168/ir_material/293041/00.pdf"
+}

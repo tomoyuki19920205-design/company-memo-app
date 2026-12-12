@@ -1,0 +1,274 @@
+{
+  "code": "2930",
+  "at": "2026-12-13T02:57:55+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\result.json": "17df043420daacc54bf13a260d4cfd346d17fbe12e9a840c6d1ba0687e07623c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\model.json": "307b42cf54a1826d5dd584ea5d1b6eafa26b8ef9f1fa3e77d730ab2746b50722",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\validation.json": "756e693f0700a5099da48757167d097604e96ec3d3df82d198fca991c8ced44a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\quality_review.json": "cba64a53c59eac74d11c7c58831fcb5a9fec401473ca6617b5e85ac1d0ee8056",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\independent_review.json": "538f427e1ee508a342e331444a97bcd8d1c4f5f0a1c52bb23d682d0502bc0772",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\focused-review.json": "6c1fcef129af1d123180028efdb3057b24214310621128e0edfdb003c1d74a9c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\conditional-cases.json": "e414cd867eb8d0e450310b382d154aabe30877f9a504b67c114d9783f3ce53de",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\companies\\2930\\source_manifest.json": "d9893408b63f88f6536bb676582a9c8dd339837e0547763b7ffc7500bcfd735b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\reports\\2930.md": "e625b4c89ae6b59788f6f9761c886250b9fc47b2b77c2b5598a8c56898e91341",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\2930\\final-observations-v2\\reports\\2930_review.md": "a1bf0b560948a23ab4d9ffab4019aa5badac3ad414cbc7374d6bd569eb27c0d3"
+  },
+  "completionReceiptSha256": "a7255764893dcf5a1568cc13e1f83c4a214c76d65ab2d967ac5e89b23a0d50db",
+  "scenarios": {
+    "bear": {
+      "revenue": 3571.9441999999995,
+      "operating_profit": 257.78747918181807,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 3902.444,
+      "operating_profit": 344.3773881818179,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 4232.9438,
+      "operating_profit": 430.96729718181814,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S06",
+        "month": "2026-09",
+        "scope": "株式会社北の達人コーポレーション",
+        "metric": "広告宣伝費",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "提示資料に対象月実績なし。S06・S08による予測仮定であり、取得失敗ではない。",
+        "observed_value": null,
+        "input_id": "ad_sep",
+        "input_value": 320,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "ad_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 3571.9441999999995,
+            "perturbed_output": 3572.1285199999993
+          },
+          {
+            "scenario": "bear",
+            "input_id": "ad_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 257.78747918181807,
+            "perturbed_output": 257.60068761818184
+          },
+          {
+            "scenario": "base",
+            "input_id": "ad_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 3902.444,
+            "perturbed_output": 3902.6488
+          },
+          {
+            "scenario": "base",
+            "input_id": "ad_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 344.3773881818179,
+            "perturbed_output": 344.16984200000024
+          },
+          {
+            "scenario": "bull",
+            "input_id": "ad_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 4232.9438,
+            "perturbed_output": 4233.169080000001
+          },
+          {
+            "scenario": "bull",
+            "input_id": "ad_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 430.96729718181814,
+            "perturbed_output": 430.7389963818182
+          }
+        ]
+      },
+      {
+        "source_id": "S06",
+        "month": "2026-10",
+        "scope": "株式会社北の達人コーポレーション",
+        "metric": "広告宣伝費",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "提示資料に対象月実績なし。空欄を根拠に全開示経路で未公表と証明したものではない。",
+        "observed_value": null,
+        "input_id": "ad_oct",
+        "input_value": 380,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "ad_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 3571.9441999999995,
+            "perturbed_output": 3572.1630799999994
+          },
+          {
+            "scenario": "bear",
+            "input_id": "ad_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 257.78747918181807,
+            "perturbed_output": 257.5656641999999
+          },
+          {
+            "scenario": "base",
+            "input_id": "ad_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 3902.444,
+            "perturbed_output": 3902.6872000000003
+          },
+          {
+            "scenario": "base",
+            "input_id": "ad_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 344.3773881818179,
+            "perturbed_output": 344.13092709090915
+          },
+          {
+            "scenario": "bull",
+            "input_id": "ad_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 4232.9438,
+            "perturbed_output": 4233.21132
+          },
+          {
+            "scenario": "bull",
+            "input_id": "ad_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 430.96729718181814,
+            "perturbed_output": 430.69618998181795
+          }
+        ]
+      },
+      {
+        "source_id": "S06",
+        "month": "2026-11",
+        "scope": "株式会社北の達人コーポレーション",
+        "metric": "広告宣伝費",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "提示資料に対象月実績なし。将来仮定のまま使用する。",
+        "observed_value": null,
+        "input_id": "ad_nov",
+        "input_value": 400,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "ad_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 3571.9441999999995,
+            "perturbed_output": 3572.1745999999994
+          },
+          {
+            "scenario": "bear",
+            "input_id": "ad_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 257.78747918181807,
+            "perturbed_output": 257.55398972727244
+          },
+          {
+            "scenario": "base",
+            "input_id": "ad_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 3902.444,
+            "perturbed_output": 3902.7
+          },
+          {
+            "scenario": "base",
+            "input_id": "ad_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 344.3773881818179,
+            "perturbed_output": 344.11795545454515
+          },
+          {
+            "scenario": "bull",
+            "input_id": "ad_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 4232.9438,
+            "perturbed_output": 4233.2254
+          },
+          {
+            "scenario": "bull",
+            "input_id": "ad_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 430.96729718181814,
+            "perturbed_output": 430.68192118181787
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

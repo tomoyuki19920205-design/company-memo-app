@@ -1,0 +1,64 @@
+{
+  "code": "3045",
+  "sourceName": "カワサキ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社カワサキ",
+  "registryCompany": {
+    "code": "3045",
+    "companyName": "カワサキ",
+    "market": "スタンダード",
+    "fiscalEndLabel": "8月31日",
+    "industry": "卸売業",
+    "companyId": "tse:3045",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:24:22.996497+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "8月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3045",
+    "viewerName": "カワサキ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/30450/140120261014550415.pdf の表紙に2027年8月期の業績予想対象期間を2026年9月1日～2027年8月31日と明記。https://www2.jpx.co.jp/disc/30450/140120260114533818.pdf では前年の第1四半期を2025年9月1日～2025年11月30日と明記。両資料の日本基準・非連結、通常の8月末決算を照合し、指定候補の2027年8月期第1四半期は2026年9月1日～11月30日と特定。確認資料に決算期変更・変則決算・20日締めの記載は見当たらない。短信表紙は百万円、詳細財務諸表・セグメント表は千円表記。",
+  "scheduleSource": "正式な発表予定日を会社IR・取引所資料で確認できなかった。https://finance.yahoo.co.jp/quote/3045.T には2027年1月14日予定とあるが、公式確認としては採用しない。"
+}
