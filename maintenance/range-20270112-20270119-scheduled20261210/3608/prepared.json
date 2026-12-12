@@ -1,0 +1,64 @@
+{
+  "code": "3608",
+  "sourceName": "ＴＳＩＨ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "805073226817c94293b2f05e222b78a0d2d1e0e72365afee40539e29e9972e89",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ＴＳＩホールディングス",
+  "registryCompany": {
+    "code": "3608",
+    "companyName": "ＴＳＩホールディングス",
+    "market": "プライム",
+    "fiscalEndLabel": "2月末日",
+    "industry": "繊維製品",
+    "companyId": "tse:3608",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2011-06-01",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:32:05.527839+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3608",
+    "viewerName": "ＴＳＩホールディングス",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.tsi-holdings.com/pdf/261014_ZENBUN.pdf は2027年2月期の通期期間を2026年3月1日～2027年2月28日、中間期を2026年3月1日～8月31日とし、日本基準・連結・百万円表示を明記。https://www.tsi-holdings.com/calendar.html は第3四半期を9～11月と表示。したがって候補の2027年2月期第3四半期単独は2026年9月1日～11月30日。確認した公式資料では当該期の決算期変更・変則決算・20日締めは認められない。https://www.tsi-holdings.com/financial_results.html の当該年度の掲載済み短信は第2四半期まで。",
+  "scheduleSource": "https://www.tsi-holdings.com/calendar.html は第3四半期決算発表を「1月中旬」と記載。候補日2027-01-13を明記した会社IR・取引所の公式資料は確認できず、正式な発表日はunknown。"
+}
