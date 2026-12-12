@@ -1,0 +1,77 @@
+{
+  "code": "523A",
+  "sourceName": "セイワＨ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "2Q",
+  "quarter": 2,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "6b0fa3dfe49f29907a86477c9b335cb2e33735c0a7bde04fa5bd8c88a05ce1cf",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社セイワホールディングス",
+  "registryCompany": {
+    "code": "523A",
+    "companyName": "セイワホールディングス",
+    "market": "グロース",
+    "fiscalEndLabel": "5月31日",
+    "industry": "金属製品",
+    "companyId": "tse:523A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2026-03-27",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:47:15.963641+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:51:51.859560+00:00",
+        "before": {
+          "fiscalEndLabel": "5月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "name_mismatch",
+    "viewerCode": "523A",
+    "viewerName": "Ｇ－セイワＨＤ",
+    "viewerDuplicateAlias": false,
+    "viewerIdentityReview": {
+      "code": "523A",
+      "companyName": "セイワホールディングス",
+      "viewerCode": "523A",
+      "viewerName": "Ｇ－セイワＨＤ",
+      "status": "verified",
+      "reason": "全半角・ハイフン・市場接頭辞・HD略記のみの差",
+      "sourceUrls": [
+        "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show"
+      ],
+      "checkedAt": "2026-11-18T02:17:19.527011+00:00"
+    }
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-05-31",
+    "quarter": 2
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "IFRS",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "公式株式情報 https://seiwaholdings.co.jp/ir/stock/overview/ に事業年度は毎年6月1日から翌年5月31日と記載。最新短信 https://fs2.magicalir.net/tdnet/2026/523A/20261014550250.pdf は2027年5月期第1四半期、IFRS・連結・百万円単位で、対象期間は2026年6月1日～8月31日。会社公表の予想修正 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261014/20261014550554.pdf も通期を2026年6月1日～2027年5月31日と明記。したがって指定候補の第2四半期単独は2026年9月1日～11月30日。確認した資料に決算期変更・変則決算・20日締めの記載はなく、候補を次四半期へ変更していない。",
+  "scheduleSource": "公式IRカレンダー https://seiwaholdings.co.jp/ir/calendar/ を確認したが、取得できた本文から2027年1月13日の正式な発表予定を確認できなかった。第三者サイトの日付は公式確認として採用していない。"
+}
