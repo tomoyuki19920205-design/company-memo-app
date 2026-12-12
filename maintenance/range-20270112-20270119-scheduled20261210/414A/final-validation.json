@@ -1,0 +1,65 @@
+{
+  "code": "414A",
+  "at": "2026-12-12T23:40:57+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\result.json": "90554abd7ab283daad90aadc56720df646bb218068554493baa2510a80723560",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\model.json": "43e545bb57dbf9cd550f69c47f8116769a417425d4b6261504fa030f8aa93951",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\validation.json": "660ed96222d20f2dd18473c977cf7374da7bc8ea61893fb955032e256ee0bb27",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\quality_review.json": "7c93ed31b15bcd17a147f6998106d9ecac7b01b4ae9059c3468514e84125e619",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\independent_review.json": "535b06940f52016931576b91a0fd4d35d3965d7f34c68e24796c463910059911",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\focused-review.json": "7838d2d970007ac1cf2473cab3cd736f04d0f97d953026c052e4d57228390503",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\conditional-cases.json": "d82cfb99e69fbdd5c5ff6bc79c7c23759d05eef6ea8c97886cfbf63c0067677a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\companies\\414A\\source_manifest.json": "de8c4ce4d27268ed0eedb5e53e64185a9222c4b41fae675b30c03ad2edd4f0ce",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\reports\\414A.md": "124a13aef3e9d486a18b5e64c0f3e4ef306cfa6e482cc0a7b79ea001cb574350",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\414A\\final-ifrs-schedule-display-v3\\reports\\414A_review.md": "1ffa546ce446483877c00ad5ab7fb581d64b30ba7a2165918ed88ed8873eacf6"
+  },
+  "completionReceiptSha256": "482411162f4b47886addb3cca2b0649189b9dfff87d8fcf56eab38d0b93ba094",
+  "scenarios": {
+    "bear": {
+      "revenue": 1832.81,
+      "operating_profit": 399.7644999999999,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 2108.3799999999997,
+      "operating_profit": 575.9385999999997,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 2371.95,
+      "operating_profit": 757.2555,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "IFRS",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}
