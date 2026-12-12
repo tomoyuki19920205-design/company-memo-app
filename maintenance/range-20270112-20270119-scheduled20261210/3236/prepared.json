@@ -1,0 +1,64 @@
+{
+  "code": "3236",
+  "sourceName": "プロパスト",
+  "sourceDateBucket": "2027-01-12",
+  "announcementLabel": "2027/01/12",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "2Q",
+  "quarter": 2,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270112&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:33:36+09:00",
+  "sourceSha256": "a59a15b8bd954cb9ac1e57b572bebfeac557e71b191ff7e2aabdbaa8c213deca",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社プロパスト",
+  "registryCompany": {
+    "code": "3236",
+    "companyName": "プロパスト",
+    "market": "スタンダード",
+    "fiscalEndLabel": "5月31日",
+    "industry": "不動産業",
+    "companyId": "tse:3236",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:28:25.091538+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "5月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3236",
+    "viewerName": "プロパスト",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-05-31",
+    "quarter": 2
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-12",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/32360/140120261013549789.pdf は2027年5月期第1四半期の日本基準・連結短信。監査人のレビュー報告書に事業年度2026年6月1日～2027年5月31日、第1四半期2026年6月1日～8月31日を明記。前年中間期短信 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260113/20260113532404.pdf とも5月末決算・11月末中間期が整合し、候補の第2四半期単独は2026年9月1日～11月30日。確認資料に決算期変更・20日締めの記載はない。",
+  "scheduleSource": "会社公式IRカレンダー https://www.properst.co.jp/ir/calendar/index.html はweb取得できず、候補日2027-01-12を会社・取引所の資料で確認できなかった。第三者サイトの日付は公式確認として採用しない。"
+}
