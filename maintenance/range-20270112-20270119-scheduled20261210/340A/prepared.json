@@ -1,0 +1,64 @@
+{
+  "code": "340A",
+  "sourceName": "ジグザグ",
+  "sourceDateBucket": "2027-01-13",
+  "announcementLabel": "2027/01/13",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "2Q",
+  "quarter": 2,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270113&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "805073226817c94293b2f05e222b78a0d2d1e0e72365afee40539e29e9972e89",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社ジグザグ",
+  "registryCompany": {
+    "code": "340A",
+    "companyName": "ジグザグ",
+    "market": "グロース",
+    "fiscalEndLabel": "5月31日",
+    "industry": "情報・通信業",
+    "companyId": "tse:340A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2025-03-31",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:30:21.803907+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "5月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "340A",
+    "viewerName": "ジグザグ",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-05-31",
+    "quarter": 2
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-13",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-05-31",
+    "quarter": 2,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://ir.zig-zag.co.jp/stock/ は事業年度を毎年6月1日から翌年5月31日までと明記。https://fs2.magicalir.net/tdnet/2026/340A/20261013549660.pdf は2027年5月期第1四半期決算短信〔日本基準〕（連結）で、実績対象は2026年6月1日～8月31日。https://fs2.magicalir.net/tdnet/2026/340A/20260714593038.pdf は2027年5月期の連結業績予想期間を2026年6月1日～2027年5月31日と明記。したがって候補の第2四半期単独は2026年9月1日～11月30日。候補を次の四半期へ変更していない。確認した公式資料に決算期変更・20日締め・変則決算の記載はない。",
+  "scheduleSource": "https://ir.zig-zag.co.jp/calendar/ を確認したが、web取得結果から2027年1月13日という具体的な予定日を確認できなかった。第三者サイトの同日表記は公式確認として採用していない。"
+}

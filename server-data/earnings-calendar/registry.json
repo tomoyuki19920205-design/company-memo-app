@@ -181708,21 +181708,52 @@
         "quarter": 3
       },
       "quarter": 3,
-      "targetConfirmed": false,
-      "periodBasis": "fiscal_calendar_unverified",
-      "status": "exchange",
-      "confirmationStatus": "exchange",
-      "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
-      "checkedAt": "2026-11-17T23:57:15.942593+00:00",
+      "targetConfirmed": true,
+      "periodBasis": "issuer_document_verified",
+      "status": "official",
+      "confirmationStatus": "official",
+      "source": "https://www.takeuchiglobal.com/ja/investor-relations/ir-calendar",
+      "checkedAt": "2026-12-12T21:05:55+09:00",
       "sourcePublishedAt": null,
-      "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+      "updatedAt": "2026-12-12T21:05:55+09:00",
       "actualDate": null,
       "codeAliases": [],
       "sourceHash": "9c487c9ff5156ed6de85c373f1d876f42016fddcb6e943e71f3a6ebc886e8d6b",
-      "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+      "note": "発行会社の公式IRで対象期と日程を確認。取得日時は公表日時ではない。",
       "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
       "previousRegisteredAt": null,
-      "history": []
+      "history": [
+        {
+          "changedAt": "2026-12-12T21:05:55+09:00",
+          "before": {
+            "id": "6432:2027-02-28:Q3",
+            "code": "6432",
+            "companyName": "竹内製作所",
+            "date": "2027-01-13",
+            "announcementTime": null,
+            "target": {
+              "fiscalYearEnd": "2027-02-28",
+              "quarter": 3
+            },
+            "quarter": 3,
+            "targetConfirmed": false,
+            "periodBasis": "fiscal_calendar_unverified",
+            "status": "exchange",
+            "confirmationStatus": "exchange",
+            "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+            "checkedAt": "2026-11-17T23:57:15.942593+00:00",
+            "sourcePublishedAt": null,
+            "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+            "actualDate": null,
+            "codeAliases": [],
+            "sourceHash": "9c487c9ff5156ed6de85c373f1d876f42016fddcb6e943e71f3a6ebc886e8d6b",
+            "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+            "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+            "previousRegisteredAt": null
+          },
+          "reason": "今回保存した発行会社IRの対象期・発表予定日を照合。過去の取引所届出記録は履歴に保持。"
+        }
+      ]
     },
     {
       "id": "6558:2026-11-30:Q4",
