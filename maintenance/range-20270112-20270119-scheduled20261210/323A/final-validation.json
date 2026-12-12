@@ -1,0 +1,65 @@
+{
+  "code": "323A",
+  "at": "2026-12-13T03:14:40+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\result.json": "dd7e0f94e374c7864783c1f13c2e688816c609ca1813f620dfd5397695ad5d9e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\model.json": "666c7509e99066d267ed7d3bf78b76d0acef535909154d4dfa2769154c5fc041",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\validation.json": "8c6f5ac06fca08bfc04fb0090020c7ba8b6355169eeb2e45d227b5643cfd91f6",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\quality_review.json": "d3ea1c092e99ce9ab9cbab81ca497faabef204babb0569d4a5e68de25b82c6da",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\independent_review.json": "10503e2157da9c1497ecbd359de35e4d9d7631e75cbcadf2fb8f757e9d7c7f57",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\focused-review.json": "a9773bb557742c3c966c4ab1242b9bcb8a1a741d47be0dc718f71493b5bae1bc",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\conditional-cases.json": "30379003ea813204ba7f784d37da96a7f53a7cd9c21eeb5bdad7928fac22031d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\companies\\323A\\source_manifest.json": "f9e4ea693f1fc25baa47f4763d12ef31a9a2caab234bf6efafe2babb826fe75a",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\reports\\323A.md": "60a0f0b1fcf626ebf6f7a8aa1cd8643ab0319a1b71b981499030880f39fcb9f3",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\323A\\final-selected-quarter-v3\\reports\\323A_review.md": "60ddd25bc70fab30edf44e6f761bbccbc9ef9b74fec9b920417a1a3096471592"
+  },
+  "completionReceiptSha256": "05eb1869286a9be50105e6879a9bcbf676f8a120e82fbc5afd933e162ed3d378",
+  "scenarios": {
+    "bear": {
+      "revenue": 381.0,
+      "operating_profit": 11.319999999999993,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 402.0,
+      "operating_profit": 17.439999999999998,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 413.0,
+      "operating_profit": 28.75999999999999,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}

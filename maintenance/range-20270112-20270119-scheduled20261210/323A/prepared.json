@@ -1,0 +1,64 @@
+{
+  "code": "323A",
+  "sourceName": "フライヤー",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/14",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "株式会社フライヤー",
+  "registryCompany": {
+    "code": "323A",
+    "companyName": "フライヤー",
+    "market": "グロース",
+    "fiscalEndLabel": "2月末日",
+    "industry": "情報・通信業",
+    "companyId": "tse:323A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2025-02-20",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:28:28.160868+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "323A",
+    "viewerName": "フライヤー",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "2027年2月期中間短信は日本基準・連結で、中間累計期間を2026年3月1日～8月31日、通期予想期間を2026年3月1日～2027年2月28日と明記。https://fs2.magicalir.net/tdnet/2026/323A/20261013549514.pdf 。前年第3四半期短信は累計期間を2025年3月1日～11月30日と明記。https://www2.jpx.co.jp/disc/323A0/140120260114533665.pdf 。これらを照合し、候補の2027年2月期第3四半期単独を2026年9月1日～11月30日と特定した。親会社の決算期変更・変則決算・20日締めを示す開示は確認されていない。対象期の決算発表済み資料は確認されていない。",
+  "scheduleSource": "候補日2027年1月14日は民間サイトに掲載されているが、基準日時以前の会社IR・取引所原本による正式確認はできなかった。会社IRトップ https://corp.flierinc.com/ir は本文を取得できず、announcement_dateは空欄とした。"
+}

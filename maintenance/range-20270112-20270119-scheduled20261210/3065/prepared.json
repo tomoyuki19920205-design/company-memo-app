@@ -1,0 +1,64 @@
+{
+  "code": "3065",
+  "sourceName": "ライフフーズ",
+  "sourceDateBucket": "2027-01-14",
+  "announcementLabel": "2027/01/中旬(前年：2026/01/14)",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270114&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-12T08:34:32+09:00",
+  "sourceSha256": "92337710a39c1ec277f920abac7e25a9425951cb3eb665d6fe14125378f9d6aa",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社ライフフーズ",
+  "registryCompany": {
+    "code": "3065",
+    "companyName": "ライフフーズ",
+    "market": "スタンダード",
+    "fiscalEndLabel": "2月末日",
+    "industry": "小売業",
+    "companyId": "tse:3065",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:24:33.889506+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "2月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3065",
+    "viewerName": "ライフフーズ",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-02-28",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-12T08:31:27+09:00",
+  "announcementDate": "2027-01-14",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "target": {
+    "fiscal_year_end": "2027-02-28",
+    "quarter": 3,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.meshiya.co.jp/ir/stock/ は事業年度を毎年3月1日から翌年2月末日と明記。https://fs2.magicalir.net/tdnet/2026/3065/20261008548181.pdf は2027年2月期中間期を2026年3月1日～8月31日、通期を2026年3月1日～2027年2月28日、日本基準・非連結と明記。前年第3四半期短信 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260114/20260110531232.pdf では第3四半期累計が3月1日～11月30日。これらから候補の2027年2月期第3四半期単独は2026年9月1日～11月30日と特定。確認資料に決算期変更・変則決算・20日締めの記載はない。短信冒頭の金額単位は百万円、添付財務諸表は千円。",
+  "scheduleSource": "https://www.meshiya.co.jp/ir/calendar/ を確認したが、取得できた本文に2027年2月期第3四半期の正式な発表日の記載なし。カレンダー候補の2027年1月14日は公式確認できず、採用しない。"
+}
