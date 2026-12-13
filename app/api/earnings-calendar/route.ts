@@ -1,11 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { readForecast, readForecastIndex, readSchedules, readComparisonContexts, readRegistry } from "@/lib/earnings-calendar-store";
+import { readForecast, readForecastIndex, readForecastListMeta, readSchedules, readComparisonContexts, readRegistry } from "@/lib/earnings-calendar-store";
 import {countMonth,daySchedules,overviewOf} from '@/lib/earnings-schedules';
 import {extractForecastTargets,forecastTargetsCsv,forecastTargetsFilename} from '@/lib/earnings-targets';
 import {loadCalendarBatches} from '@/lib/earnings-calendar-batch';
-import { latestForecast, latestReference, previousQuarter, relevantVersions, emptyGrowth } from "@/lib/earnings-calendar";
+import { calendarForecasts, representativeForecast, previousQuarter, emptyGrowth } from "@/lib/earnings-calendar";
 import { loadFinancialsBatch, loadFinancialProvenance } from "@/lib/financial-loader";
 import type { CalendarRow } from "@/types/earnings-calendar";
 export const dynamic = "force-dynamic";
@@ -42,13 +42,19 @@ export async function GET(request:NextRequest) {
     if(code) {
       const company=scheduled.find(s=>s.code===code);
       if(!company) return reply({error:"この日の予定企業ではありません"},404);
-      const versions=company.financialLinkStatus==='hold'?[]:[code,...(company.codeAliases??[])].flatMap(c=>relevantVersions(index,c,date,company.target));
-      const selected=version?versions.find(v=>v.id===version):(latestForecast(versions)??latestReference(versions));
+      const reports=calendarForecasts(index,company);
+      const {versions}=reports;
+      const selected=version?versions.find(v=>v.id===version):representativeForecast(reports);
       if(version&&!selected) return reply({error:"予測バージョンが見つかりません"},404);
       const saved=selected?await readForecast(selected.id):null;
       return reply({versions,detail:saved?{...saved,preAnnouncement:selected!.preAnnouncement}:null});
     }
     if(!scheduled.length) return reply({rows:[],date,overview,coverage:'uncollected'});
+    const reports=scheduled.map(s=>calendarForecasts(index,s));
+    const metadata=Promise.all(reports.map(r=>{
+      const version=representativeForecast(r);
+      return version ? readForecastListMeta(version) : null;
+    }));
     const codes=scheduled.filter(s=>s.financialLinkStatus!=='hold').map(s=>s.code);
     let financeError:string|undefined;
     let data=new Map(); let provenance:Awaited<ReturnType<typeof loadFinancialProvenance>>|undefined;
@@ -71,13 +77,12 @@ export async function GET(request:NextRequest) {
           for(const c of result.companies)industries.set(c.ticker_code,c.industry);
         }
     } catch(e) { financeError=e instanceof Error?e.message:"財務取得エラー";for(const code of codes)financialErrors.set(code,financeError); }
-    const contexts=await readComparisonContexts();
+    const [contexts,meta]=await Promise.all([readComparisonContexts(),metadata]);
     const metaByTicker=new Map<string,NonNullable<typeof provenance>>();
     for(const m of provenance??[]) {const group=metaByTicker.get(m.ticker)??[];group.push(m);metaByTicker.set(m.ticker,group);}
-    const rows:CalendarRow[]=scheduled.map(s=>{
+    const rows:CalendarRow[]=scheduled.map((s,i)=>{
       const held=s.financialLinkStatus==='hold';
-      const savedVersions=held?[]:[s.code,...(s.codeAliases??[])].flatMap(c=>relevantVersions(index,c,date,s.target));
-      const forecast=latestForecast(savedVersions);
+      const {versions,forecast,referenceForecast}=reports[i];
       let rowError=financialErrors.get(s.code);
       let previous:CalendarRow['previous']={target:null,current:null,previousYear:null,revenueYoY:emptyGrowth(),profitYoY:emptyGrowth(),notes:['対象決算年が未確認のため前Q比較を保留']};
       try {
@@ -85,7 +90,7 @@ export async function GET(request:NextRequest) {
         else if(s.target)previous=previousQuarter(data.get(s.code)??[],s.target,date,industries.get(s.code),provenance?metaByTicker.get(s.code)??[]:undefined,contexts[forecast?.id??""]??[]);
         if(s.targetConfirmed===false)previous.notes.push('対象年は期末日とQ表記の暦対応。決算期変更の有無は未照合');
       } catch(e) {rowError=`前Q比較未了: ${e instanceof Error?e.message:'比較条件エラー'}`;}
-      return {...s,forecast,previous,referenceCount:savedVersions.length,
+      return {...s,forecast,referenceForecast,forecastMeta:meta[i],previous,referenceCount:versions.length,
       financialsAvailable:held?false:financialErrors.has(s.code)?null:(data.get(s.code)?.length??0)>0,financeError:rowError};});
     return reply({rows,date,financeError,overview,coverage:'partial'});
   } catch(e) {

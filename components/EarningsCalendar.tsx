@@ -6,7 +6,7 @@ import CompanyViewer,{type CompanyViewerHandle} from "./CompanyViewer";
 import EarningsReportMarkdown from "./EarningsReportMarkdown";
 import EarningsTargetsExport from "./EarningsTargetsExport";
 import type {CalendarRow,ForecastDetail,ForecastVersion,Growth,ScheduleOverview,DayScheduleCount,UnresolvedCompany} from "@/types/earnings-calendar";
-import {scheduleLabels,sortCalendarRows,resizeCalendar,isNormalForecast,type CalendarSort} from "@/lib/earnings-calendar";
+import {scheduleLabels,sortCalendarRows,resizeCalendar,isNormalForecast,representativeForecast,forecastGrowth,forecastStatus,type CalendarSort} from "@/lib/earnings-calendar";
 
 const api="/api/earnings-calendar";
 async function read<T>(params:Record<string,string>,signal?:AbortSignal):Promise<T> {
@@ -16,8 +16,42 @@ async function read<T>(params:Record<string,string>,signal?:AbortSignal):Promise
   if(!response.ok) throw new Error(body.error??"取得に失敗しました"); return body;
 }
 const dateLabel=(date:string)=>new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",timeZone:"Asia/Tokyo"}).format(new Date(date+"T00:00:00+09:00"));
-function GrowthCell({value,missing=false,reference=false}:{value?:Growth,missing?:boolean,reference?:boolean}) {
-  return <span className={`ec-growth ${value?.tone??"neutral"}`} title={value?.note}>{missing?(reference?"参考版あり":"未予測"):value?.label??"—"}</span>;
+function GrowthCell({value}:{value:Growth}) {
+  return <span className={`ec-growth ${value.tone}${value.label.length>7?" ec-long-rate":""}`} title={value.note}>{value.label}</span>;
+}
+const rowHeight=82;
+export function CalendarCompanyRow({row,selected,top,onSelect}:{row:CalendarRow;selected:boolean;top:number;onSelect:()=>void}) {
+  const report=representativeForecast(row);
+  const meta=row.forecastMeta && row.forecastMeta.id===report?.id ? row.forecastMeta : null;
+  const status=report && forecastStatus(report,meta?.classification ?? null);
+  const missing:Growth={rate:null,tone:"neutral",label:row.referenceCount?"比較不能":"未予測",
+    note:row.referenceCount?"表示可能な保存版がありません":"保存予測なし"};
+  const sales=report?forecastGrowth(report,"revenue",meta):missing;
+  const profit=report?forecastGrowth(report,"operatingProfit",meta):missing;
+  const schedule=scheduleLabels[row.status];
+  return <button className={`ec-company-row${selected?" selected":""}`}
+    style={{position:"absolute",top:0,left:0,width:"100%",height:rowHeight,transform:`translateY(${top}px)`}}
+    onClick={onSelect} aria-pressed={selected} aria-label={`${row.code} ${row.companyName}`}
+    aria-description={[schedule,status?.label,status?.review,`予測売上 ${sales.label}`,`予測営利 ${profit.label}`].filter(Boolean).join("、")}
+    data-code={row.code} data-forecast-id={report?.id}>
+    <span className="ec-company"><b>{row.code}</b><span title={row.companyName}>{row.companyName}</span></span>
+    <span title={[`${row.previous.target?.fiscalYearEnd??"—"} Q${row.previous.target?.quarter??"—"}`,row.previous.revenueYoY.note,...row.previous.notes].join("\n")}>
+      <GrowthCell value={row.previous.revenueYoY}/>{row.previous.notes.length>0&&<small className="ec-comparison-note">比較条件注意</small>}
+    </span>
+    <GrowthCell value={row.previous.profitYoY}/>
+    <span className="ec-forecast-column"><GrowthCell value={sales}/></span>
+    <span className="ec-forecast-column"><GrowthCell value={profit}/></span>
+    <span className="ec-row-info">
+      <small>{schedule}</small>
+      {report && status && <span className={`ec-row-quality${status.reference?" reference":""}`}
+        title={`保存状態：${report.quality || "状態未確認"}${meta?.classification?" / "+meta.classification:""}\n${report.target.fiscalYearEnd}期 Q${report.target.quarter}単独\n一覧の代表版：${report.id}`}>
+        {status.label}
+      </span>}
+      {status && <small>{status.review}</small>}
+      {report && !report.preAnnouncement && <small>発表日以後</small>}
+      {!report && Boolean(row.referenceCount) && <small>状態未確認</small>}
+    </span>
+  </button>;
 }
 function DataTable({rows}:{rows:Record<string,string>[]}) {
   if(!rows.length) return <p className="ec-muted">登録なし</p>;
@@ -40,6 +74,7 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
   const layoutRef=useRef<HTMLDivElement>(null),listRef=useRef<HTMLDivElement>(null),reportRef=useRef<HTMLElement>(null);
   const viewerRef=useRef<CompanyViewerHandle>(null),restored=useRef(false);
   const current=rows.find(r=>r.code===selected);
+  const representative=current && representativeForecast(current);
   useEffect(()=>{
     const p=new URLSearchParams(window.location.search),requested=p.get("date");
     if(requested&&/^\d{4}-\d{2}-\d{2}$/.test(requested)&&!Number.isNaN(Date.parse(requested))) {setDate(requested);setMonth(requested.slice(0,7));}
@@ -68,17 +103,18 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
   useEffect(()=>{
     if(!selected || !rows.some(r=>r.code===selected)) return;
     const controller=new AbortController();setDetailLoading(true);setDetailError("");setDetail(null);
-    read<{detail:ForecastDetail|null;versions:ForecastVersion[]}>({date,code:selected,...(version?{version}:{})},controller.signal)
-      .then(r=>{setDetail(r.detail);setVersions(r.versions);setDetailLoading(false);})
+    const requested=version || representative?.id;
+    read<{detail:ForecastDetail|null;versions:ForecastVersion[]}>({date,code:selected,...(requested?{version:requested}:{})},controller.signal)
+      .then(r=>{if(controller.signal.aborted)return;setDetail(r.detail);setVersions(r.versions);setDetailLoading(false);})
       .catch(e=>{if(e.name!=="AbortError"){setDetailError(e.message);setDetailLoading(false);}});
     return ()=>controller.abort();
-  },[selected,date,version,rows]);
+  },[selected,date,version,rows,representative?.id]);
   useEffect(()=>{if(selected && current?.financialsAvailable!==false) viewerRef.current?.loadTicker(selected);},[selected,current?.financialsAvailable]);
   const filtered=useMemo(()=>sortCalendarRows(rows.filter(r=>`${r.code} ${r.companyName}`.toLowerCase().includes(search.toLowerCase())),sort,ascending),[rows,search,sort,ascending]);
   const unknownFiltered=(unresolved??[]).filter(r=>`${r.code} ${r.companyName}`.toLowerCase().includes(unknownSearch.toLowerCase()));
   const unknownReason=(r:UnresolvedCompany)=>r.reason==='request_failed'?'取得失敗':r.reason==='not_checked'?'未取得':'対象期間の日程未掲載';
   const loadUnknown=()=>{if(unresolved)return;setUnknownError('');read<{companies:UnresolvedCompany[]}>({mode:'unresolved'}).then(r=>setUnresolved(r.companies)).catch(e=>setUnknownError(e.message));};
-  const virtual=useVirtualizer({count:filtered.length,getScrollElement:()=>listRef.current,estimateSize:()=>82,overscan:8});
+  const virtual=useVirtualizer({count:filtered.length,getScrollElement:()=>listRef.current,estimateSize:()=>rowHeight,overscan:8});
   const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   const first=new Date(month+"-01T00:00:00Z");
   const days=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
@@ -116,26 +152,27 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
           <div className="ec-list-note"><span>単独四半期 / YoY</span><span>{filtered.length}社を表示</span></div>
           <p className="ec-schedule-note">{Object.entries(rows.reduce<Record<string,number>>((acc,r)=>{const label=scheduleLabels[r.status];acc[label]=(acc[label]??0)+1;return acc;},{})).map(([label,n])=>`${label} ${n}社`).join(' / ')||'この日は予定未登録・網羅確認前です'}</p>
         </div>
-        <div className="ec-column-head" role="row"><div>{sortButton("code","企業")}</div><div>{sortButton("previousRevenue","前Q売上")}</div><div>{sortButton("previousProfit","前Q営利")}</div><div className="ec-forecast-column">{sortButton("forecastRevenue","予測売上")}</div><div className="ec-forecast-column">{sortButton("forecastProfit","予測営利")}</div></div>
         <div className="ec-list-scroll" ref={listRef} data-testid="calendar-list-scroll">
+          <div className="ec-column-head" role="row"><div>{sortButton("code","企業")}</div><div>{sortButton("previousRevenue","前Q売上")}</div><div>{sortButton("previousProfit","前Q営利")}</div><div className="ec-forecast-column">{sortButton("forecastRevenue","予測売上")}</div><div className="ec-forecast-column">{sortButton("forecastProfit","予測営利")}</div></div>
           {loading&&<p className="ec-empty">予定企業・財務データを読み込み中…</p>}
           {error&&<div className="ec-empty" role="alert">{error} <a href="/login">ログイン</a></div>}
           {!loading&&!error&&!filtered.length&&<p className="ec-empty">{rows.length?'検索条件に一致する企業はありません':'この日の予定は未登録です。決算予定が0社と確認したものではありません。'}</p>}
-          <div style={{height:virtual.getTotalSize(),position:"relative"}}>{virtual.getVirtualItems().map(item=>{const row=filtered[item.index];return <button key={row.code} className={`ec-company-row${selected===row.code?" selected":""}`} style={{position:"absolute",top:0,left:0,width:"100%",height:82,transform:`translateY(${item.start}px)`}} onClick={()=>{setSelected(row.code);setVersion("");}} aria-pressed={selected===row.code} aria-label={`${row.code} ${row.companyName}`} data-code={row.code}>
-            <span className="ec-company"><b>{row.code}</b><span title={row.companyName}>{row.companyName}</span><small>{scheduleLabels[row.status]}</small></span>
-            <span title={[`${row.previous.target?.fiscalYearEnd??"—"} Q${row.previous.target?.quarter??"—"}`,row.previous.revenueYoY.note,...row.previous.notes].join("\n")}><GrowthCell value={row.previous.revenueYoY}/>{row.previous.notes.length>0&&<small className="ec-comparison-note">比較条件注意</small>}</span>
-            <GrowthCell value={row.previous.profitYoY}/><span className="ec-forecast-column"><GrowthCell value={row.forecast?.revenueYoY} missing={!row.forecast} reference={Boolean(row.referenceCount)}/></span><span className="ec-forecast-column"><GrowthCell value={row.forecast?.profitYoY} missing={!row.forecast} reference={Boolean(row.referenceCount)}/></span>
-          </button>;})}</div>
+          <div className="ec-rows" style={{height:virtual.getTotalSize(),position:"relative"}}>{virtual.getVirtualItems().map(item=>{
+            const row=filtered[item.index];
+            return <CalendarCompanyRow key={row.code} row={row} selected={selected===row.code} top={item.start}
+              onSelect={()=>{if(selected!==row.code){setVersions([]);setDetail(null);}setSelected(row.code);setVersion("");}}/>;
+          })}</div>
         </div><footer className="ec-list-footer">赤字転換・縮小・拡大は率と分けて表示。未確認の比較条件は詳細を参照。</footer>
       </section>
       {splitter(0)}
       <section className="ec-report" ref={reportRef} aria-label="個別業績予測レポート" data-testid="calendar-report-scroll">
         {!current?<p className="ec-empty">左の一覧から企業を選択してください</p>:<>
-          <div className="ec-report-heading"><small>FORECAST & REVIEW</small><h2>{current.code} {current.companyName}</h2><div className="ec-badges"><span>{scheduleLabels[current.status]}</span><span className="ec-quality">{detail?.quality??current.forecast?.quality??"未予測"}</span></div>
+          <div className="ec-report-heading" data-forecast-id={detail?.id}><small>FORECAST & REVIEW</small><h2>{current.code} {current.companyName}</h2><div className="ec-badges"><span>{scheduleLabels[current.status]}</span><span className="ec-quality">{detail?.quality || (version || detailError ? "状態未確認" : representative?.quality || (current.referenceCount?"状態未確認":"未予測"))}</span></div>
             <details className="ec-previous-detail"><summary>予定日の出典・変更履歴</summary><p>{current.date} {current.announcementTime??'時刻未確認'} / {scheduleLabels[current.confirmationStatus??current.status]}</p><p>対象: {current.target?.fiscalYearEnd??'決算年未確認'} Q{current.target?.quarter??current.quarter??'—'} {current.targetConfirmed===false?'（対象年未照合）':''}</p><p>確認: {current.checkedAt??current.updatedAt}<br/>資料更新: {current.sourcePublishedAt??'記載なし'}<br/>初回登録: {current.firstRegisteredAt??current.updatedAt}</p>{/^https?:\/\//.test(current.source)&&<a href={current.source} target="_blank" rel="noreferrer">原資料を開く ↗</a>}<p>{current.note}</p>{current.actualDate&&<p>実際の発表日: {current.actualDate}</p>}{current.history?.length?current.history.map((h,i)=><p key={i}>{h.changedAt} / 旧予定: {h.before.date||'日程未判明'} / {h.before.status?scheduleLabels[h.before.status]:''}</p>):<p>予定変更なし</p>}</details>
             <details className="ec-previous-detail"><summary>前Qの比較元・確認状態</summary><p>{current.previous.target?.fiscalYearEnd??"—"}期 Q{current.previous.target?.quarter??"—"} 単独 / 前年同四半期比較</p><p>売上: {current.previous.previousYear?.revenue??"—"} → {current.previous.current?.revenue??"—"} 百万円</p><p>営業利益: {current.previous.previousYear?.operatingProfit??"—"} → {current.previous.current?.operatingProfit??"—"} 百万円</p>{current.previous.notes.map(n=><p key={n}>{n}</p>)}{current.financeError&&<p role="alert">{current.financeError}</p>}<p>既存Company Viewerの最新PL・共通Q単体計算。予測作成当時のPLスナップショットとは区別しています。</p></details>
           </div>
           {versions.length>0&&<label className="ec-version">予測バージョン<select value={version||detail?.id||""} onChange={e=>setVersion(e.target.value)}>{!detail&&!version&&<option value="">通常予測なし（参考版・履歴を選択）</option>}{versions.map(v=><option key={v.id} value={v.id}>{v.asOf} / {v.version}{!isNormalForecast(v)?"（参考・通常予測の対象外）":""}</option>)}</select></label>}
+          {detail && representative && detail.id!==representative.id && <p className="ec-warning" title={representative.id}>選択した版を表示中です。左の一覧は代表版（{representative.id.split("-")[1]?.slice(0,8)}）のままです。</p>}
           {detail&&!isNormalForecast(detail)&&<p role="status">参考試算です。通常の中心予想には採用していません。{detail.eligibility?.reasons.join(" / ")??"資料・計算・独立レビューの採用判定が未了です。"}</p>}
           {detailLoading?<p className="ec-empty">レポートを読み込み中…</p>:detailError?<p className="ec-empty" role="alert">{detailError}</p>:!detail?<p className="ec-empty">業績予測レポートは未作成です</p>:<>
             <dl className="ec-metadata"><dt>対象</dt><dd>{detail.target.fiscalYearEnd}期 Q{detail.target.quarter}単独</dd><dt>情報基準</dt><dd>{detail.asOf}</dd><dt>保存日時</dt><dd>{detail.savedAt}</dd><dt>独立レビュー</dt><dd>{detail.reviewExecuted?"実施済み":"未実施"} / {detail.reviewPassed?"通過":"未通過"}</dd></dl>

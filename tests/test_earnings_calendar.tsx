@@ -3,7 +3,11 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import React from "react";
 import {renderToStaticMarkup} from "react-dom/server";
-import {growth,previousTarget,previousQuarter,latestForecast,latestReference,sortCalendarRows,resizeCalendar,relevantVersions,yearBefore} from "../lib/earnings-calendar";
+import {growth,previousTarget,previousQuarter,latestForecast,latestReference,sortCalendarRows,resizeCalendar,relevantVersions,yearBefore,
+  calendarForecasts,representativeForecast,forecastGrowth,forecastStatus,isNormalForecast} from "../lib/earnings-calendar";
+import {readForecastIndex,readForecastListMeta,readSchedules} from "../lib/earnings-calendar-store";
+import {daySchedules} from "../lib/earnings-schedules";
+import {CalendarCompanyRow} from "../components/EarningsCalendar";
 import {transformFinancialRows} from "../lib/financial-transform";
 import EarningsReportMarkdown from "../components/EarningsReportMarkdown";
 import TopNavigation from "../components/TopNavigation";
@@ -82,9 +86,96 @@ test("policy v2 requires a finite final consolidated profit despite review label
  assert.equal(latestForecast([{...complete,eligibility:{...complete.eligibility!,numericComplete:false,monthlyState:'consolidation_pending'}}]),null);
 });
 test("sort retains missing forecasts at end and preserves company tie order",()=>{
-  const rows=[{code:"1112",forecast:null},{code:"1113",forecast:{revenueYoY:{rate:.2}}},{code:"1111",forecast:{revenueYoY:{rate:.1}}}] as CalendarRow[];
+  const rows=[{code:"1112",forecast:null},{code:"1113",forecast:{revenue:120,revenueYoY:{rate:.2}}},{code:"1111",forecast:{revenue:110,revenueYoY:{rate:.1}}}] as CalendarRow[];
   assert.deepEqual(sortCalendarRows(rows,"forecastRevenue",false).map(r=>r.code),["1113","1111","1112"]);
   assert.deepEqual(sortCalendarRows(rows,"forecastRevenue",true).map(r=>r.code),["1111","1113","1112"]);
+});
+const day={code:"1873",companyName:"試験会社",date:"2026-12-04",status:"exchange" as const,
+  target:{fiscalYearEnd:"2027-04-30",quarter:2},source:"",updatedAt:""};
+function renderRow(versions:ForecastVersion[]) {
+  const {forecast,referenceForecast}=calendarForecasts(versions,day);
+  const previous=previousQuarter([],day.target,day.date);
+  const forecastMeta={id:(forecast??referenceForecast)?.id??"",classification:"",previousRevenue:90,previousProfit:9};
+  const row={...day,forecast,referenceForecast,forecastMeta,previous,financialsAvailable:false,referenceCount:versions.length};
+  return renderToStaticMarkup(<CalendarCompanyRow row={row} selected top={0} onSelect={()=>{}}/>);
+}
+test("calendar shows base YoY beside quality and independent review without changing adoption",()=>{
+  const approved=normalVersion("ok","2026-11-17");
+  for(const [quality,label,normal] of [
+    ["検証済み","検証済み",true],["条件付き","条件付き",true],["検証未了","未検収・参考",false],
+    ["未検収","未検収・参考",false],["検収未了","未検収・参考",false],["要修正","要修正・参考",false],
+    ["保留","保留・参考",false],["条件付き","条件付き・参考",false],["条件付き参考","条件付き参考",false],
+    ["未知","状態未確認・参考",false],
+  ] as const){
+    const v={...approved,quality,reviewPassed:normal,eligibility:{...approved.eligibility!,normal,reviewPassed:normal}};
+    const before=structuredClone(v);
+    const html=renderRow([v]);
+    assert.ok(html.includes(label));assert.match(html,/取引所届出/);
+    assert.match(html,/>\+11\.1%<.*>\+11\.1%</);
+    assert.ok(html.includes(normal?"レビュー通過":"レビュー未通過"));
+    assert.equal(!!calendarForecasts([v],day).forecast,normal);
+    assert.equal(isNormalForecast(v),normal);assert.deepEqual(v,before);
+  }
+  assert.match(renderRow([]),/>未予測</);
+  assert.match(renderRow([{...approved,reviewExecuted:false,reviewPassed:false,quality:"保留"}]),/レビュー未実施/);
+});
+test("one representative wins across metrics and status, independent of manual versions",()=>{
+  const original=normalVersion("original","2026-11-17");
+  const next={...original,id:"next",quality:"要修正",reviewPassed:false,asOf:"2026-11-19",operatingProfit:null,
+    revenue:150,revenueYoY:growth(150,100)};
+  const others=[{...next,id:"other",code:"9999"},{...next,id:"otherQ",target:{...next.target,quarter:1}},
+    {...next,id:"otherYear",target:{...next.target,fiscalYearEnd:"2028-04-30"}}];
+  const reports=calendarForecasts([original,next,...others],day);
+  assert.deepEqual(reports.versions.map(v=>v.id),["original","next"]);
+  assert.equal(representativeForecast(reports)?.id,"original");
+  assert.equal(reports.referenceForecast,null);
+  const older={...original,reviewPassed:false};
+  const rows=[older,next,...others];
+  assert.equal(calendarForecasts(rows,day).forecast,null);
+  const html=renderRow(rows);
+  assert.match(html,/data-forecast-id="next"/);
+  assert.match(html,/>\+50\.0%<.*>未算定</);
+  assert.match(html,/>要修正・参考</);
+  assert.doesNotMatch(html,/11\.1%|参考版あり/);
+  assert.equal(representativeForecast(calendarForecasts(rows,{...day,financialLinkStatus:"hold"})),null);
+  assert.equal(forecastStatus({...next,preAnnouncement:false}).reference,true);
+});
+test("missing centers and comparables, losses and zero do not become rates or borrow the other metric",()=>{
+  const v=normalVersion("test","2026-11-17");
+  assert.match(renderRow([{...v,revenue:null}]),/>未算定<.*>\+11\.1%</);
+  for(const [now,prior,label] of [[30,null,"比較不能"],[30,0,"比較不能"],[30,-1,"黒転"],[-1,30,"赤転"],
+    [-1,-2,"赤縮"],[-3,-2,"赤拡"],[-2,-2,"赤字横ばい"],[NaN,2,"未算定"]] as const) {
+    const result=forecastGrowth({...v,operatingProfit:now,profitYoY:growth(now,prior)},"operatingProfit");
+    assert.equal(result.label,label);assert.equal(result.rate,null);
+  }
+  assert.equal(forecastGrowth({...v,revenueYoY:{...v.revenueYoY,rate:Infinity}},"revenue").label,"比較不能");
+  const rows=[.04,null,.2,-.4].map((rate,i)=>({code:String(i),forecast:null,referenceForecast:{...v,
+    operatingProfit:rate===null?2:100*(1+rate),profitYoY:rate===null?growth(2,-1):{...v.profitYoY,rate,label:"0%"}}})) as CalendarRow[];
+  assert.deepEqual(sortCalendarRows(rows,"forecastProfit",false).map(r=>r.code),["2","0","3","1"]);
+  assert.deepEqual(sortCalendarRows(rows,"forecastProfit",true).map(r=>r.code),["3","0","2","1"]);
+});
+test("1383 uses the saved review version in both the list and the default report",async()=>{
+  const schedule=daySchedules(await readSchedules(),"2026-12-15").find(s=>s.code==="1383")!;
+  const reports=calendarForecasts(await readForecastIndex(),schedule);
+  const v=representativeForecast(reports)!;
+  assert.equal(reports.forecast,null);
+  assert.match(v.id,/^1383-9999e1ac/);
+  assert.equal(forecastStatus(v).label,"要修正・参考");
+  assert.equal(forecastGrowth(v,"revenue").label,"+5.8%");
+  assert.equal(forecastGrowth(v,"operatingProfit").label,"+14.0%");
+  const meta=await readForecastListMeta(v);
+  assert.equal(meta?.id,v.id);
+  assert.match(forecastGrowth(v,"revenue",meta).note,/2,505\.683 → 中心 2,649\.91/);
+  assert.match(forecastGrowth(v,"operatingProfit",meta).note,/187\.608 → 中心 213\.92/);
+});
+test("saved classification is independent of hold and review status",async()=>{
+  const schedule=daySchedules(await readSchedules(),"2027-01-13").find(s=>s.code==="1419")!;
+  const v=representativeForecast(calendarForecasts(await readForecastIndex(),schedule))!;
+  const meta=await readForecastListMeta(v);
+  assert.equal(meta?.classification,"条件付き参考試算");
+  assert.deepEqual(forecastStatus(v,meta?.classification),{label:"保留・条件付き参考",review:"レビュー未通過",reference:true});
+  assert.match(forecastStatus(v,null).label,/状態未確認/);
+  assert.equal(forecastGrowth(v,"revenue").label,"+3.6%");
 });
 test("two splitters clamp neighbors without collapsing the third pane",()=>{
   const resized=resizeCalendar([.38,.34,.28],0,1);
@@ -95,7 +186,7 @@ test("Markdown blocks raw HTML, script URLs, file links and tracking images",()=
   assert.doesNotMatch(html,/<script|javascript:|file:\/\/|<img/);
   assert.match(html,/rel="noopener noreferrer"/);assert.match(html,/ec-table-scroll/);assert.match(html,/123/);
 });
-test("versioned artifacts keep exact source rates and distinguish completed reviews",()=>{
+test("versioned artifacts keep exact source rates and distinguish completed reviews",async()=>{
   const index=JSON.parse(readFileSync("server-data/earnings-calendar/index.json","utf8")) as ForecastVersion[];
   const schedule=JSON.parse(readFileSync("server-data/earnings-calendar/schedules.json","utf8"));
   const original=index.filter(v=>v.version.startsWith('20261204_asof20261117_1709_quality_v2'));
@@ -107,12 +198,40 @@ test("versioned artifacts keep exact source rates and distinguish completed revi
     const d=JSON.parse(readFileSync(`server-data/earnings-calendar/details/${v.id}.json`,"utf8"));
     assert.equal(v.revenue,d.result.scenarios.base.revenue);
     assert.equal(v.operatingProfit,d.result.scenarios.base.operating_profit);
+    assert.equal(v.id,d.id);assert.equal(v.code,d.result.code);assert.equal(v.quality,d.quality);
+    const period=d.result.period;
+    assert.equal(v.target.fiscalYearEnd,period.fiscal_year_end);assert.equal(v.target.quarter,period.quarter);
+    assert.match(d.result.target_period,/単独$/);
+    // Actual date windows matter when a fiscal calendar changed (215A, 4735).
+    const prior=d.result.historicals.filter((h:Record<string,unknown>)=>
+      h.period_start===yearBefore(period.start) && h.period_end===yearBefore(period.end)
+      && h.scope===period.scope && h.accounting_basis===period.accounting_basis && h.unit===period.unit);
+    const meta=await readForecastListMeta(v);
+    assert.equal(meta?.id,v.id);
+    for(const [metric,key] of [["revenue","revenue"],["operatingProfit","operating_profit"]] as const) {
+      const displayed=forecastGrowth(v,metric,meta);
+      if(v[metric]===null){assert.equal(displayed.label,"未算定");continue;}
+      const values=prior.filter((h:Record<string,unknown>)=>Number.isFinite(h[key]));
+      if(!values.length){assert.equal(displayed.label,"比較不能",v.id);continue;}
+      assert.equal(values.length,1,v.id);
+      const actual=values[0][key];
+      const comparison=metric==="revenue"?meta?.previousRevenue:meta?.previousProfit;
+      assert.ok(comparison!=null && Math.abs(actual-comparison)<1e-8,v.id);
+      const expected=growth(v[metric],actual);
+      assert.equal(displayed.label,actual===0?"比較不能":expected.label,v.id);
+      assert.equal(displayed.tone,expected.tone,v.id);
+      if(expected.rate===null)assert.equal(displayed.rate,null);
+      else assert.ok(displayed.rate!==null && Math.abs(displayed.rate-expected.rate)<1e-9,v.id);
+    }
     if(v.revenueYoY.rate!==null)assert.equal(v.revenueYoY.rate,d.result.comparisons.yoy.revenue.rate);
     if(v.profitYoY.rate!==null)assert.equal(v.profitYoY.rate,d.result.comparisons.yoy.operating_profit.rate);
     assert.ok(d.markdown.length>1000);
     assert.equal(v.reviewExecuted,Boolean(d.review.executed));
     if(v.reviewExecuted)assert.ok(d.reviewMarkdown.length>1000);
-    else assert.match(d.reviewMarkdown,/未作成/);
+    else if(d.result.forecast_classification==="posthoc_verification") {
+      assert.equal(v.preAnnouncement,false);
+      assert.match(d.reviewMarkdown,/"newIndependentAiReviewExecuted": false/);
+    } else assert.match(d.reviewMarkdown,/未作成/);
   }
 });
 test("calendar API authenticates before reading private forecasts",()=>{
