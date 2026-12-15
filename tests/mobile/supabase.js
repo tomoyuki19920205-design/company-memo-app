@@ -22,6 +22,20 @@ const tables = {
   api_authorized_news_stream: Array.from({ length: 20 }, (_, i) => ({ stream_id: `news-${i}`, report_type: 'sector_weekly', title: `業種レポート ${i}`, sort_at: date, created_at: date, period_start: date, period_end: date, sector_code: '01', sector_name: '検証業種', category: 'weekly', direction: 'positive', importance: 'A', summary_bullets: ['一覧の概要'], full_report_md: '# 全文レポート\n\n' + '詳しいニュース本文です。\n\n'.repeat(50), sources: [], watchlist_companies: [], next_week_watchpoints: [], missed_candidates: [] })),
   tdnet_events: Array.from({ length: 20 }, (_, i) => ({ id: `event-${i}`, ticker: '418A', company_name: 'モバイル検証株式会社', event_type: 'dividend', event_subtype: 'increase', headline: `増配のお知らせ ${i}`, detected_at: date, disclosed_at: date, created_at: date, priority_rank: 10, status: 'active', notify_to_discord: true, raw_payload: { extracted: { previous_dividend_per_share: 5, revised_dividend_per_share: 10 } } })),
 };
+const plFixture = params.get('plFixture');
+if (plFixture) {
+  // Enough history to require scrolling even on a large desktop.
+  const rows = financials['418A'];
+  const previous = Array.from({ length: 5 }, (_, i) =>
+    ['1Q', '2Q', '3Q', 'FY'].map(quarter => ({ ...rows[0], period: `${2024 - i}-11-30`, quarter })));
+  tables.api_latest_financials_canonical = [
+    ...rows.filter(row => plFixture !== 'half' || row.quarter !== '2Q'), ...previous.flat(),
+  ];
+  tables.api_latest_financials_canonical_forecast = plFixture === 'none' ? [] : [
+    { ...rows[0], quarter: 'FY', sales: 2600, source: 'jquants_forecast_fy' },
+    { ...rows[0], quarter: '2Q', sales: 1200, source: 'jquants_forecast' },
+  ];
+}
 const pinFixture = params.has('pinFixture');
 // Match the current read-only view name used by loadNewsStream.
 tables.api_authorized_news_stream_with_precision = tables.api_authorized_news_stream.map(row => ({ ...row, tags: [] }));
