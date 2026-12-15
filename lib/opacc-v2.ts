@@ -11,6 +11,7 @@ export interface AnalysisSummary {
 export interface AnalysisDetail extends AnalysisSummary {
   pl: string;
   analysis: { factor: string; sections: { heading: string; paragraphs: string[] }[];
+    brief?: {driver: string; outlook: string; plan: string; next: string};
     evidence: { source_id: string; page: number; quote: string }[] };
   source_index: { id: string; title: string; url: string; published_at: string; sha256: string; link_status?: string }[];
 }
@@ -103,6 +104,9 @@ export function validDetail(v: unknown, card: AnalysisSummary): v is AnalysisDet
     v.period.quarter !== card.period.quarter || v.period.scope !== card.period.scope ||
     v.period.standard !== card.period.standard) return false;
   const d = v as AnalysisDetail;
+  const brief = d.analysis?.brief;
+  if (brief !== undefined && (!brief || ![brief.driver, brief.outlook, brief.plan, brief.next]
+    .every(line => typeof line === "string" && line.trim().length > 0 && line.length <= 130))) return false;
   return typeof d.pl === "string" && Array.isArray(d.analysis?.sections) &&
     d.analysis.sections.every(s => typeof s.heading === "string" && Array.isArray(s.paragraphs) && s.paragraphs.every(p => typeof p === "string")) &&
     Array.isArray(d.analysis.evidence) && d.analysis.evidence.every(e => typeof e.source_id === "string" && Number.isInteger(e.page) && e.page>0 && typeof e.quote === "string") &&
