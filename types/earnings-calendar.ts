@@ -51,8 +51,14 @@ export interface PreviousQuarter {
   previousYear: { revenue: number | null; operatingProfit: number | null } | null;
   notes: string[];
 }
+export interface ForecastListMeta {
+  id: string; classification: string; previousRevenue: number | null; previousProfit: number | null;
+}
 export interface CalendarRow extends CalendarSchedule {
   forecast: ForecastVersion | null; previous: PreviousQuarter;
+  /** Display-only fallback when no forecast satisfies the normal adoption policy. */
+  referenceForecast?: ForecastVersion | null;
+  forecastMeta?: ForecastListMeta | null;
   referenceCount?: number;
   financialsAvailable: boolean | null; financeError?: string;
 }

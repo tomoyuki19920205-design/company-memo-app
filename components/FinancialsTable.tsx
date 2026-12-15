@@ -195,6 +195,65 @@ function fmtMargin(val: number | null): string {
     return `${val.toFixed(1)}%`;
 }
 
+// 累計PLは内容に応じて指定幅より広がるため、実際に描画された列幅を両予想行で共有する。
+function ForecastGrid({ table, children }: {
+    table: React.RefObject<HTMLTableElement | null>;
+    children: React.ReactNode;
+}) {
+    const grid = useRef<HTMLDivElement>(null);
+    useLayoutEffect(() => {
+        const header = table.current?.tHead?.rows[0];
+        const target = grid.current;
+        if (!header || !target) return;
+        const cells = Array.from(header.cells);
+        const sync = () => {
+            const widths = cells.map(cell => cell.getBoundingClientRect().width);
+            if (widths.every(width => width > 0)) {
+                target.style.setProperty("--pl-actual-columns", widths.map(width => `${width}px`).join(" "));
+            }
+        };
+        sync();
+        const observer = new ResizeObserver(sync);
+        cells.forEach(cell => observer.observe(cell, { box: "border-box" }));
+        return () => observer.disconnect();
+    }, [table]);
+
+    return <div ref={grid} className="pl-forecast-grid">{children}</div>;
+}
+
+function ForecastMetrics({ record, profit, margin, fyRow }: {
+    record: FinancialRecord;
+    profit?: ReturnType<typeof selectProfitDisplay>;
+    margin: number | null;
+    fyRow?: number;
+}) {
+    const half = fyRow === undefined;
+    const amount = profit ? profit.value : record.operating_profit;
+    const metric = (column: string, label: string, value: string, refCol: number) => (
+        <span className="pl-summary-item" data-metric={column} title={`${label} ${value}`}>
+            {!["売上", "営業利益", "営業利益率"].includes(label) && (
+                <span className="pl-summary-label">{label}</span>
+            )}
+            <span className="pl-summary-value" data-formula-ref={half ? undefined : `FY|${fyRow}|${refCol}`}>{value}</span>
+        </span>
+    );
+    return (
+        <>
+            {(half || (record.sales !== null && record.sales !== 0)) &&
+                metric("sales", "売上", record.sales === null ? "—" : formatMillions(record.sales), 0)}
+            {(half || amount !== null) &&
+                metric("profit", profit?.label ?? "営業利益", amount === null ? "—" : formatMillions(amount), 4)}
+            {(half || margin !== null) &&
+                metric("margin", profit?.marginLabel ?? "営業利益率", margin === null ? "—" : fmtMargin(margin), 5)}
+            {profit?.metric !== "ordinary_profit" && record.ordinary_profit !== null &&
+                metric("ordinary", "経常利益", formatMillions(record.ordinary_profit), 8)}
+            {record.net_income !== null &&
+                metric("net", "親会社株主帰属純利益", formatMillions(record.net_income), 6)}
+            {record.eps !== null && metric("eps", "EPS", `${record.eps.toFixed(2)}円`, 7)}
+        </>
+    );
+}
+
 function extractMemoValue(gridData: GridData | undefined, colIdx: number): string {
     if (!gridData || !gridData[0]) return "";
     const val = gridData[0]?.[colIdx];
@@ -1038,6 +1097,7 @@ function FinancialsTable({
     const editInputRef = useRef<HTMLElement>(null);
     const formulaBarRef = useRef<HTMLTextAreaElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
+    const cumulativeTableRef = useRef<HTMLTableElement>(null);
 
     // PL メモ / KPI 専用編集 state（セグメントメモの editingManualCell と完全同構造）
     // editingCell / commitEdit / gridRef.focus の既存経路とは独立
@@ -3189,7 +3249,7 @@ function FinancialsTable({
                             {/* === 累計PL === */}
                             <div className="pl-table-block">
                                 <div className="pl-table-label">累計PL（百万円）</div>
-                                <table className="pl-table" style={{ minWidth: cumTableWidth }}>
+                                <table ref={cumulativeTableRef} className="pl-table" style={{ minWidth: cumTableWidth }}>
                                     <PLTableHeader columns={cumulativeColumns} widths={cumResize.widths.slice(0, 8)} onResizeStart={cumResize.handleMouseDown}
                                         kpiSlots={[]} kpiDefs={[]} kpiWidths={[]} onKpiResizeStart={() => {}}
                                         editingKpiHeader={null} editingKpiHeaderValue="" kpiHeaderInputRef={{ current: null }}
@@ -3379,140 +3439,107 @@ function FinancialsTable({
                                 </table>
                             </div>
                         </div>{/* pl-dual-tables */}
+                        {/* 予想も累計PLと同じ領域で横スクロールする。 */}
+                        {(() => {
+                            // 実績 FY で最新の period
+                            const latestActualFYPeriod =
+                                [...cumRows].reverse().find(r => r.quarter === "FY")?.period ?? "";
+                            const latestInterimActualPeriod = [...cumRows]
+                                .filter(r => r.quarter !== "FY" && r.period > latestActualFYPeriod)
+                                .sort((a, b) => b.period.localeCompare(a.period))[0]?.period;
+                            const latestHalfPeriod = forecast2QRows.find(
+                                r => r.period > latestActualFYPeriod &&
+                                    !cumRows.some(actual => actual.period === r.period && actual.quarter === "2Q"),
+                            )?.period;
+
+                            // 候補選定:
+                            // 1. latestActualFY より未来の予想（翌期予想）を優先
+                            // 2. 同 period の当期予想
+                            // 3. なければ null
+                            const latestForecast: typeof forecastFYRows[0] | undefined =
+                                forecastFYRows.find(r => r.period === latestHalfPeriod) ??
+                                forecastFYRows.find(r => r.period === latestInterimActualPeriod) ??
+                                forecastFYRows.find(r => r.period > latestActualFYPeriod) ??
+                                forecastFYRows.find(r => r.period === latestActualFYPeriod) ??
+                                (latestActualFYPeriod === "" ? forecastFYRows[0] : undefined);
+
+                            const targetPeriod = latestHalfPeriod ?? latestForecast?.period ?? cumRows[0]?.period;
+                            if (!targetPeriod) return null;
+                            const selectedForecastProfit = latestForecast
+                                ? selectProfitDisplay(latestForecast, industry) : null;
+                            const forecastRefRow = latestForecast ? forecastFYRows.indexOf(latestForecast) : -1;
+                            const sales = latestForecast?.sales ?? null;
+                            const op = selectedForecastProfit?.value ?? null;
+                            const opMargin =
+                                op !== null && sales !== null && sales > 0
+                                    ? (op / sales) * 100
+                                    : null;
+
+                            const actual2QPublished = cumRows.some(
+                                r => r.period === targetPeriod && r.quarter === "2Q",
+                            );
+                            if (actual2QPublished && !latestForecast) return null;
+                            const numeric2Q = forecast2QRows.find(
+                                r => r.period === targetPeriod &&
+                                    (r.sales !== null || r.operating_profit !== null ||
+                                        r.ordinary_profit !== null || r.net_income !== null ||
+                                        r.eps !== null),
+                            );
+                            const status2Q = forecast2QRows.find(
+                                r => r.period === targetPeriod && r.forecast_status,
+                            );
+                            const statusWins = !!status2Q && (!numeric2Q || (
+                                !!status2Q.disclosure_datetime && !!numeric2Q.disclosure_datetime &&
+                                Date.parse(status2Q.disclosure_datetime) > Date.parse(numeric2Q.disclosure_datetime)
+                            ));
+                            const latest2Q = statusWins ? undefined : numeric2Q;
+                            const statusLabel = status2Q?.forecast_status === "not_disclosed"
+                                ? "非開示"
+                                : status2Q?.forecast_status === "undecided"
+                                    ? "未定"
+                                    : status2Q?.forecast_status === "withdrawn"
+                                        ? "撤回"
+                                        : "取得未完了";
+                            const halfSales = latest2Q?.sales ?? null;
+                            const halfOp = latest2Q?.operating_profit ?? null;
+                            const matchingScope = !!latest2Q?.sales_accounting_scope &&
+                                latest2Q.sales_accounting_scope === latest2Q.operating_profit_accounting_scope;
+                            const halfMargin = matchingScope && halfSales !== null && halfSales > 0 && halfOp !== null
+                                ? (halfOp / halfSales) * 100 : null;
+                            // 営業利益の開示がなく、PLやFYが経常利益を主列にしている場合は、2Qの経常利益も同じ列へ。
+                            const halfProfit = latest2Q && latest2Q.operating_profit === null &&
+                                latest2Q.ordinary_profit !== null &&
+                                (selectedForecastProfit?.metric === "ordinary_profit" || headerDisplay.label === "経常利益")
+                                ? selectProfitDisplay(latest2Q, industry) : undefined;
+                            const halfSource = latest2Q ?? status2Q;
+                            const halfSourceTitle = halfSource?.disclosure_datetime
+                                ? `開示: ${halfSource.disclosure_datetime}` : undefined;
+
+                            return (
+                                <ForecastGrid table={cumulativeTableRef}>
+                                    {!actual2QPublished && (
+                                        <div className="pl-summary-bar" data-forecast-quarter="2Q" title={halfSourceTitle}>
+                                            <span className="pl-summary-period">{targetPeriod} <strong>2Q予想</strong></span>
+                                            {latest2Q
+                                                ? <ForecastMetrics record={latest2Q} profit={halfProfit} margin={halfMargin} />
+                                                : <span className="pl-summary-status">{statusLabel}</span>}
+                                            {halfSource?.source_url && <a href={halfSource.source_url} target="_blank" rel="noopener noreferrer" className="pl-summary-source">出典</a>}
+                                        </div>
+                                    )}
+                                    {latestForecast && selectedForecastProfit && (
+                                        <div className="pl-summary-bar" data-forecast-quarter="FY">
+                                            <span className="pl-summary-period">{latestForecast.period} <strong>FY予想</strong></span>
+                                            <ForecastMetrics record={latestForecast} profit={selectedForecastProfit} margin={opMargin} fyRow={forecastRefRow} />
+                                        </div>
+                                    )}
+                                </ForecastGrid>
+                            );
+                        })()}
                     </div>{/* pl-scroll-area */}
                     {/* リサイズハンドル（縦スクロール廃止のため非表示） */}
                     <div className="pl-resize-handle" style={{ display: "none" }} onMouseDown={handleResizeMouseDown}>
                         <div className="pl-resize-grip">⋯</div>
                     </div>
-                    {/* PL最下部サマリ: 最新FY予想の売上・営業利益 */}
-                    {(() => {
-                        // 実績 FY で最新の period
-                        const latestActualFYPeriod =
-                            [...cumRows].reverse().find(r => r.quarter === "FY")?.period ?? "";
-                        const latestInterimActualPeriod = [...cumRows]
-                            .filter(r => r.quarter !== "FY" && r.period > latestActualFYPeriod)
-                            .sort((a, b) => b.period.localeCompare(a.period))[0]?.period;
-                        const latestHalfPeriod = forecast2QRows.find(
-                            r => r.period > latestActualFYPeriod &&
-                                !cumRows.some(actual => actual.period === r.period && actual.quarter === "2Q"),
-                        )?.period;
-
-                        // 候補選定:
-                        // 1. latestActualFY より未来の予想（翌期予想）を優先
-                        // 2. 同 period の当期予想
-                        // 3. なければ null
-                        const latestForecast: typeof forecastFYRows[0] | undefined =
-                            forecastFYRows.find(r => r.period === latestHalfPeriod) ??
-                            forecastFYRows.find(r => r.period === latestInterimActualPeriod) ??
-                            forecastFYRows.find(r => r.period > latestActualFYPeriod) ??
-                            forecastFYRows.find(r => r.period === latestActualFYPeriod) ??
-                            (latestActualFYPeriod === "" ? forecastFYRows[0] : undefined);
-
-                        const targetPeriod = latestHalfPeriod ?? latestForecast?.period ?? cumRows[0]?.period;
-                        if (!targetPeriod) return null;
-                        const selectedForecastProfit = latestForecast
-                            ? selectProfitDisplay(latestForecast, industry) : null;
-                        const forecastRefRow = latestForecast ? forecastFYRows.indexOf(latestForecast) : -1;
-                        const sales = latestForecast?.sales ?? null;
-                        const op = selectedForecastProfit?.value ?? null;
-                        const opMargin =
-                            op !== null && sales !== null && sales > 0
-                                ? (op / sales) * 100
-                                : null;
-
-                        const actual2QPublished = cumRows.some(
-                            r => r.period === targetPeriod && r.quarter === "2Q",
-                        );
-                        const numeric2Q = forecast2QRows.find(
-                            r => r.period === targetPeriod &&
-                                (r.sales !== null || r.operating_profit !== null ||
-                                    r.ordinary_profit !== null || r.net_income !== null ||
-                                    r.eps !== null),
-                        );
-                        const status2Q = forecast2QRows.find(
-                            r => r.period === targetPeriod && r.forecast_status,
-                        );
-                        const statusWins = !!status2Q && (!numeric2Q || (
-                            !!status2Q.disclosure_datetime && !!numeric2Q.disclosure_datetime &&
-                            Date.parse(status2Q.disclosure_datetime) > Date.parse(numeric2Q.disclosure_datetime)
-                        ));
-                        const latest2Q = statusWins ? undefined : numeric2Q;
-                        const statusLabel = status2Q?.forecast_status === "not_disclosed"
-                            ? "非開示"
-                            : status2Q?.forecast_status === "undecided"
-                                ? "未定"
-                                : status2Q?.forecast_status === "withdrawn"
-                                    ? "撤回"
-                                    : "取得未完了";
-                        const halfSales = latest2Q?.sales ?? null;
-                        const halfOp = latest2Q?.operating_profit ?? null;
-                        const matchingScope = !!latest2Q?.sales_accounting_scope &&
-                            latest2Q.sales_accounting_scope === latest2Q.operating_profit_accounting_scope;
-                        const halfMargin = matchingScope && halfSales !== null && halfSales > 0 && halfOp !== null
-                            ? (halfOp / halfSales) * 100 : null;
-                        const halfSource = latest2Q ?? status2Q;
-                        const halfSourceTitle = halfSource?.disclosure_datetime
-                            ? `開示: ${halfSource.disclosure_datetime}` : undefined;
-
-                        return (
-                            <>
-                            {!actual2QPublished && (
-                                <div className="pl-summary-bar" data-forecast-quarter="2Q" title={halfSourceTitle}>
-                                    <span className="pl-summary-period">最新2Q予想: {targetPeriod} 2Q（上期）</span>
-                                    {latest2Q ? (
-                                        <>
-                                            <span className="pl-summary-item"><span className="pl-summary-label">売上</span><span className="pl-summary-value">{halfSales !== null ? formatMillions(halfSales) : "—"}</span></span>
-                                            <span className="pl-summary-item"><span className="pl-summary-label">営業利益</span><span className="pl-summary-value">{halfOp !== null ? formatMillions(halfOp) : "—"}</span></span>
-                                            {latest2Q.ordinary_profit !== null && <span className="pl-summary-item"><span className="pl-summary-label">経常利益</span><span className="pl-summary-value">{formatMillions(latest2Q.ordinary_profit)}</span></span>}
-                                            {latest2Q.net_income !== null && <span className="pl-summary-item"><span className="pl-summary-label">親会社株主帰属純利益</span><span className="pl-summary-value">{formatMillions(latest2Q.net_income)}</span></span>}
-                                            {latest2Q.eps !== null && <span className="pl-summary-item"><span className="pl-summary-label">EPS</span><span className="pl-summary-value">{latest2Q.eps.toFixed(2)}円</span></span>}
-                                            <span className="pl-summary-item"><span className="pl-summary-label">営業利益率</span><span className="pl-summary-value">{halfMargin !== null ? fmtMargin(halfMargin) : "—"}</span></span>
-                                        </>
-                                    ) : <span className="pl-summary-item">{statusLabel}</span>}
-                                    {halfSource?.source_url && <a href={halfSource.source_url} target="_blank" rel="noopener noreferrer" className="pl-summary-source">出典</a>}
-                                </div>
-                            )}
-                            {latestForecast && <div className="pl-summary-bar" data-forecast-quarter="FY">
-                                <span className="pl-summary-period">
-                                    📌 最新FY予想: {latestForecast.period} {latestForecast.quarter}
-                                </span>
-                                {sales !== null && sales !== 0 && (
-                                    <span className="pl-summary-item">
-                                        <span className="pl-summary-label">売上</span>
-                                        <span className="pl-summary-value" data-formula-ref={`FY|${forecastRefRow}|0`}>{formatMillions(sales)}</span>
-                                    </span>
-                                )}
-                                {op !== null && (
-                                    <span className="pl-summary-item">
-                                        <span className="pl-summary-label">{selectedForecastProfit?.label}</span>
-                                        <span className="pl-summary-value" data-formula-ref={`FY|${forecastRefRow}|4`}>{formatMillions(op)}</span>
-                                    </span>
-                                )}
-                                {([
-                                    ["経常利益", selectedForecastProfit?.metric === "ordinary_profit" ? null : latestForecast.ordinary_profit],
-                                    ["親会社株主帰属純利益", latestForecast.net_income],
-                                ] as const).map(([label, value]) => value !== null && (
-                                    <span className="pl-summary-item" key={label}>
-                                        <span className="pl-summary-label">{label}</span>
-                                        <span className="pl-summary-value" data-formula-ref={`FY|${forecastRefRow}|${label === "経常利益" ? 8 : 6}`}>{formatMillions(value)}</span>
-                                    </span>
-                                ))}
-                                {latestForecast.eps !== null && (
-                                    <span className="pl-summary-item">
-                                        <span className="pl-summary-label">EPS</span>
-                                        <span className="pl-summary-value" data-formula-ref={`FY|${forecastRefRow}|7`}>{latestForecast.eps.toFixed(2)}円</span>
-                                    </span>
-                                )}
-                                {opMargin !== null && (
-                                    <span className="pl-summary-item">
-                                        <span className="pl-summary-label">{selectedForecastProfit?.marginLabel}</span>
-                                        <span className="pl-summary-value" data-formula-ref={`FY|${forecastRefRow}|5`}>{fmtMargin(opMargin)}</span>
-                                    </span>
-                                )}
-                            </div>}
-                            </>
-                        );
-                    })()}
                     {/* セグメント群テーブル */}
                     {cumRows.length > 0 && (
                         <div className="data-section seg-section" style={{ marginTop: 12 }}>

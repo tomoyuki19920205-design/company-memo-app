@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mergeSchedules,countMonth,daySchedules,applyIdentityReviews} from '../lib/earnings-schedules';
-import {relevantVersions,latestForecast} from '../lib/earnings-calendar';
+import {relevantVersions,latestForecast,growth} from '../lib/earnings-calendar';
 import type {CalendarSchedule,ForecastVersion,ScheduleRegistry,ScheduleCompany} from '../types/earnings-calendar';
 const row=(code='436A',date='2026-12-04'):CalendarSchedule=>({code,companyName:'Company',date,status:'exchange',target:{fiscalYearEnd:'2027-04-30',quarter:2},source:'https://example.org',updatedAt:'2026-11-18'});
 test('new schedules replace same company FY Q, preserving different quarters',()=>{
@@ -16,7 +16,10 @@ test('monthly counts use distinct companies and include unforecast companies onl
  assert.equal(daySchedules(rows,'2026-12-04').length,2);
 });
 test('moving an announcement date preserves period-linked pre-announcement forecast',()=>{
- const base={id:'old',code:'436A',announcementDate:'2026-12-04',target:row().target,asOf:'2026-11-17',savedAt:'2026-11-17',valid:true,preAnnouncement:true} as ForecastVersion;
+ const base:ForecastVersion={id:'old',code:'436A',companyName:'Company',version:'v1',announcementDate:'2026-12-04',
+   target:row().target!,asOf:'2026-11-17',savedAt:'2026-11-17',valid:true,preAnnouncement:true,
+   quality:'検証済み',reviewExecuted:true,reviewPassed:true,revenue:100,operatingProfit:10,revenueYoY:growth(100,90),profitYoY:growth(10,9),
+   eligibility:{policyVersion:2,normal:true,structure:true,dataComplete:true,numericComplete:true,machinePassed:true,reviewPassed:true,reasons:[]}};
  assert.equal(latestForecast(relevantVersions([base],'436A','2026-12-07',row().target))?.id,'old');
  assert.equal(relevantVersions([base],'436A','2026-12-07',{fiscalYearEnd:'2027-04-30',quarter:3}).length,0);
  assert.equal(latestForecast(relevantVersions([{...base,preAnnouncement:false}],'436A','2026-12-07',row().target)),null);

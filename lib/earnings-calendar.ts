@@ -1,4 +1,4 @@
-import type { CalendarRow, ForecastVersion, Growth, PreviousQuarter, TargetQuarter, ComparisonContext } from "../types/earnings-calendar";
+import type { CalendarRow, CalendarSchedule, ForecastListMeta, ForecastVersion, Growth, PreviousQuarter, TargetQuarter, ComparisonContext } from "../types/earnings-calendar";
 import type { FinancialRecord } from "../types/financial";
 import type { FinancialProvenance } from "./financial-loader";
 import { buildFinancialTableModel } from "./financial-table-model";
@@ -6,14 +6,17 @@ import { FORECAST_SOURCES } from "./quarter-math";
 
 export const scheduleLabels = {official:"公式確定",external:"外部サイト予定",provisional:"暫定",unconfirmed:"公式日未確認",official_ir:"公式IR確認済み",exchange:"取引所届出",unknown:"日程未判明",changed:"変更・延期",announced:"発表済み"};
 export const emptyGrowth = (note = "比較値なし"): Growth => ({rate:null,label:"—",tone:"neutral",note});
+function percentGrowth(rate:number, note:string):Growth {
+  if (!Number.isFinite(rate*100)) return emptyGrowth("前年比の計算範囲外");
+  return {rate,label:`${rate>=0?"+":""}${(rate*100).toFixed(1)}%`,tone:rate>0?"positive":rate<0?"negative":"neutral",note};
+}
 export function growth(current: number | null | undefined, previous: number | null | undefined): Growth {
   if (current == null || previous == null || !Number.isFinite(current) || !Number.isFinite(previous)) return emptyGrowth();
   const tone = current > previous ? "positive" : current < previous ? "negative" : "neutral";
   if (previous < 0) return {rate:null,label:current>=0?"黒転":current>previous?"赤縮":current<previous?"赤拡":"赤字横ばい",tone,note:`前年 ${previous} → 当期 ${current}`};
   if (current < 0 && previous > 0) return {rate:null,label:"赤転",tone,note:`前年 ${previous} → 当期 ${current}`};
   if (previous === 0) return emptyGrowth("前年ゼロのため率は非表示");
-  const rate = (current-previous)/previous;
-  return {rate,label:`${rate>=0?"+":""}${(rate*100).toFixed(1)}%`,tone,note:`前年 ${previous} → 当期 ${current}`};
+  return percentGrowth((current-previous)/previous,`前年 ${previous} → 当期 ${current}`);
 }
 function shiftFiscalEnd(day:string,months:number) {
   const source=new Date(day+"T00:00:00Z"),y=source.getUTCFullYear(),m=source.getUTCMonth(),d=source.getUTCDate();
@@ -46,6 +49,67 @@ export function relevantVersions(versions: ForecastVersion[], code: string, date
     // Keep the saved version, but never call it a pre-announcement forecast if
     // the newly scheduled date has moved to/before its analysis date (JST).
     .map(v=>({...v,preAnnouncement:v.preAnnouncement&&Date.parse(v.asOf)<Date.parse(`${date}T00:00:00+09:00`)}));
+}
+/** Keep the default report and list on the same version, without promoting references. */
+export function calendarForecasts(index:ForecastVersion[], schedule:CalendarSchedule) {
+  const versions = schedule.financialLinkStatus==="hold" ? [] :
+    [schedule.code,...(schedule.codeAliases??[])].flatMap(code=>relevantVersions(index,code,schedule.date,schedule.target));
+  const forecast=latestForecast(versions);
+  return {versions,forecast,referenceForecast:forecast ? null : latestReference(versions)};
+}
+export function representativeForecast(row:Pick<CalendarRow,"forecast"|"referenceForecast">) {
+  return row.forecast ?? row.referenceForecast ?? null;
+}
+
+const qualityLabels = new Map([
+  ["検証未了","未検収"],["検収未了","未検収"],["未検収","未検収"],["要修正","要修正"],
+  ["保留","保留"],["条件付き","条件付き"],["条件付き参考","条件付き参考"],
+  ["検証済み","検証済み"],["検収済み","検収済み"],["レビュー不合格","レビュー不合格"],
+]);
+export function forecastStatus(v:ForecastVersion,classification?:string|null) {
+  const quality=qualityLabels.get(v.quality) ?? "状態未確認";
+  const reference=!isNormalForecast(v);
+  const conditional=classification==="条件付き参考試算" || classification==="条件付き参考";
+  const unknown=classification===null || (classification && !conditional && classification!=="通常予想候補");
+  const parts=[quality];
+  if(conditional && !quality.includes("条件付き")) parts.push("条件付き参考");
+  else if(reference && !quality.endsWith("参考")) parts.push("参考");
+  if(unknown && quality!=="状態未確認") parts.push("状態未確認");
+  const label=parts.join("・");
+  const state=v.eligibility?.reviewState;
+  const review=state==="not_reviewed" || v.reviewExecuted===false ? "レビュー未実施"
+    : state==="not_passed" || v.reviewPassed===false || v.eligibility?.reviewPassed===false ? "レビュー未通過"
+    : v.reviewExecuted===true && v.reviewPassed===true && (!state || state==="passed") ? "レビュー通過" : "レビュー未確認";
+  return {label,review,reference};
+}
+
+// The importer stores the base scenario and its own result.comparisons.yoy (fraction).
+// Never substitute the preceding quarter, live PL, or a different saved version.
+type ForecastMetric="revenue"|"operatingProfit";
+function forecastComparison(v:ForecastVersion, metric:ForecastMetric, meta?:ForecastListMeta|null) {
+  const saved=metric==="revenue" ? v.revenueYoY : v.profitYoY;
+  const prior=meta && meta.id===v.id ? (metric==="revenue"?meta.previousRevenue:meta.previousProfit) : undefined;
+  const center=v[metric];
+  const comparable=prior===undefined || (prior!==null && prior>0);
+  const rate=comparable && center!=null && Number.isFinite(center) && center>=0 &&
+    typeof saved?.rate==="number" && Number.isFinite(saved.rate*100) ? saved.rate : null;
+  return {saved,prior,rate};
+}
+const centerFormat=new Intl.NumberFormat("ja-JP",{maximumFractionDigits:2});
+const priorFormat=new Intl.NumberFormat("ja-JP",{maximumFractionDigits:3});
+export function forecastGrowth(v:ForecastVersion, metric:ForecastMetric, meta?:ForecastListMeta|null):Growth {
+  const center=v[metric];
+  if (center==null || !Number.isFinite(center)) return {...emptyGrowth("中心値が未算定です"),label:"未算定"};
+  const {saved,prior,rate}=forecastComparison(v,metric,meta);
+  const comparison=prior!=null && Number.isFinite(prior) ? `前年同期 ${priorFormat.format(prior)} → ` : "";
+  const note=`${comparison}中心 ${centerFormat.format(center)} 百万円（Q${v.target.quarter}単独）`;
+  if (prior===0) return {...emptyGrowth(`${note} / 前年同期がゼロのため比較不能`),label:"比較不能"};
+  if (rate!==null) return percentGrowth(rate,note);
+  if (prior!==null && saved?.rate===null && ["黒転","赤転","赤縮","赤拡","赤字横ばい"].includes(saved.label)) {
+    return {...saved,note:`${note} / ${saved.label}`};
+  }
+  const reason=saved?.note && saved.note!=="比較値なし" ? saved.note : "同じ条件の前年同期実績がありません";
+  return {...emptyGrowth(`${note} / ${reason}`),label:"比較不能"};
 }
 function quarterEnd(period: string, quarter: number) {
   return shiftFiscalEnd(period,-(4-quarter)*3);
@@ -107,7 +171,12 @@ export function previousQuarter(data: FinancialRecord[], target: TargetQuarter |
 }
 export type CalendarSort = "code" | "previousRevenue" | "previousProfit" | "forecastRevenue" | "forecastProfit";
 export function sortCalendarRows(rows:CalendarRow[],key:CalendarSort,ascending:boolean) {
-  const val = (r:CalendarRow) => key==="previousRevenue"?r.previous.revenueYoY.rate:key==="previousProfit"?r.previous.profitYoY.rate:key==="forecastRevenue"?r.forecast?.revenueYoY.rate:r.forecast?.profitYoY.rate;
+  const val = (r:CalendarRow) => {
+    if (key==="previousRevenue") return r.previous.revenueYoY.rate;
+    if (key==="previousProfit") return r.previous.profitYoY.rate;
+    const v=representativeForecast(r);
+    return v ? forecastComparison(v,key==="forecastRevenue"?"revenue":"operatingProfit",r.forecastMeta).rate : null;
+  };
   return [...rows].sort((a,b)=>{
     if(key==="code") return a.code.localeCompare(b.code)*(ascending?1:-1);
     const x=val(a),y=val(b);

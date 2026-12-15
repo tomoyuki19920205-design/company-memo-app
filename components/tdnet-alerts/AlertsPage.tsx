@@ -28,7 +28,7 @@ import { reportStateLabel } from '@/lib/tdnet-alerts/acceleration';
 import { OP_ACCELERATION_PRODUCTION_ENABLED } from '@/lib/tdnet-alerts/production-features';
 import { requiredListBottomSpace } from "@/lib/tdnet-alerts/list-scroll";
 import ForecastReason from "./ForecastReason";
-import CompanyViewer, { type CompanyViewerHandle } from "@/components/CompanyViewer";
+import CompanyViewer, { type CompanyViewerHandle, type ViewerDestination } from "@/components/CompanyViewer";
 import TopNavigation from "@/components/TopNavigation";
 
 type AlertsCacheEntry = {
@@ -185,10 +185,10 @@ export const isEdinetOrderEvent = (eventType: string) => {
   return eventType === "edinet_order" || eventType === "edinet_order_partial";
 };
 
-const viewerDestinationForEvent = (eventType: string): "pl" | "order" | "edinet" => {
+const viewerDestinationForEvent = (eventType: string): ViewerDestination => {
   if (isEdinetOrderEvent(eventType)) return "edinet";
   if (["order_kpi", "order_backlog", "tdnet_order"].includes(eventType)) return "order";
-  return "pl";
+  return "plWithForecast";
 };
 
 const getBadgeConfig = (eventType: string, headline?: string) => {

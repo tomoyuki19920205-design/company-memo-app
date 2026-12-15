@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
-import { countTodayPublished, jstDayWindow, uniqueCards, validDetail, type AnalysisSummary, type AnalysisDetail, type DisclosureNotice } from "@/lib/opacc-v2";
+import { filingLink, countTodayPublished, jstDayWindow, uniqueCards, validDetail, type AnalysisSummary, type AnalysisDetail, type DisclosureNotice } from "@/lib/opacc-v2";
 import { verifiedPDFLink } from "@/lib/opacc-pdf-links";
 
 export function AccelerationCard({ card, open }: { card: AnalysisSummary; open: () => void }) {
@@ -9,9 +9,13 @@ export function AccelerationCard({ card, open }: { card: AnalysisSummary; open: 
   return <article style={{padding:12, margin:8, border:"1px solid #8196ac", borderRadius:8}}>
     <button onClick={open} style={{textAlign:"left", width:"100%", background:"transparent", color:"inherit", border:0, cursor:"pointer"}}>
       <strong>{card.company_name}（{card.ticker}）</strong><br />
-      {card.period.fy_end}期 第{card.period.quarter}四半期 · 営業利益YoY加速<br />
-      加速幅 {Number(calc.verified_acceleration_pt).toFixed(2)} pt ／ 利益前年差の改善額 {(Number(calc.profit_yoy_change_improvement_yen)/1000000).toFixed(3)} 百万円<br />
-      <small>{calc.classification} · {card.verification}</small><br />
+      {card.period.fy_end}期 第{card.period.quarter}四半期 · {calc.recovery_kind ? calc.classification : "営業利益YoY加速"}<br />
+      {calc.recovery_kind ? <>
+        営業損益 { (Number(calc.prior_op_yen)/1e6).toFixed(3) } → { (Number(calc.current_op_yen)/1e6).toFixed(3) } 百万円<br />
+        前年差 ＋{(Number(calc.current_profit_yoy_change_yen)/1e6).toFixed(3)} 百万円
+        {calc.recovery_kind==="loss_reduction" && <> ／ 赤字縮小率 {Number(calc.loss_reduction_pct).toFixed(2)}%</>}
+      </> : <>加速幅 {Number(calc.verified_acceleration_pt).toFixed(2)} pt ／ 利益前年差の改善額 {(Number(calc.profit_yoy_change_improvement_yen)/1000000).toFixed(3)} 百万円</>}<br />
+      <small>{calc.recovery_kind ? "前年損益がゼロ以下のため加速幅は算定せず" : calc.classification} · {card.verification}</small><br />
       {card.factor}<br /><small>考察完成：{new Date(card.completed_at).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})} JST</small>
     </button>
   </article>;
@@ -28,6 +32,7 @@ function checkPDF(sha: string): Promise<boolean> {
 export function CitationPDF({source,page,quote}: {source: AnalysisDetail["source_index"][number] | undefined;page:number;quote:string}) {
   const [status,setStatus]=useState<PDFStatus>("idle");
   const current=useRef(0);
+  const direct=source ? filingLink(source,page) : undefined;
   const url=source ? verifiedPDFLink(source,page) : undefined;
   useEffect(()=>()=>{current.current++;},[]);
   const check=async()=>{
@@ -36,9 +41,9 @@ export function CitationPDF({source,page,quote}: {source: AnalysisDetail["source
     setStatus("checking");const available=await checkPDF(source.sha256);
     if(id===current.current)setStatus(available?"available":"unavailable");
   };
-  return <details onToggle={e=>{if(e.currentTarget.open)void check();}}>
+  return <details onToggle={e=>{if(e.currentTarget.open && !direct)void check();}}>
     <summary>{source?.id} p.{page} — {source?.title}</summary>
-    {status==="available" && url ? <><a href={url} target="_blank" rel="noopener noreferrer">原本PDFを開く</a><small>（IR BANK掲載・保存原本と同一PDF）</small></>
+    {direct ? <><a href={direct} target="_blank" rel="noopener noreferrer">原本PDFを開く</a><small>（分析用の原本と照合済み）</small></> : status==="available" && url ? <><a href={url} target="_blank" rel="noopener noreferrer">原本PDFを開く</a><small>（IR BANK掲載・保存原本と同一PDF）</small></>
       : status==="unavailable" ? <p role="status">この引用のPDFは現在利用不可です。引用原文は以下で確認できます。<button onClick={()=>void check()}>再確認</button></p>
       : <p role="status">原本PDFを確認中...</p>}
     <blockquote style={{whiteSpace:"pre-wrap"}}>{quote}</blockquote>

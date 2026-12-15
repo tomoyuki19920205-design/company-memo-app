@@ -146,13 +146,33 @@ function buildManualTableMemos(
     };
 }
 
+export type ViewerDestination = "pl" | "plWithForecast" | "order" | "edinet";
+
+function isPLDestination(destination: ViewerDestination) {
+    return destination === "pl" || destination === "plWithForecast";
+}
+
+function scrollToPLForecast(scroller: HTMLElement, row: HTMLTableRowElement, forecast: HTMLElement) {
+    const top = scroller.getBoundingClientRect().top + scroller.clientTop;
+    const bottom = top + scroller.clientHeight;
+    // メモ行や2Q予想の有無にかかわらず、FY予想の下まで表示する。
+    const toForecast = forecast.getBoundingClientRect().bottom - bottom + 8;
+
+    // 高さが足りない場合も、最新実績が固定の数式バーや列見出しに隠れないようにする。
+    const formulaHeight = scroller.querySelector(".formula-bar-sticky")?.getBoundingClientRect().height ?? 0;
+    const header = row.closest("table")?.tHead;
+    const headerBottom = header ? (parseFloat(getComputedStyle(header).top) || 0) + header.getBoundingClientRect().height : 0;
+    const maxDelta = row.getBoundingClientRect().top - top - Math.max(formulaHeight, headerBottom);
+    scroller.scrollTop += Math.min(toForecast, Math.floor(maxDelta));
+}
+
 /** CompanyViewer の外部制御インターフェース */
 export interface CompanyViewerHandle {
-    loadTicker: (ticker: string, destination?: "pl" | "order" | "edinet") => void;
+    loadTicker: (ticker: string, destination?: ViewerDestination) => void;
     getSelectedTicker: () => string;
 }
 
-type ViewerNavigation = { id: number; ticker: string; destination: "pl" | "order" | "edinet" };
+type ViewerNavigation = { id: number; ticker: string; destination: ViewerDestination };
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
 const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
@@ -220,7 +240,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         const navigation = { id: ++navigationIdRef.current, ticker: normalized, destination };
         navigationRef.current = navigation;
         setNavigationReadyId(null);
-        setOrderNavigationSpace(destination !== "pl");
+        setOrderNavigationSpace(!isPLDestination(destination));
         setTickerInput(normalized);
         setRequestedNavigation(navigation);
     }, []);
@@ -705,12 +725,12 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         const scroller = scrollBodyRef.current;
         if (!navigation || navigation.id !== navigationReadyId || !scroller ||
             activeTicker !== navigation.ticker || dataLoading ||
-            (navigation.destination !== "pl" && (newsLoading || newsReadyTicker !== navigation.ticker))) return;
+            (!isPLDestination(navigation.destination) && (newsLoading || newsReadyTicker !== navigation.ticker))) return;
 
         const place = () => {
             if (navigationRef.current?.id !== navigation.id) return;
             scroller.scrollLeft = 0;
-            if (navigation.destination === "pl") {
+            if (isPLDestination(navigation.destination)) {
                 const actualRows = buildFinancialTableModel(financials).cumulativeRows
                     .filter(row => ["1Q", "2Q", "3Q", "FY"].includes(row.quarter) &&
                         [row.sales, row.grossProfit, row.operatingProfit].some(value => value !== null));
@@ -718,9 +738,15 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 const row = latest && Array.from(scroller.querySelectorAll<HTMLTableRowElement>('tr[data-table="cumulative"]'))
                     .find(el => el.dataset.period === latest.period && el.dataset.quarter === latest.quarter);
                 if (row) {
-                    const viewport = scroller.getBoundingClientRect();
-                    const bottomGap = Math.min(48, scroller.clientHeight * 0.08);
-                    scroller.scrollTop += row.getBoundingClientRect().bottom - viewport.bottom + bottomGap;
+                    const forecast = navigation.destination === "plWithForecast"
+                        ? scroller.querySelector<HTMLElement>('.pl-summary-bar[data-forecast-quarter="FY"]')
+                        : null;
+                    if (forecast) {
+                        scrollToPLForecast(scroller, row, forecast);
+                    } else {
+                        const bottomGap = Math.min(48, scroller.clientHeight * 0.08);
+                        scroller.scrollTop += row.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom + bottomGap;
+                    }
                 } else {
                     const section = scroller.querySelector<HTMLElement>(".pl-section");
                     if (section) scroller.scrollTop += section.getBoundingClientRect().top - scroller.getBoundingClientRect().top;

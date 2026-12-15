@@ -2,7 +2,9 @@ export interface AnalysisSummary {
   schema: 1; card_id: string; revision: string; ticker: string; company_name: string;
   disclosure_id?: string;
   period: { fy_end: string; quarter: number; standard: string; scope: string };
-  calculation: { candidate: boolean; classification: string; verified_acceleration_pt: string;
+  calculation: { candidate: boolean; classification: string; verified_acceleration_pt: string | null;
+    recovery_kind?: "turnaround" | "loss_reduction"; prior_op_yen?: string; current_op_yen?: string;
+    current_profit_yoy_change_yen?: string; loss_reduction_pct?: string | null; current_yoy?: string | null;
     profit_yoy_change_improvement_yen: string; classification_scope?: string; classification_note?: string; rounding_interval_pt?: string[] };
   completed_at: string; factor: string; verification: string; limitations: string[];
 }
@@ -10,7 +12,26 @@ export interface AnalysisDetail extends AnalysisSummary {
   pl: string;
   analysis: { factor: string; sections: { heading: string; paragraphs: string[] }[];
     evidence: { source_id: string; page: number; quote: string }[] };
-  source_index: { id: string; title: string; url: string; published_at: string; sha256: string }[];
+  source_index: { id: string; title: string; url: string; published_at: string; sha256: string; link_status?: string }[];
+}
+function validCalculation(c: AnalysisSummary["calculation"]) {
+  if (c.recovery_kind === undefined)
+    return typeof c.verified_acceleration_pt === "string" && c.verified_acceleration_pt.trim() !== "" &&
+      Number.isFinite(Number(c.verified_acceleration_pt)) && Number(c.verified_acceleration_pt) >= 10;
+  if (c.verified_acceleration_pt !== null || c.current_yoy !== null) return false;
+  const amounts=[c.prior_op_yen,c.current_op_yen,c.current_profit_yoy_change_yen];
+  if (!amounts.every(x=>typeof x==="string" && /^-?\d+$/.test(x) && Number.isSafeInteger(Number(x)))) return false;
+  const [prev,now,change]=amounts.map(Number);
+  if (change !== now-prev) return false;
+  if (c.recovery_kind==="turnaround") return prev<=0 && now>0 && c.loss_reduction_pct===null;
+  return c.recovery_kind==="loss_reduction" && prev<0 && now<0 && 2*now>=prev &&
+    typeof c.loss_reduction_pct==="string" && Math.abs(Number(c.loss_reduction_pct)-100*change/(-prev))<1e-9;
+}
+export function filingLink(source: AnalysisDetail["source_index"][number], page: number) {
+  if (!Number.isSafeInteger(page) || page<1 || source.link_status!=="verified_external_bytes" ||
+      !/^[a-f0-9]{64}$/.test(source.sha256) || !/^\d{14}$/.test(source.id)) return;
+  const m=/^https:\/\/(?:www\.release\.tdnet\.info\/inbs\/1401|www2\.jpx\.co\.jp\/disc\/[0-9A-Z]{4}0\/1401|fs2\.magicalir\.net\/tdnet\/20\d\d\/[0-9A-Z]{4}\/)(\d{14})\.pdf$/.exec(source.url);
+  if (m && m[1]===source.id) return source.url+'#page='+page;
 }
 export function validSummary(x: unknown): x is AnalysisSummary {
   if (!x || typeof x !== "object") return false;
@@ -18,8 +39,7 @@ export function validSummary(x: unknown): x is AnalysisSummary {
   return v.schema === 1 && /^[a-f0-9]{64}$/.test(v.card_id ?? "") && /^[a-f0-9]{64}$/.test(v.revision ?? "") &&
     typeof v.company_name === "string" && typeof v.ticker === "string" && /^[0-9A-Z]{4}$/.test(v.ticker) &&
     !!v.period && typeof v.period.fy_end === "string" && [1,2,3,4].includes(v.period.quarter) &&
-    v.calculation?.candidate === true && typeof v.calculation.verified_acceleration_pt === "string" &&
-    Number.isFinite(Number(v.calculation.verified_acceleration_pt)) &&
+    v.calculation?.candidate === true && validCalculation(v.calculation) &&
     typeof v.calculation.profit_yoy_change_improvement_yen === "string" && Number.isFinite(Number(v.calculation.profit_yoy_change_improvement_yen)) &&
     typeof v.factor === "string" && typeof v.verification === "string" && Number.isFinite(Date.parse(v.completed_at)) &&
     Array.isArray(v.limitations) && v.limitations.every(s => typeof s === "string");
