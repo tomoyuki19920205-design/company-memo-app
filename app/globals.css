@@ -1020,42 +1020,81 @@ body {
   display: none;
 }
 
-/* PL譛荳矩Κ繧ｵ繝槭Μ */
+/* 累計PLの予想行 */
+.pl-forecast-grid {
+  display: grid;
+  grid-template-columns: var(--pl-actual-columns) repeat(4, max-content) 1fr;
+  min-width: max-content;
+  font: 500 0.82rem/1.35 var(--pl-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .pl-summary-bar {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-block: 4px;
+  background: #101a29;
+  border-top: 1px solid #2a405b;
+}
+
+.pl-summary-bar:first-child { border-top: 2px solid var(--primary); }
+.pl-summary-bar[data-forecast-quarter="FY"] { background: #132239; }
+
+.pl-summary-period {
+  grid-column: 1 / 3;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 8px 14px;
-  background: var(--pl-bg-alt);
-  border: 1px solid var(--border-light);
-  border-radius: 0 0 var(--radius) var(--radius);
-  font-size: 0.82rem;
-  margin-top: -1px;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 0 2px 0 12px;
+  font-size: 0.78rem;
+  overflow: hidden;
+}
+
+.pl-summary-period strong {
+  color: #93c5fd;
+  font-size: 0.74rem;
 }
 
 .pl-summary-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  text-align: right;
+  padding-inline: 4px 10px;
+  min-width: 0;
+}
+
+.pl-summary-label, .pl-summary-value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pl-summary-label {
-  color: var(--text-muted);
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #93c5fd;
 }
 
 .pl-summary-value {
-  font-family: var(--mono);
-  font-weight: 700;
-  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.pl-summary-period {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  white-space: nowrap;
+/* PLと同じ右余白。利益率の右端は実績列の罫線分も空ける。 */
+.pl-summary-item[data-metric="sales"] { grid-column: 3; }
+.pl-summary-item[data-metric="profit"] { grid-column: 7; }
+.pl-summary-item[data-metric="margin"] { grid-column: 8; padding-right: 12px; }
+.pl-summary-item[data-metric="ordinary"] { grid-column: 9; }
+.pl-summary-item[data-metric="net"] { grid-column: 10; }
+.pl-summary-item[data-metric="eps"] { grid-column: 11; }
+.pl-summary-item:is([data-metric="ordinary"], [data-metric="net"], [data-metric="eps"]) {
+  padding-left: 20px;
 }
+
+.pl-summary-status { grid-column: 3 / 7; padding-left: 10px; }
+.pl-summary-source { grid-column: 12; padding-inline: 12px; color: #93c5fd; font-size: 0.74rem; }
 
 /* ============================================================
    郢ｧ?ｿｽE?ｿｽ郢ｧ?ｿｽE?ｿｽ郢晢ｽ｡郢晢ｽｳ郢昜ｺ･繝ｻ
@@ -2533,63 +2572,6 @@ body {
 }
 
 /* ============================================================
-   PL繧ｵ繝槭Μ繝舌?ｼ 窶? 邏ｯ險?PL繝?繝ｼ繝悶Ν譛荳矩Κ縺ｮ譛譁ｰPL隕∫ｴ?
-   ============================================================ */
-.pl-summary-bar {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 6px 14px;
-  background: linear-gradient(90deg, #111820 0%, #151c26 100%);
-  border: 1px solid var(--border-light);
-  border-top: 2px solid var(--primary);
-  border-radius: 0 0 var(--radius) var(--radius);
-  font-size: 0.82rem;
-  color: var(--text);
-  margin-top: -1px;
-}
-
-.pl-summary-label {
-  font-weight: 700;
-  color: var(--primary);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.pl-summary-period {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.pl-summary-metrics {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-
-.pl-summary-metric {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-.pl-summary-metric-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.pl-summary-metric-value {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ============================================================
    Scrollbar 窶? 繝繝ｼ繧ｯ蛹?
    ============================================================ */
 ::-webkit-scrollbar {
@@ -2657,13 +2639,6 @@ th div {
 
 /* 竭｢ 荳ｻ隕√Λ繝吶Ν繝ｻ繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ繝ｻ繝峨Ο繝?繝励ム繧ｦ繝ｳ 繧堤區蠑ｷ蛻ｶ */
 .section-title,
-.pl-summary-bar,
-.pl-summary-bar *,
-.pl-summary-label,
-.pl-summary-value,
-.pl-summary-period,
-.pl-summary-metric-label,
-.pl-summary-metric-value,
 .search-dropdown,
 .search-dropdown *,
 .search-dropdown-item,
@@ -2726,7 +2701,6 @@ textarea::placeholder {
 .order-kpi-td-period      { color: var(--primary) !important; }
 .per-share-period         { color: #93c5fd !important; }
 .forecast-val             { color: #60a5fa !important; }
-.pl-summary-label         { color: var(--primary) !important; }
 
 /* 邱醍ｳｻ: 謌仙粥繝ｻKPI */
 .badge-accepted           { color: #4ade80 !important; }

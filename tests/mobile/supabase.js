@@ -32,8 +32,10 @@ if (plFixture) {
     ...rows.filter(row => plFixture !== 'half' || row.quarter !== '2Q'), ...previous.flat(),
   ];
   tables.api_latest_financials_canonical_forecast = plFixture === 'none' ? [] : [
-    { ...rows[0], quarter: 'FY', sales: 2600, source: 'jquants_forecast_fy' },
-    { ...rows[0], quarter: '2Q', sales: 1200, source: 'jquants_forecast' },
+    { ...rows[0], quarter: 'FY', sales: 2600, operating_profit: 458, ordinary_profit: 429,
+      net_income: 304, eps: 126.82, source: 'jquants_forecast_fy' },
+    { ...rows[0], quarter: '2Q', sales: 1200, operating_profit: 99, net_income: 71, eps: 29.6,
+      sales_accounting_scope: 'consolidated', operating_profit_accounting_scope: 'consolidated', source: 'jquants_forecast' },
   ];
 }
 const pinFixture = params.has('pinFixture');

@@ -94,8 +94,8 @@ test("official non-disclosure is distinct from unresolved guidance", () => {
         { ticker: "1787", period: "2027-03-31", quarter: "FY", sales: 15_200, gross_profit: null, operating_profit: 1_307, source: "jquants_forecast_fy", updated_at: "" },
     ];
     const html = renderToStaticMarkup(<FinancialsTable data={transformFinancialRows(rows)} loading={false} segments={[]} />);
-    assert.match(html, /最新2Q予想[\s\S]*非開示/);
-    assert.match(html, /最新FY予想[\s\S]*15,200/);
+    assert.match(html, /2027-03-31 <strong>2Q予想<\/strong>[\s\S]*非開示/);
+    assert.match(html, /2027-03-31 <strong>FY予想<\/strong>[\s\S]*15,200/);
 });
 
 test("bank 2Q guidance shows disclosed ordinary profit and net income without inventing operating profit", () => {
@@ -110,6 +110,20 @@ test("bank 2Q guidance shows disclosed ordinary profit and net income without in
     assert.match(half, /経常利益<\/span><span[^>]*>21,000/);
     assert.match(half, /親会社株主帰属純利益<\/span><span[^>]*>14,500/);
     assert.doesNotMatch(half, /取得未完了/);
+});
+
+test("ordinary profit stays in the main PL column for both bank forecasts", () => {
+    const base = { ticker: "8316", period: "2027-07-31", sales: null, gross_profit: null, operating_profit: null, updated_at: "" };
+    const rows = [
+        { ...base, quarter: "1Q", ordinary_profit: 110, source: "jquants" },
+        { ...base, quarter: "2Q", ordinary_profit: 225, source: "tdnet_forecast" },
+        { ...base, quarter: "FY", ordinary_profit: 480, source: "jquants_forecast_fy" },
+    ];
+    const html = renderToStaticMarkup(<FinancialsTable data={transformFinancialRows(rows)} industry="銀行業" loading={false} segments={[]} />);
+    const forecasts = html.slice(html.indexOf('data-forecast-quarter="2Q"'));
+    assert.match(forecasts, /data-metric="profit"[^>]*><span[^>]*>経常利益<\/span><span[^>]*>225</);
+    assert.match(forecasts, /data-metric="profit"[^>]*><span[^>]*>経常利益<\/span><span[^>]*data-formula-ref="FY\|0\|4">480</);
+    assert.doesNotMatch(forecasts, /data-metric="ordinary"/);
 });
 
 test("published 2002 2Q actual suppresses old 2Q guidance and preserves FY", () => {
@@ -135,8 +149,8 @@ test("changed fiscal year keeps FY guidance on the actual 2Q period after guidan
     const html = renderToStaticMarkup(<FinancialsTable data={transformFinancialRows(rows)} loading={false} segments={[]} />);
     assert.doesNotMatch(html, /data-forecast-quarter="2Q"/);
     const fy = html.slice(html.indexOf('data-forecast-quarter="FY"'));
-    assert.match(fy, /最新FY予想: 2027-03-31 FY/);
-    assert.doesNotMatch(fy, /最新FY予想: 2027-06-30 FY/);
+    assert.match(fy, /2027-03-31 <strong>FY予想<\/strong>/);
+    assert.doesNotMatch(fy, /2027-06-30 <strong>FY予想<\/strong>/);
 });
 
 test("later withdrawal takes precedence over a saved numeric 2Q forecast", () => {

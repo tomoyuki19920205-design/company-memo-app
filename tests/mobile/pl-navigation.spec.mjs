@@ -2,6 +2,54 @@ import { test, expect } from '@playwright/test';
 
 test.use({ isMobile: false, hasTouch: false });
 
+test('2Q and FY numbers stay on cumulative PL columns after resizing and scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 768 });
+  await page.goto('/?screen=tdnet&plFixture=half');
+  await page.locator('.alert-card').first().click();
+  const grid = page.locator('.pl-forecast-grid');
+  await expect(grid.locator('.pl-summary-period')).toHaveText(['2026-11-30 2Q予想', '2026-11-30 FY予想']);
+  await expect(grid.locator('[data-metric="ordinary"]')).toHaveCount(1);
+  await expect(grid.locator('[data-formula-ref="FY|0|4"]')).toHaveText('458');
+  await expect(grid.locator('[data-formula-ref="FY|0|7"]')).toHaveText('126.82円');
+
+  // Compare rendered text, including column padding and borders, not just cell boxes.
+  const alignmentError = () => grid.evaluate(el => {
+    const right = node => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect().right;
+    };
+    const actual = el.closest('.pl-scroll-area').querySelector('tr[data-table="cumulative"][data-period="2026-11-30"]');
+    const [half, fy] = el.querySelectorAll('.pl-summary-bar');
+    const value = (row, key) => row.querySelector(`[data-metric="${key}"] .pl-summary-value`);
+    const errors = [];
+    for (const [key, col] of [['sales', 2], ['profit', 6], ['margin', 7], ['net'], ['eps']]) {
+      const a = value(half, key), b = value(fy, key);
+      errors.push(Math.abs(right(a) - right(b)));
+      if (col !== undefined) errors.push(Math.abs(right(b) - right(actual.cells[col])));
+      for (const cell of [a, b]) errors.push(cell.scrollWidth - cell.clientWidth);
+    }
+    return Math.max(...errors);
+  });
+  await expect.poll(alignmentError).toBeLessThanOrEqual(1);
+
+  const sales = page.locator('.pl-table thead').first().locator('th').nth(2);
+  const handle = await sales.locator('.resize-handle').boundingBox();
+  const width = (await sales.boundingBox()).width;
+  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(handle.x + handle.width / 2 + 60, handle.y + handle.height / 2);
+  await page.mouse.up();
+  await expect.poll(async () => (await sales.boundingBox()).width).toBeGreaterThan(width + 50);
+  await expect.poll(alignmentError).toBeLessThanOrEqual(1);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const pane = page.locator('.pl-scroll-area').first();
+  await pane.evaluate(el => { el.scrollLeft = 320; });
+  await expect.poll(() => pane.evaluate(el => el.scrollLeft)).toBeGreaterThan(300);
+  await expect.poll(alignmentError).toBeLessThanOrEqual(1);
+});
+
 for (const { fixture, height, quarter, tallBar } of [
   { fixture: 'fy', height: 900, quarter: '2Q' },
   { fixture: 'half', height: 720, quarter: '1Q' },
