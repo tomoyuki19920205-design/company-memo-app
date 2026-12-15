@@ -1,0 +1,478 @@
+{
+  "code": "369A",
+  "at": "2026-12-15T21:16:26+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\result.json": "6eb0c8e65795bd8eb570b5b3fde6d1bd630c9dbb680540cd39192c3187c27496",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\model.json": "e78084977e0051a6720c5deb214bdcb29f5b91b42ba06e087dda5dfe67150239",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\validation.json": "27cc9ba1daf0d5556dc33368a9cc49ee64357de35140486abd12467cd75d261b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\quality_review.json": "b954f54cd3cb9b007804938a5b57fa5719cd26dfd4f8f4692ddb52f7d22e631b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\independent_review.json": "7f80d479831b740084058a0c0baeaabfe5bc0d06fea25969eef619a57e3a0068",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\focused-review.json": "9d9e1ada8289fecc044e5d84fc045c3fec2ec4745f884742e35989ce19791924",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\conditional-cases.json": "c2eb609654d0289815a1d8b822857e9f0713ffbb9d843cda14212f819c4fd464",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\companies\\369A\\source_manifest.json": "2ed1f1c560553b0caca62aaa5ec81a92a8f65c8277f66535bfa4fb531f938afa",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\reports\\369A.md": "ef224deb6450bbee109438e3c34e55512b5473a84ddfbed326718b9349599b51",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270112-20270119-scheduled20261210\\companies\\369A\\final-monthly-bound-20261215\\reports\\369A_review.md": "7ccf16473b048c46d0c1c702f5b343896f9dbad3bd61821d36592797b44b3dc1"
+  },
+  "completionReceiptSha256": "52f6c420ff575755ac849a039901f1d2f4bbb28b88a967e07713fa1bb2438523",
+  "scenarios": {
+    "bear": {
+      "revenue": 764.1217912814935,
+      "operating_profit": 53.65150473178596,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 776.4394808765679,
+      "operating_profit": 107.28787583455119,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 791.2184314089726,
+      "operating_profit": 138.01682636695585,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "全体（個別墓に限らない集客・案内・成約件数）",
+        "metric": "新規成約数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "12月7日同一改訂系列。過去開示からの修正を含む。売上認識額・時期・寺院配分と同じ指標ではない。",
+        "observed_value": 366,
+        "input_id": "contracts_sep",
+        "input_value": 366,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "contracts_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 764.1217912814935,
+            "perturbed_output": 764.1637541566975
+          },
+          {
+            "scenario": "bear",
+            "input_id": "contracts_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 53.65150473178596,
+            "perturbed_output": 53.693467606989884
+          },
+          {
+            "scenario": "base",
+            "input_id": "contracts_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 776.4394808765679,
+            "perturbed_output": 776.5221292367104
+          },
+          {
+            "scenario": "base",
+            "input_id": "contracts_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 107.28787583455119,
+            "perturbed_output": 107.37052419469364
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contracts_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 791.2184314089726,
+            "perturbed_output": 791.3498948301421
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contracts_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 138.01682636695585,
+            "perturbed_output": 138.1482897881254
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-10",
+        "scope": "全体（個別墓に限らない集客・案内・成約件数）",
+        "metric": "新規成約数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "12月7日同一改訂系列。過去開示からの修正を含む。売上認識額・時期・寺院配分と同じ指標ではない。",
+        "observed_value": 528,
+        "input_id": "contracts_oct",
+        "input_value": 528,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "contracts_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 764.1217912814935,
+            "perturbed_output": 764.1823278883451
+          },
+          {
+            "scenario": "bear",
+            "input_id": "contracts_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 53.65150473178596,
+            "perturbed_output": 53.712041338637505
+          },
+          {
+            "scenario": "base",
+            "input_id": "contracts_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 776.4394808765679,
+            "perturbed_output": 776.5587112977571
+          },
+          {
+            "scenario": "base",
+            "input_id": "contracts_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 107.28787583455119,
+            "perturbed_output": 107.40710625574036
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contracts_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 791.2184314089726,
+            "perturbed_output": 791.4080835575451
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contracts_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 138.01682636695585,
+            "perturbed_output": 138.20647851552832
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-11",
+        "scope": "全体（個別墓に限らない集客・案内・成約件数）",
+        "metric": "新規成約数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "12月7日同一改訂系列。過去開示からの修正を含む。売上認識額・時期・寺院配分と同じ指標ではない。",
+        "observed_value": 498,
+        "input_id": "contracts_nov",
+        "input_value": 498,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "contracts_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 764.1217912814935,
+            "perturbed_output": 764.1788883084104
+          },
+          {
+            "scenario": "bear",
+            "input_id": "contracts_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 53.65150473178596,
+            "perturbed_output": 53.7086017587028
+          },
+          {
+            "scenario": "base",
+            "input_id": "contracts_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 776.4394808765679,
+            "perturbed_output": 776.5519368420078
+          },
+          {
+            "scenario": "base",
+            "input_id": "contracts_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 107.28787583455119,
+            "perturbed_output": 107.40033179999102
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contracts_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 791.2184314089726,
+            "perturbed_output": 791.3973078672852
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contracts_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 138.01682636695585,
+            "perturbed_output": 138.19570282526848
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-09",
+        "scope": "個別墓",
+        "metric": "販売区画数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 176,
+        "input_id": "individual_sales_sep",
+        "input_value": 176,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "individual_sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 764.1217912814935,
+            "perturbed_output": 764.2697696537973
+          },
+          {
+            "scenario": "bear",
+            "input_id": "individual_sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 53.65150473178596,
+            "perturbed_output": 53.799483104089745
+          },
+          {
+            "scenario": "base",
+            "input_id": "individual_sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 776.4394808765679,
+            "perturbed_output": 776.5525969171832
+          },
+          {
+            "scenario": "base",
+            "input_id": "individual_sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 107.28787583455119,
+            "perturbed_output": 107.40099187516648
+          },
+          {
+            "scenario": "bull",
+            "input_id": "individual_sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 791.2184314089726,
+            "perturbed_output": 791.2897190960247
+          },
+          {
+            "scenario": "bull",
+            "input_id": "individual_sales_sep",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 138.01682636695585,
+            "perturbed_output": 138.08811405400792
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-10",
+        "scope": "個別墓",
+        "metric": "販売区画数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 278,
+        "input_id": "individual_sales_oct",
+        "input_value": 278,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "individual_sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 764.1217912814935,
+            "perturbed_output": 764.355529846837
+          },
+          {
+            "scenario": "bear",
+            "input_id": "individual_sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 53.65150473178596,
+            "perturbed_output": 53.88524329712948
+          },
+          {
+            "scenario": "base",
+            "input_id": "individual_sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 776.4394808765679,
+            "perturbed_output": 776.6181528043581
+          },
+          {
+            "scenario": "base",
+            "input_id": "individual_sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 107.28787583455119,
+            "perturbed_output": 107.4665477623414
+          },
+          {
+            "scenario": "bull",
+            "input_id": "individual_sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 791.2184314089726,
+            "perturbed_output": 791.3310335510207
+          },
+          {
+            "scenario": "bull",
+            "input_id": "individual_sales_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 138.01682636695585,
+            "perturbed_output": 138.12942850900396
+          }
+        ]
+      },
+      {
+        "source_id": "S08",
+        "month": "2026-11",
+        "scope": "個別墓",
+        "metric": "販売区画数",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 265,
+        "input_id": "individual_sales_nov",
+        "input_value": 265,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "individual_sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 764.1217912814935,
+            "perturbed_output": 764.3445996261555
+          },
+          {
+            "scenario": "bear",
+            "input_id": "individual_sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 53.65150473178596,
+            "perturbed_output": 53.87431307644795
+          },
+          {
+            "scenario": "base",
+            "input_id": "individual_sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 776.4394808765679,
+            "perturbed_output": 776.6097976422673
+          },
+          {
+            "scenario": "base",
+            "input_id": "individual_sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 107.28787583455119,
+            "perturbed_output": 107.45819260025053
+          },
+          {
+            "scenario": "bull",
+            "input_id": "individual_sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 791.2184314089726,
+            "perturbed_output": 791.3257679832271
+          },
+          {
+            "scenario": "bull",
+            "input_id": "individual_sales_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 138.01682636695585,
+            "perturbed_output": 138.1241629412104
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
