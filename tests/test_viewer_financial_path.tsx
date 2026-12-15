@@ -105,8 +105,8 @@ test("bank 2Q guidance shows disclosed ordinary profit and net income without in
     ];
     const html = renderToStaticMarkup(<FinancialsTable data={transformFinancialRows(rows)} industry="銀行業" loading={false} segments={[]} />);
     const half = html.slice(html.indexOf('data-forecast-quarter="2Q"'));
-    assert.match(half, /売上<\/span><span[^>]*>—/);
-    assert.match(half, /営業利益<\/span><span[^>]*>—/);
+    assert.match(half, /data-metric="sales"[^>]*><span class="pl-summary-value">—/);
+    assert.match(half, /data-metric="profit"[^>]*><span class="pl-summary-value">—/);
     assert.match(half, /経常利益<\/span><span[^>]*>21,000/);
     assert.match(half, /親会社株主帰属純利益<\/span><span[^>]*>14,500/);
     assert.doesNotMatch(half, /取得未完了/);

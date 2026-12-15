@@ -231,7 +231,9 @@ function ForecastMetrics({ record, profit, margin, fyRow }: {
     const amount = profit ? profit.value : record.operating_profit;
     const metric = (column: string, label: string, value: string, refCol: number) => (
         <span className="pl-summary-item" data-metric={column} title={`${label} ${value}`}>
-            <span className="pl-summary-label">{label}</span>
+            {!["売上", "営業利益", "営業利益率"].includes(label) && (
+                <span className="pl-summary-label">{label}</span>
+            )}
             <span className="pl-summary-value" data-formula-ref={half ? undefined : `FY|${fyRow}|${refCol}`}>{value}</span>
         </span>
     );

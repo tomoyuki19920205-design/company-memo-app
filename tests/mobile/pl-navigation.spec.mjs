@@ -8,7 +8,11 @@ test('2Q and FY numbers stay on cumulative PL columns after resizing and scrolli
   await page.locator('.alert-card').first().click();
   const grid = page.locator('.pl-forecast-grid');
   await expect(grid.locator('.pl-summary-period')).toHaveText(['2026-11-30 2Q予想', '2026-11-30 FY予想']);
-  await expect(grid.locator('[data-metric="ordinary"]')).toHaveCount(1);
+  await expect(grid.locator('[data-forecast-quarter="2Q"] .pl-summary-label')).toHaveText(['親会社株主帰属純利益', 'EPS']);
+  await expect(grid.locator('[data-forecast-quarter="FY"] .pl-summary-label')).toHaveText(['経常利益', '親会社株主帰属純利益', 'EPS']);
+  await expect(grid.locator('[data-metric="sales"]')).toHaveText(['1,200', '2,600']);
+  await expect(grid.locator('[data-metric="profit"]')).toHaveText(['99', '458']);
+  await expect(grid.locator('[data-metric="margin"]')).toHaveText(['8.3%', '17.6%']);
   await expect(grid.locator('[data-formula-ref="FY|0|4"]')).toHaveText('458');
   await expect(grid.locator('[data-formula-ref="FY|0|7"]')).toHaveText('126.82円');
 
@@ -22,7 +26,10 @@ test('2Q and FY numbers stay on cumulative PL columns after resizing and scrolli
     const actual = el.closest('.pl-scroll-area').querySelector('tr[data-table="cumulative"][data-period="2026-11-30"]');
     const [half, fy] = el.querySelectorAll('.pl-summary-bar');
     const value = (row, key) => row.querySelector(`[data-metric="${key}"] .pl-summary-value`);
-    const errors = [];
+    const errors = [half, fy].map(row => {
+      const bottoms = Array.from(row.querySelectorAll('.pl-summary-value'), cell => cell.getBoundingClientRect().bottom);
+      return Math.max(...bottoms) - Math.min(...bottoms);
+    });
     for (const [key, col] of [['sales', 2], ['profit', 6], ['margin', 7], ['net'], ['eps']]) {
       const a = value(half, key), b = value(fy, key);
       errors.push(Math.abs(right(a) - right(b)));
