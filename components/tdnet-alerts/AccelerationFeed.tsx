@@ -4,19 +4,71 @@ import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import { filingLink, countTodayPublished, jstDayWindow, uniqueCards, validDetail, type AnalysisSummary, type AnalysisDetail, type DisclosureNotice } from "@/lib/opacc-v2";
 import { verifiedPDFLink } from "@/lib/opacc-pdf-links";
 
+// Keep document metadata for the verified PDF link, never in the reading text.
+function readingText(s: string) {
+  return s.replace(/【(?:会社資料の事実|原本からの計算|AIの推測|検証未了)】/g,"")
+    .replace(/[\[［][^］\]\n]*(?:p\s*[.．]\s*\d+|\d{14}|S\d+)[^］\]\n]*[］\]]/gi,"")
+    .replace(/(?:開示ID|資料ID|source_id)?\s*[:：]?\s*(?:\d{14}|\bS\d+\s+p[.．]\d+)|\bp[.．]\s*\d+|第?\d+\s*(?:ページ|頁)/gi,"")
+    .replace(/^(?:推論|推測)[：:]\s*/,"").replace(/\s+/g," ").trim();
+}
+function lead(card: AnalysisSummary) {
+  const text=readingText(card.factor);
+  const first=text.length<=80 ? text : text.match(/^[^。]+。/)?.[0] ?? text;
+  if(first.startsWith(card.company_name+"の")) {
+    return first.replace(/^[^、。]{1,45}年\d+月期[1-4]Qは、/,"");
+  }
+  return first;
+}
+function periodLabel(card: AnalysisSummary) {
+  const p = card.period;
+  return p.fy_end.replace(/^(\d{4})-0?(\d{1,2})-\d{2}$/, "$1年$2月")+"期 "+p.quarter+"Q";
+}
+function tag(card: AnalysisSummary) {
+  const c=card.calculation;
+  return c.recovery_kind ? c.classification : "加速 ＋"+Number(c.verified_acceleration_pt).toFixed(1)+"pt";
+}
+
+// The first releases predate the brief. Select whole sentences only, without
+// inventing a missing view on guidance or re-running the model.
+function earlierBrief(d: AnalysisDetail) {
+  const sections=d.analysis.sections;
+  function sentences(title: RegExp) {
+    return sections.filter(s=>title.test(s.heading)).flatMap(s=>s.paragraphs)
+      .flatMap(p=>readingText(p).match(/[^。]+。/g) ?? [])
+      .map(s=>s.trim().replace(/^推論：/,""))
+      .filter(s=>s.length>=12 && s.length<=108 && !/百万円|千円|→|検算済み|算定不可|未検証|[0-9]+\.\d{4}/.test(s));
+  }
+  const first=(lines:string[], pattern:RegExp)=>lines.find(line=>pattern.test(line)) ?? "";
+  const reasons=sentences(/^営業|^加速理由|^結論/);
+  const business=sentences(/^事業別/);
+  const future=sentences(/^今後|^持続性/);
+  const risk=sentences(/^上振れ/);
+  const next=sentences(/^次回/);
+  const why=first(business,/伸びが.*上回った/) || first(business,/過去最高|主力/) ||
+    first(reasons,/主因は|背景に|会社は|粗利.*上回った/) || reasons[0] || "";
+  const margin=first(reasons,/粗利.*販管費.*上回った/);
+  const outlook=first(future,/受注残.*下支え|会社は次|利益水準の維持|会社は.*計画/) || future[0] || "";
+  const check=sections.find(s=>s.heading.startsWith("通期予想の検算表"))?.paragraphs.join("") ?? "";
+  const quarters=check.match(/残り([1-3])四半期合計/);
+  const growth=check.match(/必要営業利益YoY：(-?\d+(?:\.\d+)?)%/);
+  const plan=quarters && growth && Number(growth[1])<0 && Number(growth[1])>-100 && Number(growth[1])<=-0.1
+    ? "残り"+Number(quarters[1])*3+"カ月の営業利益は、前年同期を約"+Math.abs(Number(growth[1])).toFixed(1)+"％下回っても通期計画に届く。"
+    : first(sentences(/^通期会社予想/),/計画達成|据え置|必要利益率/);
+  const signal=first(future,/受注は.*前年同期比/);
+  const watch=first(next,/追い|注目|確認したい/) || next[0] || first(future,/次は|確認したい/) || first(future,/持続には/);
+  return {
+    driver:why.replace(/^営業利益YoYが[^。]*加速した主因は/,"主因は")+(margin!==why ? margin : ""),
+    outlook,
+    plan:plan+first(risk,/^下振れ/),
+    next:signal+watch
+  };
+}
 export function AccelerationCard({ card, open }: { card: AnalysisSummary; open: () => void }) {
-  const calc = card.calculation;
-  return <article style={{padding:12, margin:8, border:"1px solid #8196ac", borderRadius:8}}>
-    <button onClick={open} style={{textAlign:"left", width:"100%", background:"transparent", color:"inherit", border:0, cursor:"pointer"}}>
-      <strong>{card.company_name}（{card.ticker}）</strong><br />
-      {card.period.fy_end}期 第{card.period.quarter}四半期 · {calc.recovery_kind ? calc.classification : "営業利益YoY加速"}<br />
-      {calc.recovery_kind ? <>
-        営業損益 { (Number(calc.prior_op_yen)/1e6).toFixed(3) } → { (Number(calc.current_op_yen)/1e6).toFixed(3) } 百万円<br />
-        前年差 ＋{(Number(calc.current_profit_yoy_change_yen)/1e6).toFixed(3)} 百万円
-        {calc.recovery_kind==="loss_reduction" && <> ／ 赤字縮小率 {Number(calc.loss_reduction_pct).toFixed(2)}%</>}
-      </> : <>加速幅 {Number(calc.verified_acceleration_pt).toFixed(2)} pt ／ 利益前年差の改善額 {(Number(calc.profit_yoy_change_improvement_yen)/1000000).toFixed(3)} 百万円</>}<br />
-      <small>{calc.recovery_kind ? "前年損益がゼロ以下のため加速幅は算定せず" : calc.classification} · {card.verification}</small><br />
-      {card.factor}<br /><small>考察完成：{new Date(card.completed_at).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})} JST</small>
+  return <article style={{margin:8, border:"1px solid var(--border,#cbd5e1)", borderRadius:8}}>
+    <button type="button" onClick={open} style={{display:"block",padding:12,textAlign:"left",width:"100%",background:"transparent",color:"inherit",border:0,cursor:"pointer",font:"inherit",lineHeight:1.65,overflowWrap:"anywhere"}}>
+      <strong>{card.company_name}（{card.ticker}）</strong>
+      <div style={{fontSize:12,color:"var(--text-muted,#475569)",marginBottom:6}}>{periodLabel(card)} · {tag(card)}</div>
+      <span style={{fontSize:14}}>{lead(card)}</span>
     </button>
   </article>;
 }
@@ -42,23 +94,47 @@ export function CitationPDF({source,page,quote}: {source: AnalysisDetail["source
     if(id===current.current)setStatus(available?"available":"unavailable");
   };
   return <details onToggle={e=>{if(e.currentTarget.open && !direct)void check();}}>
-    <summary>{source?.id} p.{page} — {source?.title}</summary>
+    <summary style={{cursor:"pointer",margin:"8px 0 0 12px"}}>{readingText(quote) || "引用原文を確認"}</summary>
     {direct ? <><a href={direct} target="_blank" rel="noopener noreferrer">原本PDFを開く</a><small>（分析用の原本と照合済み）</small></> : status==="available" && url ? <><a href={url} target="_blank" rel="noopener noreferrer">原本PDFを開く</a><small>（IR BANK掲載・保存原本と同一PDF）</small></>
-      : status==="unavailable" ? <p role="status">この引用のPDFは現在利用不可です。引用原文は以下で確認できます。<button onClick={()=>void check()}>再確認</button></p>
+      : status==="unavailable" ? <p role="status">この引用のPDFは現在利用不可です。<button onClick={()=>void check()}>再確認</button></p>
       : <p role="status">原本PDFを確認中...</p>}
-    <blockquote style={{whiteSpace:"pre-wrap"}}>{quote}</blockquote>
+
   </details>;
 }
+const smallButton: React.CSSProperties={border:"1px solid var(--border,#cbd5e1)",padding:"6px 12px",borderRadius:7,background:"transparent",color:"inherit",font:"inherit",fontSize:13,cursor:"pointer"};
 export function AccelerationDetail({ detail, onOpenPL }: { detail: AnalysisDetail; onOpenPL?: (ticker: string) => void }) {
-  return <div>
-    <h3>{detail.company_name}（{detail.ticker}）</h3>
-    {onOpenPL && <button onClick={() => onOpenPL(detail.ticker)}>この企業のPLを表示</button>}
-    <p>{detail.calculation.classification_scope}</p><p>{detail.calculation.classification_note}</p>
-    <h4>原本照合済みの企業PL・単独四半期</h4><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{detail.pl}</pre>
-    {detail.analysis.sections.map((s,i) => <section key={i}><h4>{s.heading}</h4>{s.paragraphs.map((p,j)=><p key={j}>{p}</p>)}</section>)}
-    <h4>検証上の制約</h4><ul>{detail.limitations.map((v,i)=><li key={i}>{v}</li>)}</ul>
-    <h4>引用原文</h4>{detail.analysis.evidence.map((e,i)=><CitationPDF key={i} source={detail.source_index.find(s=>s.id===e.source_id)} page={e.page} quote={e.quote}/>)}
-  </div>;
+  const brief=detail.analysis.brief ?? earlierBrief(detail);
+  const rows=[
+    ["利益が改善した理由",brief.driver],
+    ["この勢いは続くか",brief.outlook],
+    ["通期計画の見方",brief.plan],
+    ["次の決算で見る点",brief.next]
+  ].filter(([,line])=>line);
+  const documents=detail.source_index.map(source=>({source,refs:detail.analysis.evidence.filter(e=>e.source_id===source.id)})).filter(d=>d.refs.length);
+  const scope=detail.limitations.find(line=>line.startsWith("当期と前年を継続事業ベース"))?.split("。").slice(0,2).join("。");
+  return <article style={{padding:"0 clamp(16px,4vw,32px) 26px",fontSize:15,lineHeight:1.85,overflowWrap:"anywhere",textAlign:"left"}}>
+    <header style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",justifyContent:"space-between",marginBottom:18}}>
+      <div>
+        <h3 style={{fontSize:17,margin:0}}>{detail.company_name}（{detail.ticker}）</h3>
+        <div style={{fontSize:13,color:"var(--text-muted,#475569)"}}>{periodLabel(detail)} · {tag(detail)}</div>
+      </div>
+      {onOpenPL && <button type="button" style={smallButton} onClick={() => onOpenPL(detail.ticker)}>この企業のPLを表示</button>}
+    </header>
+    <p style={{margin:0,padding:"12px 16px",borderLeft:"4px solid var(--primary,#2563eb)",borderRadius:6,background:"var(--primary-light,#eff6ff)",fontWeight:700,fontSize:17,lineHeight:1.7}}>{lead(detail)}</p>
+    {rows.map(([title,line])=><section key={title} style={{marginTop:20}}>
+      <h4 style={{fontSize:15,margin:"0 0 4px",fontWeight:700}}>{title}</h4>
+      <p style={{margin:0}}>{readingText(line)}</p>
+    </section>)}
+    {documents.length>0 && <details style={{borderTop:"1px solid var(--border,#cbd5e1)",paddingTop:12,marginTop:24,fontSize:13}}>
+      <summary style={{cursor:"pointer"}}>決算資料・引用原文</summary>
+      {detail.period.quarter===4 && <p>第4四半期は通期から第3四半期累計を引いた単独の実績です。</p>}
+      {scope && <p>{readingText(scope)}。</p>}
+      {documents.map(({source,refs})=><details key={source.id} style={{marginTop:10}}>
+        <summary style={{cursor:"pointer"}}>{readingText(source.title) || "決算資料"}</summary>
+        {refs.map((e,i)=><CitationPDF key={i} source={source} page={e.page} quote={e.quote}/>)}
+      </details>)}
+    </details>}
+  </article>;
 }
 function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
   const enabled=process.env.NEXT_PUBLIC_OPACC_V2_DISPLAY_ENABLED === "1";
@@ -139,8 +215,11 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
     {error && <p role="status">{error}</p>}{loading && <p role="status">考察を読み込み中...</p>}
     {cards.map(card=><AccelerationCard key={card.card_id} card={card} open={()=>void open(card)} />)}
     </div>
-    {detail && <dialog open aria-label="営業利益加速の考察全文" style={{position:"fixed",inset:24,zIndex:1100,maxWidth:960,width:"90vw",maxHeight:"90vh",overflowY:"auto",background:"var(--bg-primary,white)",color:"var(--text-primary,#172a3c)"}}>
-      <button onClick={()=>{requestId.current++;setDetail(null);}}>閉じる</button><AccelerationDetail detail={detail} onOpenPL={onOpenPL ? ticker=>{requestId.current++;setDetail(null);onOpenPL(ticker);} : undefined}/>
+    {detail && <dialog open aria-label="営業利益加速の分析" style={{position:"fixed",inset:0,margin:"auto",zIndex:1100,width:"min(740px,94vw)",maxHeight:"90dvh",boxSizing:"border-box",border:"1px solid var(--border,#cbd5e1)",borderRadius:14,boxShadow:"0 14px 60px #0003",padding:0,overflowY:"auto",overscrollBehavior:"contain",background:"var(--card-bg,white)",color:"var(--text,#172a3c)"}}>
+      <div style={{display:"flex",justifyContent:"flex-end",padding:"10px 16px",position:"sticky",top:0,background:"inherit"}}>
+        <button type="button" style={smallButton} onClick={()=>{requestId.current++;setDetail(null);}}>閉じる</button>
+      </div>
+      <AccelerationDetail detail={detail} onOpenPL={onOpenPL ? ticker=>{requestId.current++;setDetail(null);onOpenPL(ticker);} : undefined}/>
     </dialog>}
   </section>;
 }
