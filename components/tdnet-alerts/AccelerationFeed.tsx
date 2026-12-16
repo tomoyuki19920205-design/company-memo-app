@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import { filingLink, countTodayPublished, jstDayWindow, uniqueCards, validDetail, type AnalysisSummary, type AnalysisDetail, type DisclosureNotice } from "@/lib/opacc-v2";
 import { verifiedPDFLink } from "@/lib/opacc-pdf-links";
@@ -63,13 +63,63 @@ function earlierBrief(d: AnalysisDetail) {
     next:signal+watch
   };
 }
-export function AccelerationCard({ card, open }: { card: AnalysisSummary; open: () => void }) {
-  return <article style={{margin:8, border:"1px solid var(--border,#cbd5e1)", borderRadius:8}}>
-    <button type="button" onClick={open} style={{display:"block",padding:12,textAlign:"left",width:"100%",background:"transparent",color:"inherit",border:0,cursor:"pointer",font:"inherit",lineHeight:1.65,overflowWrap:"anywhere"}}>
-      <strong>{card.company_name}（{card.ticker}）</strong>
-      <div style={{fontSize:12,color:"var(--text-muted,#475569)",marginBottom:6}}>{periodLabel(card)} · {tag(card)}</div>
-      <span style={{fontSize:14}}>{lead(card)}</span>
+type OpenReport = { key: string } & (
+  | { status: "loading" | "error" }
+  | { status: "ready"; detail: AnalysisDetail }
+);
+const reportKey = (card: AnalysisSummary) => card.card_id + ":" + card.revision;
+
+function AccelerationCard({ card, report, toggle, onOpenPL }: {
+  card: AnalysisSummary;
+  report: OpenReport | null;
+  toggle: () => void;
+  onOpenPL?: (ticker: string) => void;
+}) {
+  const bodyId=useId();
+  const item=useRef<HTMLElement>(null);
+  const expanded=report!==null;
+  useLayoutEffect(()=>{
+    // Move only the report list. scrollIntoView would also move the TDnet pane.
+    const node=item.current;
+    const list=node?.parentElement;
+    if (!node || !list || !expanded) return;
+    const reveal=()=>{
+      list.scrollTop+=node.getBoundingClientRect().top-list.getBoundingClientRect().top-5;
+    };
+    if (list.clientHeight) {reveal();return;}
+    // The mobile PL pane hides the list. Reveal the report when the list returns.
+    const observer=new ResizeObserver(()=>{
+      if (!list.clientHeight) return;
+      observer.disconnect();
+      reveal();
+    });
+    observer.observe(list);
+    return ()=>observer.disconnect();
+  },[expanded,report?.status]);
+  return <article ref={item} style={{margin:6,border:"1px solid",borderColor:expanded?"var(--primary,#2563eb)":"var(--border,#cbd5e1)",borderRadius:8}}>
+    <button type="button" aria-expanded={expanded} aria-controls={bodyId}
+      onClick={event=>{
+        const node=item.current;
+        const list=node?.parentElement;
+        if (expanded && node && list) {
+          list.scrollTop+=Math.min(0,node.getBoundingClientRect().top-list.getBoundingClientRect().top-5);
+        }
+        event.currentTarget.focus({preventScroll:true});
+        toggle();
+      }}
+      style={{position:expanded?"sticky":"relative",top:0,zIndex:1,display:"block",padding:"9px 11px",textAlign:"left",width:"100%",background:"var(--card-bg,white)",color:"inherit",border:0,borderRadius:7,cursor:"pointer",font:"inherit",lineHeight:1.55,overflowWrap:"anywhere"}}>
+      <span style={{display:"flex",alignItems:"center",gap:6}}>
+        <strong style={{flex:1,minWidth:0,fontSize:14}}>{card.company_name}（{card.ticker}）</strong>
+        <span style={{flexShrink:0,fontSize:12}}><span aria-hidden="true">{expanded?"▲":"▼"}</span> {expanded?"閉じる":"開く"}</span>
+      </span>
+      <span style={{display:"block",fontSize:12,color:"var(--text-muted,#475569)"}}>{periodLabel(card)} · {tag(card)}</span>
+      {!expanded && <span style={{display:"block",fontSize:14,marginTop:6}}>{lead(card)}</span>}
     </button>
+    <div id={bodyId} hidden={!expanded} aria-busy={report?.status==="loading"}>
+      {report?.status==="loading" && <p role="status" style={{padding:12}}>考察を読み込み中...</p>}
+      {report?.status==="error" && <p role="status" style={{padding:12}}>考察を取得できませんでした。カードを閉じてもう一度開いてください。</p>}
+      {report?.status==="ready" && <AccelerationDetail detail={report.detail} onOpenPL={onOpenPL} />}
+    </div>
   </article>;
 }
 type PDFStatus = "idle" | "checking" | "available" | "unavailable";
@@ -112,16 +162,10 @@ export function AccelerationDetail({ detail, onOpenPL }: { detail: AnalysisDetai
   ].filter(([,line])=>line);
   const documents=detail.source_index.map(source=>({source,refs:detail.analysis.evidence.filter(e=>e.source_id===source.id)})).filter(d=>d.refs.length);
   const scope=detail.limitations.find(line=>line.startsWith("当期と前年を継続事業ベース"))?.split("。").slice(0,2).join("。");
-  return <article style={{padding:"0 clamp(16px,4vw,32px) 26px",fontSize:15,lineHeight:1.85,overflowWrap:"anywhere",textAlign:"left"}}>
-    <header style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",justifyContent:"space-between",marginBottom:18}}>
-      <div>
-        <h3 style={{fontSize:17,margin:0}}>{detail.company_name}（{detail.ticker}）</h3>
-        <div style={{fontSize:13,color:"var(--text-muted,#475569)"}}>{periodLabel(detail)} · {tag(detail)}</div>
-      </div>
-      {onOpenPL && <button type="button" style={smallButton} onClick={() => onOpenPL(detail.ticker)}>この企業のPLを表示</button>}
-    </header>
-    <p style={{margin:0,padding:"12px 16px",borderLeft:"4px solid var(--primary,#2563eb)",borderRadius:6,background:"var(--primary-light,#eff6ff)",fontWeight:700,fontSize:17,lineHeight:1.7}}>{lead(detail)}</p>
-    {rows.map(([title,line])=><section key={title} style={{marginTop:20}}>
+  return <div style={{padding:"0 11px 14px",fontSize:14,lineHeight:1.8,overflowWrap:"anywhere",textAlign:"left"}}>
+    <p style={{margin:0,padding:"9px 10px",borderLeft:"3px solid var(--primary,#2563eb)",borderRadius:6,background:"var(--primary-light,#eff6ff)",fontWeight:700,fontSize:15,lineHeight:1.7}}>{lead(detail)}</p>
+    {onOpenPL && <button type="button" style={{...smallButton,marginTop:10}} onClick={() => onOpenPL(detail.ticker)}>この企業のPLを表示</button>}
+    {rows.map(([title,line])=><section key={title} style={{marginTop:14}}>
       <h4 style={{fontSize:15,margin:"0 0 4px",fontWeight:700}}>{title}</h4>
       <p style={{margin:0}}>{readingText(line)}</p>
     </section>)}
@@ -134,7 +178,7 @@ export function AccelerationDetail({ detail, onOpenPL }: { detail: AnalysisDetai
         {refs.map((e,i)=><CitationPDF key={i} source={source} page={e.page} quote={e.quote}/>)}
       </details>)}
     </details>}
-  </article>;
+  </div>;
 }
 function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
   const enabled=process.env.NEXT_PUBLIC_OPACC_V2_DISPLAY_ENABLED === "1";
@@ -143,9 +187,8 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
   const panelId=useId();
   const [notices,setNotices]=useState<DisclosureNotice[]>([]);
   const [now,setNow]=useState(()=>Date.now());
-  const [detail,setDetail]=useState<AnalysisDetail|null>(null);
-  const requestId=useRef(0);
-  const [error,setError]=useState("");const [loading,setLoading]=useState(false);
+  const [report,setReport]=useState<OpenReport|null>(null);
+  const [error,setError]=useState("");
   useEffect(()=>{
     if (!enabled) return;
     let alive=true;let inFlight=false;
@@ -163,6 +206,7 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
         const published=uniqueCards(summaries);
         if(!alive)return;
         setCards(published);setError("");
+        setReport(current=>current && published.some(c=>reportKey(c)===current.key) ? current : null);
         // Independent of the normal notification pane's date, search and category filters.
         const tickers=[...new Set(published.filter(c=>/^\d{14}$/.test(c.disclosure_id??"")).map(c=>c.ticker))];
         const day=jstDayWindow(checkedAt);const today:DisclosureNotice[]=[];
@@ -186,41 +230,43 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
     const tickDay=()=>{const time=Date.now();setNow(time);dayTimer=setTimeout(tickDay,jstDayWindow(time).end-time+10);};
     tickDay();document.addEventListener("visibilitychange",refresh);
     void load();const timer=setInterval(()=>void load(),60000);
-    return ()=>{alive=false;requestId.current++;clearInterval(timer);clearTimeout(dayTimer);document.removeEventListener("visibilitychange",refresh);};
+    return ()=>{alive=false;clearInterval(timer);clearTimeout(dayTimer);document.removeEventListener("visibilitychange",refresh);};
   },[enabled]);
   if (!enabled) return null;
-  const open=async(card: AnalysisSummary)=>{
-    const current=++requestId.current;
-    setLoading(true);setDetail(null);
+  const toggleReport=async(card: AnalysisSummary)=>{
+    const key=reportKey(card);
+    if (report?.key===key) {setReport(null);return;}
+    // A second click, another selection or a new revision invalidates this request.
+    const pending: OpenReport={key,status:"loading"};
+    setReport(pending);
+    // Follow the user's click, never a late detail response or background refresh.
+    onOpenPL?.(card.ticker);
     try {
       const {data,error}=await createSupabaseBrowser().from("opacc_v2_cards").select("payload").eq("card_id",card.card_id).eq("revision",card.revision).single();
-      if (current!==requestId.current) return;
-      if (error || !validDetail(data?.payload,card)) throw new Error("detail unavailable");
-      setDetail(data.payload);setError("");
-    } catch { if (current===requestId.current) setError("考察の取得・検証に失敗しました。カードの更新後に再度お試しください。"); }
-    finally {if (current===requestId.current) setLoading(false);}
+      const detail:unknown=data?.payload;
+      if (error || !validDetail(detail,card)) throw new Error("detail unavailable");
+      setReport(current=>current===pending ? {key,status:"ready",detail} : current);
+    } catch {
+      setReport(current=>current===pending ? {key,status:"error"} : current);
+    }
   };
   const newCount=countTodayPublished(cards,notices,now);
   const label=`営業利益YoY加速分析（${cards.length}件）${newCount>0 ? ` 新着あり ${newCount}件` : ""}`;
   return <section aria-label="営業利益YoY加速の分析" style={{minWidth:0,flexShrink:0}}>
     <button type="button" aria-expanded={expanded} aria-controls={panelId} aria-label={label} title={label}
-      onClick={()=>{setExpanded(v=>!v);if(expanded){requestId.current++;setDetail(null);setLoading(false);}}}
+      onClick={()=>{setExpanded(v=>!v);setReport(null);}}
       style={{display:"flex",alignItems:"center",gap:5,width:"100%",minWidth:0,boxSizing:"border-box",padding:"8px 10px",border:0,borderBottom:"1px solid var(--border,#8196ac)",background:"var(--card-bg,transparent)",color:"inherit",fontSize:12,lineHeight:"18px",textAlign:"left",cursor:"pointer"}}>
       <span aria-hidden="true" style={{flexShrink:0}}>{expanded ? "▼" : "▶"}</span>
       <span style={{minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>営業利益YoY加速分析</span>
       <span style={{flexShrink:0,whiteSpace:"nowrap"}}>（{cards.length}件）</span>
       {newCount>0 && <span style={{marginLeft:"auto",flexShrink:0,whiteSpace:"nowrap",fontSize:11,color:"var(--warning,#b45309)"}}>● 新着あり {newCount}件</span>}
     </button>
-    <div id={panelId} hidden={!expanded} style={{maxHeight:"min(42vh,420px)",overflowY:"auto",overscrollBehavior:"contain"}}>
-    {error && <p role="status">{error}</p>}{loading && <p role="status">考察を読み込み中...</p>}
-    {cards.map(card=><AccelerationCard key={card.card_id} card={card} open={()=>void open(card)} />)}
+    <div id={panelId} hidden={!expanded} style={{maxHeight:"min(42vh,420px)",overflowY:"auto",overflowAnchor:"none",overscrollBehavior:"contain",scrollPaddingTop:66}}>
+      {error && <p role="status">{error}</p>}
+      {cards.map(card=><AccelerationCard key={reportKey(card)} card={card}
+        report={report?.key===reportKey(card) ? report : null}
+        toggle={()=>void toggleReport(card)} onOpenPL={onOpenPL}/>)}
     </div>
-    {detail && <dialog open aria-label="営業利益加速の分析" style={{position:"fixed",inset:0,margin:"auto",zIndex:1100,width:"min(740px,94vw)",maxHeight:"90dvh",boxSizing:"border-box",border:"1px solid var(--border,#cbd5e1)",borderRadius:14,boxShadow:"0 14px 60px #0003",padding:0,overflowY:"auto",overscrollBehavior:"contain",background:"var(--card-bg,white)",color:"var(--text,#172a3c)"}}>
-      <div style={{display:"flex",justifyContent:"flex-end",padding:"10px 16px",position:"sticky",top:0,background:"inherit"}}>
-        <button type="button" style={smallButton} onClick={()=>{requestId.current++;setDetail(null);}}>閉じる</button>
-      </div>
-      <AccelerationDetail detail={detail} onOpenPL={onOpenPL ? ticker=>{requestId.current++;setDetail(null);onOpenPL(ticker);} : undefined}/>
-    </dialog>}
   </section>;
 }
 class FeedBoundary extends React.Component<{children: React.ReactNode},{failed:boolean}> {

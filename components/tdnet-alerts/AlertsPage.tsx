@@ -1751,7 +1751,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
             if (!/^[0-9A-Z]{4}$/.test(ticker)) return;
             setMobilePane("company");
             setRightPaneTab("company");
-            viewerRef.current?.loadTicker(ticker, "pl");
+            viewerRef.current?.loadTicker(ticker, viewerDestinationForEvent("earnings"));
           }} />
           <div className="alerts-list-controls">
             {loadError && (
