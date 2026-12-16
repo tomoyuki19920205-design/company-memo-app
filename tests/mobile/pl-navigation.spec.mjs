@@ -2,6 +2,33 @@ import { test, expect } from '@playwright/test';
 
 test.use({ isMobile: false, hasTouch: false });
 
+test('company search puts PL and guidance at the same position as an alert', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 720 });
+  await page.goto('/?screen=tdnet&plFixture=half');
+  await page.locator('.alert-card').first().click();
+  const body = page.locator('.company-viewer-scroll-body');
+  const input = page.locator('#ticker-input');
+  const scrollTop = () => body.evaluate(el => el.scrollTop);
+  await expect(body.locator('[data-forecast-quarter="FY"]')).toContainText('2,600');
+  await expect.poll(scrollTop).toBeGreaterThan(0);
+  const alertPosition = await scrollTop();
+
+  for (const action of ['load', 'enter', 'candidate']) {
+    await test.step(action, async () => {
+      await body.evaluate(el => { el.scrollTop = 0; });
+      await input.fill('');
+      await input.fill(action === 'candidate' ? '418' : '418A');
+      const candidate = page.locator('.search-dropdown-item').filter({ hasText: '418A' });
+      await expect(candidate).toBeVisible();
+      if (action === 'load') await page.getByRole('button', { name: '読込', exact: true }).click();
+      else if (action === 'enter') await input.press('Enter');
+      else await candidate.click();
+      await expect(input).toHaveValue('418A');
+      await expect.poll(scrollTop).toBeCloseTo(alertPosition, 0);
+    });
+  }
+});
+
 test('2Q and FY numbers stay on cumulative PL columns after resizing and scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 768 });
   await page.goto('/?screen=tdnet&plFixture=half');

@@ -862,16 +862,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         }
     }, []);
 
-    // ---- 候補選択 ----
-    const handleSelectCandidate = useCallback(
-        (ticker: string) => {
-            requestViewerNavigation(ticker);
-        },
-        [requestViewerNavigation],
-    );
-
     const handleSearchLoad = useCallback((ticker?: string) => {
-        requestViewerNavigation(ticker ?? tickerInput);
+        requestViewerNavigation(ticker ?? tickerInput, "plWithForecast");
     }, [requestViewerNavigation, tickerInput]);
 
     const handlePLRowClick = useCallback((period: string, quarter: string) => {
@@ -1293,7 +1285,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 tickerInput={tickerInput}
                 onTickerChange={setTickerInput}
                 onLoad={handleSearchLoad}
-                onSelectCandidate={handleSelectCandidate}
+                onSelectCandidate={handleSearchLoad}
                 loading={status === "loading"}
                 activeTicker={activeTicker}
                 companyName={companyInfo?.companyName || null}
