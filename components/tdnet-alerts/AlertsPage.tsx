@@ -1747,7 +1747,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
           ref={listPaneRef}
           style={{ width: leftPaneWidth, flexShrink: 0 }}
         >
-          <AccelerationFeed onOpenPL={ticker => {
+          <AccelerationFeed selectedDate={selectedDate} onOpenPL={ticker => {
             if (!/^[0-9A-Z]{4}$/.test(ticker)) return;
             setMobilePane("company");
             setRightPaneTab("company");

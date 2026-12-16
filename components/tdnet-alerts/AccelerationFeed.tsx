@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
-import { filingLink, countTodayPublished, jstDayWindow, uniqueCards, validDetail, type AnalysisSummary, type AnalysisDetail, type DisclosureNotice } from "@/lib/opacc-v2";
+import { filingLink, cardsForDisclosureDay, countTodayPublished, jstDayWindow, uniqueCards, validDetail, type AnalysisSummary, type AnalysisDetail, type DisclosureNotice } from "@/lib/opacc-v2";
 import { verifiedPDFLink } from "@/lib/opacc-pdf-links";
 
 // Keep document metadata for the verified PDF link, never in the reading text.
@@ -180,17 +180,21 @@ export function AccelerationDetail({ detail, onOpenPL }: { detail: AnalysisDetai
     </details>}
   </div>;
 }
-function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
+type FeedProps = { selectedDate: string | null; onOpenPL?: (ticker: string) => void };
+function Feed({selectedDate,onOpenPL}: FeedProps) {
   const enabled=process.env.NEXT_PUBLIC_OPACC_V2_DISPLAY_ENABLED === "1";
-  const [cards,setCards]=useState<AnalysisSummary[]>([]);
+  const [published,setPublished]=useState<AnalysisSummary[]>([]);
   const [expanded,setExpanded]=useState(false);
   const panelId=useId();
   const [notices,setNotices]=useState<DisclosureNotice[]>([]);
   const [now,setNow]=useState(()=>Date.now());
   const [report,setReport]=useState<OpenReport|null>(null);
   const [error,setError]=useState("");
+  const [lookupError,setLookupError]=useState(false);
+  const [resolvedDate,setResolvedDate]=useState<string | null>(null);
   useEffect(()=>{
     if (!enabled) return;
+    setReport(null);
     let alive=true;let inFlight=false;
     const load=async()=>{
       if(inFlight)return;
@@ -205,11 +209,10 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
         }
         const published=uniqueCards(summaries);
         if(!alive)return;
-        setCards(published);setError("");
-        setReport(current=>current && published.some(c=>reportKey(c)===current.key) ? current : null);
-        // Independent of the normal notification pane's date, search and category filters.
-        const tickers=[...new Set(published.filter(c=>/^\d{14}$/.test(c.disclosure_id??"")).map(c=>c.ticker))];
-        const day=jstDayWindow(checkedAt);const today:DisclosureNotice[]=[];
+        const tickers=[...new Set(published.filter(c=>!c.pilot?.disclosed_at && /^\d{14}$/.test(c.disclosure_id??"")).map(c=>c.ticker))];
+        const day=jstDayWindow(selectedDate ? Date.parse(selectedDate+"T00:00:00+09:00") : checkedAt);
+        const matched:DisclosureNotice[]=[];
+        let failed=false;
         try {
           for(let i=0;i<tickers.length;i+=50){
             for(let offset=0;;offset+=100){
@@ -217,11 +220,17 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
                 .in("ticker",tickers.slice(i,i+50)).gte("disclosed_at",new Date(day.start).toISOString()).lt("disclosed_at",new Date(day.end).toISOString())
                 .order("disclosed_at",{ascending:false}).order("id").range(offset,offset+99);
               if(error)throw error;
-              today.push(...(data??[]));if((data??[]).length<100)break;
+              if (!alive) return;
+              matched.push(...(data??[]));if((data??[]).length<100)break;
             }
           }
-          if(alive)setNotices(today);
-        } catch {if(alive)setNotices([]);} // Unknown disclosure dates must not create a new badge.
+        } catch {failed=true;}
+        if (!alive) return;
+        const known=failed ? [] : matched;
+        const visible=selectedDate ? cardsForDisclosureDay(published,known,selectedDate,checkedAt) : published;
+        setPublished(published);setNotices(known);setError("");
+        setLookupError(failed);setResolvedDate(selectedDate);
+        setReport(current=>current && visible.some(c=>reportKey(c)===current.key) ? current : null);
       } catch { if (alive) {setNotices([]);setError("利益加速の分析情報を取得できません。通常の決算通知は利用できます。");} }
       finally {inFlight=false;}
     };
@@ -231,8 +240,9 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
     tickDay();document.addEventListener("visibilitychange",refresh);
     void load();const timer=setInterval(()=>void load(),60000);
     return ()=>{alive=false;clearInterval(timer);clearTimeout(dayTimer);document.removeEventListener("visibilitychange",refresh);};
-  },[enabled]);
+  },[enabled,selectedDate]);
   if (!enabled) return null;
+  const cards=selectedDate ? cardsForDisclosureDay(published,notices,selectedDate,now) : published;
   const toggleReport=async(card: AnalysisSummary)=>{
     const key=reportKey(card);
     if (report?.key===key) {setReport(null);return;}
@@ -250,7 +260,7 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
       setReport(current=>current===pending ? {key,status:"error"} : current);
     }
   };
-  const newCount=countTodayPublished(cards,notices,now);
+  const newCount=selectedDate && selectedDate!==jstDayWindow(now).key ? 0 : countTodayPublished(cards,notices,now);
   const label=`営業利益YoY加速分析（${cards.length}件）${newCount>0 ? ` 新着あり ${newCount}件` : ""}`;
   return <section aria-label="営業利益YoY加速の分析" style={{minWidth:0,flexShrink:0}}>
     <button type="button" aria-expanded={expanded} aria-controls={panelId} aria-label={label} title={label}
@@ -261,8 +271,12 @@ function Feed({onOpenPL}: {onOpenPL?: (ticker: string) => void}) {
       <span style={{flexShrink:0,whiteSpace:"nowrap"}}>（{cards.length}件）</span>
       {newCount>0 && <span style={{marginLeft:"auto",flexShrink:0,whiteSpace:"nowrap",fontSize:11,color:"var(--warning,#b45309)"}}>● 新着あり {newCount}件</span>}
     </button>
-    <div id={panelId} hidden={!expanded} style={{maxHeight:"min(42vh,420px)",overflowY:"auto",overflowAnchor:"none",overscrollBehavior:"contain",scrollPaddingTop:66}}>
+    <div id={panelId} className="acceleration-report-list" hidden={!expanded} style={{maxHeight:"min(42vh,420px)",overflowY:"auto",overflowAnchor:"none",overscrollBehavior:"contain",scrollPaddingTop:66}}>
       {error && <p role="status">{error}</p>}
+      {!error && selectedDate && lookupError && <p role="status" style={{padding:10}}>一部のレポートの開示日を確認できませんでした。</p>}
+      {!error && !lookupError && cards.length===0 && <p role="status" style={{padding:10}}>
+        {resolvedDate!==selectedDate ? "読み込み中..." : selectedDate ? "選択した日に開示された決算のレポートはありません。" : "レポートはありません。"}
+      </p>}
       {cards.map(card=><AccelerationCard key={reportKey(card)} card={card}
         report={report?.key===reportKey(card) ? report : null}
         toggle={()=>void toggleReport(card)} onOpenPL={onOpenPL}/>)}
@@ -273,4 +287,4 @@ class FeedBoundary extends React.Component<{children: React.ReactNode},{failed:b
   state={failed:false};static getDerivedStateFromError(){return {failed:true};}
   render(){return this.state.failed ? <p role="status">利益加速分析の表示を保留しています。</p> : this.props.children;}
 }
-export default function AccelerationFeed({onOpenPL}: {onOpenPL?: (ticker: string) => void}){return <FeedBoundary><Feed onOpenPL={onOpenPL}/></FeedBoundary>;}
+export default function AccelerationFeed(props: FeedProps){return <FeedBoundary><Feed {...props}/></FeedBoundary>;}

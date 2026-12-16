@@ -3381,6 +3381,41 @@ textarea::placeholder {
   border-right: 1px solid var(--border);
 }
 
+/* Leave a clear gap between the two independent vertical scrollbars. */
+@media (any-pointer: fine) {
+  .alerts-list-pane {
+    --alerts-thumb: #73869d;
+    --alerts-thumb-hover: #aabdd3;
+  }
+
+  .alerts-list-pane .acceleration-report-list {
+    margin-inline-end: 10px;
+    --alerts-thumb: #498ce3;
+    --alerts-thumb-hover: #84baff;
+  }
+
+  /* Give the wider outer bar 12px before the date controls wrap. */
+  .alerts-list-pane .filter-category-select {
+    flex: 1 1 148px;
+  }
+
+  :is(.alerts-list-pane, .acceleration-report-list)::-webkit-scrollbar {
+    width: 20px;
+  }
+
+  :is(.alerts-list-pane, .acceleration-report-list)::-webkit-scrollbar-thumb:vertical {
+    min-height: 48px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: var(--alerts-thumb) padding-box;
+  }
+
+  :is(.alerts-list-pane, .acceleration-report-list)::-webkit-scrollbar-thumb:vertical:hover,
+  :is(.alerts-list-pane, .acceleration-report-list)::-webkit-scrollbar-thumb:vertical:active {
+    background-color: var(--alerts-thumb-hover);
+  }
+}
+
 /* ペイン境界ドラッガー */
 .pane-divider {
   width: 5px;

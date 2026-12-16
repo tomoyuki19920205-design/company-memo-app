@@ -1,6 +1,7 @@
 export interface AnalysisSummary {
   schema: 1; card_id: string; revision: string; ticker: string; company_name: string;
   disclosure_id?: string;
+  pilot?: { disclosed_at?: string | null };
   period: { fy_end: string; quarter: number; standard: string; scope: string };
   calculation: { candidate: boolean; classification: string; verified_acceleration_pt: string | null;
     recovery_kind?: "turnaround" | "loss_reduction"; prior_op_yen?: string; current_op_yen?: string;
@@ -75,22 +76,30 @@ function noticeDocumentId(value: string | null): string | undefined {
     return /\/1401(\d{14})\.pdf$/i.exec(u.pathname)?.[1];
   } catch { return undefined; }
 }
-/** Input cards come only from the published cards table, never jobs or version history. */
-export function countTodayPublished(cards: AnalysisSummary[], notices: DisclosureNotice[], now: number): number {
-  const {start,end}=jstDayWindow(now);
+/** Use the announcement time, never a date encoded in the document ID or the report completion time. */
+export function cardsForDisclosureDay(cards: AnalysisSummary[], notices: DisclosureNotice[], day: string, now: number) {
+  const start=Date.parse(day+"T00:00:00+09:00");
+  const onDay=(time:number)=>time>=start && time<start+DAY && time<=now;
   const announced = new Set<string>();
   for (const notice of notices) {
-    const time=zonedInstant(notice.disclosed_at);
-    if (!Number.isFinite(time) || time<start || time>=end || time>now) continue;
+    if (!onDay(zonedInstant(notice.disclosed_at))) continue;
     for (const url of [notice.pdf_url,notice.source_url]) {
       const id=noticeDocumentId(url);if(id)announced.add(`${notice.ticker}:${id}`);
     }
   }
+  return cards.filter(card=>{
+    const time=zonedInstant(card.pilot?.disclosed_at ?? null);
+    if (Number.isFinite(time)) return onDay(time);
+    // Older cards have no embedded timestamp. Require both issuer and exact disclosure.
+    return announced.has(card.ticker+":"+card.disclosure_id);
+  });
+}
+/** Input cards come only from the published cards table, never jobs or version history. */
+export function countTodayPublished(cards: AnalysisSummary[], notices: DisclosureNotice[], now: number): number {
   const counted = new Set<string>();
-  for (const card of cards) {
+  for (const card of cardsForDisclosureDay(cards,notices,jstDayWindow(now).key,now)) {
     const completed=zonedInstant(card.completed_at);
-    if (/^\d{14}$/.test(card.disclosure_id??"") && Number.isFinite(completed) && completed<=now &&
-        announced.has(`${card.ticker}:${card.disclosure_id}`)) counted.add(card.card_id);
+    if (/^\d{14}$/.test(card.disclosure_id??"") && Number.isFinite(completed) && completed<=now) counted.add(card.card_id);
   }
   return counted.size;
 }
