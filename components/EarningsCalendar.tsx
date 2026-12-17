@@ -109,7 +109,7 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
       .catch(e=>{if(e.name!=="AbortError"){setDetailError(e.message);setDetailLoading(false);}});
     return ()=>controller.abort();
   },[selected,date,version,rows,representative?.id]);
-  useEffect(()=>{if(selected && current?.financialsAvailable!==false) viewerRef.current?.loadTicker(selected);},[selected,current?.financialsAvailable]);
+  useEffect(()=>{if(selected && current?.financialsAvailable!==false) viewerRef.current?.loadTicker(selected,"plWithForecast");},[selected,current?.financialsAvailable]);
   const filtered=useMemo(()=>sortCalendarRows(rows.filter(r=>`${r.code} ${r.companyName}`.toLowerCase().includes(search.toLowerCase())),sort,ascending),[rows,search,sort,ascending]);
   const unknownFiltered=(unresolved??[]).filter(r=>`${r.code} ${r.companyName}`.toLowerCase().includes(unknownSearch.toLowerCase()));
   const unknownReason=(r:UnresolvedCompany)=>r.reason==='request_failed'?'取得失敗':r.reason==='not_checked'?'未取得':'対象期間の日程未掲載';
