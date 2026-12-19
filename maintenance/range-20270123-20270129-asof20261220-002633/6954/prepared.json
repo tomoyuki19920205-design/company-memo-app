@@ -1,0 +1,68 @@
+{
+  "code": "6954",
+  "sourceName": "ファナック",
+  "sourceDateBucket": "2027-01-26",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/26)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270126&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-20T00:27:08+09:00",
+  "sourceSha256": "3fa322a7d60019a05c8982942b7fab911fa00bab49b2ea18533581ccdf433ffd",
+  "dateStatus": "site_estimate",
+  "companyName": "ファナック株式会社",
+  "registryCompany": {
+    "code": "6954",
+    "companyName": "ファナック",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "電気機器",
+    "companyId": "tse:6954",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1976-11-10",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:03:43.581473+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "6954",
+    "viewerName": "ファナック",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-26",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf に、日本基準・連結、当中間期2026年4月1日～9月30日、通期2026年4月1日～2027年3月31日、百万円単位の記載がある。https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202512.pdf では前年第3四半期累計が2025年4月1日～12月31日。これらと候補の2027年3月期第3四半期を照合し、対象単独期間を2026年10月1日～12月31日と特定。確認した公式資料に決算期変更・変則決算・20日締めの記載はない。公式決算資料一覧の最新掲載は当期中間決算。",
+  "scheduleSource": "https://www.fanuc.co.jp/ja/ir/announce/ および公式サイト検索では、2027年3月期第3四半期の正式な発表予定日を確認できなかった。2026年1月26日は前年第3四半期の発表日であり、今回の日付へ転用しない。"
+}

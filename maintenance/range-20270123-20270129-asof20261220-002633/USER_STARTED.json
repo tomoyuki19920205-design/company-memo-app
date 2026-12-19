@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-20T00:26:33+09:00",
+  "informationCutoff": "2026-12-20T00:26:33+09:00",
+  "range": [
+    "2027-01-23",
+    "2027-01-29"
+  ],
+  "source": "https://kabuyoho.jp/calender?lst=20261219&ym=202701",
+  "thresholdRemainingPercent": 50,
+  "concurrencyLimit": 4,
+  "model": "gpt-6-astra",
+  "reasoning": "medium",
+  "newCutoffUserConfirmed": false,
+  "retainExistingIncompleteCutoffs": true,
+  "noPaidApi": true,
+  "noDesktop": true,
+  "request": "1月22日までの前回集計に続き、1月29日までの株予報の日別銘柄と期間内への公式日程修正を対象に、未出力の業績予測を作成。",
+  "cutoffBasis": "今回開始時点。前回の新規分の指定を踏襲"
+}

@@ -1,0 +1,65 @@
+{
+  "code": "6954",
+  "at": "2026-12-20T01:41:14+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "条件付き",
+  "centerAdoption": true,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\result.json": "a42c367457f80ce044512e7c67311f01aab6ddd3561bf11f9d59659d40dd29e5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\model.json": "c9125b6bafd371ed051cf13d1dfda73ef0db235af285334f24578dedc2371049",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\validation.json": "014a83ede08e95394502e84adb2675dfab4b0baecb80d9f077876ecd58b452a2",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\quality_review.json": "21702359f3c5042761ec3da1a859ef68a688aa6a689ec1c8feb01d93dc0ee296",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\independent_review.json": "9be984808de23deda17f98d2fd2dc50632a1aa025eed988564786cbbdbe1280c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\focused-review.json": "be8cae15b80c7d40458a83e7eec29a20698ab6e9789cb808ec3ce1a970b29b3e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\conditional-cases.json": "d6439f6d3fc8ab08a9241d5de58efa0a7ff9b4e2838ea769ec5ce64cbfe1036b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\companies\\6954\\source_manifest.json": "b1b6b4590b301cb30595096308e03dd7aab42f57e9c720aa2ba5242aba234042",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\reports\\6954.md": "eccdf68f89348fa0c4a98a9f3951c00c2026911ecbd89aa95c735b4dd505a222",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6954\\final-resume-dated-originals\\reports\\6954_review.md": "c16780ba8abfc470018ae1663241696e013f3c4233fb389a3d1039827e0ab709"
+  },
+  "completionReceiptSha256": "848dd7899eedf17197b56f2c5d57b5ff86013247d8cee0c14592d7e2167465b2",
+  "scenarios": {
+    "bear": {
+      "revenue": 248965.65702869397,
+      "operating_profit": 56680.85624119066,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 262069.11266178312,
+      "operating_profit": 66770.5170786693,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 275172.5682948723,
+      "operating_profit": 75982.246388731,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}
