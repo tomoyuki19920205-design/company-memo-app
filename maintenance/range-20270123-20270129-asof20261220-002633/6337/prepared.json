@@ -1,0 +1,68 @@
+{
+  "code": "6337",
+  "sourceName": "テセック",
+  "sourceDateBucket": "2027-01-27",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/27)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270127&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-20T00:27:08+09:00",
+  "sourceSha256": "8fbc97f38c2bfd88b6cbaf8cebdf27dbb537f4ef77c534cf35353f059b6471a6",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社テセック",
+  "registryCompany": {
+    "code": "6337",
+    "companyName": "テセック",
+    "market": "スタンダード",
+    "fiscalEndLabel": "3月31日",
+    "industry": "機械",
+    "companyId": "tse:6337",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:55:34.584042+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "6337",
+    "viewerName": "テセック",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-26",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.tesec.co.jp/investors/finance/ に第59期の年度を2026年4月1日～2027年3月31日と記載。https://www2.jpx.co.jp/disc/63370/140120261027556776.pdf に中間期2026年4月1日～9月30日、日本基準・連結・百万円を記載。公式カレンダーの次回第3四半期と照合し、対象単独期間は2026年10月1日～12月31日。基準日時には対象期末未到来で、IRライブラリーの当期最新掲載は中間決算。決算期変更・20日締めを示す記載は確認されなかった。",
+  "scheduleSource": "https://www.tesec.co.jp/investors/calendar/ ：2026年度（2026年4月～2027年3月）の2027年1月欄に「1月26日(火)15:30 2026年度 第３四半期 決算発表」と掲載。候補の2027年1月27日ではなく会社公表日を採用。2026年1月27日は前年第3四半期の発表日。"
+}

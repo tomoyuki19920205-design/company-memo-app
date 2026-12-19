@@ -13541,6 +13541,24 @@
     "confirmedDefects": [],
     "defectAssessment": "not_individually_confirmed"
   },
+  "6960-57e02c56e27bfd0841689da82e6fcb25dccfe862f5f1ab7e2a6b23cd93cd3ba5": {
+    "policyVersion": 2,
+    "normal": false,
+    "structure": true,
+    "dataComplete": true,
+    "machinePassed": false,
+    "reviewPassed": false,
+    "reasons": [
+      "計算・原資料の検証未通過",
+      "この版の独立レビュー未通過・未解決事項あり",
+      "品質状態が通常予測の採用条件を満たしていません"
+    ],
+    "numericComplete": true,
+    "monthlyState": "not_applicable",
+    "reviewState": "not_passed",
+    "confirmedDefects": [],
+    "defectAssessment": "not_individually_confirmed"
+  },
   "6966-eb45106d82881f110772d5fc6f2c2ca1c484b6208518603e88bf43c4db6ed1c1": {
     "policyVersion": 2,
     "normal": false,
@@ -19836,21 +19854,17 @@
     ],
     "defectAssessment": "confirmed_specific_defect"
   },
-  "6960-57e02c56e27bfd0841689da82e6fcb25dccfe862f5f1ab7e2a6b23cd93cd3ba5": {
+  "6337-7937e55ef3843b043d8507fd441f7a9fb69811aee75a08b5d948156662ca5fc9": {
     "policyVersion": 2,
-    "normal": false,
+    "normal": true,
     "structure": true,
     "dataComplete": true,
-    "machinePassed": false,
-    "reviewPassed": false,
-    "reasons": [
-      "計算・原資料の検証未通過",
-      "この版の独立レビュー未通過・未解決事項あり",
-      "品質状態が通常予測の採用条件を満たしていません"
-    ],
+    "machinePassed": true,
+    "reviewPassed": true,
+    "reasons": [],
     "numericComplete": true,
     "monthlyState": "not_applicable",
-    "reviewState": "not_passed",
+    "reviewState": "passed",
     "confirmedDefects": [],
     "defectAssessment": "not_individually_confirmed"
   }
