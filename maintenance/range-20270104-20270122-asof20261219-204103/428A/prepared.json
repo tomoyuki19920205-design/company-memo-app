@@ -1,0 +1,66 @@
+{
+  "code": "428A",
+  "sourceName": "サイプレスＨ",
+  "sourceDateBucket": "2027-01-07",
+  "announcementLabel": "2027/01/07",
+  "sourcePeriodEndMonth": "2026/11",
+  "sourceQuarterLabel": "1Q",
+  "quarter": 1,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270107&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-19T20:41:48+09:00",
+  "sourceSha256": "9fd400d1014b2cf187a390a111f6713181aa7f36c2a984846f4ffbff7ec650c5",
+  "dateStatus": "site_exact_date_unverified",
+  "companyName": "サイプレス・ホールディングス株式会社",
+  "registryCompany": {
+    "code": "428A",
+    "companyName": "サイプレス・ホールディングス",
+    "market": "スタンダード",
+    "fiscalEndLabel": "8月31日",
+    "industry": "小売業",
+    "companyId": "tse:428A",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2025-10-08",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:38:47.882337+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "8月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "428A",
+    "viewerName": "サイプレス・ホールディングス",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-08-31",
+    "quarter": 1
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-19T20:41:03+09:00",
+  "announcementDate": "2027-01-07",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "target": {
+    "fiscal_year_end": "2027-08-31",
+    "quarter": 1,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "accounting_basis": "IFRS",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/428A0/140120261007547344.pdf は2027年8月期の連結業績予想期間を2026年9月1日～2027年8月31日と明記。https://www2.jpx.co.jp/disc/428A0/140120260114533205.pdf は前年第1四半期を2025年9月1日～11月30日と明記。両資料のIFRS・連結および通常の8月末決算を照合し、候補の2027年8月期第1四半期を維持した。決算期変更・20日締めを示す記載は確認されなかった。短信の要約表は百万円、詳細財務諸表は千円。",
+  "scheduleSource": "https://www.cypress-holdings.co.jp/company/ir/calendar/ を確認したが、日程は画像であり検索ツールでは取得できなかった。候補の2027-01-07は公式資料で確認できず、採用しない。"
+}

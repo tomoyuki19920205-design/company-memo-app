@@ -1,0 +1,66 @@
+{
+  "code": "3091",
+  "sourceName": "ブロンコビリー",
+  "sourceDateBucket": "2027-01-20",
+  "announcementLabel": "2027/01/中旬(前年：2026/01/20)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "本",
+  "quarter": 4,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270120&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-19T20:41:50+09:00",
+  "sourceSha256": "5599359369c9deef19d11c4a86a370ab158aea74b8aac457ecf6693c8f6fc523",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社ブロンコビリー",
+  "registryCompany": {
+    "code": "3091",
+    "companyName": "ブロンコビリー",
+    "market": "プライム",
+    "fiscalEndLabel": "12月31日",
+    "industry": "小売業",
+    "companyId": "tse:3091",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2011-08-26",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:26:40.006098+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "12月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "3091",
+    "viewerName": "ブロンコビリー",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2026-12-31",
+    "quarter": 4
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-19T20:41:03+09:00",
+  "announcementDate": "2027-01-20",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "target": {
+    "fiscal_year_end": "2026-12-31",
+    "quarter": 4,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/30910/140120261017552553.pdf で、日本基準・連結、第3四半期累計期間2026年1月1日～9月30日、通期予想期間2026年1月1日～12月31日、百万円表示を確認。候補の2026年12月期第4四半期単独は通期から第3四半期累計を差し引く2026年10月1日～12月31日。20日締め・変則決算を示す期間表示はなく、基準日時点では対象期間終了前。",
+  "scheduleSource": "https://www.bronco.co.jp/corporate/ir/calendar/ を確認したが、取得できた本文に2026年12月期通期決算の正式な発表日の記載なし。カレンダー候補2027-01-20は公式確認できず不採用。"
+}

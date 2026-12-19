@@ -1,0 +1,67 @@
+{
+  "code": "9353",
+  "sourceName": "櫻島埠頭",
+  "sourceDateBucket": "2027-01-22",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/23)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270122&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-19T20:41:50+09:00",
+  "sourceSha256": "d8fe4e8207eef2d36e6b5d218304a6cb077b0f7bfd26b2bbcaa7d65337b30685",
+  "dateStatus": "site_estimate",
+  "companyName": "櫻島埠頭株式会社",
+  "registryCompany": {
+    "code": "9353",
+    "companyName": "櫻島埠頭",
+    "market": "スタンダード",
+    "fiscalEndLabel": "3月31日",
+    "industry": "倉庫・運輸関連業",
+    "companyId": "tse:9353",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:23:17.741697+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "9353",
+    "viewerName": "櫻島埠頭",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-19T20:41:03+09:00",
+  "announcementDate": "2027-01-22",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "公式IRカレンダー https://www.sakurajima-futo.co.jp/ir-materials/calendar が次回対象を2027年3月期第3四半期と明記。最新短信 https://www.sakurajima-futo.co.jp/ir-materials/lib/20261023_64/85Q2.pdf は日本基準・連結で、通期を2026年4月1日～2027年3月31日、中間期を2026年4月1日～9月30日と記載。前年第3四半期短信 https://www2.jpx.co.jp/disc/93530/140120260123537493.pdf の累計期間も4月1日～12月31日。これらから候補と一致する第3四半期単独を2026年10月1日～12月31日と特定。決算期変更・20日締め・変則決算の記載は確認されない。短信表紙は百万円表示、詳細財務諸表は千円表示のため後工程で換算が必要。",
+  "scheduleSource": "https://www.sakurajima-futo.co.jp/ir-materials/calendar に「2027年1月下旬／2027年3月期第3四半期決算」と記載。正式な年月日は確認できず、候補の2027-01-22は採用しない。"
+}

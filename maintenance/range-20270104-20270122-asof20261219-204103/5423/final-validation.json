@@ -1,0 +1,274 @@
+{
+  "code": "5423",
+  "at": "2026-12-19T23:26:28+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\result.json": "517208f5cb0b93d751466388d4adefee3e03439aabc4d25c6c68daa85e5772b5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\model.json": "14590e15dd187bc055213b3b6af14c0a6479db0d02a96e2981c22ae359022515",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\validation.json": "5064e14bccb6e3f74440e263bae5d58bdc5abf38e510163777f4678a05927b47",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\quality_review.json": "6b4faf27d56982a6cdfbcad8b85338f6a0cef6b568f3ce1d130a381a451225de",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\independent_review.json": "61ddb325520121f0495ce5891b749521eed790ba66f69b13ecf7442f16cc56f4",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\focused-review.json": "a21e108465b01f6e2433e2430cdc9f359c4415fec592e989b583b98daa6510c4",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\conditional-cases.json": "61409a5e61c8803e3aef68efdd18b4f39818e262454f9ba68e20e33b147f26f2",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\companies\\5423\\source_manifest.json": "ff02b0eaf04e3ecf6c1874c00e1ea3570dffa378d5bdb230b57b3a6c5d154092",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\reports\\5423.md": "dab90ebdb7b8454e20899d04b3010f0c499d661e5059e74876653017a22067f8",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\5423\\final-context-recovery-v4\\reports\\5423_review.md": "a8d3f417873b13e0ba0f72b258cb7c95a0c68cc222a3d391ff46a4b3c3f2dbd6"
+  },
+  "completionReceiptSha256": "5f4bbb4a55dd8b192e0b7f8019e094a7d838cd72b745a1a4a31b9773fd57991b",
+  "scenarios": {
+    "bear": {
+      "revenue": 75092.5,
+      "operating_profit": -1439.0287934008156,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 82121.0,
+      "operating_profit": -277.8095827174857,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 87401.0,
+      "operating_profit": 735.0771159612941,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "A90",
+        "month": "2026-10",
+        "scope": "国内契約販売建値・ホットコイル1.7≦t≦22.0、幅900～1630",
+        "metric": "contract_price_yen_per_tonne",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 103000,
+        "input_id": "contract_oct",
+        "input_value": 103000,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "contract_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 75092.5,
+            "perturbed_output": 75094.9205
+          },
+          {
+            "scenario": "bear",
+            "input_id": "contract_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -1439.0287934008156,
+            "perturbed_output": -1436.6082934008227
+          },
+          {
+            "scenario": "base",
+            "input_id": "contract_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 82121.0,
+            "perturbed_output": 82145.78866666667
+          },
+          {
+            "scenario": "base",
+            "input_id": "contract_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -277.8095827174857,
+            "perturbed_output": -253.02091605081114
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contract_oct",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 87401.0,
+            "perturbed_output": 87444.94666666667
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contract_oct",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 735.0771159612941,
+            "perturbed_output": 779.0237826279645
+          }
+        ]
+      },
+      {
+        "source_id": "A91",
+        "month": "2026-11",
+        "scope": "国内契約販売建値・ホットコイル1.7≦t≦22.0、幅900～1630",
+        "metric": "contract_price_yen_per_tonne",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 106000,
+        "input_id": "contract_nov",
+        "input_value": 106000,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "contract_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 75092.5,
+            "perturbed_output": 75094.991
+          },
+          {
+            "scenario": "bear",
+            "input_id": "contract_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -1439.0287934008156,
+            "perturbed_output": -1436.537793400821
+          },
+          {
+            "scenario": "base",
+            "input_id": "contract_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 82121.0,
+            "perturbed_output": 82146.51066666667
+          },
+          {
+            "scenario": "base",
+            "input_id": "contract_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -277.8095827174857,
+            "perturbed_output": -252.29891605081684
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contract_nov",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 87401.0,
+            "perturbed_output": 87446.22666666668
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contract_nov",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 735.0771159612941,
+            "perturbed_output": 780.3037826279779
+          }
+        ]
+      },
+      {
+        "source_id": "S12",
+        "month": "2026-12",
+        "scope": "国内契約販売建値・ホットコイル1.7≦t≦22.0、幅900～1630",
+        "metric": "contract_price_yen_per_tonne",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": null,
+        "observed_value": 106000,
+        "input_id": "contract_dec",
+        "input_value": 106000,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "contract_dec",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 75092.5,
+            "perturbed_output": 75094.991
+          },
+          {
+            "scenario": "bear",
+            "input_id": "contract_dec",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": -1439.0287934008156,
+            "perturbed_output": -1436.537793400821
+          },
+          {
+            "scenario": "base",
+            "input_id": "contract_dec",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 82121.0,
+            "perturbed_output": 82146.51066666667
+          },
+          {
+            "scenario": "base",
+            "input_id": "contract_dec",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": -277.8095827174857,
+            "perturbed_output": -252.29891605081684
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contract_dec",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 87401.0,
+            "perturbed_output": 87446.22666666668
+          },
+          {
+            "scenario": "bull",
+            "input_id": "contract_dec",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 735.0771159612941,
+            "perturbed_output": 780.3037826279779
+          }
+        ]
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

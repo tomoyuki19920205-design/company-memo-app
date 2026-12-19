@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-19T20:41:03+09:00",
+  "informationCutoff": "2026-12-19T20:41:03+09:00",
+  "range": [
+    "2027-01-04",
+    "2027-01-22"
+  ],
+  "source": "https://kabuyoho.jp/calender?lst=20261219&ym=202701",
+  "thresholdRemainingPercent": 50,
+  "concurrencyLimit": 4,
+  "model": "gpt-6-astra",
+  "reasoning": "medium",
+  "newCutoffUserConfirmed": true,
+  "retainExistingIncompleteCutoffs": true,
+  "noPaidApi": true,
+  "noDesktop": true,
+  "request": "指定範囲の未出力企業に予測を作成。既存の途中成果は再利用。"
+}
