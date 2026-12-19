@@ -1,0 +1,100 @@
+{
+  "code": "6146",
+  "sourceName": "ディスコ",
+  "sourceDateBucket": "2027-01-28",
+  "announcementLabel": "2027/01/28",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://www.disco.co.jp/jp/ir/calendar/",
+  "sourceRetrievedAt": "2026-12-19T21:13:09.785709+09:00",
+  "sourceSha256": "88ad9f82bfdb0783c4f93d43a5276222524f76968d2f61b337d8b85c6154d9db",
+  "dateStatus": "verified_issuer_carryover",
+  "companyName": "株式会社ディスコ",
+  "registryCompany": {
+    "code": "6146",
+    "companyName": "ディスコ",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "機械",
+    "companyId": "tse:6146",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1999-12-07",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:53:36.421070+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "6146",
+    "viewerName": "ディスコ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-19T20:41:03+09:00",
+  "announcementDate": "2027-01-28",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "officialDate": "2027-01-28",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "scheduleVerification": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\6146\\schedule-verification\\verified-schedule.json",
+  "previousSiteBucket": "2027-01-21",
+  "previousDiscovery": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270104-20270122-asof20261219-204103\\companies\\6146\\discovery\\ai\\discovery_response.json",
+  "previousDiscoverySha256": "5183a885556bc4fae286cd5fd0adaa510fc428dcb52a5037244a5ed6ab7e2cdc",
+  "origin": "prior_issuer_reassignment",
+  "registrySchedule": {
+    "id": "6146:2027-03-31:Q3",
+    "code": "6146",
+    "companyName": "ディスコ",
+    "date": "2027-01-28",
+    "announcementTime": null,
+    "target": {
+      "fiscalYearEnd": "2027-03-31",
+      "quarter": 3
+    },
+    "quarter": 3,
+    "targetConfirmed": false,
+    "periodBasis": "fiscal_calendar_unverified",
+    "status": "exchange",
+    "confirmationStatus": "exchange",
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:53:36.421070+00:00",
+    "sourcePublishedAt": null,
+    "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+    "actualDate": null,
+    "codeAliases": [],
+    "sourceHash": "0d2c9f02d0065a6984ccf879a0309e9976d5e9337735dae072e094aeffaf6824",
+    "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+    "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+    "previousRegisteredAt": null,
+    "history": []
+  },
+  "scheduleSource": "https://www.disco.co.jp/jp/ir/calendar/ に2027年1月28日「2026年度 第3四半期 決算発表（16:00予定）」と記載。カレンダー候補の1月21日とは相違する。ページの更新日は不明。",
+  "targetEvidence": "https://www.disco.co.jp/jp/ir/library/doc/fr/fr20261022.pdf は2027年3月期の日本基準・連結短信。中間累計期間を2026年4月1日～9月30日、第3四半期累計予想期間を2026年4月1日～12月31日と明記。差分対象は2026年10月1日～12月31日。https://disco.co.jp/jp/ir/library/doc/film/20261022.pdf も3Qを10-12月期と表示。確認資料に決算期変更・20日締め・変則決算の記載はない。"
+}
