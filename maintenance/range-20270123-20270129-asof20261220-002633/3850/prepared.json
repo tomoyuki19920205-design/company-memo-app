@@ -1,0 +1,86 @@
+{
+  "code": "3850",
+  "sourceName": "イントラマート",
+  "sourceDateBucket": "2027-01-28",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/28)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270128&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-20T00:27:08+09:00",
+  "sourceSha256": "9b687b2da114eba6f903701b72ed0ab6b8c6ade669a9100c3b8f8f70563216a1",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社イントラマート",
+  "registryCompany": {
+    "code": "3850",
+    "companyName": "イントラマート",
+    "market": "スタンダード",
+    "fiscalEndLabel": "3月31日",
+    "industry": "情報・通信業",
+    "companyId": "tse:3850",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2007-06-07",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:34:07.559538+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "3月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "name_mismatch",
+    "viewerCode": "3850",
+    "viewerName": "エヌ・ティ・ティ・データ・イントラマート",
+    "viewerDuplicateAlias": false,
+    "viewerIdentityReview": {
+      "code": "3850",
+      "companyName": "イントラマート",
+      "viewerCode": "3850",
+      "viewerName": "エヌ・ティ・ティ・データ・イントラマート",
+      "status": "verified",
+      "reason": "JPX公式商号変更一覧で同一証券コードの旧商号から新商号への変更を照合",
+      "sourceUrls": [
+        "https://www.jpx.co.jp/listing/others/changed/tvdivq0000001hyn-att/tvdivq000000twmr.xlsx"
+      ],
+      "checkedAt": "2026-11-18T02:17:19.527011+00:00",
+      "renameEvidence": [
+        {
+          "new": "イントラマート",
+          "old": "エヌ・ティ・ティ・データ・イントラマート",
+          "date": "20261001"
+        }
+      ]
+    }
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-28",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "会社公式記事 https://note.intra-mart.jp/n/nb879bdfc4e0e が案内する中間短信原本は https://ssl4.eir-parts.net/doc/3850/tdnet/2899351/00.pdf 。原本URLの本文取得は失敗したが、同短信の転載PDF https://tdnet-pdf.kabutan.jp/20261028/140120261023555509.pdf の本文で、日本基準・連結、当中間期2026年4月1日～9月30日、通期2026年4月1日～2027年3月31日を確認。指定候補Q3単独は2026年10月1日～12月31日。確認資料に変則決算・20日締めの記載は見当たらない。基準日時には対象期末未到来であり、対象Q3実績の発表も確認されていない。",
+  "scheduleSource": "https://www.intra-mart.jp/ir/calendar.html を探索したが、検索取得本文から2027年1月の正式発表日を確認できなかった。2026年1月28日は前年Q3の発表日であり、2027年1月28日の公式予定として採用しない。"
+}
