@@ -7,6 +7,7 @@ import { useRealtimeAlerts } from "@/lib/tdnet-alerts/realtime";
 import { audioManager } from "@/lib/tdnet-alerts/audio";
 import { sortAlertsByDisclosureTimeAndTicker } from "@/lib/tdnet-alerts/sort";
 import { getPdfOnlyMaterialCardContent, getValidatedMaterialUrl, isCompanyIrEvent, isPdfOnlyMaterialEvent } from "@/lib/tdnet-alerts/material-alerts";
+import MonthlySales from "./MonthlySales";
 import {
   formatCompactEarningsCardLine,
   getCompactEarningsCardParts,
@@ -994,6 +995,7 @@ const AlertCard = React.memo(function AlertCard({ event, isSelected, isPinned, i
         <div className="alert-card-summary-line2" title={material.title}>
           {material.title}
         </div>
+        {event.event_type === "monthly_update" && material.url && <MonthlySales key={event.id} id={event.id} />}
       </div>
     );
   }
