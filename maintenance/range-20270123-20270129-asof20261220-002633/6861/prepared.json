@@ -1,0 +1,68 @@
+{
+  "code": "6861",
+  "sourceName": "キーエンス",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/29)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=7",
+  "sourceRetrievedAt": "2026-12-20T00:27:13+09:00",
+  "sourceSha256": "c4635fc4a24c3f6123b3b782a865f6b5c9310985db1980070ae6a690ce2c0a7c",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社キーエンス",
+  "registryCompany": {
+    "code": "6861",
+    "companyName": "キーエンス",
+    "market": "プライム",
+    "fiscalEndLabel": "3月20日",
+    "industry": "電気機器",
+    "companyId": "tse:6861",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1989-12-25",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:02:04.780536+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "6861",
+    "viewerName": "キーエンス",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-20",
+    "quarter": 3,
+    "start": "2026-09-21",
+    "end": "2026-12-20",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf は2027年3月期中間期を2026年3月21日～9月20日、日本基準・連結・百万円単位と記載。https://www.keyence.co.jp/pdf/EarningsRelease_202601_ja.pdf は前年第3四半期累計の12月20日締めを確認できる。https://www.keyence.co.jp/pdf/EarningsRelease_202604_ja.pdf の年間期間も3月21日～翌3月20日。20日締めの継続する年度として対象は2027年3月期Q3単独の2026年9月21日～12月20日。候補の3月31日は実際の決算期末と不一致のため3月20日に補正し、Q3は変更していない。",
+  "scheduleSource": "https://www.keyence.co.jp/investor/calender.jsp と https://www.keyence.co.jp/investor/news.jsp を確認。2027年1月の正確な発表予定日は確認できない。2026年1月29日は前年の第3四半期決算発表日であり、2027年の予定日として採用しない。"
+}
