@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ["pdfjs-dist", "@napi-rs/canvas"],
   outputFileTracingIncludes: {
+    "/api/monthly-sales": [
+      "./node_modules/pdfjs-dist/cmaps/**",
+      "./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
+      "./node_modules/@napi-rs/canvas*/**/*",
+    ],
     '/api/earnings-calendar': ['./server-data/earnings-calendar/**/*.json'],
     '/earnings-calendar': ['./server-data/earnings-calendar/schedules.json', './server-data/earnings-calendar/registry.json'],
   },

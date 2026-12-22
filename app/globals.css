@@ -3538,6 +3538,22 @@ textarea::placeholder {
   text-overflow: ellipsis;
 }
 
+.alert-card .monthly-sales {
+  display: grid;
+  grid-template-columns: max-content repeat(4, minmax(0, 1fr));
+  align-items: center;
+  max-width: 26rem;
+  margin-top: 0.35rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.monthly-sales > span:not(:first-child) { text-align: right; }
+.monthly-sales strong { display: block; font-weight: 500; font-size: 0.82rem; color: var(--text); }
+.monthly-sales > span:last-child strong { font-weight: 700; color: #93c5fd; }
+
 .alert-card-summary-line2.buyback-card-metric {
   white-space: normal;
   overflow: visible;
