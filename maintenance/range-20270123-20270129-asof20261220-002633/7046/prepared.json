@@ -1,0 +1,68 @@
+{
+  "code": "7046",
+  "sourceName": "ＴＤＳＥ",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/30)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=8",
+  "sourceRetrievedAt": "2026-12-20T00:27:14+09:00",
+  "sourceSha256": "7ce02ffdf4626c89f207662ea4e43c5423b5eb17f72b069c54b1f446e47bef73",
+  "dateStatus": "site_estimate",
+  "companyName": "ＴＤＳＥ株式会社",
+  "registryCompany": {
+    "code": "7046",
+    "companyName": "ＴＤＳＥ",
+    "market": "グロース",
+    "fiscalEndLabel": "3月31日",
+    "industry": "サービス業",
+    "companyId": "tse:7046",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2018-12-18",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:04:32.518814+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "7046",
+    "viewerName": "ＴＤＳＥ",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "非連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://fs2.magicalir.net/tdnet/2026/7046/20261030561112.pdf 本文で2027年3月期の通期期間2026-04-01～2027-03-31、中間期間2026-04-01～2026-09-30、日本基準・非連結を確認。これに対応する候補Q3単独期間は2026-10-01～2026-12-31。確認資料に決算期変更・20日締めの記載は見当たらない。基準日時には対象期末が未到来であり、検索でも対象Q3の発表済み資料は確認されなかった。短信表紙は百万円、財務諸表明細は千円のため後工程で単位変換が必要。",
+  "scheduleSource": "公式IRカレンダー https://www.tdse.jp/ir/irevent/ircalender/ を探索したが、2027年1月の正確な発表予定日を取得できなかった。2027-01-29は公式確認できず採用しない。https://www.tdse.jp/news/ir/11560/ の2026-01-30は前年第3四半期の公表日。"
+}
