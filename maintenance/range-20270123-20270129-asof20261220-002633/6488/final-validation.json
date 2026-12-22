@@ -1,0 +1,65 @@
+{
+  "code": "6488",
+  "at": "2026-12-22T11:01:09+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "条件付き",
+  "centerAdoption": true,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\result.json": "c185bab621f0a339439f35da4ca5b0121c40eca3d38fcecdf92a64856877acc1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\model.json": "b495112a65af0c9bd6ffa190fd6da78e38792a640c1b8e7c1ff3c5fe84482674",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\validation.json": "2745ef087feccbb2ebf80cc03dcad12b33c370e625636dffdd969495f7a48be0",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\quality_review.json": "66bfbcf1ef2dde7e6311862dc2d6653153085f533b50eb646357ab532c210310",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\independent_review.json": "dcd0138d87d4eb23071dea523de731339678c9f74095d9eac31dd229d4e57109",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\focused-review.json": "d60af97cd0fbe92a6c3c2427e350d187c62ecac55e3c10a22eddac6b8a193e0c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\conditional-cases.json": "fc325dddf8e022ee8d7f54f1637c3163f4ef199caf33c9f9e525ddc84c515205",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\companies\\6488\\source_manifest.json": "7ef71129faee2e3a1f2b84b8251963f1c2d433631f91f1afdff86948e62dcb3d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\reports\\6488.md": "aac089f787cabe51f711cee08b58d34af936717fcbf6b2929f30a771a994bfbd",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\additional-source\\companies\\6488\\final-resume-dated-originals\\reports\\6488_review.md": "42e6fc57786db1e4af9c31fa50f4e265e2b022a84a35ad50f71e0852e3130c2b"
+  },
+  "completionReceiptSha256": "5f2f93eef5c8cbaebf36c8168e8b8ee98c66af98240c973d54a02f73ce795803",
+  "scenarios": {
+    "bear": {
+      "revenue": 2700.0,
+      "operating_profit": 273.0,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 2900.0,
+      "operating_profit": 385.5,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 3100.0,
+      "operating_profit": 490.0,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}
