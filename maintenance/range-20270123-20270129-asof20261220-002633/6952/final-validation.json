@@ -1,0 +1,65 @@
+{
+  "code": "6952",
+  "at": "2026-12-23T09:16:15+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\result.json": "06d86f23443ebbb16d0d01afafb59ee2028d5f323f942bb9719fc3166f9d8616",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\model.json": "9fdbf0c9e442a8ab6ab5f39ba08e0c6f39ba9345eb8a110047bf7028f731da4c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\validation.json": "f85f59da37beeab7da677469a2c07b19e94677f135e1cc18427435dcb9a60150",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\quality_review.json": "4fbd05172a334bc4174b29ff385f7d5544f30232086ad53208a727f720e5be2b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\independent_review.json": "e49c29b14186a6e9fcfec75d5ea56bdce2c7ecd255d3265244dd419488c86a26",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\focused-review.json": "db63a188f1a42c57b130f17a98fbc510159bb9cd0c60ab4986d4541041a03f75",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\conditional-cases.json": "dc66b465eedb4fc2d7291a0e677e8a024213bb1c8516242a977d4dbd647cf5d7",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\companies\\6952\\source_manifest.json": "5ef187b1b62ddcc99df9ff35991b3a9d8a16ff5967fe4ec0a8d0c9fa1bab61f2",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\reports\\6952.md": "629a25def7bc1f7686b687f265e39f37d8ae9be489f5166b5fc666cd6e760ec7",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir50\\companies\\6952\\final-resume-ir50\\reports\\6952_review.md": "1875cbc8f2936fcc0a69cd629ba04b9a19b0a7ba424e687e158af7a5776e54d7"
+  },
+  "completionReceiptSha256": "26e135cb134d3b410504a85093f0e5daefc2259410bf28e2ba15f338a8af4f56",
+  "scenarios": {
+    "bear": {
+      "revenue": 78739.78,
+      "operating_profit": 6720.298799999997,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 85176.82,
+      "operating_profit": 10958.989500000003,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 91613.86,
+      "operating_profit": 15390.791400000002,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}
