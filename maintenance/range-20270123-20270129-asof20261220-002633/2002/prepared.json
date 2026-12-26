@@ -1,0 +1,67 @@
+{
+  "code": "2002",
+  "sourceName": "日清製粉Ｇ",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/30)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off",
+  "sourceRetrievedAt": "2026-12-20T00:27:08+09:00",
+  "sourceSha256": "b81423e095b447da6f8dddfac4326057e9dab324e11c20958a88e764754c3714",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社日清製粉グループ本社",
+  "registryCompany": {
+    "code": "2002",
+    "companyName": "日清製粉グループ本社",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "食料品",
+    "companyId": "tse:2002",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1949-05-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:17:44.619814+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:23:16.424434+00:00",
+        "before": {
+          "fiscalEndLabel": "3月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "2002",
+    "viewerName": "日清製粉グループ本社",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/20020/140120261027557226.pdf の表紙で2027年3月期、年度期間2026年4月1日～2027年3月31日、中間期2026年4月1日～9月30日、日本基準・連結・百万円を確認。候補Q3単独は2026年10月1日～12月31日。基準日時2026年12月20日00:26:33+09:00には対象期末未到来で、確認できた最新短信は中間期。候補期間は変更していない。",
+  "scheduleSource": "https://www.nisshin.com/ir/schedule/ の検索表示には「2026年12月時点」「2027年1月28日 第183期（2027年3月期）第3四半期決算発表」とある。一方、本文取得では2026年6月時点の旧版が返り、当該予定日の本文および基準日時以前の掲載を確定できなかったため未確認扱い。2026年1月30日は前年発表日であり、2027年の日付として採用しない。"
+}
