@@ -1,0 +1,95 @@
+{
+  "code": "7476",
+  "sourceName": "アズワン",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/30)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=8",
+  "sourceRetrievedAt": "2026-12-20T00:27:14+09:00",
+  "sourceSha256": "7ce02ffdf4626c89f207662ea4e43c5423b5eb17f72b069c54b1f446e47bef73",
+  "dateStatus": "site_estimate",
+  "companyName": "アズワン株式会社",
+  "registryCompany": {
+    "code": "7476",
+    "companyName": "アズワン",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "卸売業",
+    "companyId": "tse:7476",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1999-12-17",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:09:58.239827+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-18T00:28:31.558908+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "7476",
+    "viewerName": "アズワン",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "exchange",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "registrySchedule": {
+    "id": "7476:2027-03-31:Q3",
+    "code": "7476",
+    "companyName": "アズワン",
+    "date": "2027-01-29",
+    "announcementTime": null,
+    "target": {
+      "fiscalYearEnd": "2027-03-31",
+      "quarter": 3
+    },
+    "quarter": 3,
+    "targetConfirmed": false,
+    "periodBasis": "fiscal_calendar_unverified",
+    "status": "exchange",
+    "confirmationStatus": "exchange",
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-18T00:09:58.239827+00:00",
+    "sourcePublishedAt": null,
+    "updatedAt": "2026-11-18T00:28:31.558908+00:00",
+    "actualDate": null,
+    "codeAliases": [],
+    "sourceHash": "51b4ef822662a08dc0fdbfbbff2c859c5ec071094fc65b0d3b914202d245fae6",
+    "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+    "firstRegisteredAt": "2026-11-18T00:28:31.558908+00:00",
+    "previousRegisteredAt": null,
+    "history": []
+  },
+  "scheduleSource": "https://www.as-1.co.jp/ir/calendar/ を確認したが、取得できた本文から2027年1月の正式な発表日を確認できなかった。候補の2027-01-29は未確認。2026-01-30は前年第3四半期短信の発表日であり、今回の予定日には採用しない。",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www2.jpx.co.jp/disc/74760/140120261028557812.pdf に2027年3月期の通期期間2026年4月1日～2027年3月31日、中間期2026年4月1日～9月30日、日本基準・連結・百万円を明記。候補の第3四半期単独は2026年10月1日～12月31日と照合できる。確認資料に20日締め・決算期変更・変則決算の記載は認められない。基準日時点で対象期末は未到来で、今回の第3四半期実績の公表も確認していない。"
+}

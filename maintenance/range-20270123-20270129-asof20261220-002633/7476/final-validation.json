@@ -1,0 +1,296 @@
+{
+  "code": "7476",
+  "at": "2026-12-27T05:28:46+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "条件付き",
+  "centerAdoption": true,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\result.json": "8f4e8e2ba98273823564b03105d80a9540d92fc1e754289cc3df3f179ff9a7ee",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\model.json": "fcce39abfb5d7067050cca2655c643d7f0ede451c298c76ba59942c961fcf5e9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\validation.json": "0bf221a786ddf90200daafe04ac09644662a68d8975c8ca7828a0be6544ed80d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\quality_review.json": "544245557f914cece7fc5e3396fc2beb13acaf6b54e23ec7db57fb02dc413da6",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\independent_review.json": "5b99c19b489db1cb62fd79a86c8707ecb1f7bb837cb1049a492cd8fc0e4d9ced",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\focused-review.json": "0cc9c2e067ba0e578b9c3a1403f91441f07dad5b6148170ba2405a97a306035d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\conditional-cases.json": "effa6d24e441dbce92ed42ec62d96149c330415f8677090e2c47f59cd08442ff",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\companies\\7476\\source_manifest.json": "a0887d8d1347d180e400fad9fc1cfb1af77099199961995b1c204cff249d8238",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\reports\\7476.md": "21832445cea59a50582856f157eb75d6dde657227238fae4206b5222db582262",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\ir26j\\companies\\7476\\final-resume-jpx26\\reports\\7476_review.md": "57e08510734df73642773829e86fa05d482d06d3595aabec7651dc50e0df9a58"
+  },
+  "completionReceiptSha256": "4225afcdf996a1aac7f8d8527f0c09729c17fe729c3bacc3e2e1ef1f6add0075",
+  "scenarios": {
+    "bear": {
+      "revenue": 29918.1035282688,
+      "operating_profit": 3247.8042118247904,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 30242.776343039997,
+      "operating_profit": 3419.9145118452507,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 30567.4491578112,
+      "operating_profit": 3593.972848754339,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S09",
+        "month": "2026-10",
+        "scope": "アズワン単体（システム外売上高を含む）",
+        "metric": "単月売上高（速報）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "単体の速報値であり、連結売上高ではない。",
+        "observed_value": 9573,
+        "input_id": "oct_sales",
+        "input_value": 9573,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "oct_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 29918.1035282688,
+            "perturbed_output": 29928.0949832448
+          },
+          {
+            "scenario": "bear",
+            "input_id": "oct_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3247.8042118247904,
+            "perturbed_output": 3250.3086540263685
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 30242.776343039997,
+            "perturbed_output": 30252.767798016
+          },
+          {
+            "scenario": "base",
+            "input_id": "oct_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 3419.9145118452507,
+            "perturbed_output": 3422.448928411757
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 30567.4491578112,
+            "perturbed_output": 30577.4406127872
+          },
+          {
+            "scenario": "bull",
+            "input_id": "oct_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 3593.972848754339,
+            "perturbed_output": 3596.537239685772
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-11",
+        "scope": "アズワン単体（システム外売上高を含む）",
+        "metric": "単月売上高（速報）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "単体の速報値であり、連結売上高ではない。",
+        "observed_value": 9034,
+        "input_id": "nov_sales",
+        "input_value": 9034,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "nov_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 29918.1035282688,
+            "perturbed_output": 29927.532422476797
+          },
+          {
+            "scenario": "bear",
+            "input_id": "nov_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3247.8042118247904,
+            "perturbed_output": 3250.1676434396504
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 30242.776343039997,
+            "perturbed_output": 30252.205237247996
+          },
+          {
+            "scenario": "base",
+            "input_id": "nov_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 3419.9145118452507,
+            "perturbed_output": 3422.3062301427353
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 30567.4491578112,
+            "perturbed_output": 30576.878052019198
+          },
+          {
+            "scenario": "bull",
+            "input_id": "nov_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 3593.972848754339,
+            "perturbed_output": 3596.3928537344464
+          }
+        ]
+      },
+      {
+        "source_id": "S10",
+        "month": "2026-12",
+        "scope": "アズワン単体（システム外売上高を含む）",
+        "metric": "単月売上高（速報）",
+        "status": "forecast",
+        "publication_status": "unobserved",
+        "observation_limitation": "保存原文の当期売上高は11月までで、12月の記載値はない。12月分の発表予定日の明示もなく、基準日時点の未公表は断定できない。",
+        "observed_value": null,
+        "input_id": "dec_sales",
+        "input_value": 10369.17,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "dec_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 29918.1035282688,
+            "perturbed_output": 29928.601282613068
+          },
+          {
+            "scenario": "bear",
+            "input_id": "dec_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 3247.8042118247904,
+            "perturbed_output": 3250.4355622201765
+          },
+          {
+            "scenario": "base",
+            "input_id": "dec_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 30242.776343039997,
+            "perturbed_output": 30253.598770199038
+          },
+          {
+            "scenario": "base",
+            "input_id": "dec_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 3419.9145118452507,
+            "perturbed_output": 3422.6597114931064
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dec_sales",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 30567.4491578112,
+            "perturbed_output": 30578.59625778501
+          },
+          {
+            "scenario": "bull",
+            "input_id": "dec_sales",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 3593.972848754339,
+            "perturbed_output": 3596.8338456915517
+          }
+        ]
+      }
+    ],
+    "historical_sources": [
+      {
+        "source_id": "A85",
+        "data_period": {
+          "start": "2026-04-01",
+          "end": "2026-09-30",
+          "locator": "PDF物理1頁の表題と月次売上高推移、当期の4月～9月の実額欄。9月は8,777百万円。10～12月の当期売上欄は空欄。営業日数及び前期欄は当期実績に含めない。"
+        },
+        "reason": "2026年10月8日公表の「2026年9月度単体月次業績（速報）」で、当期売上実額の収録範囲は4～9月。公表日が対象Q3内でも売上対象期間は対象Q3前である。7月・9月はjul_sales・sep_salesからq2_parentへ接続し、8月は同額を掲載するJ09をaug_salesの出典として一度だけ使う。4～9月実額はmonthly_h1とscope_factorの校正根拠。10～12月の当期売上欄は空欄であり、前期実額や年間営業日数を当期売上に含めない。物理ページ2の分野別売上は全体売上に再加算しない。対象3か月の系列からの除外であり、資料の未取得・未利用を意味しない。",
+        "usage": "historical_comparison"
+      },
+      {
+        "source_id": "J09",
+        "data_period": {
+          "start": "2026-04-01",
+          "end": "2026-08-31",
+          "locator": "PDF物理1頁の表題と月次売上高推移、当期の4月～8月の実額欄。8月は7,793百万円。10～12月の当期売上欄は空欄。営業日数及び前期欄は当期実績に含めない。"
+        },
+        "reason": "2026年9月9日公表の「2026年8月度単体月次業績（速報）」で、当期売上実額の収録範囲は4～8月。8月実額はaug_salesからq2_parentへ接続する。9月以降の当期売上欄は空欄であり、前期実額と年間営業日数は当期実績の期間を延長しない。A85・S09・S10の4～8月再掲と一致するが、同一売上を重複加算しない。分野別受注コメントは売上認識時期・金額を確定する証拠ではない。対象Q3前の補助月次として対象3か月の系列から除外し、取得不足とは扱わない。",
+        "usage": "historical_comparison"
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}
