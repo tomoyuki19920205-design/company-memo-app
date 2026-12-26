@@ -1,0 +1,86 @@
+{
+  "code": "3104",
+  "sourceName": "フジボウＨ",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/30)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=2",
+  "sourceRetrievedAt": "2026-12-20T00:27:09+09:00",
+  "sourceSha256": "ae61ff3f378bb9ae88203cf2e1321368e7d4e878b1af9752c7706536a59cccff",
+  "dateStatus": "site_estimate",
+  "companyName": "フジボウホールディングス株式会社",
+  "registryCompany": {
+    "code": "3104",
+    "companyName": "フジボウホールディングス",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "ガラス・土石製品",
+    "companyId": "tse:3104",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1949-05-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:26:47.936178+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "3月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "name_mismatch",
+    "viewerCode": "3104",
+    "viewerName": "富士紡ホールディングス",
+    "viewerDuplicateAlias": true,
+    "viewerIdentityReview": {
+      "code": "3104",
+      "companyName": "フジボウホールディングス",
+      "viewerCode": "3104",
+      "viewerName": "富士紡ホールディングス",
+      "status": "verified",
+      "reason": "JPX公式商号変更一覧で同一証券コードの旧商号から新商号への変更を照合",
+      "sourceUrls": [
+        "https://www.jpx.co.jp/listing/others/changed/tvdivq0000001hyn-att/tvdivq000000twmr.xlsx"
+      ],
+      "checkedAt": "2026-11-18T02:17:19.527011+00:00",
+      "renameEvidence": [
+        {
+          "new": "フジボウホールディングス",
+          "old": "富士紡ホールディングス",
+          "date": "20261001"
+        }
+      ]
+    }
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://contents.xj-storage.jp/xcontents/31040/cc7a91a0/fdff/48e5/ba94/7f10cc566dcd/140120261019553148.pdf の表紙で当期中間期間2026年4月1日～9月30日、通期2026年4月1日～2027年3月31日、日本基準・連結・百万円を確認。前年Q3短信S05は4月1日～12月31日の累計。これらと指定候補を照合し、当期Q3単独を2026年10月1日～12月31日と特定。確認資料に決算期変更・20日締めの記載は見当たらない。基準日時には対象四半期末が未到来で、対象Q3の決算発表も確認されていない。",
+  "scheduleSource": "https://www.fujibo.co.jp/ir/calender/ を確認。2026年10月30日の2027年3月期第2四半期発表は掲載されているが、2027年1月の正式な発表予定日は確認できない。掲載の1月30日は2026年3月期第3四半期の2026年の発表日であり、翌年の予定日には採用しない。"
+}
