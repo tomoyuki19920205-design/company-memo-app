@@ -1,0 +1,296 @@
+{
+  "code": "4765",
+  "at": "2026-12-27T17:08:25+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\result.json": "7912f78951b3996c6204e3a6a7d55d38dc44002f292b1f5f6932b400b6b3c157",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\model.json": "892f6a549e5634d96f1b7b2af938b2e51f7241d96a1c1980e0a5a566f08f485f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\validation.json": "172102bc68c1b3dd58120e56ffc611f6736a045e9b6c8bc81a9733215b8b7248",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\quality_review.json": "f70e00215381be7618c9b6994cc3b8353b74fed32f3493ce973fc282ee1c7f20",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\independent_review.json": "2e657fc6cae553af2fcc99a460b37daafefff7b1849a4be0ea6379f0b0143401",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\focused-review.json": "67ec69b1928c8e62229875ca45e317ab65d9a077e623f8d455706770b11f2d99",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\conditional-cases.json": "e11edd7e448ec1871b5725a4e416be03d5c8201e58516e5a49ff1d813838763c",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\companies\\4765\\source_manifest.json": "01aa8a49e7aff0b4eb61f59b80bc01f05361a45170a9703aec8ba0dd1f959540",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\reports\\4765.md": "28b40901ed21e1bbefcb0ff935e7e44b8efe01b6f9025ff4b613d8900fcfaa15",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\4765\\final-recalc27pages\\reports\\4765_review.md": "75a627200e2167e9e1b588570a0545a93fa38ec096608131964c8cb8d2832e3e"
+  },
+  "completionReceiptSha256": "88e81a76c4e818eb63d42026f4d56ae61545c6c0d110b96df87644c309edf754",
+  "scenarios": {
+    "bear": {
+      "revenue": 12890.390582494665,
+      "operating_profit": 2690.7097124236357,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 13010.187318552516,
+      "operating_profit": 2797.1914776308636,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 13129.984054610368,
+      "operating_profit": 2903.6732428380924,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": true,
+    "errors": [],
+    "lineage": [
+      {
+        "source_id": "S10",
+        "month": "2026-10",
+        "scope": "グループ連結全体（投資信託〈公募・私募〉、投資顧問、海外子会社〈CARRET等〉を含む、各月末時点の連結範囲）",
+        "metric": "連結運用資産残高（月末）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値・概算値を含む。連結売上ではない。",
+        "observed_value": 138597,
+        "input_id": "aum_oct_oku",
+        "input_value": 138597,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "aum_oct_oku",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 12890.390582494665,
+            "perturbed_output": 12894.85388040526
+          },
+          {
+            "scenario": "bear",
+            "input_id": "aum_oct_oku",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 2690.7097124236357,
+            "perturbed_output": 2692.5267960375945
+          },
+          {
+            "scenario": "base",
+            "input_id": "aum_oct_oku",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 13010.187318552516,
+            "perturbed_output": 13014.650616463112
+          },
+          {
+            "scenario": "base",
+            "input_id": "aum_oct_oku",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 2797.1914776308636,
+            "perturbed_output": 2799.0085612448233
+          },
+          {
+            "scenario": "bull",
+            "input_id": "aum_oct_oku",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 13129.984054610368,
+            "perturbed_output": 13134.447352520963
+          },
+          {
+            "scenario": "bull",
+            "input_id": "aum_oct_oku",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 2903.6732428380924,
+            "perturbed_output": 2905.490326452052
+          }
+        ]
+      },
+      {
+        "source_id": "S09",
+        "month": "2026-11",
+        "scope": "グループ連結全体（投資信託〈公募・私募〉、投資顧問、海外子会社〈CARRET等〉を含む、各月末時点の連結範囲）",
+        "metric": "連結運用資産残高（月末）",
+        "status": "actual",
+        "publication_status": "published",
+        "observation_limitation": "速報値・概算値を含む。連結売上ではない。",
+        "observed_value": 134877,
+        "input_id": "aum_nov_oku",
+        "input_value": 134877,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "aum_nov_oku",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 12890.390582494665,
+            "perturbed_output": 12894.593970728087
+          },
+          {
+            "scenario": "bear",
+            "input_id": "aum_nov_oku",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 2690.7097124236357,
+            "perturbed_output": 2692.4209824385557
+          },
+          {
+            "scenario": "base",
+            "input_id": "aum_nov_oku",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 13010.187318552516,
+            "perturbed_output": 13014.390706785938
+          },
+          {
+            "scenario": "base",
+            "input_id": "aum_nov_oku",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 2797.1914776308636,
+            "perturbed_output": 2798.9027476457845
+          },
+          {
+            "scenario": "bull",
+            "input_id": "aum_nov_oku",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 13129.984054610368,
+            "perturbed_output": 13134.187442843791
+          },
+          {
+            "scenario": "bull",
+            "input_id": "aum_nov_oku",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 2903.6732428380924,
+            "perturbed_output": 2905.3845128530143
+          }
+        ]
+      },
+      {
+        "source_id": "S09",
+        "month": "2026-12",
+        "scope": "グループ連結全体（投資信託〈公募・私募〉、投資顧問、海外子会社〈CARRET等〉を含む、各月末時点の連結範囲）",
+        "metric": "連結運用資産残高（月末）",
+        "status": "forecast",
+        "publication_status": "not_published",
+        "observation_limitation": "基準日後の2027年1月に開示予定と明記されている。",
+        "observed_value": null,
+        "input_id": "aum_dec_anchor",
+        "input_value": 13487700,
+        "outputs": [
+          {
+            "scenario": "bear",
+            "input_id": "aum_dec_anchor",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bear_revenue",
+            "output_value": 12890.390582494665,
+            "perturbed_output": 12894.734083669202
+          },
+          {
+            "scenario": "bear",
+            "input_id": "aum_dec_anchor",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bear_op",
+            "output_value": 2690.7097124236357,
+            "perturbed_output": 2692.478024772387
+          },
+          {
+            "scenario": "base",
+            "input_id": "aum_dec_anchor",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "base_revenue",
+            "output_value": 13010.187318552516,
+            "perturbed_output": 13014.530819727053
+          },
+          {
+            "scenario": "base",
+            "input_id": "aum_dec_anchor",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "base_op",
+            "output_value": 2797.1914776308636,
+            "perturbed_output": 2798.959789979616
+          },
+          {
+            "scenario": "bull",
+            "input_id": "aum_dec_anchor",
+            "zero_effect_explanation": null,
+            "metric": "revenue",
+            "output_id": "bull_revenue",
+            "output_value": 13129.984054610368,
+            "perturbed_output": 13134.327555784905
+          },
+          {
+            "scenario": "bull",
+            "input_id": "aum_dec_anchor",
+            "zero_effect_explanation": null,
+            "metric": "operating_profit",
+            "output_id": "bull_op",
+            "output_value": 2903.6732428380924,
+            "perturbed_output": 2905.4415551868447
+          }
+        ]
+      }
+    ],
+    "historical_sources": [
+      {
+        "source_id": "S11",
+        "data_period": {
+          "start": "2025-09-01",
+          "end": "2026-09-30",
+          "locator": "PDF pages 1–2、１・３の月次表の実績列25/9～26/9"
+        },
+        "reason": "2026-10-06公表の9月末月次。PDF pages 1–2の掲載期間は2025年9月～2026年9月。9月末残高不一致の比較に使用し、対象Q3の10～12月には割り当てない。",
+        "usage": "historical_comparison"
+      },
+      {
+        "source_id": "U26_4",
+        "data_period": {
+          "start": "2025-08-01",
+          "end": "2026-08-31",
+          "locator": "PDF page 1 グループ連結 運用資産残高（各月末・億円）、25/8～26/8列。"
+        },
+        "reason": "2026-09-04公表の8月末月次。直接閲覧したPDF page 1の表は2025年8月～2026年8月。Q1校正の4～6月及び8月残高の照合に使用する過去比較資料。S09の同じ月と二重計上せず、対象Q3月次へ割り当てない。",
+        "usage": "historical_comparison"
+      }
+    ],
+    "lineage_passed": true,
+    "state": "complete",
+    "pending_consolidation_scenarios": [],
+    "consolidation_note": ""
+  }
+}

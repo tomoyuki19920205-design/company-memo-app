@@ -1,0 +1,68 @@
+{
+  "code": "4765",
+  "sourceName": "ＳＢＩＧＡＭ",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/29)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=4",
+  "sourceRetrievedAt": "2026-12-20T00:27:10+09:00",
+  "sourceSha256": "88ba64237ea2685033de17a2e62dff405619583c4050d5665c767b319ebc25cb",
+  "dateStatus": "site_estimate",
+  "companyName": "ＳＢＩグローバルアセットマネジメント株式会社",
+  "registryCompany": {
+    "code": "4765",
+    "companyName": "ＳＢＩグローバルアセットマネジメント",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "証券、商品先物取引業",
+    "companyId": "tse:4765",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2013-07-16",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:44:17.545278+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:51:51.859560+00:00",
+        "before": {
+          "fiscalEndLabel": "3月",
+          "listingDate": null
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "4765",
+    "viewerName": "ＳＢＩグローバルアセットマネジメント",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "provisional",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.sbiglobalam.co.jp/ir/pdf/r09_2q_hrc.pdf に当年度を2026年4月1日～2027年3月31日、中間期を2026年4月1日～9月30日と明記。前年Q3短信 https://www.sbiglobalam.co.jp/ir/pdf/r08_3q_hrc.pdf と合わせ、候補の2027年3月期Q3単独は2026年10～12月と照合した。確認した資料に当年度の決算期変更・20日締め・変則期間の記載は見当たらない。基準日時には対象期末が未到来であり、これとは別に公式決算一覧の最新掲載が中間決算で、対象Q3の発表掲載がないことを確認した。短信表紙は百万円、詳細財務諸表は千円のため後工程で単位換算が必要。",
+  "scheduleSource": "https://www.sbiglobalam.co.jp/ir/financial/statements.html および https://www.sbiglobalam.co.jp/release/press.html と公式サイト限定検索を確認したが、2027年3月期第3四半期の正式発表日は確認できなかった。決算情報一覧の2026年1月29日は前年の2026年3月期第3四半期発表日であり、2027年1月29日の根拠には採用しない。"
+}
