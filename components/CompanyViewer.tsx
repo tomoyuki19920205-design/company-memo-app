@@ -8,6 +8,7 @@ import { BoundedCache } from "@/lib/bounded-cache";
 import TickerHeader from "@/components/TickerHeader";
 import FinancialsTable from "@/components/FinancialsTable";
 import ForecastTable from "@/components/ForecastTable";
+import CompanyCatalysts from "@/components/CompanyCatalysts";
 import MonthlyTable from "@/components/MonthlyTable";
 import KpiTable from "@/components/KpiTable";
 import OrderKpiTable from "@/components/OrderKpiTable";
@@ -1385,6 +1386,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                                 )}
                             </div>
                             <ForecastTable data={forecasts} loading={dataLoading} />
+                            {user && activeTicker && <CompanyCatalysts key={activeTicker} ticker={activeTicker} />}
                             <MonthlyTable data={monthly} loading={dataLoading} />
                             <KpiTable data={kpi} loading={dataLoading} />
                             {orderNavigationSpace && <div className="order-navigation-spacer" aria-hidden="true" />}
