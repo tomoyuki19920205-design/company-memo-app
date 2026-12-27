@@ -38,6 +38,11 @@ if (plFixture) {
       sales_accounting_scope: 'consolidated', operating_profit_accounting_scope: 'consolidated', source: 'jquants_forecast' },
   ];
 }
+const searchFixture = params.has('searchFixture');
+if (searchFixture) {
+  tables.companies = Object.keys(financials).map(code => ({ ticker_code: code, name_ja: `検証企業 ${code}` }));
+  tables.api_latest_financials_canonical = Object.values(financials).flat();
+}
 const pinFixture = params.has('pinFixture');
 // Match the current read-only view name used by loadNewsStream.
 tables.api_authorized_news_stream_with_precision = tables.api_authorized_news_stream.map(row => ({ ...row, tags: [] }));
@@ -77,7 +82,7 @@ function query(table) {
   const proxy = new Proxy({}, { get(_, key) {
     if (key === 'then') return (resolve) => {
       let rows = tables[table] ?? [];
-      if (table === 'edinet_order_data') rows = rows.filter(row => predicates.every(predicate => predicate(row)));
+      if (searchFixture || table === 'edinet_order_data') rows = rows.filter(row => predicates.every(predicate => predicate(row)));
       if (pinFixture) {
         if (operation === 'upsert') tables[table] = rows = [...rows.filter(row => row.event_id !== payload.event_id), payload];
         if (operation === 'delete') tables[table] = rows = rows.filter(row => !predicates.every(predicate => predicate(row)));
@@ -87,7 +92,10 @@ function query(table) {
     };
     return (...args) => {
       if (key === 'maybeSingle' || key === 'single') single = true;
-      if (table === 'edinet_order_data' && key === 'eq' && args[0] === 'ticker') {
+      if (searchFixture && ['ticker', 'ticker_code'].includes(args[0])) {
+        if (key === 'eq') predicates.push(row => row[args[0]] === args[1]);
+        if (key === 'in') predicates.push(row => args[1].includes(row[args[0]]));
+      } else if (table === 'edinet_order_data' && key === 'eq' && args[0] === 'ticker') {
         predicates.push(row => row.ticker === args[1]);
       }
       if (pinFixture && ['tdnet_events', 'tdnet_event_reads', 'tdnet_event_stars', 'companies'].includes(table)) {

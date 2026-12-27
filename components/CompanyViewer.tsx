@@ -1386,7 +1386,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                                 )}
                             </div>
                             <ForecastTable data={forecasts} loading={dataLoading} />
-                            {user && activeTicker && <CompanyCatalysts key={activeTicker} ticker={activeTicker} />}
+                            {user && activeTicker && <CompanyCatalysts key={`catalysts-${activeTicker}`} ticker={activeTicker} />}
                             <MonthlyTable data={monthly} loading={dataLoading} />
                             <KpiTable data={kpi} loading={dataLoading} />
                             {orderNavigationSpace && <div className="order-navigation-spacer" aria-hidden="true" />}

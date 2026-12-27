@@ -2,6 +2,30 @@ import { test, expect } from '@playwright/test';
 
 test.use({ isMobile: false, hasTouch: false });
 
+test('successive company searches replace PL sales including a cached ticker', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?screen=tdnet&searchFixture');
+  const input = page.getByRole('textbox', { name: '企業検索', exact: true });
+  const pl = page.locator('.company-viewer-scroll-body .pl-section');
+  const latestSales = table => pl.locator(`tr[data-table="${table}"]`).last().locator('td[data-formula-ref$="|0"]');
+  for (const [code, cumulative, standalone, action] of [
+    ['4180', '43,737', '12,701', 'enter'],
+    ['4720', '5,621', '1,268', 'enter'],
+    ['418A', '1,190', '645', 'load'],
+    ['4180', '43,737', '12,701', 'candidate'],
+  ]) {
+    await input.fill(code);
+    if (action === 'enter') await input.press('Enter');
+    else if (action === 'load') await page.getByRole('button', { name: '読込', exact: true }).click();
+    else await page.locator('.search-dropdown-item').filter({ hasText: code }).click();
+    await expect(page.locator('.ticker-badge')).toHaveText(code);
+    await expect(page.locator('.company-name')).toHaveText(`検証企業 ${code}`);
+    await expect(pl).toHaveCount(1);
+    await expect(latestSales('cumulative')).toHaveText(cumulative);
+    await expect(latestSales('standalone')).toHaveText(standalone);
+  }
+});
+
 test('company search puts PL and guidance at the same position as an alert', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 720 });
   await page.goto('/?screen=tdnet&plFixture=half');
