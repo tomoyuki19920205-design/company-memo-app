@@ -10,6 +10,7 @@ import { isNYMarketReport, isSafeSourceUrl, isSectorReport } from "@/lib/news-fi
 import { formatNyIndexPercent, normalizeNyIndexMarkdown } from "@/lib/ny-index-display";
 import { DEFAULT_NEWS_SPLIT_RATIO, NEWS_SPLIT_STORAGE_KEY, clampNewsSplitRatio, getNewsSplitBounds, newsSplitRatioFromPointer, parseStoredNewsSplitRatio, resizeNewsSplitWithKeyboard } from "@/lib/news-pane-layout";
 import type { EarningsRelevance, NewsDirection, NewsQuery, NewsStreamItem } from "@/types/news";
+import WeeklyPdfCard from "@/components/WeeklyPdfCard";
 import TopNavigation from "@/components/TopNavigation";
 
 const LAST_SEEN_KEY = "last_seen_news_timestamp";
@@ -148,6 +149,7 @@ export default function NewsMonitor() {
         </div>
         {error && <div className="error-bar">{error}</div>}
         <div ref={layoutRef} className={`news-monitor-layout${isResizing ? " is-resizing" : ""}`} style={layoutStyle}><section id="news-feed" className="news-feed" aria-live="polite">
+            {(!reportType || reportType === "sector_weekly") && !search.trim() && !direction && !importance && !category && !relevance && <WeeklyPdfCard lastSeen={lastSeen} />}
             {!loading && rows.length === 0 && <p className="news-empty">条件に一致するニュースはありません</p>}
             {rows.map((row) => {
                 const sector = isSectorReport(row);
