@@ -27,6 +27,16 @@ test("incomplete issues and oversized files fail before fetching data", async ()
     await assert.rejects(readWeeklyPdf({ ...issue, sector_count: 32 }, read), /合本情報/);
     await assert.rejects(readWeeklyPdf({ ...issue, part_count: 513, byte_count: 513 * 196608 }, read), /合本情報/);
 });
+test("only the December 26 second volume may contain 20 sectors", async () => {
+    const volume = { ...issue, issue_date: "2026-12-26", sector_count: 20 };
+    const blob = await readWeeklyPdf(volume, async (date, start, end) => {
+        assert.equal(date, volume.issue_date);
+        return parts.slice(start, end);
+    });
+    assert.deepEqual(Buffer.from(await blob.arrayBuffer()), pdf);
+    await assert.rejects(readWeeklyPdf({ ...issue, sector_count: 20 }, read), /合本情報/);
+    await assert.rejects(readWeeklyPdf({ ...volume, sector_count: 19 }, read), /合本情報/);
+});
 test("missing, reordered and unauthorized parts never produce a download", async () => {
     await assert.rejects(readWeeklyPdf(issue, async () => []), /取得/);
     await assert.rejects(readWeeklyPdf(issue, async () => parts.slice(0, 4).reverse()), /一部/);
