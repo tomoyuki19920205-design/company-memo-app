@@ -1,0 +1,94 @@
+{
+  "code": "4228",
+  "sourceName": "積水化成品工業",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/30)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=3",
+  "sourceRetrievedAt": "2026-12-20T00:27:10+09:00",
+  "sourceSha256": "c5fe686b447303b6a4691205fd5853b6e810882b084adba62449d87c90823295",
+  "dateStatus": "site_estimate",
+  "companyName": "積水化成品工業株式会社",
+  "registryCompany": {
+    "code": "4228",
+    "companyName": "積水化成品工業",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "化学",
+    "companyId": "tse:4228",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "1973-04-02",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:38:11.965010+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "3月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "4228",
+    "viewerName": "積水化成品工業",
+    "viewerDuplicateAlias": true
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-29",
+  "scheduleStatus": "exchange",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "registrySchedule": {
+    "id": "4228:2027-03-31:Q3",
+    "code": "4228",
+    "companyName": "積水化成品工業",
+    "date": "2027-01-29",
+    "announcementTime": null,
+    "target": {
+      "fiscalYearEnd": "2027-03-31",
+      "quarter": 3
+    },
+    "quarter": 3,
+    "targetConfirmed": false,
+    "periodBasis": "fiscal_calendar_unverified",
+    "status": "exchange",
+    "confirmationStatus": "exchange",
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:38:11.965010+00:00",
+    "sourcePublishedAt": null,
+    "updatedAt": "2026-11-17T23:39:02.796757+00:00",
+    "actualDate": null,
+    "codeAliases": [],
+    "sourceHash": "eb53ad030644ede8e1f405759a39bda0d6ca021f51fd06ec0105cafa4e16abac",
+    "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+    "firstRegisteredAt": "2026-11-17T23:39:02.796757+00:00",
+    "previousRegisteredAt": null,
+    "history": []
+  },
+  "scheduleSource": "https://www.sekisuikasei.com/jp/ir/ir-related_info/ir-calendar/ を確認したが、2027年1月の正確な発表予定日は確認できなかった。掲載されている2026年1月30日は前年の2026年3月期第3四半期短信の公表日であり、今回の予定日には採用しない。",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "https://www.sekisuikasei.com/jp/a.php?id=855 に中間期2026年4月1日～9月30日、通期2026年4月1日～2027年3月31日、日本基準・連結・百万円の記載。https://www.sekisuikasei.com/jp/ir/ir-related_info/ir-calendar/ の四半期区分と併せ、指定候補の第3四半期単独は2026年10月1日～12月31日と照合。確認資料に決算期変更・20日締めの記載は見当たらない。基準日時には対象期末未到来で、確認した公式開示一覧に対象決算の発表はない。"
+}
