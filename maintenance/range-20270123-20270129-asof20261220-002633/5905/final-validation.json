@@ -1,0 +1,65 @@
+{
+  "code": "5905",
+  "at": "2026-12-27T15:56:13+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\result.json": "9df0f8e6d6f3b26e03a8b9f37641ed21411c6018038644ec4205c0af985b5748",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\model.json": "f60cfffbeb0e4baf4c46712930e4133bbf3bc5583c0b732221de0ee9de11b1c5",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\validation.json": "2421a13eb70d92a0d3a61219585f3b01e99de27f5f6c21cd6d3c3972da8484f9",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\quality_review.json": "440f2116cbbd0d48ce91c89e9866cb80654000069eca5988fb70bcd3142cbdae",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\independent_review.json": "bb58b0aa064071bb20807fe3bac8fc273e425b597d01a480b524918ffe22083f",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\focused-review.json": "f5fac45c1318e0b743476c9765553b6fb1747d660ac5eaebe2a34b6123e24c08",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\conditional-cases.json": "ee4307778208833b98d26e17b2a9228141c59a15f6ec7cea66cfa900bde45241",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\companies\\5905\\source_manifest.json": "83b5a69c82706905d3cc14e76a817716108711773e5fbc6bfc43a99c06cb129b",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\reports\\5905.md": "d9641279e84855e209888494c5ec780252fe927be979898624014647ce29f667",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\5905\\final-recalc27pages\\reports\\5905_review.md": "128fc765b31db751d64b90b487af81431a1666e6c20e4e47d7e5c0c0b401df23"
+  },
+  "completionReceiptSha256": "abc40d02686586a2ca049ccda0bc9d51cd9a3e2030fb09ea71304bdeb52ecca4",
+  "scenarios": {
+    "bear": {
+      "revenue": 2636.7019999999998,
+      "operating_profit": -99.2585160000001,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 2820.832,
+      "operating_profit": -49.212576000000126,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 3004.9620000000004,
+      "operating_profit": 6.3572639999999865,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}

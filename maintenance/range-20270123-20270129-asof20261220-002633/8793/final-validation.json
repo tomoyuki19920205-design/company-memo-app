@@ -1,0 +1,65 @@
+{
+  "code": "8793",
+  "at": "2026-12-27T15:57:38+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\result.json": "762bab42729f1d6c66868fbb546f3a034656ee1b078b04b6b36030ba1bc4c1f1",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\model.json": "4d4db53e66ca851a924e5d40bd122c99e051643767bb1c518a1c1b94c95a4335",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\validation.json": "4199edaa852909a082486032e1c8b4938f09da93223e5b8690dcb477a3f289d3",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\quality_review.json": "f01daf6f13d14e779673b161f3430096704a592c3136e40f3e3bce9339fc92b0",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\independent_review.json": "507b4ee768ce750573110b9a650fe2fe870fd9e9ed19d0c796497a6969e50b53",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\focused-review.json": "9ec173c353ba48f11c90ba621065f1711286fac398f906960965a033a9f6937d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\conditional-cases.json": "bf704a0c552624afd7f59668810e0811e413f1661fea214976f1e9b52ac017ca",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\companies\\8793\\source_manifest.json": "ef67aee3c9630be02fd31503d1d9a642178016868be0fe4a8cf4d1b8676f0d11",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\reports\\8793.md": "ba22ec6885c64d266320f6e40c525ab80876237ac883a72508ca927dc052911d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27pages\\companies\\8793\\final-recalc27pages\\reports\\8793_review.md": "94f1780817946f889164d90e963e38bac98b67a90e13dde952a342b1f28c048a"
+  },
+  "completionReceiptSha256": "7eec742e76c04065cab309c3dacf05b8a49fae32d654b1b55875443fd3b3f5d5",
+  "scenarios": {
+    "bear": {
+      "revenue": 84433.05298033608,
+      "operating_profit": 3536.8438492528003,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 92837.0,
+      "operating_profit": 6797.0,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 94271.33337230372,
+      "operating_profit": 7204.795156135338,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "日本基準",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}
