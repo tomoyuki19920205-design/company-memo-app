@@ -1,0 +1,65 @@
+{
+  "code": "4307",
+  "at": "2026-12-27T19:56:35+09:00",
+  "ready": true,
+  "checks": {
+    "target": true,
+    "numeric": true,
+    "monthly": true,
+    "bridges": true,
+    "calculationAndSources": true
+  },
+  "quality": "保留",
+  "centerAdoption": false,
+  "run": "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings",
+  "finalArtifactReviewed": true,
+  "unresolvedRequiredCorrections": [],
+  "hashes": {
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\result.json": "3750832b65e232674d788e97da65ee9bca14c7b5219b4c0f0f15be2680e0f529",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\model.json": "bfe6b20d89bc0a7fb69aec0dd1fdda195c50916efa42859db4bda4998389a825",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\validation.json": "70b2e7c8b29e3bcd81a87d6436a64ec068a9e3effac48ef2cc7a06a3d23f402d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\quality_review.json": "285788d6714816dd6271134c157905e5efc125898267386a4b9c773efc251fdc",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\independent_review.json": "3ba4d07e7ed62d1e79282e7b6c7c952750adde21d107d68eaffe79e83b4b795d",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\focused-review.json": "91dc8d2c98b900a4ab477618639f0e3c9be413dd132444df801365f70be3cc0e",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\conditional-cases.json": "07f6ba653e2268599a8cd76cee5b17e82d476ea65172036b8a2d3ef507feb8af",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\companies\\4307\\source_manifest.json": "66d71b33e4f6395f11a4d6d7b68958959cb64eb77a019d48f5d1952473286e96",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\reports\\4307.md": "5562add66d7ab3a134444743e43cee72aca7a2a02a5d64a18e9893d3219c8805",
+    "C:\\Users\\takuy\\Documents\\Codex\\2026-11-18\\11\\work\\range-20270123-20270129-asof20261220-002633\\recalc27filings\\companies\\4307\\final-recalc27filings\\reports\\4307_review.md": "936186e7515bfbfd9edf82cb163db392a7ad96908491883118da208180d246de"
+  },
+  "completionReceiptSha256": "d3ea7cb3cbdc34463329d91e6c82186fc59f1108f9610447f2d6a808bbd1b1a5",
+  "scenarios": {
+    "bear": {
+      "revenue": 222744.5,
+      "operating_profit": 44000.465,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "base": {
+      "revenue": 226039.99999999997,
+      "operating_profit": 48480.19999999998,
+      "ordinary_profit": null,
+      "net_profit": null
+    },
+    "bull": {
+      "revenue": 229335.50000000003,
+      "operating_profit": 52525.845,
+      "ordinary_profit": null,
+      "net_profit": null
+    }
+  },
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "IFRS",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "monthly": {
+    "passed": true,
+    "applicable": false,
+    "errors": [],
+    "lineage": []
+  }
+}

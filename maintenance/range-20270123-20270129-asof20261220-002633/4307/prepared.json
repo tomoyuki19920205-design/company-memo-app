@@ -1,0 +1,94 @@
+{
+  "code": "4307",
+  "sourceName": "野村総合研究所",
+  "sourceDateBucket": "2027-01-29",
+  "announcementLabel": "2027/01/下旬(前年：2026/01/29)",
+  "sourcePeriodEndMonth": "2026/12",
+  "sourceQuarterLabel": "3Q",
+  "quarter": 3,
+  "sourceUrl": "https://kabuyoho.jp/calender?lst=20270129&ym=202701&publ=off&page=4",
+  "sourceRetrievedAt": "2026-12-20T00:27:10+09:00",
+  "sourceSha256": "88ba64237ea2685033de17a2e62dff405619583c4050d5665c767b319ebc25cb",
+  "dateStatus": "site_estimate",
+  "companyName": "株式会社野村総合研究所",
+  "registryCompany": {
+    "code": "4307",
+    "companyName": "野村総合研究所",
+    "market": "プライム",
+    "fiscalEndLabel": "3月31日",
+    "industry": "情報・通信業",
+    "companyId": "tse:4307",
+    "aliases": [],
+    "listingStatus": "listed",
+    "listingDate": "2001-12-17",
+    "delistingDate": null,
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:38:53.986012+00:00",
+    "history": [
+      {
+        "changedAt": "2026-11-17T23:39:02.796757+00:00",
+        "before": {
+          "fiscalEndLabel": "3月"
+        }
+      }
+    ],
+    "collectionStatus": "checked",
+    "viewerMatch": "matched",
+    "viewerCode": "4307",
+    "viewerName": "野村総合研究所",
+    "viewerDuplicateAlias": false
+  },
+  "targetCandidate": {
+    "fiscalYearEnd": "2027-03-31",
+    "quarter": 3
+  },
+  "targetConfirmed": true,
+  "asOf": "2026-12-20T00:26:33+09:00",
+  "announcementDate": "2027-01-28",
+  "scheduleStatus": "issuer_confirmed",
+  "existingVersionIds": [],
+  "stage": "not_started",
+  "classification": "new_candidate",
+  "startedAt": null,
+  "publicationVersionId": null,
+  "savedJobs": [],
+  "origin": "kabuyoho",
+  "registrySchedule": {
+    "id": "4307:2027-03-31:Q3",
+    "code": "4307",
+    "companyName": "野村総合研究所",
+    "date": "2027-01-28",
+    "announcementTime": null,
+    "target": {
+      "fiscalYearEnd": "2027-03-31",
+      "quarter": 3
+    },
+    "quarter": 3,
+    "targetConfirmed": false,
+    "periodBasis": "fiscal_calendar_unverified",
+    "status": "exchange",
+    "confirmationStatus": "exchange",
+    "source": "https://www2.jpx.co.jp/tseHpFront/JJK010010Action.do?Show=Show",
+    "checkedAt": "2026-11-17T23:38:53.986012+00:00",
+    "sourcePublishedAt": null,
+    "updatedAt": "2026-11-17T23:39:02.796757+00:00",
+    "actualDate": null,
+    "codeAliases": [],
+    "sourceHash": "7957dd6f7e8b92cdb0c8188545cc2886434094a4978b816d554cade488863595",
+    "note": "発表日とQ表記は取引所届出。決算年は期末日との暦対応であり、決算期変更の有無・対象年は未照合。",
+    "firstRegisteredAt": "2026-11-17T23:39:02.796757+00:00",
+    "previousRegisteredAt": null,
+    "history": []
+  },
+  "scheduleSource": "https://ir.nri.com/jp/ir/event.html （最終更新日2026-12-01）に「2027年1月28日 2027年3月期第3四半期決算発表」と明記。2026年1月29日は前年の発表日であり、候補の2027年1月29日は採用しない。",
+  "target": {
+    "fiscal_year_end": "2027-03-31",
+    "quarter": 3,
+    "start": "2026-10-01",
+    "end": "2026-12-31",
+    "accounting_basis": "IFRS",
+    "scope": "連結",
+    "unit": "百万円"
+  },
+  "targetEvidence": "公式IRカレンダー https://ir.nri.com/jp/ir/event.html が次回を2027年3月期第3四半期と指定。最新中間短信 https://data.swcms.net/file/nri-ir/dam/jcr:131a4fe5-0277-494c-8662-dc0ea44d4ae1/140120261027556542.pdf に中間期間2026-04-01～2026-09-30、通期2026-04-01～2027-03-31、IFRS・連結・百万円を記載。この年度の第3四半期単独は2026-10-01～2026-12-31。確認資料では決算期変更・変則決算・20日締めを示す記載は確認されない。基準日時には対象期末が未到来で、公式決算資料一覧の最新は中間期。"
+}
