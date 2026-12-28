@@ -1,5 +1,13 @@
 # 決算カレンダー：運用・実装メモ
 
+## 日程と参考予測の更新
+
+通常の update-calendar.ps1 実行時に対象期間の株予報カレンダーを月別に取得する。Python の lxml が必要。日別の件数と全ページを照合し、取引所・企業IRと同じ決算期の推定日は重ねて表示しない。未公表分は次回の更新で補完する。-SkipFetch はキャッシュのみ。-Refresh は再取得する。
+
+台帳の親フォルダは -BatchRoot、環境変数 EARNINGS_BATCH_ROOT、キャッシュ直下の forecast-batch-root.txt の順で決める。対象期間に重なる range-YYYYMMDD-YYYYMMDD… の台帳を読み込む。通常の予測取り込み --run でも祖先にある台帳を処理する。全社が保留で通常レポートがない場合は python scripts/import-earnings-calendar.py --batch 台帳フォルダ でも更新できる。
+
+銘柄・対象期間・会計範囲・情報基準日時を一致させ、保存記録と数式を照合する。通常予測を優先し、再計算可能な保存値は参考予測、部分値は部分試算に限定する。未算定をゼロ補完しない。業績の原本、AI実行枠、過去の審査結果を変更しない。公開は従来どおり Git と本番の照合を経て行う。
+
 2026-11-18。ローカル開発用コピー、ブランチ `codex/earnings-calendar-local`。基点は `944743a`。
 本番URLの追加候補は `https://company-memo-app.vercel.app/earnings-calendar`。未公開です。
 

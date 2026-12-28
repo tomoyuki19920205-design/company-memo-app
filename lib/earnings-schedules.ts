@@ -48,6 +48,30 @@ export function supplementSchedules(rows:CalendarSchedule[],extra:ScheduleSupple
     return hold?{...s,forecastHold:hold}:s;
   });
 }
+// A confirmed change may cross month boundaries. Never count the candidate twice.
+export function includeCandidates(rows:CalendarSchedule[],candidates:CalendarSchedule[]) {
+  const byCode=new Map<string,CalendarSchedule[]>();
+  for(const row of rows) {
+    const group=byCode.get(row.code)??[];
+    group.push(row);
+    byCode.set(row.code,group);
+  }
+  for(const s of candidates) {
+    const group=byCode.get(s.code)??[];
+    const at=group.findIndex(r=>r.target && s.target
+      ? scheduleIdentity(r)===scheduleIdentity(s) ||
+        (r.target.quarter===s.target.quarter && r.target.fiscalYearEnd.slice(0,7)===s.target.fiscalYearEnd.slice(0,7))
+      : r.date.slice(0,7)===s.date.slice(0,7));
+    if(at<0)group.push(s);
+    else {
+      const old=group[at];
+      const replace=s.status==='official_ir' && !['official','official_ir','announced','changed'].includes(old.status);
+      group[at]={...(replace?s:old),...(s.forecastHold?{forecastHold:s.forecastHold}:{})};
+    }
+    byCode.set(s.code,group);
+  }
+  return [...byCode.values()].flat();
+}
 export function countMonth(schedules:CalendarSchedule[],month:string):Record<string,DayScheduleCount> {
   const days=new Map<string,Map<string,CalendarSchedule>>();
   for(const row of schedules) if(row.date.startsWith(month+'-')) {

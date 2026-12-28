@@ -8,7 +8,7 @@ const nextConfig = {
       "./node_modules/@napi-rs/canvas*/**/*",
     ],
     '/api/earnings-calendar': ['./server-data/earnings-calendar/**/*.json'],
-    '/earnings-calendar': ['./server-data/earnings-calendar/schedules.json', './server-data/earnings-calendar/registry.json', './server-data/earnings-calendar/schedule-supplement.json'],
+    '/earnings-calendar': ['./server-data/earnings-calendar/schedules.json', './server-data/earnings-calendar/registry.json', './server-data/earnings-calendar/schedule-supplement.json', './server-data/earnings-calendar/calendar-candidates.json'],
   },
   async headers() {
     return [

@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import type { CalendarSchedule, ForecastDetail, ForecastVersion, ForecastListMeta, ComparisonContext, ScheduleRegistry } from "../types/earnings-calendar";
-import {mergeSchedules,applyIdentityReviews,supplementSchedules,type ScheduleSupplement} from './earnings-schedules';
+import {mergeSchedules,applyIdentityReviews,supplementSchedules,includeCandidates,type ScheduleSupplement} from './earnings-schedules';
 
 // Server-only filesystem adapter. Never import this module from a client component.
 // Vercel receives a read-only build bundle; the offline importer updates it before deployment.
@@ -22,9 +22,11 @@ export async function readRegistry():Promise<ScheduleRegistry|null> {
   } catch(e) {if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}
 }
 export async function readSchedules() {
-  const [legacy,registry,extra]=await Promise.all([json<CalendarSchedule[]>('schedules.json',[]),readRegistry(),
+  const [legacy,registry,candidates,extra]=await Promise.all([json<CalendarSchedule[]>('schedules.json',[]),readRegistry(),
+    json<CalendarSchedule[]>('calendar-candidates.json',[]),
     json<ScheduleSupplement>('schedule-supplement.json',{changes:[],holds:{}})]);
-  return applyIdentityReviews(supplementSchedules(mergeSchedules(legacy,registry?.schedules??[]),extra),registry);
+  const schedules=supplementSchedules(mergeSchedules(legacy,registry?.schedules??[]),extra);
+  return applyIdentityReviews(includeCandidates(schedules,candidates),registry);
 }
 type SavedEntry={version:ForecastVersion;report:Omit<ForecastDetail,keyof ForecastVersion>};
 let savedCache:{key:string;entries:Map<string,SavedEntry>}|undefined;

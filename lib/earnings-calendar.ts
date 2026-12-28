@@ -63,7 +63,10 @@ export function calendarForecasts(index:ForecastVersion[], schedule:CalendarSche
   const preferred=versions.find(v=>v.valid && v.preAnnouncement && v.id===schedule.preferredReferenceId);
   // Keep each report intact. Only fall back when the newer reference lacks figures.
   const available=(v:ForecastVersion)=>Number(v.revenue!=null)+Number(v.operatingProfit!=null);
-  const reference=preferred && latest && available(preferred)>available(latest)?preferred:latest;
+  const best=versions.filter(v=>v.savedReference && v.valid && v.preAnnouncement && !!schedule.target)
+    .sort((a,b)=>available(b)-available(a)||Date.parse(b.asOf)-Date.parse(a.asOf)||Date.parse(b.savedAt)-Date.parse(a.savedAt))[0];
+  const fallback=preferred && (!best || available(preferred)>=available(best))?preferred:best;
+  const reference=fallback && latest && available(fallback)>available(latest)?fallback:latest;
   return {versions,forecast,referenceForecast:forecast ? null : reference};
 }
 export function representativeForecast(row:Pick<CalendarRow,"forecast"|"referenceForecast">) {
@@ -77,7 +80,7 @@ const qualityLabels = new Map([
 ]);
 export function forecastStatus(v:ForecastVersion,classification?:string|null) {
   if(v.savedReference)return {
-    label:v.revenue==null?"部分試算":v.operatingProfit==null?"参考予測・売上のみ":"参考予測",
+    label:v.revenue==null?(v.operatingProfit==null?"部分試算":"参考予測・営利のみ"):v.operatingProfit==null?"参考予測・売上のみ":"参考予測",
     review:v.reviewExecuted?"レビュー未通過":"レビュー未確認",reference:true,
   };
   const quality=qualityLabels.get(v.quality) ?? "状態未確認";

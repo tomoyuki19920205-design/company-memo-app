@@ -98,7 +98,7 @@ def pre_announcement(result, cutoff, announcement):
     # A historical cutoff does not make a newly created posthoc correction a forecast made then.
     return result.get("forecast_classification") != "posthoc_verification" and cutoff < announcement
 
-def import_data(run=None, schedule=None, store=None):
+def import_data(run=None, schedule=None, store=None, batch=None):
     store = Path(store or ROOT / "server-data/earnings-calendar")
     store.mkdir(parents=True, exist_ok=True)
     (store / "details").mkdir(exist_ok=True)
@@ -107,7 +107,20 @@ def import_data(run=None, schedule=None, store=None):
     with lock.open("x", encoding="utf-8") as f:
         f.write(str(os.getpid()))
     try:
-        return _import(run, schedule, store)
+        # A batch may contain closed companies with no ordinary report folder.
+        # Import their schedules even if every forecast is on hold.
+        receipt=_import(run,schedule,store) if run or schedule else {"failed":[]}
+        if run and not batch:
+            path=Path(run).resolve()
+            batch=next((p for p in (path,*path.parents) if (p/'ledger.json').is_file()),None)
+        if batch:
+            import sys
+            sys.path.insert(0,str(ROOT/'scripts'))
+            try:
+                from rolling_calendar import import_batch
+                receipt['batch']=import_batch(batch,store)
+            finally:sys.path.pop(0)
+        return receipt
     finally:
         lock.unlink()
 
@@ -240,11 +253,12 @@ def _import(run, schedule, store):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path)
+    parser.add_argument("--batch",type=Path,help="予測困難・一部試算を含む台帳フォルダ")
     parser.add_argument("--schedule", type=Path)
     parser.add_argument("--store", type=Path)
     args = parser.parse_args()
-    if not args.run and not args.schedule:
-        parser.error("--run または --schedule が必要です")
-    receipt = import_data(args.run, args.schedule, args.store)
+    if not args.run and not args.schedule and not args.batch:
+        parser.error("--run / --schedule / --batch のいずれかが必要です")
+    receipt = import_data(args.run, args.schedule, args.store,args.batch)
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
     raise SystemExit(1 if receipt["failed"] else 0)

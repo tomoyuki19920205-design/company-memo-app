@@ -1,9 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mergeSchedules,countMonth,daySchedules,applyIdentityReviews} from '../lib/earnings-schedules';
+import {mergeSchedules,countMonth,daySchedules,applyIdentityReviews,includeCandidates} from '../lib/earnings-schedules';
 import {relevantVersions,latestForecast,growth} from '../lib/earnings-calendar';
 import type {CalendarSchedule,ForecastVersion,ScheduleRegistry,ScheduleCompany} from '../types/earnings-calendar';
 const row=(code='436A',date='2026-12-04'):CalendarSchedule=>({code,companyName:'Company',date,status:'exchange',target:{fiscalYearEnd:'2027-04-30',quarter:2},source:'https://example.org',updatedAt:'2026-11-18'});
+test('calendar candidates cover arbitrary months without duplicating moved disclosures',()=>{
+ const c={...row('436A','2028-02-29'),status:'provisional' as const,target:{fiscalYearEnd:'2028-12-31',quarter:1}};
+ const official={...c,date:'2028-03-01',status:'exchange' as const};
+ const other={...c,code:'1111'};
+ const result=includeCandidates([official],[c,other,other]);
+ assert.equal(result.length,2);
+ assert.equal(countMonth(result,'2028-02')[c.date].count,1);
+ assert.equal(daySchedules(result,official.date)[0].status,'exchange');
+});
 test('new schedules replace same company FY Q, preserving different quarters',()=>{
  const old=row(),next={...row('436A','2026-12-07'),status:'changed' as const};
  const rows=mergeSchedules([old],[next,{...next,target:{...next.target!,quarter:3}}]);

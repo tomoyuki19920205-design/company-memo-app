@@ -25,7 +25,7 @@ $pythonExe = 'C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1112-6
 次回は `-From` / `-To` を変更する。`-Refresh` はキャッシュを更新し、`-SkipFetch` は通信せず保存済みデータを再統合する。通常は24時間以内の企業別キャッシュを再利用する。期間・企業数・入力CSVの日付はコードに固定しない。既存12コードは収集順の優先指定だけであり、収集対象を限定しない。
 
 ```powershell
-# 別期間への更新例。日程を推定生成する処理はない。
+# 別期間の更新例。公開されている推定日も、確定日と区別して追加する。
 .\scripts\update-calendar.ps1 -From '2027-05-01' -To '2027-10-31' `
   -PythonExe $pythonExe -Cache '../../work/calendar-schedule-cache' `
   -ViewerMaster '../../work/calendar-schedule-cache/viewer-master-read.json' `
