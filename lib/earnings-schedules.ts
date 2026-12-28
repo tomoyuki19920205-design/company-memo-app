@@ -21,6 +21,33 @@ export function mergeSchedules(legacy:CalendarSchedule[],registry:CalendarSchedu
   }
   return [...map.values()];
 }
+export interface ScheduleSupplement {
+  changes:{previous?:{identity:string;date:string;updatedAt:string};schedule:CalendarSchedule}[];
+  holds:Record<string,string>;
+  preferred?:Record<string,string>;
+}
+export function supplementSchedules(rows:CalendarSchedule[],extra:ScheduleSupplement) {
+  const byId=new Map(rows.map(s=>[scheduleIdentity(s),s]));
+  for(const {previous,schedule} of extra.changes) {
+    const key=scheduleIdentity(schedule);
+    const old=previous && byId.get(previous.identity);
+    // Only replace the exact snapshot we checked. A new registry import wins.
+    if(previous && (!old || old.date!==previous.date || old.updatedAt!==previous.updatedAt))continue;
+    if(byId.has(key) && byId.get(key)!==old)continue;
+    if(old && previous) {
+      byId.delete(previous.identity);
+      const {history=[],...before}=old;
+      byId.set(key,{...schedule,firstRegisteredAt:old.firstRegisteredAt??old.updatedAt,
+        codeAliases:old.codeAliases,announcementTime:old.date===schedule.date?old.announcementTime:null,
+        history:[...history,{changedAt:schedule.updatedAt,before}]});
+    } else byId.set(key,schedule);
+  }
+  return [...byId.values()].map(s=>{
+    const key=scheduleIdentity(s),hold=extra.holds[key],preferred=extra.preferred?.[key];
+    if(preferred)return {...s,preferredReferenceId:preferred};
+    return hold?{...s,forecastHold:hold}:s;
+  });
+}
 export function countMonth(schedules:CalendarSchedule[],month:string):Record<string,DayScheduleCount> {
   const days=new Map<string,Map<string,CalendarSchedule>>();
   for(const row of schedules) if(row.date.startsWith(month+'-')) {
@@ -44,4 +71,32 @@ export function daySchedules(schedules:CalendarSchedule[],date:string) {
 export function overviewOf(r:ScheduleRegistry|null):ScheduleOverview|null {
   if(!r)return null;
   return {updatedAt:r.updatedAt,masterAsOf:r.masterAsOf,period:r.period,coverage:r.coverage,coverageNote:r.coverageNote,stats:r.stats,sources:r.sources};
+}
+
+/** Use the same company set as the merged calendar, including provisional dates. */
+export function calendarCoverage(registry:ScheduleRegistry|null,schedules:CalendarSchedule[]) {
+  const overview=overviewOf(registry);
+  if(!overview || !registry?.companies)return {overview,companies:registry?.unresolved??[]};
+  const master=new Set(registry.companies.map(c=>c.code));
+  const registered=new Set<string>(),official=new Set<string>(),exchange=new Set<string>();
+  for(const s of schedules) {
+    if(!master.has(s.code) || s.date<overview.period.from || s.date>overview.period.to)continue;
+    registered.add(s.code);
+    if(s.status==="official" || s.status==="official_ir" || s.status==="announced")official.add(s.code);
+    if(s.status==="exchange")exchange.add(s.code);
+    if(s.updatedAt>overview.updatedAt)overview.updatedAt=s.updatedAt;
+  }
+  const confirmed=new Set([...official,...exchange]);
+  const pending=new Map(registry.unresolved.map(c=>[c.code,c]));
+  const companies=registry.companies.filter(c=>!confirmed.has(c.code)).map(c=>{
+    const row=pending.get(c.code)??{code:c.code,companyName:c.companyName,reason:"no_published_date_in_period",
+      collectionStatus:"unknown",checkedAt:registry.updatedAt};
+    return registered.has(c.code)?{...row,reason:"provisional"}:row;
+  });
+  const {failed,checked,notChecked}=overview.stats;
+  const periodUnverified=schedules.filter(s=>master.has(s.code) && s.targetConfirmed===false).length;
+  overview.stats={master:master.size,failed,checked,notChecked,periodUnverified,registeredCompanies:registered.size,confirmedCompanies:confirmed.size,
+    officialIr:official.size,exchange:exchange.size,provisional:registered.size-confirmed.size,unknown:companies.length};
+  overview.coverageNote="マスター内の企業を集計。暫定日は日程未確認に含みます。日別一覧にはマスター外の銘柄も含みます。";
+  return {overview,companies};
 }

@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import type { CalendarSchedule, ForecastDetail, ForecastVersion, ForecastListMeta, ComparisonContext, ScheduleRegistry } from "../types/earnings-calendar";
-import {mergeSchedules,applyIdentityReviews} from './earnings-schedules';
+import {mergeSchedules,applyIdentityReviews,supplementSchedules,type ScheduleSupplement} from './earnings-schedules';
 
 // Server-only filesystem adapter. Never import this module from a client component.
 // Vercel receives a read-only build bundle; the offline importer updates it before deployment.
@@ -22,21 +22,46 @@ export async function readRegistry():Promise<ScheduleRegistry|null> {
   } catch(e) {if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}
 }
 export async function readSchedules() {
-  const [legacy,registry]=await Promise.all([json<CalendarSchedule[]>('schedules.json',[]),readRegistry()]);
-  return applyIdentityReviews(mergeSchedules(legacy,registry?.schedules??[]),registry);
+  const [legacy,registry,extra]=await Promise.all([json<CalendarSchedule[]>('schedules.json',[]),readRegistry(),
+    json<ScheduleSupplement>('schedule-supplement.json',{changes:[],holds:{}})]);
+  return applyIdentityReviews(supplementSchedules(mergeSchedules(legacy,registry?.schedules??[]),extra),registry);
+}
+type SavedEntry={version:ForecastVersion;report:Omit<ForecastDetail,keyof ForecastVersion>};
+let savedCache:{key:string;entries:Map<string,SavedEntry>}|undefined;
+async function savedReferences() {
+  const file=path.join(root(),'saved-references.json');
+  try {
+    const info=await stat(file),key=`${file}:${info.mtimeMs}:${info.size}`;
+    if(savedCache?.key===key)return savedCache.entries;
+    const rows=await json<SavedEntry[]>('saved-references.json',[]);
+    const entries=new Map(rows.map(row=>[row.version.id,row]));
+    savedCache={key,entries};
+    return entries;
+  } catch(e) {
+    if((e as NodeJS.ErrnoException).code==='ENOENT')return new Map<string,SavedEntry>();
+    throw e;
+  }
 }
 export async function readForecastIndex() {
-  const [index,assessments]=await Promise.all([json<ForecastVersion[]>("index.json",[]),
+  const [index,saved,assessments]=await Promise.all([json<ForecastVersion[]>("index.json",[]),savedReferences(),
     json<Record<string,ForecastVersion['eligibility']>>("eligibility.json",{})]);
-  return index.map(v=>({...v,eligibility:assessments[v.id]}));
+  const versions:ForecastVersion[]=index.map(v=>({...v,eligibility:assessments[v.id]}));
+  for(const entry of saved.values())versions.push(entry.version);
+  return versions;
 }
 export const readComparisonContexts = () => json<Record<string,ComparisonContext[]>>("comparison-contexts.json",{});
-async function readDocument(id:string) {
+async function readDocument(id:string,saved=false) {
   if (!/^[0-9][0-9A-Z]{3}-[a-f0-9]{64}$/.test(id)) return null;
+  if(saved) {
+    const row=(await savedReferences()).get(id);
+    return row?{...row.report,...row.version}:null;
+  }
   const detail=await json<ForecastDetail|null>(`details/${id}.json`,null);
   return detail?.id===id ? detail : null;
 }
 export async function readForecast(id:string) {
+  const saved=await readDocument(id,true);
+  if(saved)return saved;
   const [detail,assessments]=await Promise.all([readDocument(id),
     json<Record<string,ForecastVersion['eligibility']>>("eligibility.json",{})]);
   return detail?{...detail,eligibility:assessments[id]}:null;
@@ -50,7 +75,7 @@ export async function readForecastListMeta(v:ForecastVersion):Promise<ForecastLi
   const cached=listMeta.get(key);
   if(cached)return cached;
   try {
-    const doc=await readDocument(v.id);
+    const doc=await readDocument(v.id,v.savedReference);
     if(!doc || doc.code!==v.code || doc.target.fiscalYearEnd!==v.target.fiscalYearEnd ||
       doc.target.quarter!==v.target.quarter || doc.revenue!==v.revenue || doc.operatingProfit!==v.operatingProfit) return null;
     const {classification,comparisons}=doc.result;

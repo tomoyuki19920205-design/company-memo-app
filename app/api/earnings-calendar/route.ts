@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { readForecast, readForecastIndex, readForecastListMeta, readSchedules, readComparisonContexts, readRegistry } from "@/lib/earnings-calendar-store";
-import {countMonth,daySchedules,overviewOf} from '@/lib/earnings-schedules';
+import {countMonth,daySchedules,calendarCoverage} from '@/lib/earnings-schedules';
 import {extractForecastTargets,forecastTargetsCsv,forecastTargetsFilename} from '@/lib/earnings-targets';
 import {loadCalendarBatches} from '@/lib/earnings-calendar-batch';
 import { calendarForecasts, representativeForecast, previousQuarter, emptyGrowth } from "@/lib/earnings-calendar";
@@ -21,8 +21,8 @@ export async function GET(request:NextRequest) {
   const month=p.get("month"),date=p.get("date"),code=p.get("code"),version=p.get("version");
   try {
     const schedules=await readSchedules();
-    const registry=await readRegistry(),overview=overviewOf(registry);
-    if(p.get('mode')==='unresolved') return reply({companies:registry?.unresolved??[],overview});
+    const registry=await readRegistry(),{overview,companies}=calendarCoverage(registry,schedules);
+    if(p.get('mode')==='unresolved') return reply({companies,overview});
     if (month) {
       if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return reply({error:"月の形式が不正です"},400);
       const days=countMonth(schedules,month);

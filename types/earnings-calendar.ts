@@ -8,6 +8,8 @@ export interface CalendarSchedule {
   confirmationStatus?:ScheduleStatus; checkedAt?:string; sourcePublishedAt?:string|null;
   firstRegisteredAt?:string; actualDate?:string|null; note?:string; periodBasis?:string;
   codeAliases?:string[];
+  forecastHold?:string;
+  preferredReferenceId?:string;
   financialLinkStatus?:'verified'|'hold'; financialLinkNote?:string;
   history?:{changedAt:string;before:Partial<CalendarSchedule>}[];
 }
@@ -34,6 +36,7 @@ export interface ForecastVersion {
   target: TargetQuarter; asOf: string; version: string; savedAt: string;
   quality: string; reviewExecuted: boolean; reviewPassed: boolean;
   valid: boolean; preAnnouncement: boolean;
+  savedReference?:boolean;
   eligibility?: {policyVersion:1|2;normal:boolean;structure:boolean;dataComplete:boolean;machinePassed:boolean;reviewPassed:boolean;reasons:string[];numericComplete?:boolean;monthlyState?:string;reviewState?:string;confirmedDefects?:string[];defectAssessment?:string};
   revenue: number | null; operatingProfit: number | null;
   revenueYoY: Growth; profitYoY: Growth;

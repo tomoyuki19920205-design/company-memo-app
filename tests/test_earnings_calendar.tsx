@@ -169,7 +169,7 @@ test("1383 uses the saved review version in both the list and the default report
   assert.match(forecastGrowth(v,"operatingProfit",meta).note,/187\.608 → 中心 213\.92/);
 });
 test("saved classification is independent of hold and review status",async()=>{
-  const schedule=daySchedules(await readSchedules(),"2027-01-13").find(s=>s.code==="1419")!;
+  const schedule=daySchedules(await readSchedules(),"2027-01-14").find(s=>s.code==="1419")!;
   const v=representativeForecast(calendarForecasts(await readForecastIndex(),schedule))!;
   const meta=await readForecastListMeta(v);
   assert.equal(meta?.classification,"条件付き参考試算");
@@ -227,7 +227,15 @@ test("versioned artifacts keep exact source rates and distinguish completed revi
     if(v.profitYoY.rate!==null)assert.equal(v.profitYoY.rate,d.result.comparisons.yoy.operating_profit.rate);
     assert.ok(d.markdown.length>1000);
     assert.equal(v.reviewExecuted,Boolean(d.review.executed));
-    if(v.reviewExecuted)assert.ok(d.reviewMarkdown.length>1000);
+    if(v.reviewExecuted && d.reviewMarkdown.length<=1000) {
+      // Concise final decisions bind both reviews to the model and report.
+      assert.match(d.reviewMarkdown,/独立レビュー/);
+      assert.ok(d.reviewMarkdown.includes(v.code));
+      assert.equal(d.review.passed,v.reviewPassed);
+      for(const key of ["initialReviewSha256","focusedReviewSha256","modelSha256","reportSha256"])
+        assert.match(d.review.review_provenance[key],/^[a-f0-9]{64}$/);
+    }
+    else if(v.reviewExecuted)assert.ok(d.reviewMarkdown.length>1000);
     else if(d.result.forecast_classification==="posthoc_verification") {
       assert.equal(v.preAnnouncement,false);
       assert.match(d.reviewMarkdown,/"newIndependentAiReviewExecuted": false/);

@@ -30,7 +30,7 @@ export function previousTarget(target: TargetQuarter): TargetQuarter {
     : {...target,quarter:target.quarter-1};
 }
 export function isNormalForecast(v: ForecastVersion) {
-  return v.valid && v.preAnnouncement && v.reviewExecuted === true && v.reviewPassed === true
+  return !v.savedReference && v.valid && v.preAnnouncement && v.reviewExecuted === true && v.reviewPassed === true
     && (v.eligibility?.policyVersion === 1 || v.eligibility?.policyVersion === 2) && v.eligibility.normal === true
     && Number.isFinite(v.revenue) && Number.isFinite(v.operatingProfit)
     && (v.eligibility.policyVersion !== 2 || v.eligibility.numericComplete === true)
@@ -42,7 +42,8 @@ export function latestForecast(versions: ForecastVersion[]) {
   return versions.filter(isNormalForecast).sort((a,b) => Date.parse(b.asOf)-Date.parse(a.asOf) || Date.parse(b.savedAt)-Date.parse(a.savedAt) || b.id.localeCompare(a.id))[0] ?? null;
 }
 export function latestReference(versions: ForecastVersion[]) {
-  return versions.filter(v=>v.valid).sort((a,b)=>Date.parse(b.asOf)-Date.parse(a.asOf)||Date.parse(b.savedAt)-Date.parse(a.savedAt)||b.id.localeCompare(a.id))[0]??null;
+  return versions.filter(v=>v.valid).sort((a,b)=>Number(!!a.savedReference)-Number(!!b.savedReference)||
+    Date.parse(b.asOf)-Date.parse(a.asOf)||Date.parse(b.savedAt)-Date.parse(a.savedAt)||b.id.localeCompare(a.id))[0]??null;
 }
 export function relevantVersions(versions: ForecastVersion[], code: string, date: string, target?: TargetQuarter | null) {
   return versions.filter(v=>v.code===code && (target ? v.target.fiscalYearEnd===target.fiscalYearEnd && v.target.quarter===target.quarter : v.announcementDate===date))
@@ -52,10 +53,18 @@ export function relevantVersions(versions: ForecastVersion[], code: string, date
 }
 /** Keep the default report and list on the same version, without promoting references. */
 export function calendarForecasts(index:ForecastVersion[], schedule:CalendarSchedule) {
-  const versions = schedule.financialLinkStatus==="hold" ? [] :
-    [schedule.code,...(schedule.codeAliases??[])].flatMap(code=>relevantVersions(index,code,schedule.date,schedule.target));
+  const versions = [schedule.code,...(schedule.codeAliases??[])]
+    .flatMap(code=>relevantVersions(index,code,schedule.date,schedule.target))
+    .filter(v=>v.savedReference || (schedule.financialLinkStatus==="hold" && v.id===schedule.preferredReferenceId && !isNormalForecast(v))
+      ? !!schedule.target && v.code===schedule.code && v.companyName===schedule.companyName
+      : schedule.financialLinkStatus!=="hold");
   const forecast=latestForecast(versions);
-  return {versions,forecast,referenceForecast:forecast ? null : latestReference(versions)};
+  const latest=latestReference(versions);
+  const preferred=versions.find(v=>v.valid && v.preAnnouncement && v.id===schedule.preferredReferenceId);
+  // Keep each report intact. Only fall back when the newer reference lacks figures.
+  const available=(v:ForecastVersion)=>Number(v.revenue!=null)+Number(v.operatingProfit!=null);
+  const reference=preferred && latest && available(preferred)>available(latest)?preferred:latest;
+  return {versions,forecast,referenceForecast:forecast ? null : reference};
 }
 export function representativeForecast(row:Pick<CalendarRow,"forecast"|"referenceForecast">) {
   return row.forecast ?? row.referenceForecast ?? null;
@@ -67,6 +76,10 @@ const qualityLabels = new Map([
   ["検証済み","検証済み"],["検収済み","検収済み"],["レビュー不合格","レビュー不合格"],
 ]);
 export function forecastStatus(v:ForecastVersion,classification?:string|null) {
+  if(v.savedReference)return {
+    label:v.revenue==null?"部分試算":v.operatingProfit==null?"参考予測・売上のみ":"参考予測",
+    review:v.reviewExecuted?"レビュー未通過":"レビュー未確認",reference:true,
+  };
   const quality=qualityLabels.get(v.quality) ?? "状態未確認";
   const reference=!isNormalForecast(v);
   const conditional=classification==="条件付き参考試算" || classification==="条件付き参考";
