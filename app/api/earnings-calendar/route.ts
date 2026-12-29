@@ -82,7 +82,7 @@ export async function GET(request:NextRequest) {
     for(const m of provenance??[]) {const group=metaByTicker.get(m.ticker)??[];group.push(m);metaByTicker.set(m.ticker,group);}
     const rows:CalendarRow[]=scheduled.map((s,i)=>{
       const held=s.financialLinkStatus==='hold';
-      const {versions,forecast,referenceForecast}=reports[i];
+      const {versions,forecast,revisedForecast,referenceForecast}=reports[i];
       let rowError=financialErrors.get(s.code);
       let previous:CalendarRow['previous']={target:null,current:null,previousYear:null,revenueYoY:emptyGrowth(),profitYoY:emptyGrowth(),notes:['対象決算年が未確認のため前Q比較を保留']};
       try {
@@ -90,7 +90,7 @@ export async function GET(request:NextRequest) {
         else if(s.target)previous=previousQuarter(data.get(s.code)??[],s.target,date,industries.get(s.code),provenance?metaByTicker.get(s.code)??[]:undefined,contexts[forecast?.id??""]??[]);
         if(s.targetConfirmed===false)previous.notes.push('対象年は期末日とQ表記の暦対応。決算期変更の有無は未照合');
       } catch(e) {rowError=`前Q比較未了: ${e instanceof Error?e.message:'比較条件エラー'}`;}
-      return {...s,forecast,referenceForecast,forecastMeta:meta[i],previous,referenceCount:versions.length,
+      return {...s,forecast,revisedForecast,referenceForecast,forecastMeta:meta[i],previous,referenceCount:versions.length,
       financialsAvailable:held?false:financialErrors.has(s.code)?null:(data.get(s.code)?.length??0)>0,financeError:rowError};});
     return reply({rows,date,financeError,overview,coverage:'partial'});
   } catch(e) {

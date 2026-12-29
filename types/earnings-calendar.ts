@@ -37,6 +37,11 @@ export interface ForecastVersion {
   quality: string; reviewExecuted: boolean; reviewPassed: boolean;
   valid: boolean; preAnnouncement: boolean;
   savedReference?:boolean;
+  revised?: {
+    method:"v4e"; period:string; halfYear:boolean; verdict:"条件付き"|"要確認";
+    profitMetric:"営業利益"|"経常利益"|"税引前利益"|"調整後営業利益";
+    dateOnly:boolean;
+  };
   eligibility?: {policyVersion:1|2;normal:boolean;structure:boolean;dataComplete:boolean;machinePassed:boolean;reviewPassed:boolean;reasons:string[];numericComplete?:boolean;monthlyState?:string;reviewState?:string;confirmedDefects?:string[];defectAssessment?:string};
   revenue: number | null; operatingProfit: number | null;
   revenueYoY: Growth; profitYoY: Growth;
@@ -61,6 +66,7 @@ export interface CalendarRow extends CalendarSchedule {
   forecast: ForecastVersion | null; previous: PreviousQuarter;
   /** Display-only fallback when no forecast satisfies the normal adoption policy. */
   referenceForecast?: ForecastVersion | null;
+  revisedForecast?: ForecastVersion | null;
   forecastMeta?: ForecastListMeta | null;
   referenceCount?: number;
   financialsAvailable: boolean | null; financeError?: string;

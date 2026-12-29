@@ -170,7 +170,7 @@ test("1383 uses the saved review version in both the list and the default report
 });
 test("saved classification is independent of hold and review status",async()=>{
   const schedule=daySchedules(await readSchedules(),"2027-01-14").find(s=>s.code==="1419")!;
-  const v=representativeForecast(calendarForecasts(await readForecastIndex(),schedule))!;
+  const v=representativeForecast(calendarForecasts((await readForecastIndex()).filter(v=>v.id==="1419-dd2f64a3e5f8d5b6ff592663b4905ae61974fa43265753beceb29f50b1f96aaf"),schedule))!;
   const meta=await readForecastListMeta(v);
   assert.equal(meta?.classification,"条件付き参考試算");
   assert.deepEqual(forecastStatus(v,meta?.classification),{label:"保留・条件付き参考",review:"レビュー未通過",reference:true});
@@ -260,4 +260,26 @@ test("calendar navigation follows margin and is uniquely active",()=>{
  assert.ok(html.indexOf('/earnings-calendar')>html.indexOf('/margin-interest'));
  const anchor=html.match(/<a[^>]*href="\/earnings-calendar"[^>]*>/)?.[0]??"";
  assert.match(anchor,/aria-current="page"/);
+});
+test("revised display keeps the adopted version and rejects wrong identities and periods",()=>{
+  const normal=normalVersion("normal","2026-11-20T00:00:00+09:00");
+  const revised:ForecastVersion={...normalVersion("new","2026-11-21T00:00:00+09:00"),
+    savedReference:true,reviewPassed:false,revenue:123,revised:{method:"v4e",period:"2027-04-30期 Q2単独",
+    halfYear:false,verdict:"要確認",profitMetric:"営業利益",dateOnly:false}};
+  const day={...normal,date:normal.announcementDate,status:"exchange" as const,source:"test",updatedAt:normal.asOf};
+  const reports=calendarForecasts([normal,revised],day);
+  assert.equal(reports.forecast?.id,normal.id);
+  assert.equal(representativeForecast(reports)?.id,revised.id);
+  assert.equal(reports.versions.length,2);
+  assert.equal(isNormalForecast(revised),false);
+  assert.equal(forecastStatus(revised).review,"レビュー要確認");
+  for(const other of [{companyName:"別企業"},{target:null},{target:{...day.target,quarter:3}},{date:"2026-11-21"}]){
+    assert.equal(representativeForecast(calendarForecasts([revised],{...day,...other})),null);
+  }
+  const newer=normalVersion("next","2026-11-22T00:00:00+09:00");
+  assert.equal(representativeForecast(calendarForecasts([revised,newer],day))?.id,newer.id);
+  const half={...revised,revised:{...revised.revised!,dateOnly:true,halfYear:true,period:"2026-11-30期 半期"}};
+  assert.equal(representativeForecast(calendarForecasts([half],day)),null);
+  assert.equal(representativeForecast(calendarForecasts([half],{...day,target:null}))?.id,half.id);
+  assert.match(forecastGrowth(half,"revenue").note,/半期/);
 });

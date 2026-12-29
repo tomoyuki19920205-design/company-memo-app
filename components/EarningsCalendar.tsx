@@ -27,7 +27,9 @@ export function CalendarCompanyRow({row,selected,top,onSelect}:{row:CalendarRow;
   const missing:Growth={rate:null,tone:"neutral",label:row.forecastHold?"未算定":row.referenceCount?"比較不能":"未予測",
     note:row.forecastHold??(row.referenceCount?"表示可能な保存版がありません":"保存予測なし")};
   const sales=report?forecastGrowth(report,"revenue",meta):missing;
-  const profit=report?forecastGrowth(report,"operatingProfit",meta):missing;
+  const profit=report?.revised && report.revised.profitMetric!=="営業利益"
+    ? {...missing,label:"対象外",note:`${report.revised.profitMetric}を予測本文に記載`}
+    : report?forecastGrowth(report,"operatingProfit",meta):missing;
   const schedule=scheduleLabels[row.status];
   return <button className={`ec-company-row${selected?" selected":""}`}
     style={{position:"absolute",top:0,left:0,width:"100%",height:rowHeight,transform:`translateY(${top}px)`}}
@@ -44,7 +46,7 @@ export function CalendarCompanyRow({row,selected,top,onSelect}:{row:CalendarRow;
     <span className="ec-row-info">
       <small>{schedule}</small>
       {report && status && <span className={`ec-row-quality${status.reference?" reference":""}`}
-        title={`保存状態：${report.quality || "状態未確認"}${meta?.classification?" / "+meta.classification:""}\n${report.target.fiscalYearEnd}期 Q${report.target.quarter}単独\n一覧の代表版：${report.id}`}>
+        title={`保存状態：${report.quality || "状態未確認"}${meta?.classification?" / "+meta.classification:""}\n${report.revised?.period ?? `${report.target.fiscalYearEnd}期 Q${report.target.quarter}単独`}\n一覧の代表版：${report.id}`}>
         {row.forecastHold && report.revenue==null && report.operatingProfit==null?"予測困難":status.label}
       </span>}
       {status && <small>{status.review}</small>}
@@ -150,7 +152,7 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
             {overview.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">取引所情報・原資料 ↗</a>)}
           </details>}
           <input aria-label="企業コード・企業名で絞り込み" value={search} onChange={e=>setSearch(e.target.value)} placeholder="企業コード・企業名で検索"/>
-          <div className="ec-list-note"><span>単独四半期 / YoY</span><span>{filtered.length}社を表示</span></div>
+          <div className="ec-list-note"><span>{filtered.some(r=>r.revisedForecast?.revised?.halfYear)?"単独四半期・投資法人は半期 / YoY":"単独四半期 / YoY"}</span><span>{filtered.length}社を表示</span></div>
           <p className="ec-schedule-note">{Object.entries(rows.reduce<Record<string,number>>((acc,r)=>{const label=scheduleLabels[r.status];acc[label]=(acc[label]??0)+1;return acc;},{})).map(([label,n])=>`${label} ${n}社`).join(' / ')||'この日は予定未登録・網羅確認前です'}</p>
         </div>
         <div className="ec-list-scroll" ref={listRef} data-testid="calendar-list-scroll">
@@ -178,7 +180,7 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
           {detail && detail.id===representative?.id && !isNormalForecast(detail) && versions.some(v=>v.valid && Date.parse(v.savedAt)>Date.parse(detail.savedAt)) && <p className="ec-warning">数値が揃う過去の保存版を表示しています。新しい版は予測バージョンから確認できます。</p>}
           {detail && current.forecastHold && detail.revenue==null && detail.operatingProfit==null && <p className="ec-warning">予測困難　{current.forecastHold}</p>}
           {detailLoading?<p className="ec-empty">レポートを読み込み中…</p>:detailError?<p className="ec-empty" role="alert">{detailError}</p>:!detail?<p className="ec-empty">{current.forecastHold?`予測困難　${current.forecastHold}`:"業績予測レポートは未作成です"}</p>:<>
-            <dl className="ec-metadata"><dt>対象</dt><dd>{detail.target.fiscalYearEnd}期 Q{detail.target.quarter}単独</dd><dt>情報基準</dt><dd>{detail.asOf}</dd><dt>保存日時</dt><dd>{detail.savedAt}</dd><dt>独立レビュー</dt><dd>{detail.reviewExecuted?"実施済み":"未実施"} / {detail.reviewPassed?"通過":"未通過"}</dd></dl>
+            <dl className="ec-metadata"><dt>対象</dt><dd>{detail.revised?.period ?? `${detail.target.fiscalYearEnd}期 Q${detail.target.quarter}単独`}</dd><dt>情報基準</dt><dd>{detail.asOf}</dd><dt>保存日時</dt><dd>{detail.savedAt}</dd><dt>独立レビュー</dt><dd>{detail.reviewExecuted?"実施済み":"未実施"} / {detail.revised?.verdict ?? (detail.reviewPassed?"通過":"未通過")}</dd></dl>
             {!detail.preAnnouncement&&<p className="ec-warning">発表日以後の版です。発表前予測とは分けて参照してください。</p>}
             <div className="ec-tabs" role="tablist" aria-label="予測と検証の切り替え">{[["forecast","予測本文"],["review","独立レビュー"],["issues","未解決事項"]].map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</div>
             <div role="tabpanel" className="ec-report-content">{tab==="forecast"?<EarningsReportMarkdown markdown={detail.markdown}/>:tab==="review"?<><EarningsReportMarkdown markdown={detail.reviewMarkdown}/><details><summary>重要仮定・感応度 ({detail.assumptions.length})</summary><DataTable rows={detail.assumptions}/></details><details><summary>会社予想との比較 ({detail.guidance.length})</summary><DataTable rows={detail.guidance}/></details></>:<><h3>未解決事項 ({detail.issues.length})</h3><DataTable rows={detail.issues}/><h3>発表日の照合</h3><DataTable rows={detail.scheduleCheck?[detail.scheduleCheck]:[]}/></>}</div>

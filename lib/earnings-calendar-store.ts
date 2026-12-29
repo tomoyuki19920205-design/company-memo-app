@@ -31,18 +31,23 @@ export async function readSchedules() {
 type SavedEntry={version:ForecastVersion;report:Omit<ForecastDetail,keyof ForecastVersion>};
 let savedCache:{key:string;entries:Map<string,SavedEntry>}|undefined;
 async function savedReferences() {
-  const file=path.join(root(),'saved-references.json');
-  try {
-    const info=await stat(file),key=`${file}:${info.mtimeMs}:${info.size}`;
-    if(savedCache?.key===key)return savedCache.entries;
-    const rows=await json<SavedEntry[]>('saved-references.json',[]);
-    const entries=new Map(rows.map(row=>[row.version.id,row]));
-    savedCache={key,entries};
-    return entries;
-  } catch(e) {
-    if((e as NodeJS.ErrnoException).code==='ENOENT')return new Map<string,SavedEntry>();
-    throw e;
-  }
+  const files=['saved-references.json','revised-references.json'];
+  const signature=await Promise.all(files.map(async name=>{
+    const file=path.join(root(),name);
+    try {
+      const info=await stat(file);
+      return [file,info.mtimeMs,info.size];
+    } catch(e) {
+      if((e as NodeJS.ErrnoException).code==='ENOENT')return [file,null];
+      throw e;
+    }
+  }));
+  const key=JSON.stringify(signature);
+  if(savedCache?.key===key)return savedCache.entries;
+  const rows=(await Promise.all(files.map(name=>json<SavedEntry[]>(name,[])))).flat();
+  const entries=new Map(rows.map(row=>[row.version.id,row]));
+  savedCache={key,entries};
+  return entries;
 }
 export async function readForecastIndex() {
   const [index,saved,assessments]=await Promise.all([json<ForecastVersion[]>("index.json",[]),savedReferences(),

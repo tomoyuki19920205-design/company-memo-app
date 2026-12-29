@@ -55,22 +55,28 @@ export function relevantVersions(versions: ForecastVersion[], code: string, date
 export function calendarForecasts(index:ForecastVersion[], schedule:CalendarSchedule) {
   const versions = [schedule.code,...(schedule.codeAliases??[])]
     .flatMap(code=>relevantVersions(index,code,schedule.date,schedule.target))
-    .filter(v=>v.savedReference || (schedule.financialLinkStatus==="hold" && v.id===schedule.preferredReferenceId && !isNormalForecast(v))
+    .filter(v=>v.revised ? v.savedReference && v.code===schedule.code && v.companyName===schedule.companyName &&
+        (schedule.target ? !v.revised.halfYear : v.revised.dateOnly && v.announcementDate===schedule.date)
+      : v.savedReference || (schedule.financialLinkStatus==="hold" && v.id===schedule.preferredReferenceId && !isNormalForecast(v))
       ? !!schedule.target && v.code===schedule.code && v.companyName===schedule.companyName
       : schedule.financialLinkStatus!=="hold");
   const forecast=latestForecast(versions);
-  const latest=latestReference(versions);
+  // Revised analyses can lead the display, never the normal adoption decision.
+  const legacy=versions.filter(v=>!v.revised);
+  const revised=latestReference(versions.filter(v=>v.revised && v.preAnnouncement && v.reviewExecuted));
+  const revisedForecast=revised && !legacy.some(v=>v.valid && v.preAnnouncement && Date.parse(v.asOf)>Date.parse(revised.asOf)) ? revised : null;
+  const latest=latestReference(legacy);
   const preferred=versions.find(v=>v.valid && v.preAnnouncement && v.id===schedule.preferredReferenceId);
   // Keep each report intact. Only fall back when the newer reference lacks figures.
   const available=(v:ForecastVersion)=>Number(v.revenue!=null)+Number(v.operatingProfit!=null);
-  const best=versions.filter(v=>v.savedReference && v.valid && v.preAnnouncement && !!schedule.target)
+  const best=legacy.filter(v=>v.savedReference && v.valid && v.preAnnouncement && !!schedule.target)
     .sort((a,b)=>available(b)-available(a)||Date.parse(b.asOf)-Date.parse(a.asOf)||Date.parse(b.savedAt)-Date.parse(a.savedAt))[0];
   const fallback=preferred && (!best || available(preferred)>=available(best))?preferred:best;
   const reference=fallback && latest && available(fallback)>available(latest)?fallback:latest;
-  return {versions,forecast,referenceForecast:forecast ? null : reference};
+  return {versions,forecast,revisedForecast,referenceForecast:forecast || revisedForecast ? null : reference};
 }
-export function representativeForecast(row:Pick<CalendarRow,"forecast"|"referenceForecast">) {
-  return row.forecast ?? row.referenceForecast ?? null;
+export function representativeForecast(row:Pick<CalendarRow,"forecast"|"referenceForecast"|"revisedForecast">) {
+  return row.revisedForecast ?? row.forecast ?? row.referenceForecast ?? null;
 }
 
 const qualityLabels = new Map([
@@ -79,6 +85,10 @@ const qualityLabels = new Map([
   ["検証済み","検証済み"],["検収済み","検収済み"],["レビュー不合格","レビュー不合格"],
 ]);
 export function forecastStatus(v:ForecastVersion,classification?:string|null) {
+  if(v.revised && v.savedReference)return {
+    label:v.revised.halfYear?"改修版・半期参考":"改修版・参考",
+    review:v.reviewExecuted?"レビュー"+v.revised.verdict:"レビュー未実施",reference:true,
+  };
   if(v.savedReference)return {
     label:v.revenue==null?(v.operatingProfit==null?"部分試算":"参考予測・営利のみ"):v.operatingProfit==null?"参考予測・売上のみ":"参考予測",
     review:v.reviewExecuted?"レビュー未通過":"レビュー未確認",reference:true,
@@ -118,7 +128,7 @@ export function forecastGrowth(v:ForecastVersion, metric:ForecastMetric, meta?:F
   if (center==null || !Number.isFinite(center)) return {...emptyGrowth("中心値が未算定です"),label:"未算定"};
   const {saved,prior,rate}=forecastComparison(v,metric,meta);
   const comparison=prior!=null && Number.isFinite(prior) ? `前年同期 ${priorFormat.format(prior)} → ` : "";
-  const note=`${comparison}中心 ${centerFormat.format(center)} 百万円（Q${v.target.quarter}単独）`;
+  const note=`${comparison}中心 ${centerFormat.format(center)} 百万円（${v.revised?.period ?? `Q${v.target.quarter}単独`}）`;
   if (prior===0) return {...emptyGrowth(`${note} / 前年同期がゼロのため比較不能`),label:"比較不能"};
   if (rate!==null) return percentGrowth(rate,note);
   if (prior!==null && saved?.rate===null && ["黒転","赤転","赤縮","赤拡","赤字横ばい"].includes(saved.label)) {
