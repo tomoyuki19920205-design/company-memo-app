@@ -74,6 +74,10 @@ if (params.has('nightlyFixture')) {
     card('results', 'earnings', '15:50:00', '2935'),
     card('tdnet', 'earnings_material', '15:30:00', '6551'),
     card('monthly', 'monthly_update', '15:30:00', '9267'),
+    { ...card('archive', 'company_ir_material', '19:22:44', '1981'),
+      detected_at: '2026-09-06T19:22:44+09:00', disclosed_at: '2026-08-05T15:00:00Z' },
+    { ...card('unknown', 'company_ir_video', '19:22:44', '8360'),
+      detected_at: '2026-09-06T19:22:44+09:00', disclosed_at: null },
   ];
 }
 export function emitPinFixtureUpdate() {
@@ -88,6 +92,7 @@ export function emitPinFixtureInsert() {
   for (const listener of pinListeners) if (listener.event === 'INSERT') listener.callback({ new: row });
 }
 function query(table) {
+  if (table === 'viewer_tdnet_events') table = 'tdnet_events';
   let single = false;
   const predicates = [];
   let operation = null;
@@ -112,6 +117,9 @@ function query(table) {
         predicates.push(row => row.ticker === args[1]);
       }
       if (pinFixture && ['tdnet_events', 'tdnet_event_reads', 'tdnet_event_stars', 'companies'].includes(table)) {
+        if (key === 'is') predicates.push(row => row[args[0]] === args[1]);
+        if (key === 'gte') predicates.push(row => Date.parse(row[args[0]]) >= Date.parse(args[1]));
+        if (key === 'lt') predicates.push(row => Date.parse(row[args[0]]) < Date.parse(args[1]));
         if (key === 'eq') predicates.push(row => row[args[0]] === args[1]);
         if (key === 'in') predicates.push(row => args[1].includes(row[args[0]]));
         if (key === 'or') {

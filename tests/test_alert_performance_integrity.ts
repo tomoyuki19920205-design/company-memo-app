@@ -32,7 +32,7 @@ test('2501 mixed JSON/string payloads preserve IDs, read/star/comment state, and
   const payload = { extracted: { previous_dividend_per_share: 5, revised_dividend_per_share: 10 } };
   const rows = Array.from({ length: 2501 }, (_, i) => ({ id: `event-${i}`, ticker: '1234', headline: '配当のお知らせ', event_type: 'dividend', disclosed_at: '2026-11-13T07:00:00Z', raw_payload: i % 2 ? payload : JSON.stringify(payload) }));
   const tables: Record<string, any[]> = {
-    tdnet_events: rows,
+    viewer_tdnet_events: rows,
     tdnet_event_reads: [{ event_id: 'event-2500', user_id: 'u' }],
     tdnet_event_stars: [{ event_id: 'event-1800', user_id: 'u' }],
     tdnet_event_comments: Array.from({ length: 1201 }, () => ({ event_id: 'event-2500' })),

@@ -24,7 +24,7 @@ const sessions = new Map();
 function query({ table, calls, session }) {
   if (!sessions.has(session)) sessions.set(session, { tdnet_events: Object.values(fixtureTables).flat(), tdnet_event_reads: [], tdnet_event_stars: [], tdnet_event_comments: [] });
   const db = sessions.get(session);
-  let rows = db[table] || [];
+  let rows = db[table === 'viewer_tdnet_events' ? 'tdnet_events' : table] || [];
   const ticker = calls.find(c=>c[0]==='eq' && ['ticker','ticker_code'].includes(c[1]))?.[2] || '418A';
   if (table==='companies') rows = [{ticker_code:ticker,name_ja:db.tdnet_events.find(e=>e.ticker===ticker)?.company_name || '検証会社'}];
   if (table==='api_latest_financials_canonical') rows = financials.map(r=>({...r,ticker}));

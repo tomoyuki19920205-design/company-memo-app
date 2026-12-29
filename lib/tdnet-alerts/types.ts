@@ -121,6 +121,7 @@ export type FilterType =
   | "earnings"
   | "monthly_update"
   | "company_ir"
+  | "company_ir_undated"
   | "management_strategy"
   | "discord"
   | "today"

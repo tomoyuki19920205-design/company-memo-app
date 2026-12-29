@@ -41,7 +41,9 @@ export async function fetchEvents(
   // イベント取得
   // ソート: disclosed_at DESC NULLS LAST（実開示日時優先）→ detected_at DESC → created_at DESC
   let query = supabase
-    .from("tdnet_events")
+    // Read the effective publication date before filtering or paginating.
+    // Writes, details and realtime subscriptions still use the original IDs.
+    .from("viewer_tdnet_events")
     .select("id, created_at, detected_at, disclosed_at, ticker, company_name, market, event_type, event_subtype, headline, source_title, source_url, pdf_url, strength_score, priority_rank, primary_metric_name, primary_metric_value, primary_metric_yoy, display_title, display_summary, sort_key, dedupe_key, notify_to_discord, discord_sent_at, archived_at, status, schema_version, raw_payload")
     .order("disclosed_at", { ascending: false, nullsFirst: false })
     .order("detected_at", { ascending: false })
@@ -84,7 +86,7 @@ export async function fetchEvents(
         .in("event_type", ["earnings", "earnings_material", ...COMPANY_IR_EVENT_TYPES])
         .not("headline", "ilike", "%定時株主総会%")    // 2. 「定時株主総会」を含む
         .not("headline", "ilike", "%継続開催%");       // 3. 「継続開催」を含む
-    } else if (opts.eventType === "company_ir") {
+    } else if (opts.eventType === "company_ir" || opts.eventType === "company_ir_undated") {
       query = query.in("event_type", COMPANY_IR_EVENT_TYPES);
     } else {
       query = query.eq("event_type", opts.eventType);
@@ -131,7 +133,10 @@ export async function fetchEvents(
 
   const skipDateFilter = isAllPeriodSearchActive;
 
-  if (opts.selectedDate) {
+  const undatedIr = opts.eventType === "company_ir_undated";
+  if (undatedIr) {
+    query = query.is("disclosed_at", null);
+  } else if (opts.selectedDate) {
     // 特定日付フィルタ (selectedDate = "today" or "YYYY-MM-DD")
     const dateStr =
       opts.selectedDate === "today"
@@ -148,19 +153,21 @@ export async function fetchEvents(
       .toLocaleDateString("sv");
     const { gte, lt } = _jstDateToUtcRange(todayJst);
     if (!skipDateFilter) {
-      query = query.gte("detected_at", gte).lt("detected_at", lt);
+      query = query.gte("disclosed_at", gte).lt("disclosed_at", lt);
     }
   } else if (!opts.search && !opts.starredOnly && !opts.accelerationOnly) {
     // 通常モード: 直近30日のみ取得（全期間だと古いデータが大量混入するため）
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
     thirtyDaysAgo.setHours(0, 0, 0, 0);
-    query = query.gte("detected_at", thirtyDaysAgo.toISOString());
+    const start = thirtyDaysAgo.toISOString();
+    const ir = COMPANY_IR_EVENT_TYPES.join(",");
+    query = query.or(`and(event_type.in.(${ir}),disclosed_at.gte.${start}),and(event_type.not.in.(${ir}),detected_at.gte.${start})`);
   }
 
   // A selected day must not silently truncate at the PostgREST 1,000-row cap.
   let events: any[] = [];
-  if (opts.selectedDate && !isAllPeriodSearchActive) {
+  if ((opts.selectedDate || opts.todayOnly || undatedIr) && !isAllPeriodSearchActive) {
     const PAGE_SIZE = 200;
     for (let offset = 0; ; offset += PAGE_SIZE) {
       opts.signal?.throwIfAborted();

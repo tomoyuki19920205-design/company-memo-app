@@ -62,7 +62,7 @@ test("a busy selected day includes every card and bounds related UUID lookups", 
   }));
   const relatedQueries: FakeQuery[] = [];
   const supabase = { from: (table: string) => {
-    const query = new FakeQuery(table === "tdnet_events" ? rows : []);
+    const query = new FakeQuery(table === "viewer_tdnet_events" ? rows : []);
     if (table.startsWith("tdnet_event_")) relatedQueries.push(query);
     return query;
   }};
@@ -80,7 +80,7 @@ test("production suspension preserves ordinary earnings and never reads accelera
   const supabase = { from: (table: string) => {
     tables.push(table);
     assert.ok(!table.startsWith("op_acceleration"));
-    return new FakeQuery(table === "tdnet_events" ? [event] : []);
+    return new FakeQuery(table === "viewer_tdnet_events" ? [event] : []);
   }};
   const rows = await fetchEvents(supabase as never, { userId: "user", selectedDate: "2026-11-13" });
   assert.equal(rows.length, 1);
@@ -102,7 +102,7 @@ test("a missing financial ticker does not interrupt other earnings enrichment", 
   const event = { id: "missing-financial", headline: "決算短信", event_type: "earnings", ticker: "2990",
     raw_payload: { extracted: { fiscal_period: "2027-03-31", quarter: "2Q", sales_current: 1000000 } },
     disclosed_at: "2026-11-13T07:00:00Z" };
-  const supabase = { from: (table: string) => new FakeQuery(table === "tdnet_events" ? [event] : table === "financials"
+  const supabase = { from: (table: string) => new FakeQuery(table === "viewer_tdnet_events" ? [event] : table === "financials"
     ? [{ ticker: "1111", period: "2027-03-31", quarter: "2Q", sales: 1, operating_profit: 1 }] : []) };
   const warnings: unknown[][] = [];
   const original = console.warn;
@@ -123,7 +123,7 @@ test("source exclusions and profit concepts survive legacy financial enrichment"
     const ext = { fiscal_period: "2027-03-31", quarter: "2Q", sales_current: 1000000, op_current: null, sales_yoy: null, op_yoy: null, ...extra };
     const event = { id: "source-semantics", headline: "決算短信", event_type: "earnings", ticker: "3719", raw_payload: { extracted: ext }, disclosed_at: "2026-11-13T12:00:00Z" };
     const financials = [{ ticker: "3719", period: "2027-03-31", quarter: "2Q", sales: 1, operating_profit: 2 }, { ticker: "3719", period: "2026-03-31", quarter: "2Q", sales: 0.5, operating_profit: 1 }];
-    const supabase = { from: (table: string) => new FakeQuery(table === "tdnet_events" ? [event] : table === "financials" ? financials : []) };
+    const supabase = { from: (table: string) => new FakeQuery(table === "viewer_tdnet_events" ? [event] : table === "financials" ? financials : []) };
     const rows = await fetchEvents(supabase as never, { userId: "test-user", selectedDate: "2026-11-13" });
     assert.deepEqual((rows[0].raw_payload as any).extracted, ext);
     assert.equal((rows[0].raw_payload as any).extracted.op_current, null);
@@ -205,7 +205,7 @@ test("returns a metadata-only material even when text extraction is empty", asyn
     raw_payload: { text_extract_status: "empty", extracted: { url_validated: true } },
   };
   const supabase = {
-    from: (table: string) => new FakeQuery(table === "tdnet_events" ? [material] : []),
+    from: (table: string) => new FakeQuery(table === "viewer_tdnet_events" ? [material] : []),
   };
   const result = await fetchEvents(supabase as never, { userId: "test-user", selectedDate: "2026-08-31" });
   assert.equal(result.length, 1);
@@ -253,7 +253,7 @@ test("omits stored result cards while preserving a decision card and its read lo
   ];
   const queries = new Map<string, FakeQuery>();
   const supabase = { from: (table: string) => {
-    const query = new FakeQuery(table === "tdnet_events" ? rows : []);
+    const query = new FakeQuery(table === "viewer_tdnet_events" ? rows : []);
     queries.set(table, query);
     return query;
   } };

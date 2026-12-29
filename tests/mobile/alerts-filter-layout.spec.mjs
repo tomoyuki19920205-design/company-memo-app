@@ -10,6 +10,7 @@ const options = [
   ['earnings', '📋 決算'],
   ['monthly_update', '📅 月次'],
   ['company_ir', '📄 会社IR資料・動画'],
+  ['company_ir_undated', '会社IR（公開日不明）'],
   ['management_strategy', '🧭 中期経営・戦略'],
   ['edinet_order', '📦 受注・受注残'],
   ['discord', '🔔 Discord対象'],
@@ -36,8 +37,18 @@ test('nightly company IR stays available behind same-day disclosures and in its 
   await expect(items.nth(2)).toContainText('会社IR資料');
   await select.selectOption('earnings');
   await checkList(112, ['results', 'tdnet', 'ir-0']);
+  await select.selectOption('company_ir_undated');
+  await checkList(1, ['unknown']);
+  await expect(items.first()).toContainText('公開日不明');
+  await expect(page.locator('.date-filter-wrap')).toHaveCount(0);
   await select.selectOption('all');
   await checkList(113, ['results', 'tdnet', 'monthly', 'ir-0']);
+  await page.locator('.date-picker-hidden').evaluate(input => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, '2026-08-06');
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await checkList(1, ['archive']);
+  await expect(items.first()).toContainText('2026/08/06');
 });
 
 async function checkControlsFit(page, desktop) {

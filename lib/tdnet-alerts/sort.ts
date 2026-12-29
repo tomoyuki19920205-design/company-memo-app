@@ -10,6 +10,7 @@ type SortableAlert = {
 const TICKER_PATTERN = /^[0-9]+(?:[A-Z][A-Z0-9]*)?$/;
 
 function disclosureMinute(event: SortableAlert): number {
+  if (!event.disclosed_at && isCompanyIrEvent(event.event_type ?? "")) return Number.NEGATIVE_INFINITY;
   const timestamp = event.disclosed_at || event.detected_at;
   const milliseconds = new Date(timestamp).getTime();
   return Number.isFinite(milliseconds) ? Math.floor(milliseconds / 60_000) : Number.NEGATIVE_INFINITY;
@@ -70,6 +71,7 @@ export function sortAlertsByDisclosureTimeAndTicker<T extends SortableAlert>(eve
     .sort((a, b) => {
       if (a.jstDay !== b.jstDay) return b.jstDay - a.jstDay;
       if (a.companyIr !== b.companyIr) return a.companyIr ? 1 : -1;
+      if (a.companyIr && !a.event.disclosed_at && !b.event.disclosed_at) return a.index - b.index;
       if (a.minute !== b.minute) return b.minute - a.minute;
 
       const tickerComparison = compareTickers(a.tokens, b.tokens);

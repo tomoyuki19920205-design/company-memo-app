@@ -15,6 +15,15 @@ export function isCompanyIrEvent(eventType: string): boolean {
   );
 }
 
+const irDate = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+export function companyIrPublicationLabel(disclosedAt: string | null): string {
+  const stamp = disclosedAt ? Date.parse(disclosedAt) : NaN;
+  return Number.isFinite(stamp) ? irDate.format(stamp) : "公開日不明";
+}
+
 type LinkableMaterialEvent = Pick<TdnetEvent, "event_type" | "source_url" | "pdf_url" | "raw_payload">;
 
 function parsedPayload(event: Pick<TdnetEvent, "raw_payload">): Record<string, unknown> {

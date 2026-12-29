@@ -6,7 +6,7 @@ import { fetchEvents, markAsRead, markAsUnread, toggleStar } from "@/lib/tdnet-a
 import { useRealtimeAlerts } from "@/lib/tdnet-alerts/realtime";
 import { audioManager } from "@/lib/tdnet-alerts/audio";
 import { sortAlertsByDisclosureTimeAndTicker } from "@/lib/tdnet-alerts/sort";
-import { getPdfOnlyMaterialCardContent, getValidatedMaterialUrl, isCompanyIrEvent, isPdfOnlyMaterialEvent } from "@/lib/tdnet-alerts/material-alerts";
+import { companyIrPublicationLabel, getPdfOnlyMaterialCardContent, getValidatedMaterialUrl, isCompanyIrEvent, isPdfOnlyMaterialEvent } from "@/lib/tdnet-alerts/material-alerts";
 import MonthlySales from "./MonthlySales";
 import {
   formatCompactEarningsCardLine,
@@ -945,7 +945,7 @@ const AlertCard = React.memo(function AlertCard({ event, isSelected, isPinned, i
         onClick={() => onSelect(event)}
       >
         <div className="alert-card-summary-line1">
-          {event.ticker} {event.company_name} [{EVENT_TYPE_CONFIG[event.event_type]?.label ?? "会社IR"}]
+          {companyIrPublicationLabel(event.disclosed_at)} {event.ticker} {event.company_name} [{EVENT_TYPE_CONFIG[event.event_type]?.label ?? "会社IR"}]
         </div>
         <div className="alert-card-summary-line2">{event.headline}</div>
         {directUrl && (
@@ -1270,7 +1270,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
       const opts: Parameters<typeof fetchEvents>[1] = {
         userId,
         limit: 1000,
-        allPeriodTickerSearch,
+        allPeriodTickerSearch: filter !== "company_ir_undated" && allPeriodTickerSearch,
         signal: controller.signal,
       };
 
@@ -1282,7 +1282,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
       else if (filter === "dividend") opts.eventType = "dividend";
       else if (filter === "earnings") opts.eventType = "earnings";
       else if (filter === "acceleration") { opts.accelerationOnly = true; opts.skipClientSort = true; }
-      else if (filter === "management_strategy" || filter === "monthly_update" || filter === "company_ir") opts.eventType = filter;
+      else if (filter === "management_strategy" || filter === "monthly_update" || filter === "company_ir" || filter === "company_ir_undated") opts.eventType = filter;
       else if (filter === "edinet_order") {
         // partialも取得するためクエリパラメータから外し、フロントエンド側でフィルタする
       }
@@ -1290,7 +1290,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
       // 全件タブ: DBソート (disclosed_at DESC, detected_at DESC) をそのまま使用
       else if (filter === "all") opts.skipClientSort = true;
 
-      if (selectedDate) opts.selectedDate = selectedDate;
+      if (selectedDate && filter !== "company_ir_undated") opts.selectedDate = selectedDate;
 
       const currentSearch = searchRef.current.trim();
       if (currentSearch) opts.search = currentSearch;
@@ -1688,6 +1688,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
     { key: "earnings", label: "📋 決算" },
     { key: "monthly_update", label: "📅 月次" },
     { key: "company_ir", label: "📄 会社IR資料・動画" },
+    { key: "company_ir_undated", label: "会社IR（公開日不明）" },
     ...(OP_ACCELERATION_PRODUCTION_ENABLED ? [{ key: "acceleration" as const, label: "営利YoY加速レポート" }] : []),
     { key: "management_strategy", label: "🧭 中期経営・戦略" },
     { key: "edinet_order", label: "📦 受注・受注残" },
@@ -1713,7 +1714,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
           <TopNavigation active={activePage} />
           <span className="stat-badge unread">{loading ? "未読 —" : `未読 ${unreadCount}`}</span>
           <span className="stat-badge total">{loading ? "取得中…" : loadError && !events.length ? "取得失敗" : `表示件数 ${displayEvents.length}件`}
-            {!loading && (filter === "starred" || !selectedDate || allPeriodTickerSearch && search.trim()) &&
+            {!loading && filter !== "company_ir_undated" && (filter === "starred" || !selectedDate || allPeriodTickerSearch && search.trim()) &&
               `（${filter === "starred" ? "スター検索対象の" : "取得"}上限 ${allPeriodTickerSearch && search.trim() ? 100 : 1000}件）`}
           </span>
         </div>
@@ -1776,6 +1777,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
                 </select>
 
                 {/* 日付ピッカー付き「今日」ボタン */}
+                {filter === "company_ir_undated" ? <span>全期間</span> : <>
                 <div className="date-filter-wrap">
                   <button
                     className={`filter-chip ${selectedDate ? "active" : ""}`}
@@ -1812,6 +1814,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
                 >
                   {allPeriodTickerSearch ? "全期間ON" : "全期間OFF"}
                 </button>
+                </>}
               </div>
               <input
                 type="text"

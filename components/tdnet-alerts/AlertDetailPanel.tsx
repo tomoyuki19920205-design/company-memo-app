@@ -16,7 +16,7 @@ import { EVENT_TYPE_CONFIG, EVENT_SUBTYPE_LABELS, getDisplayCategory } from "@/l
 import { buildSegmentViewData } from "@/lib/tdnet-alerts/segment-normalize";
 import { getDividendCompositeLabel } from "@/lib/tdnet-alerts/dividend-policy";
 import { getBuybackCard } from "@/lib/tdnet-alerts/buyback-card";
-import { getValidatedMaterialUrl, isCompanyIrEvent, isPdfOnlyMaterialEvent } from "@/lib/tdnet-alerts/material-alerts";
+import { companyIrPublicationLabel, getValidatedMaterialUrl, isCompanyIrEvent, isPdfOnlyMaterialEvent } from "@/lib/tdnet-alerts/material-alerts";
 import { getForecastEpsPresentation } from "@/lib/tdnet-alerts/forecast-eps-presentation";
 import { spaceEarningsReasonItems } from "@/lib/tdnet-alerts/earnings-reason-spacing";
 import { isEdinetOrderEvent } from "./AlertsPage";
@@ -216,8 +216,9 @@ export default function AlertDetailPanel({
         <span className="detail-meta-label">検知日時</span>
         <span className="detail-meta-value">{formatDateTime(event.detected_at)}</span>
 
-        <span className="detail-meta-label">開示日時</span>
-        <span className="detail-meta-value">{formatDateTime(event.disclosed_at)}</span>
+        <span className="detail-meta-label">{isCompanyIrEvent(event.event_type) ? "公開日" : "開示日時"}</span>
+        <span className="detail-meta-value">{isCompanyIrEvent(event.event_type)
+          ? companyIrPublicationLabel(event.disclosed_at) : formatDateTime(event.disclosed_at)}</span>
 
         <span className="detail-meta-label">優先度</span>
         <span className="detail-meta-value">Rank {event.priority_rank}</span>
