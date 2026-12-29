@@ -7,7 +7,10 @@ export type MonthlySource = {
 
 export function documentUrls(event: MonthlySource) {
   if (!/^\d{3}[0-9A-Z]$/.test(event.ticker)) return [];
-  const file = (event.pdf_url || event.source_url || "").match(/^https:\/\/www\.release\.tdnet\.info\/inbs\/(\d{18}\.pdf)$/)?.[1];
+  const url = event.pdf_url || event.source_url || "";
+  const archive = url.match(/^https:\/\/www2\.jpx\.co\.jp\/disc\/(\d{3}[0-9A-Z])0\/\d{18}\.pdf$/);
+  if (archive && archive[1] === event.ticker) return [url];
+  const file = url.match(/^https:\/\/www\.release\.tdnet\.info\/inbs\/(\d{18}\.pdf)$/)?.[1];
   if (!file) return [];
   // A TDnet URL may expire before the following fiscal year starts.
   return ["https://www.release.tdnet.info/inbs/" + file, "https://www2.jpx.co.jp/disc/" + event.ticker + "0/" + file];
@@ -40,8 +43,11 @@ async function download(url: string) {
 export async function readMonthly(event: MonthlySource): Promise<SalesPoint[]> {
   const urls = documentUrls(event);
   if (!urls.length) return [];
-  const bytes = await download(urls[0]).catch(() => download(urls[1]));
-  return parseMonthlyPdf(bytes,event.headline,event.disclosed_at);
+  const bytes = await download(urls[0]).catch(error => {
+    if (!urls[1]) throw error;
+    return download(urls[1]);
+  });
+  return parseMonthlyPdf(bytes,event.headline,event.disclosed_at,event.ticker);
 }
 
 export async function completeHistory(current: MonthlySource, points: SalesPoint[], older: MonthlySource[],
@@ -56,7 +62,7 @@ export async function completeHistory(current: MonthlySource, points: SalesPoint
         || (month && !missing.some(p => Number(p.period.slice(5)) === month))) continue;
     const history = await read(event).catch(() => []);
     for (const point of missing) {
-      point.ratio = history.find(p => p.period === point.period)?.ratio ?? null;
+      point.ratio = history.find(p => p.period === point.period && p.metric === point.metric)?.ratio ?? null;
     }
   }
   return result;

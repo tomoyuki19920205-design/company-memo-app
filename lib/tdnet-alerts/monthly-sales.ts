@@ -1,6 +1,6 @@
 /** PDF coordinates in points from the upper left. No OCR or estimated ratios. */
 export type Box = { text: string; x: number; y: number; width: number };
-export type SalesPoint = { period: string; ratio: number | null };
+export type SalesPoint = { period: string; ratio: number | null; metric?: "total-yoy" };
 type Line = { y: number; cells: Box[]; text: string };
 const center = (box: Box) => box.x + box.width / 2;
 const compact = (s: string) => s.normalize("NFKC").replace(/\s/g, "");
@@ -126,8 +126,47 @@ export function reportedMonth(title: string): number | null {
   return months.size === 1 ? [...months][0] : null;
 }
 
-export function extractSales(page: Box[], headline: string, disclosedAt: string): SalesPoint[] {
+function period(i: number) {
+  return Math.floor(i/12)+"-"+String(i%12+1).padStart(2,"0");
+}
+
+// Kyoritsu prints signed changes, with separate amount and percent columns
+// under each YoY heading. Only the single-month group total belongs on the card.
+function kyoritsuSales(rows: Line[], headline: string, index: number): SalesPoint[] {
+  const title = compact(headline).match(/^(20\d{2})年(0?[1-9]|1[0-2])月度経営情報MonthlyReport$/i);
+  if (!title || !rows.some(r => r.text.includes("共立メンテナンスグループセグメント別売上状況"))) return [];
+  const end = Number(title[1])*12+Number(title[2])-1;
+  if (end > index || end < index-2) return [];
+  const label = (s:string) => s.replace(/年0(?=\d月)/g,"年");
+  const month = title[1]+"年"+Number(title[2])+"月";
+  const groups = rows.find(r => label(r.text) === month+"(単月)"+month+"(累計)");
+  if (!groups) return [];
+  const single = groups.cells.find(c => label(c.text) === month+"(単月)");
+  const cumulative = groups.cells.find(c => label(c.text) === month+"(累計)");
+  if (!single || !cumulative) return [];
+  const boundary = (center(single)+center(cumulative))/2;
+  const yoy = rows.filter(r => r.y > groups.y && r.y < groups.y+65)
+    .flatMap(r => r.cells.filter(c => /^yoy$/i.test(c.text) && center(c)>center(single) && center(c)<boundary));
+  const totals = rows.filter(r => r.y > groups.y && r.text === "合計");
+  if (yoy.length !== 1 || totals.length !== 1) return [];
+  const values = rows.filter(r => Math.abs(r.y-totals[0].y) <= 12)
+    .flatMap(r => r.cells.filter(c => center(c)>center(yoy[0]) && center(c)<boundary && c.text.endsWith("%")));
+  if (values.length !== 1) return [];
+  const change = values[0].text.replace(/^[−▲△]/,"-");
+  if (!/^(?:[+-]\d{1,3}(?:\.\d{1,2})?|0(?:\.0+)?)%$/.test(change)) return [];
+  const growth = Number(change.slice(0,-1));
+  if (growth < -100) return [];
+  return [end-3,end-2,end-1,end].map(i => ({
+    period:period(i), ratio:i===end ? growth : null, metric:"total-yoy",
+  }));
+}
+
+export function extractSales(page: Box[], headline: string, disclosedAt: string, ticker?: string): SalesPoint[] {
   const rows = linesOf(page);
+  const day = new Date(Date.parse(disclosedAt)+9*3600_000);
+  if (!Number.isFinite(day.getTime())) return [];
+  const index = day.getUTCFullYear()*12+day.getUTCMonth();
+  if (ticker === "9616") return kyoritsuSales(rows,headline,index);
   const text = rows.map(r => r.text).join("\n");
   if (!/前年(?:同月|同期)?比|前年同月対比|前期比|対前年|対前期/.test(text)
     || !/全/.test(text) || !/売上|販売高/.test(text)) return [];
@@ -137,9 +176,6 @@ export function extractSales(page: Box[], headline: string, disclosedAt: string)
     set.add(value);
     found.set(month,set);
   };
-  const day = new Date(Date.parse(disclosedAt)+9*3600_000);
-  if (!Number.isFinite(day.getTime())) return [];
-  const index = day.getUTCFullYear()*12+day.getUTCMonth();
   const monthAt = (i: number) => i%12+1;
   const stated = reportedMonth(headline);
   horizontal(rows, index, add);
@@ -160,7 +196,7 @@ export function extractSales(page: Box[], headline: string, disclosedAt: string)
   if (end === undefined || end < index-2 || found.get(monthAt(end))?.size !== 1) return [];
   return [end-3,end-2,end-1,end].map(i => {
     const values = found.get(monthAt(i));
-    return {period: Math.floor(i/12)+"-"+String(monthAt(i)).padStart(2,"0"),
+    return {period: period(i),
       ratio:values?.size===1 ? [...values][0] : null};
   });
 }

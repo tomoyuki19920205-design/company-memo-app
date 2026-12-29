@@ -1,7 +1,7 @@
 import path from "node:path";
 import { extractSales, type Box } from "./monthly-sales";
 
-export async function parseMonthlyPdf(bytes: Uint8Array, title: string, date: string) {
+export async function parseMonthlyPdf(bytes: Uint8Array, title: string, date: string, ticker?: string) {
   const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const task = getDocument({
     data: bytes, isEvalSupported: false, useSystemFonts: false, disableFontFace: true,
@@ -19,7 +19,7 @@ export async function parseMonthlyPdf(bytes: Uint8Array, title: string, date: st
           text:item.str, x:item.transform[4], y:page.view[3]-item.transform[5], width:item.width,
         });
       }
-      const result = extractSales(boxes, title, date);
+      const result = extractSales(boxes, title, date, ticker);
       if (result.length) return result;
     }
     return [];

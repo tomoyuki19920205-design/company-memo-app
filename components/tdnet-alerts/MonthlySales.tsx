@@ -24,12 +24,13 @@ function load(id: string) {
 
 export function SalesLine({ points }: { points: SalesPoint[] }) {
   if (points.length !== 4 || points[3].ratio == null) return null;
+  const total = points[3].metric === "total-yoy";
   return <div className="monthly-sales">
-    <span>全店売上<br />前年同月比</span>
+    <span>{total ? "売上合計" : "全店売上"}<br />{total ? "単月YoY" : "前年同月比"}</span>
     {points.map(({period,ratio}) => <span key={period} title={period}>
       {Number(period.slice(5))}月
       <strong>{ratio == null ? "—" : ratio.toLocaleString("ja-JP", {
-        minimumFractionDigits:1, maximumFractionDigits:2,
+        minimumFractionDigits:total ? 0 : 1, maximumFractionDigits:2, signDisplay:total ? "exceptZero" : "auto",
       }) + "%"}</strong>
     </span>)}
   </div>;
@@ -49,6 +50,6 @@ export default function MonthlySales({ id }: { id: string }) {
   },[id,attempt]);
   if (failed) return <button type="button" className="action-btn" onClick={event => {
     event.stopPropagation(); setFailed(false); setAttempt(n=>n+1);
-  }}>全店売上の取得を再試行</button>;
+  }}>月次売上の取得を再試行</button>;
   return <SalesLine points={points} />;
 }

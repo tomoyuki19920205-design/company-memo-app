@@ -83,8 +83,45 @@ test("explicit standalone ratios only, no conversion of growth or previous month
     assert.deepEqual(parse(text),[]);
 });
 const source={headline:title,ticker:"7545",disclosed_at:date,pdf_url:"https://www.release.tdnet.info/inbs/140120261221500045.pdf",source_url:null};
+const report="2026年11月度　経営情報　Monthly Report";
+const kyoritsu=[
+  box("共立メンテナンスグループ セグメント別 売上状況",118,133),
+  box("2026年１１月（単月）",253,300),box("2026年１１月（累計）",464,300),
+  box("YoY",315,349),box("YoY",526,349),
+  box("その他事業",15,702),box("+10%",344,710),
+  box("合",37,732),box("計",64,732),box("Total",37,747),
+  box("26,279",178,740),box("23,345",244,740),box("+2,934",297,739),box("+13%",339,740),
+  box("+14,434",505,739),box("+8%",557,740),
+];
+test("9616 uses the signed single-month total, never a segment, amount or cumulative YoY",()=>{
+  const parse=(page:Box[])=>extractSales(page,report,"2026-12-29","9616");
+  const points=parse(kyoritsu);
+  assert.deepEqual(points.map(p=>p.ratio),[null,null,null,13]);
+  assert.match(renderToStaticMarkup(<SalesLine points={points}/>),/売上合計.*単月YoY.*11月.*\+13%/);
+  for (const remove of ["+13%","合","YoY","2026年１１月（単月）"]) {
+    assert.deepEqual(parse(kyoritsu.filter(c=>c.text!==remove)),[]);
+  }
+  assert.deepEqual(parse([...kyoritsu,box("+7%",339,744)]),[]);
+  assert.deepEqual(extractSales(kyoritsu,report,date,"9267"),[]);
+  assert.deepEqual(extractSales(kyoritsu,report.replace("11月","10月"),date,"9616"),[]);
+  for (const s of ["-9%","0%"]) {
+    const p=parse(kyoritsu.map(c=>c.text==="+13%"?{...c,text:s}:c));
+    assert.ok(renderToStaticMarkup(<SalesLine points={p}/>).includes(">"+s+"<"));
+  }
+});
+test("same-period all-store indices cannot fill gaps in total growth",async()=>{
+  const current={...source,ticker:"9616",headline:report};
+  const points=extractSales(kyoritsu,report,date,"9616");
+  const older={...current,headline:report.replace("11月","10月"),disclosed_at:"2026-11-30"};
+  const result=await completeHistory(current,points,[older],async()=>[
+    {period:"2026-09",ratio:118},{period:"2026-10",ratio:15,metric:"total-yoy"}]);
+  assert.deepEqual(result.map(p=>p.ratio),[null,null,15,13]);
+});
 test("strict PDF and issuer allowlist for the two official hosts",()=>{
   assert.equal(documentUrls(source)[1],"https://www2.jpx.co.jp/disc/75450/140120261221500045.pdf");
+  const archive="https://www2.jpx.co.jp/disc/96160/140120260930542721.pdf";
+  assert.deepEqual(documentUrls({...source,ticker:"9616",pdf_url:archive}),[archive]);
+  assert.deepEqual(documentUrls({...source,pdf_url:archive}),[]);
   for(const url of ["https://localhost/file.pdf",source.pdf_url+"?other",source.pdf_url.replace(".info/",".info.example/")])
     assert.deepEqual(documentUrls({...source,pdf_url:url}),[]);
   assert.deepEqual(documentUrls({...source,ticker:"../../"}),[]);
