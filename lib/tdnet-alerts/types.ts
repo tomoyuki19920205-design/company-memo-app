@@ -119,6 +119,8 @@ export type FilterType =
   | "forecast"
   | "dividend"
   | "earnings"
+  | "monthly_update"
+  | "company_ir"
   | "management_strategy"
   | "discord"
   | "today"

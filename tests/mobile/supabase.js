@@ -63,6 +63,19 @@ if (pinFixture) {
   tables.tdnet_event_reads = [];
   tables.tdnet_event_stars = [];
 }
+if (params.has('nightlyFixture')) {
+  const card = (id, event_type, time, ticker) => ({
+    ...tables.tdnet_events[0], id, event_type, ticker, event_subtype: null,
+    headline: id, raw_payload: {}, disclosed_at: `2026-09-06T${time}+09:00`,
+    pdf_url: `https://example.test/${id}.pdf`,
+  });
+  tables.tdnet_events = [
+    ...Array.from({ length: 110 }, (_, i) => card(`ir-${i}`, i < 2 ? 'company_ir_video' : 'company_ir_material', '19:22:44', String(1000 + i))),
+    card('results', 'earnings', '15:50:00', '2935'),
+    card('tdnet', 'earnings_material', '15:30:00', '6551'),
+    card('monthly', 'monthly_update', '15:30:00', '9267'),
+  ];
+}
 export function emitPinFixtureUpdate() {
   tables.tdnet_events = tables.tdnet_events.slice().reverse().map((row, i) => ({
     ...row, company_name: `更新済 ${row.ticker}`, disclosed_at: new Date(Date.now() - i * 60_000).toISOString(),

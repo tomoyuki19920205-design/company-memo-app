@@ -8,10 +8,37 @@ const options = [
   ['forecast', '📉 業績修正'],
   ['dividend', '💰 配当'],
   ['earnings', '📋 決算'],
+  ['monthly_update', '📅 月次'],
+  ['company_ir', '📄 会社IR資料・動画'],
   ['management_strategy', '🧭 中期経営・戦略'],
   ['edinet_order', '📦 受注・受注残'],
   ['discord', '🔔 Discord対象'],
 ];
+
+test('nightly company IR stays available behind same-day disclosures and in its own filter', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-09-06T21:00:00+09:00') });
+  await page.route('**/api/monthly-sales*', route => route.fulfill({ json: { points: [] } }));
+  await page.goto('/?screen=tdnet&pinFixture=1&nightlyFixture=1');
+  const select = page.getByRole('combobox', { name: '通知の分類' });
+  const items = page.locator('.virtual-alert-list [role="listitem"]');
+  const checkList = async (size, ids) => {
+    await expect(items.first()).toHaveAttribute('aria-setsize', String(size));
+    for (const [index, id] of ids.entries()) {
+      await expect(items.nth(index)).toHaveAttribute('data-event-id', id);
+    }
+  };
+  await checkList(113, ['results', 'tdnet', 'monthly', 'ir-0']);
+  await select.selectOption('monthly_update');
+  await checkList(1, ['monthly']);
+  await select.selectOption('company_ir');
+  await checkList(110, ['ir-0', 'ir-1', 'ir-2']);
+  await expect(items.first()).toContainText('会社IR動画');
+  await expect(items.nth(2)).toContainText('会社IR資料');
+  await select.selectOption('earnings');
+  await checkList(112, ['results', 'tdnet', 'ir-0']);
+  await select.selectOption('all');
+  await checkList(113, ['results', 'tdnet', 'monthly', 'ir-0']);
+});
 
 async function checkControlsFit(page, desktop) {
   const geometry = await page.locator('.alerts-list-pane').evaluate(pane => {
@@ -106,6 +133,8 @@ test('notification category select keeps all filters and ordered responsive cont
 
   // Narrowing only the left pane may wrap its controls, without lowering the PL pane.
   await search.fill('');
+  // Wait for the debounced search to reset the list and scroll position.
+  await expect(page.locator('.alert-card')).toHaveCount(3);
   const divider = await page.locator('.pane-divider').boundingBox();
   const rightTop = (await page.locator('.alerts-detail-pane').boundingBox()).y;
   await page.mouse.move(divider.x + divider.width / 2, divider.y + 50);

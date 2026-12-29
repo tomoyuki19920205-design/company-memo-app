@@ -1,4 +1,7 @@
+import { isCompanyIrEvent } from "./material-alerts";
+
 type SortableAlert = {
+  event_type?: string;
   disclosed_at: string | null;
   detected_at: string;
   ticker: unknown;
@@ -47,16 +50,27 @@ function compareTickers(tokensA: string[] | null, tokensB: string[] | null): num
 }
 
 /**
- * Alert list order: displayed disclosure minute desc, ticker asc, then input order.
+ * Keep each JST day together. Company IR can carry the crawler's first-seen
+ * timestamp, so it follows that day's disclosures even after a large import.
+ * Within each group: displayed minute desc, ticker asc, then input order.
  * The decorated index makes the existing deterministic DB/client order the final tie-breaker.
  */
 export function sortAlertsByDisclosureTimeAndTicker<T extends SortableAlert>(events: readonly T[]): T[] {
   return events
     // Date parsing and ticker tokenization happen once per row, not per comparison.
-    .map((event, index) => ({ event, index, minute: disclosureMinute(event), tokens: normalizedTicker(event.ticker)?.match(/\d+|[A-Z]+/g) ?? null }))
+    .map((event, index) => {
+      const minute = disclosureMinute(event);
+      return {
+        event, index, minute,
+        jstDay: Math.floor((minute + 9 * 60) / (24 * 60)),
+        companyIr: isCompanyIrEvent(event.event_type ?? ""),
+        tokens: normalizedTicker(event.ticker)?.match(/\d+|[A-Z]+/g) ?? null,
+      };
+    })
     .sort((a, b) => {
-      const timeComparison = b.minute - a.minute;
-      if (timeComparison !== 0) return timeComparison;
+      if (a.jstDay !== b.jstDay) return b.jstDay - a.jstDay;
+      if (a.companyIr !== b.companyIr) return a.companyIr ? 1 : -1;
+      if (a.minute !== b.minute) return b.minute - a.minute;
 
       const tickerComparison = compareTickers(a.tokens, b.tokens);
       return tickerComparison || a.index - b.index;

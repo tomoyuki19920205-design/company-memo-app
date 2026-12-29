@@ -1,6 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import type { TdnetEvent, TdnetEventComment, EnrichedEvent, IpoAnalysisReport } from "./types";
-import { isCompanyIrEvent, isLinkableMaterialEvent, isPdfOnlyMaterialEvent } from "./material-alerts";
+import { COMPANY_IR_EVENT_TYPES, isCompanyIrEvent, isLinkableMaterialEvent, isPdfOnlyMaterialEvent } from "./material-alerts";
 import { applyNotificationTitleExclusions, isNotificationEventVisible } from "./notification-policy";
 
 import { enrichAcceleration } from "./acceleration";
@@ -81,11 +81,11 @@ export async function fetchEvents(
       // 決算タブ専用: 数値決算 + viewer-only決算説明資料
       // 副作用の少ない4条件のみ。見込み・補足説明は除外しない。
       query = query
-        .in("event_type", ["earnings", "earnings_material", "company_ir_material", "company_ir_video"])
+        .in("event_type", ["earnings", "earnings_material", ...COMPANY_IR_EVENT_TYPES])
         .not("headline", "ilike", "%定時株主総会%")    // 2. 「定時株主総会」を含む
         .not("headline", "ilike", "%継続開催%");       // 3. 「継続開催」を含む
-    } else if (opts.eventType === "management_strategy") {
-      query = query.eq("event_type", "management_strategy");
+    } else if (opts.eventType === "company_ir") {
+      query = query.in("event_type", COMPANY_IR_EVENT_TYPES);
     } else {
       query = query.eq("event_type", opts.eventType);
     }

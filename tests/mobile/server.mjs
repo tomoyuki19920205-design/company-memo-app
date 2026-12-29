@@ -3,7 +3,10 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 const root = process.cwd();
-const bundle = await build({ entryPoints: ['tests/mobile/entry.jsx'], bundle: true, write: false, jsx: 'automatic', platform: 'browser', define: { 'process.env.NODE_ENV': '"test"' }, plugins: [{ name: 'test-boundaries', setup(b) {
+const bundle = await build({ entryPoints: ['tests/mobile/entry.jsx'], bundle: true, write: false, jsx: 'automatic', platform: 'browser', define: {
+  'process.env.NODE_ENV': '"test"',
+  'process.env.NEXT_PUBLIC_OPACC_V2_DISPLAY_ENABLED': '"0"',
+}, plugins: [{ name: 'test-boundaries', setup(b) {
   b.onResolve({ filter: /supabase-browser$/ }, () => ({ path: path.join(root, 'tests/mobile/supabase.js') }));
   b.onResolve({ filter: /^next\/(link|navigation)$/ }, ({ path }) => ({ path, namespace: 'next-mock' }));
   b.onLoad({ filter: /.*/, namespace: 'next-mock' }, ({ path }) => ({ contents: path.endsWith('link') ? 'import React from "react"; export default function Link(p) { return React.createElement("a", p); }' : 'export const useRouter = () => ({ replace() {}, push() {} }); export const useSearchParams = () => new URLSearchParams(location.search); export const usePathname = () => location.pathname;', resolveDir: root }));

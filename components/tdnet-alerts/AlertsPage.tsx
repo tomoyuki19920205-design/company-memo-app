@@ -945,7 +945,7 @@ const AlertCard = React.memo(function AlertCard({ event, isSelected, isPinned, i
         onClick={() => onSelect(event)}
       >
         <div className="alert-card-summary-line1">
-          {event.ticker} {event.company_name}
+          {event.ticker} {event.company_name} [{EVENT_TYPE_CONFIG[event.event_type]?.label ?? "会社IR"}]
         </div>
         <div className="alert-card-summary-line2">{event.headline}</div>
         {directUrl && (
@@ -1282,7 +1282,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
       else if (filter === "dividend") opts.eventType = "dividend";
       else if (filter === "earnings") opts.eventType = "earnings";
       else if (filter === "acceleration") { opts.accelerationOnly = true; opts.skipClientSort = true; }
-      else if (filter === "management_strategy") opts.eventType = "management_strategy";
+      else if (filter === "management_strategy" || filter === "monthly_update" || filter === "company_ir") opts.eventType = filter;
       else if (filter === "edinet_order") {
         // partialも取得するためクエリパラメータから外し、フロントエンド側でフィルタする
       }
@@ -1686,6 +1686,8 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
     { key: "forecast", label: "📉 業績修正" },
     { key: "dividend", label: "💰 配当" },
     { key: "earnings", label: "📋 決算" },
+    { key: "monthly_update", label: "📅 月次" },
+    { key: "company_ir", label: "📄 会社IR資料・動画" },
     ...(OP_ACCELERATION_PRODUCTION_ENABLED ? [{ key: "acceleration" as const, label: "営利YoY加速レポート" }] : []),
     { key: "management_strategy", label: "🧭 中期経営・戦略" },
     { key: "edinet_order", label: "📦 受注・受注残" },

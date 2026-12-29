@@ -18,6 +18,22 @@ const at = (minute: string, ticker: string | null, category: string, id: string)
   category,
 });
 
+test("a nightly IR import follows disclosures on its own JST day without losing any cards", () => {
+  const batch = Array.from({ length: 110 }, (_, index) => ({
+    ...at("19:22", String(1000 + index), "ir", `ir-${index}`),
+    event_type: index < 108 ? "company_ir_material" : "company_ir_video",
+  }));
+  const disclosures = [
+    { ...at("15:50", "2935", "earnings", "results"), event_type: "earnings" },
+    { ...at("15:30", "6551", "material", "tdnet"), event_type: "earnings_material" },
+    { ...at("15:30", "9267", "monthly", "sales"), event_type: "monthly_update" },
+    { ...at("00:00", "8306", "earnings", "early"), event_type: "earnings", disclosed_at: "2026-05-14T15:00:00Z" },
+  ];
+  const previous = { ...disclosures[0], id: "previous", disclosed_at: "2026-05-14T14:59:59Z" };
+  const input = [...batch, previous, ...disclosures].reverse();
+  assert.deepEqual(sortAlertsByDisclosureTimeAndTicker(input), [...disclosures, ...batch, previous]);
+});
+
 test("groups same-minute alerts by ticker regardless of category", () => {
   const input = [
     at("10:00", "7203", "earnings", "7203-earnings"),
