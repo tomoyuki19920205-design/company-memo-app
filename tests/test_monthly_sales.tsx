@@ -27,6 +27,31 @@ test("all-store monthly sales exclude quarterly, YTD, existing stores and custom
   assert.match(html,/全店売上.*前年同月比.*9月.*115\.2%.*10月.*96\.9%.*11月.*98\.7%.*12月.*101\.0%/);
   assert.equal(renderToStaticMarkup(<SalesLine points={[]}/>),"");
 });
+test("Genky's 13-month table distinguishes the two Decembers using the separate year row",()=>{
+  // TDnet 140120261228504686, 2026-12-29. Japanese labels sit above the numbers.
+  const cell=(text:string,i:number,y:number)=>box(text,157+i*31.3,y);
+  const years=[cell("2025",0,213),cell("2026",1,213)];
+  const months=Array.from({length:13},(_,i)=>cell((i||12)+"月",i,221.5));
+  const values=["110.6","105.7","107.2","110.7","109.4","110.5","111.1","105.0","106.5","106.9","109.1","110.1","110.8"];
+  const data=[...months,box("売上⾼前年⽐（全店）",37,238.8),
+    ...values.map((s,i)=>cell(s,i,243.8)),box("Net sales % change (all stores)",37,247.2),
+    box("売上⾼前年⽐（既存店）",37,256.1),cell("104.7",12,261.1)];
+  const parse=(page:Box[])=>extractSales(page,"2027年6月期 12月度月次営業速報","2026-12-29T06:30:00Z");
+  const points=parse([...years,...data]);
+  assert.deepEqual(points.map(p=>p.ratio),[106.9,109.1,110.1,110.8]);
+  assert.match(renderToStaticMarkup(<SalesLine points={points}/>),/9月.*106\.9%.*10月.*109\.1%.*11月.*110\.1%.*12月.*110\.8%/);
+  assert.deepEqual(parse([...years,...data.filter(c=>c.text!=="110.8")]),[]);
+  assert.deepEqual(parse(data),[]);
+  assert.deepEqual(parse([cell("2024",0,213),cell("2025",1,213),...data]),[]);
+});
+test("a rolling table can cross into January without losing the previous calendar year's sales",()=>{
+  const page=[box("全店売上前年比",30,46),box("2026年",120,20),box("2027年",120+12*44,20),
+    ...line(30,Array.from({length:13},(_,i)=>(i%12+1)+"月")),
+    ...line(46,["99.1","","","","","","","","","101.1","102.2","103.3","104.4"])];
+  const p=extractSales(page,"1月度月次営業速報","2027-02-01");
+  assert.deepEqual(p.map(x=>x.period),["2026-10","2026-11","2026-12","2027-01"]);
+  assert.deepEqual(p.map(x=>x.ratio),[101.1,102.2,103.3,104.4]);
+});
 test("ambiguity, non-sales data and missing current month never produce a substitute",()=>{
   for(const boxes of [
     table.filter(c=>c.text!=="全"),table.filter(c=>c.text!=="101.0"),

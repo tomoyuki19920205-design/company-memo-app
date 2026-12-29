@@ -55,31 +55,51 @@ function scope(rows: Line[], row: Line, left: number, header: Line) {
   return !!section && section.text.includes("全店") && !section.text.includes("既存");
 }
 
+// In rolling tables the year can sit above the first column and each January.
+// Keep the evidence tied to the column, even if its sales cell is empty.
+function datedMonths(rows: Line[], header: Line, months: Box[], spacing: number, index: number) {
+  const years = rows.filter(r => r.y < header.y && header.y-r.y <= 16)
+    .flatMap(r => r.cells.filter(c => /^20\d{2}年?$/.test(c.text)));
+  const numbers = months.map(c => Number(c.text.match(monthPattern)![1]));
+  let year: string | undefined;
+  return months.flatMap((box,i) => {
+    const month = numbers[i];
+    if (i > 0 && month !== numbers[i-1]+1) year = undefined;
+    const above = years.filter(c => Math.abs(center(c)-center(box)) < spacing*0.4);
+    if (above.length) year = above.length === 1 ? above[0].text.slice(0,4) : undefined;
+    year = box.text.match(/^(\d+)年/)?.[1] ?? year;
+    const expected = Math.floor(index/12) - (month > index%12+1 ? 1 : 0);
+    if (year && !String(expected).endsWith(year)) return [];
+    // A repeated month without a year cannot safely identify this year's value.
+    if (!year && numbers.indexOf(month) !== numbers.lastIndexOf(month)) return [];
+    return [{box,month}];
+  });
+}
+
 function horizontal(rows: Line[], index: number, add: (month: number, value: number) => void) {
   let header: Line | undefined;
-  let months: Box[] = [];
+  let columns: ReturnType<typeof datedMonths> = [];
+  let left = 0;
   let spacing = 0;
   for (const row of rows) {
     const matches = row.cells.filter(c => monthPattern.test(c.text));
     if (matches.length >= 3) {
       header = row;
       // Some year changes put the first month on a lower baseline.
-      months = rows.filter(r => Math.abs(r.y-row.y)<=6).flatMap(r => r.cells.filter(c => monthPattern.test(c.text)))
+      const months = rows.filter(r => Math.abs(r.y-row.y)<=6).flatMap(r => r.cells.filter(c => monthPattern.test(c.text)))
         .sort((a,b) => a.x-b.x);
       spacing = Math.min(...months.slice(1).map((m,i) => center(m)-center(months[i])));
+      left = center(months[0])-spacing*0.5;
+      columns = datedMonths(rows,header,months,spacing,index);
       continue;
     }
     if (!header || spacing < 14 || row.y-header.y>155) continue;
     const numbers = row.cells.filter(c => ratio(c.text) !== null);
-    if (!numbers.length || !scope(rows,row,center(months[0])-spacing*0.5,header)) continue;
+    if (!numbers.length || !scope(rows,row,left,header)) continue;
     if (/前月比|金額|増減率|伸長率|前年比増減|円単位/.test(header.text+row.text)) continue;
-    for (const month of months) {
-      const m = Number(month.text.match(monthPattern)![1]);
-      const year = month.text.match(/^(\d+)年/)?.[1];
-      const yearOfMonth = Math.floor((index - (index%12+1-m+12)%12)/12);
-      if (year && !String(yearOfMonth).endsWith(year)) continue;
-      const cells = numbers.filter(c => Math.abs(center(c)-center(month)) < spacing*0.46);
-      if (cells.length === 1) add(m,ratio(cells[0].text)!);
+    for (const {box,month} of columns) {
+      const cells = numbers.filter(c => Math.abs(center(c)-center(box)) < spacing*0.46);
+      if (cells.length === 1) add(month,ratio(cells[0].text)!);
     }
   }
 }

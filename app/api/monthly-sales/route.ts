@@ -7,7 +7,7 @@ import { completeHistory, readMonthly, type MonthlySource } from "@/lib/tdnet-al
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
-const read = unstable_cache(readMonthly, ["monthly-all-stores-v1"], {revalidate: 86400});
+const read = unstable_cache(readMonthly, ["monthly-all-stores-v2"], {revalidate: 86400});
 const fields = "ticker,headline,disclosed_at,pdf_url,source_url";
 const reply = (body: unknown, status = 200) => NextResponse.json(body, {
   status, headers: {"Cache-Control":"private, no-store", Vary:"Cookie"},
