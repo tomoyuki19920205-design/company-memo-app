@@ -1,5 +1,8 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { gunzip } from "node:zlib";
+import { promisify } from "node:util";
+const decompress=promisify(gunzip);
 import type { CalendarSchedule, ForecastDetail, ForecastVersion, ForecastListMeta, ComparisonContext, ScheduleRegistry } from "../types/earnings-calendar";
 import {mergeSchedules,applyIdentityReviews,supplementSchedules,includeCandidates,type ScheduleSupplement} from './earnings-schedules';
 
@@ -7,7 +10,11 @@ import {mergeSchedules,applyIdentityReviews,supplementSchedules,includeCandidate
 // Vercel receives a read-only build bundle; the offline importer updates it before deployment.
 const root = () => process.env.EARNINGS_CALENDAR_DATA_DIR || path.join(process.cwd(),"server-data","earnings-calendar");
 async function json<T>(name:string, fallback:T):Promise<T> {
-  try { return JSON.parse(await readFile(path.join(root(),name),"utf8")); }
+  try {
+    const raw=await readFile(path.join(root(),name));
+    const data=name.endsWith(".gz") ? await decompress(raw) : raw;
+    return JSON.parse(data.toString("utf8"));
+  }
   catch(e) { if ((e as NodeJS.ErrnoException).code==="ENOENT") return fallback; throw e; }
 }
 let cached:{key:string;value:ScheduleRegistry}|null=null;
@@ -31,7 +38,7 @@ export async function readSchedules() {
 type SavedEntry={version:ForecastVersion;report:Omit<ForecastDetail,keyof ForecastVersion>};
 let savedCache:{key:string;entries:Map<string,SavedEntry>}|undefined;
 async function savedReferences() {
-  const files=['saved-references.json','revised-references.json'];
+  const files=['saved-references.json','revised-references.json.gz'];
   const signature=await Promise.all(files.map(async name=>{
     const file=path.join(root(),name);
     try {
