@@ -21,8 +21,9 @@ class FakeQuery {
     this.calls.push({ method: "not", column, operator, value });
     return this;
   }
-  gte() { return this; }
-  lt() { return this; }
+  readonly dates: [string, string, string][] = [];
+  gte(column: string, value: string) { this.dates.push(["gte", column, value]); return this; }
+  lt(column: string, value: string) { this.dates.push(["lt", column, value]); return this; }
   in(column: string, values: unknown[]) {
     this.calls.push({ method: "in", column, values });
     return this;
@@ -263,4 +264,28 @@ test("omits stored result cards while preserving a decision card and its read lo
     queries.get("tdnet_event_reads")?.calls.find((call) => call.method === "in" && call.column === "event_id"),
     { method: "in", column: "event_id", values: ["decision"] },
   );
+});
+
+test("JST year boundary, duplicate events and per-user read/star lookups", async () => {
+  for (const userId of ["alice-test", "bob-test"]) {
+    const event = { id: "evt", ticker: "418A", event_type: "forecast", headline: "業績予想の修正",
+      disclosed_at: "2026-12-31T15:00:00Z", raw_payload: {} };
+    const queries = new Map<string, FakeQuery>();
+    const client = { from(table: string) {
+      const rows = table === "viewer_tdnet_events" ? [event, event] : [];
+      const query = new FakeQuery(rows);
+      queries.set(table, query);
+      return query;
+    } };
+    const result = await fetchEvents(client as never, { userId, selectedDate: "2027-01-01" });
+    assert.deepEqual(result.map(row => row.id), ["evt"]);
+    assert.deepEqual(queries.get("viewer_tdnet_events")?.dates, [
+      ["gte", "disclosed_at", "2026-12-31T15:00:00.000Z"],
+      ["lt", "disclosed_at", "2027-01-01T15:00:00.000Z"],
+    ]);
+    for (const table of ["tdnet_event_reads", "tdnet_event_stars"]) {
+      assert.deepEqual(queries.get(table)?.calls.filter(c => c.method === "eq" && c.column === "user_id"),
+        [{ method: "eq", column: "user_id", value: userId }]);
+    }
+  }
 });

@@ -5,6 +5,9 @@ import React, {
     forwardRef, useImperativeHandle,
 } from "react";
 import { BoundedCache } from "@/lib/bounded-cache";
+import { usePlMemoWriter } from "@/hooks/usePlMemoWriter";
+import { useViewerUndo } from "@/hooks/useViewerUndo";
+import { buildMemoMap, buildManualTableMemos, EMPTY_MANUAL_MEMOS, type ManualTableMemos, type MemoMapType } from "@/lib/viewer-memo-model";
 import TickerHeader from "@/components/TickerHeader";
 import FinancialsTable from "@/components/FinancialsTable";
 import ForecastTable from "@/components/ForecastTable";
@@ -19,17 +22,13 @@ import { normalizePerShareRowsForDisplay } from "@/lib/per-share-adjustment";
 import CompanyNewsSection from "@/components/CompanyNewsSection";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import {
-    saveGridMemo,
     loadAllGridMemos,
-    createEmptyGrid,
     normalizeTicker,
     saveManualTableMemo,
     loadManualTableMemos,
     saveSegmentManualHeaders,
     loadSegmentManualHeaders,
     DEFAULT_SEGMENT_MANUAL_HEADERS,
-    type GridData,
-    type GridMemoRecord,
     type ManualTableType,
 } from "@/lib/memo-api";
 import {
@@ -89,7 +88,6 @@ import type { User } from "@supabase/supabase-js";
 import type { LatestNewsScanRun, NewsEvent } from "@/types/news";
 
 type AppStatus = "idle" | "loading" | "loaded" | "saving" | "saved" | "error";
-type MemoMapType = { [key: string]: GridData };
 
 interface CachedViewerData {
     companyInfo: CompanyInfo | null;
@@ -99,52 +97,6 @@ interface CachedViewerData {
     marketData: MarketDataRecord | null;
     perShareData: PerShareRecord[];
     edinetOrders: EdinetOrderRecord[];
-}
-
-/** 手入力メモ専用行 state 型 */
-type ManualTableMemos = {
-    pl_cum: string[][];
-    pl_q: string[][];
-    segment_cum: string[][];
-    segment_q: string[][];
-    segment_manual: string[][];
-};
-
-/** 手入力メモ初期値 */
-const MANUAL_ROW_COUNT = 4;
-
-const EMPTY_MANUAL_MEMOS: ManualTableMemos = {
-    pl_cum:         Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    pl_q:           Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    segment_cum:    Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    segment_q:      Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    segment_manual: [],  // 行数は cumRows.length に連動
-};
-
-function buildMemoMap(memos: Map<string, GridMemoRecord>): MemoMapType {
-    const map: MemoMapType = {};
-    memos.forEach((record, key) => {
-        map[key] = record.grid_json;
-    });
-    return map;
-}
-
-/** loadManualTableMemos の結果を ManualTableMemos 型に変換 */
-function buildManualTableMemos(
-    raw: Record<ManualTableType, string[][] | null>
-): ManualTableMemos {
-    const pad = (grid: string[][] | null, rows: number): string[][] => {
-        const base = (grid ?? []).map((r) => [...r]);
-        while (base.length < rows) base.push([]);
-        return base;
-    };
-    return {
-        pl_cum:         pad(raw.pl_cum,         MANUAL_ROW_COUNT),
-        pl_q:           pad(raw.pl_q,           MANUAL_ROW_COUNT),
-        segment_cum:    pad(raw.segment_cum,    MANUAL_ROW_COUNT),
-        segment_q:      pad(raw.segment_q,      MANUAL_ROW_COUNT),
-        segment_manual: (raw.segment_manual ?? []).map((r) => [...r]),
-    };
 }
 
 export type ViewerDestination = "pl" | "plWithForecast" | "order" | "edinet";
@@ -189,7 +141,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [selectedQuarter, setSelectedQuarter] = useState<string>("");
     const [memoMap, setMemoMap] = useState<MemoMapType>({});
     const memoMapRef = useRef<MemoMapType>(memoMap);
-    useEffect(() => { memoMapRef.current = memoMap; }, [memoMap]);
+    useLayoutEffect(() => { memoMapRef.current = memoMap; }, [memoMap]);
     const [financials, setFinancials] = useState<FinancialRecord[]>([]);
     const [forecasts, setForecasts] = useState<ForecastRevision[]>([]);
     const [monthly, setMonthly] = useState<MonthlyRecord[]>([]);
@@ -211,8 +163,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [kpiDefs, setKpiDefs] = useState<KpiDefMap>({ 1: "KPI 1", 2: "KPI 2", 3: "KPI 3" });
     const [kpiValues, setKpiValues] = useState<KpiValueMap>({});
     const kpiValuesRef = useRef<KpiValueMap>(kpiValues);
-    const kpiTickerRef = useRef(activeTicker);
-    kpiTickerRef.current = activeTicker;
+
     useEffect(() => { kpiValuesRef.current = kpiValues; }, [kpiValues]);
     const [manualTableMemos, setManualTableMemos] = useState<ManualTableMemos>(EMPTY_MANUAL_MEMOS);
     const manualTableMemosRef = useRef<ManualTableMemos>(manualTableMemos);
@@ -245,16 +196,6 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setTickerInput(normalized);
         setRequestedNavigation(navigation);
     }, []);
-
-    // ============================================================
-    // Undo スタック (Ctrl+Z)
-    // ============================================================
-    interface UndoEntry {
-        label: string;
-        restore: () => void;
-    }
-    const undoStackRef = useRef<UndoEntry[]>([]);
-    const MAX_UNDO = 50;
 
     // ============================================================
     // カスタム固定横スクロール操作バー
@@ -293,32 +234,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         };
     }, []);
 
-    const pushUndo = useCallback((label: string, restore: () => void) => {
-        undoStackRef.current.push({ label, restore });
-        if (undoStackRef.current.length > MAX_UNDO) {
-            undoStackRef.current.shift();
-        }
-    }, []);
-
-    const handleUndo = useCallback(() => {
-        const entry = undoStackRef.current.pop();
-        if (!entry) return;
-        entry.restore();
-    }, []);
-
-    // グローバル Ctrl+Z ハンドラ
-    useEffect(() => {
-        const handler = (e: KeyboardEvent) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.shiftKey) {
-                const tag = (e.target as HTMLElement)?.tagName;
-                if (tag === "INPUT" || tag === "TEXTAREA") return;
-                e.preventDefault();
-                handleUndo();
-            }
-        };
-        document.addEventListener("keydown", handler);
-        return () => document.removeEventListener("keydown", handler);
-    }, [handleUndo]);
+    const [generation, setGeneration] = useState(0);
+    const { pushUndo, handleUndo, isCurrent } = useViewerUndo(user?.id, activeTicker, generation, loadRequestIdRef);
 
     // フォントテーマ
     const [fontTheme, setFontTheme] = useState(() => {
@@ -354,10 +271,36 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             console.warn("[auth] getUser() timeout — forcing authLoading=false");
             setAuthLoading(false);
         }, 5000);
+        let sessionUser: string | undefined;
+        let receivedSession = false;
+        let mounted = true;
+        const accept = (next: User | null) => {
+            if (!mounted) return;
+            if (sessionUser && sessionUser !== next?.id) {
+                ++loadRequestIdRef.current;
+                navigationRef.current = null;
+                requestedTickerRef.current = "";
+                tickerCacheRef.current.clear();
+                plMemoSaveCacheRef.current.clear();
+                setRequestedNavigation(null);
+                setActiveTicker("");
+                setTickerInput("");
+                setCompanyInfo(null);
+                setFinancials([]);
+                setStatus("idle");
+                setDataLoading(false);
+                setErrorMsg("");
+                setMemoMap({});
+                setManualTableMemos(EMPTY_MANUAL_MEMOS);
+                setKpiValues({});
+            }
+            sessionUser = next?.id;
+            setUser(next);
+        };
         supabase.auth.getUser()
             .then(({ data: { user: u } }) => {
                 clearTimeout(timeout);
-                setUser(u);
+                if (!receivedSession) accept(u);
                 setAuthLoading(false);
             })
             .catch((err) => {
@@ -366,9 +309,10 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setAuthLoading(false);
             });
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-            setUser(session?.user ?? null);
+            receivedSession = true;
+            accept(session?.user ?? null);
         });
-        return () => { subscription.unsubscribe(); clearTimeout(timeout); };
+        return () => { mounted = false; subscription.unsubscribe(); clearTimeout(timeout); };
     }, []);
 
     // Keep an open PL current after a guidance revision or a 2Q actual filing.
@@ -425,6 +369,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setStatus("loading");
         setDataLoading(true);
         setErrorMsg("");
+        memoMapRef.current = {};
+        setGeneration(currentRequestId);
         setActiveTicker(ticker);
         setSelectedPeriod("");
         setSelectedQuarter("");
@@ -491,67 +437,6 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             });
             setStatus("loaded");
             setDataLoading(false);
-
-            // 2. 編集可能データをバックグラウンドで fresh fetch
-            const [
-                kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
-            ] = await Promise.allSettled([
-                loadKpiData(ticker),
-                loadAllGridMemos(ticker),
-                loadSegmentData(ticker),
-                loadKpiDefinitions(ticker),
-                loadKpiValues(ticker),
-                loadOrderKpis(ticker),
-                loadManualTableMemos(ticker),
-                loadSegmentManualHeaders(ticker),
-            ]);
-
-            if (loadRequestIdRef.current !== currentRequestId) return;
-
-            setKpi(kpiResult.status === "fulfilled" ? kpiResult.value : []);
-            
-            const segData = segmentResult.status === "fulfilled" ? segmentResult.value : [];
-            setSegments(segData);
-
-            let overridesData: SegmentCellOverride[] = [];
-            if (segData.length > 0) {
-                const fiscalYears = extractFiscalYears(segData);
-                try {
-                    overridesData = await loadSegmentOverrides(ticker, fiscalYears);
-                } catch (err) {
-                    console.warn("[segment_cell_overrides] load failed:", err);
-                }
-            }
-            if (loadRequestIdRef.current !== currentRequestId) return;
-            setSegmentOverrides(overridesData);
-
-            const stubs = generateMissingQuarterStubs(segData);
-            const withStubs = [...segData, ...stubs];
-            const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
-            setResolvedSegments(resolved);
-
-            if (memosResult.status === "fulfilled") setMemoMap(buildMemoMap(memosResult.value));
-            if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
-            if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
-            setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
-            
-            if (manualMemosResult.status === "fulfilled") {
-                const loaded = buildManualTableMemos(manualMemosResult.value);
-                plMemoSaveCacheRef.current.set(ticker, loaded);
-                setManualTableMemos(loaded);
-            }
-            if (segManualHeadersResult.status === "fulfilled") {
-                setSegmentManualHeaders(segManualHeadersResult.value);
-            } else {
-                setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
-            }
-
-            loadRejectedOrderKpis(ticker)
-                .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
-                .catch(() => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis([]); });
-
-            if (navigation && navigationRef.current?.id === navigation.id) setNavigationReadyId(navigation.id);
-
         } else {
             // --- CACHE MISS ---
             const [
@@ -625,67 +510,70 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 perShareData: displayPerShare,
                 edinetOrders: newEdinetOrders,
             });
-
-            // --- 後追い fresh fetch ---
-            const [
-                kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
-            ] = await Promise.allSettled([
-                loadKpiData(ticker),
-                loadAllGridMemos(ticker),
-                loadSegmentData(ticker),
-                loadKpiDefinitions(ticker),
-                loadKpiValues(ticker),
-                loadOrderKpis(ticker),
-                loadManualTableMemos(ticker),
-                loadSegmentManualHeaders(ticker),
-            ]);
-
-            if (loadRequestIdRef.current !== currentRequestId) return;
-
-            setKpi(kpiResult.status === "fulfilled" ? kpiResult.value : []);
-            
-            const segData = segmentResult.status === "fulfilled" ? segmentResult.value : [];
-            setSegments(segData);
-
-            let overridesData: SegmentCellOverride[] = [];
-            if (segData.length > 0) {
-                const fiscalYears = extractFiscalYears(segData);
-                try {
-                    overridesData = await loadSegmentOverrides(ticker, fiscalYears);
-                } catch (err) {
-                    console.warn("[segment_cell_overrides] load failed:", err);
-                }
-            }
-            if (loadRequestIdRef.current !== currentRequestId) return;
-            setSegmentOverrides(overridesData);
-
-            const stubs = generateMissingQuarterStubs(segData);
-            const withStubs = [...segData, ...stubs];
-            const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
-            setResolvedSegments(resolved);
-
-            if (memosResult.status === "fulfilled") setMemoMap(buildMemoMap(memosResult.value));
-            if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
-            if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
-            setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
-            
-            if (manualMemosResult.status === "fulfilled") {
-                const loaded = buildManualTableMemos(manualMemosResult.value);
-                plMemoSaveCacheRef.current.set(ticker, loaded);
-                setManualTableMemos(loaded);
-            }
-            if (segManualHeadersResult.status === "fulfilled") {
-                setSegmentManualHeaders(segManualHeadersResult.value);
-            } else {
-                setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
-            }
-
-            loadRejectedOrderKpis(ticker)
-                .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
-                .catch(() => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis([]); });
-
-            if (navigation && navigationRef.current?.id === navigation.id) setNavigationReadyId(navigation.id);
         }
+
+        // Both paths refresh editable data with the same request guards.
+        const [
+            kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
+        ] = await Promise.allSettled([
+            loadKpiData(ticker),
+            loadAllGridMemos(ticker),
+            loadSegmentData(ticker),
+            loadKpiDefinitions(ticker),
+            loadKpiValues(ticker),
+            loadOrderKpis(ticker),
+            loadManualTableMemos(ticker),
+            loadSegmentManualHeaders(ticker),
+        ]);
+
+        if (loadRequestIdRef.current !== currentRequestId) return;
+
+        setKpi(kpiResult.status === "fulfilled" ? kpiResult.value : []);
+
+        const segData = segmentResult.status === "fulfilled" ? segmentResult.value : [];
+        setSegments(segData);
+
+        let overridesData: SegmentCellOverride[] = [];
+        if (segData.length > 0) {
+            const fiscalYears = extractFiscalYears(segData);
+            try {
+                overridesData = await loadSegmentOverrides(ticker, fiscalYears);
+            } catch (err) {
+                console.warn("[segment_cell_overrides] load failed:", err);
+            }
+        }
+        if (loadRequestIdRef.current !== currentRequestId) return;
+        setSegmentOverrides(overridesData);
+
+        const stubs = generateMissingQuarterStubs(segData);
+        const withStubs = [...segData, ...stubs];
+        const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
+        setResolvedSegments(resolved);
+
+        if (memosResult.status === "fulfilled") {
+            // Cached financials may become interactive before the initial memo request completes.
+            setMemoMap(previous => ({ ...buildMemoMap(memosResult.value), ...previous }));
+        }
+        if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
+        if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
+        setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
+
+        if (manualMemosResult.status === "fulfilled") {
+            const loaded = buildManualTableMemos(manualMemosResult.value);
+            plMemoSaveCacheRef.current.set(ticker, loaded);
+            setManualTableMemos(loaded);
+        }
+        if (segManualHeadersResult.status === "fulfilled") {
+            setSegmentManualHeaders(segManualHeadersResult.value);
+        } else {
+            setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
+        }
+
+        loadRejectedOrderKpis(ticker)
+            .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
+            .catch(() => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis([]); });
+
+        if (navigation && navigationRef.current?.id === navigation.id) setNavigationReadyId(navigation.id);
     }, [tickerInput, user]);
 
     // handleLoad の最新参照を ref で保持（外部呼び出し用）
@@ -778,7 +666,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             colIdx: number,
             value: string,
         ) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const curMemos = manualTableMemosRef.current;
             const prevGrid = curMemos[tableType];
             const prevGridCopy = prevGrid.map((r) => [...r]);
@@ -788,22 +676,22 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             while (newGrid[rowIdx].length <= colIdx) newGrid[rowIdx].push("");
             newGrid[rowIdx][colIdx] = value;
 
-            pushUndo(`手入力メモ ${tableType} r${rowIdx}c${colIdx}`, () => {
-                setManualTableMemos((prev) => ({ ...prev, [tableType]: prevGridCopy }));
-                saveManualTableMemo(activeTicker, tableType, prevGridCopy).catch(console.error);
-            });
-
             setManualTableMemos((prev) => ({ ...prev, [tableType]: newGrid }));
 
             try {
                 await saveManualTableMemo(activeTicker, tableType, newGrid);
+                pushUndo(`手入力メモ ${tableType} r${rowIdx}c${colIdx}`, () => {
+                    setManualTableMemos((prev) => ({ ...prev, [tableType]: prevGridCopy }));
+                    saveManualTableMemo(activeTicker, tableType, prevGridCopy).catch(console.error);
+                });
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("手入力メモ保存失敗:", err);
                 setManualTableMemos((prev) => ({ ...prev, [tableType]: prevGridCopy }));
                 setErrorMsg(`手入力メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, pushUndo]
+        [activeTicker, pushUndo, isCurrent]
     );
 
     // ============================================================
@@ -811,7 +699,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // ============================================================
     const handleSegmentManualHeaderEdit = useCallback(
         async (colIdx: number, value: string) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const prevHeaders = [...segmentManualHeaders];
             const newHeaders = [...segmentManualHeaders];
             newHeaders[colIdx] = value;
@@ -819,18 +707,19 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             try {
                 await saveSegmentManualHeaders(activeTicker, newHeaders);
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("ヘッダー保存失敗:", err);
                 setSegmentManualHeaders(prevHeaders);
                 setErrorMsg(`ヘッダー保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, segmentManualHeaders]
+        [activeTicker, segmentManualHeaders, isCurrent]
     );
 
     /** segment_manual ペースト用バッチアップデート */
     const handleManualTableMemoGridUpdate = useCallback(
         async (tableType: ManualTableType, newGrid: string[][]) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
 
             const curMemos = manualTableMemosRef.current;
             const prevGrid = curMemos[tableType] ?? [];
@@ -839,12 +728,13 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             try {
                 await saveManualTableMemo(activeTicker, tableType, newGrid);
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("手入力メモ一括保存失敗:", err);
                 setManualTableMemos((prev) => ({ ...prev, [tableType]: prevCopy }));
                 setErrorMsg(`手入力メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker]
+        [activeTicker, isCurrent]
     );
 
     // ---- 企業マスタ lazy load ----
@@ -875,45 +765,49 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // KPIヘッダー名変更
     const handleKpiHeaderEdit = useCallback(
         async (kpiSlot: number, newName: string) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const prev = kpiDefs[kpiSlot];
-            pushUndo(`KPIヘッダー ${kpiSlot}`, () => {
-                setKpiDefs((d) => ({ ...d, [kpiSlot]: prev }));
-                saveKpiDefinition(activeTicker, kpiSlot, prev ?? `KPI ${kpiSlot}`).catch(console.error);
-            });
+
             setKpiDefs((d) => ({ ...d, [kpiSlot]: newName }));
             try {
                 await saveKpiDefinition(activeTicker, kpiSlot, newName);
+                pushUndo(`KPIヘッダー ${kpiSlot}`, () => {
+                    setKpiDefs((d) => ({ ...d, [kpiSlot]: prev }));
+                    saveKpiDefinition(activeTicker, kpiSlot, prev ?? `KPI ${kpiSlot}`).catch(console.error);
+                });
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("KPIヘッダー保存失敗:", err);
                 setKpiDefs((d) => ({ ...d, [kpiSlot]: prev }));
                 setErrorMsg(`KPIヘッダー保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, kpiDefs, pushUndo]
+        [activeTicker, kpiDefs, pushUndo, isCurrent]
     );
 
     // KPI値変更
     const handleKpiValueEdit = useCallback(
         async (period: string, quarter: string, kpiSlot: number, value: string, tableScope: "cum" | "q" = "cum") => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const curKpiValues = kpiValuesRef.current;
             const key = `${tableScope}|${period}|${quarter}`;
             const prevValue = curKpiValues[key]?.[kpiSlot] ?? "";
-            pushUndo(`KPI値 ${key} slot${kpiSlot}`, () => {
-                setKpiValues((prev) => ({
-                    ...prev,
-                    [key]: { ...(prev[key] || {}), [kpiSlot]: prevValue },
-                }));
-                saveKpiValue(activeTicker, period, quarter, kpiSlot, prevValue, tableScope).catch(console.error);
-            });
+
             setKpiValues((prev) => ({
                 ...prev,
                 [key]: { ...(prev[key] || {}), [kpiSlot]: value },
             }));
             try {
                 await saveKpiValue(activeTicker, period, quarter, kpiSlot, value, tableScope);
+                pushUndo(`KPI値 ${key} slot${kpiSlot}`, () => {
+                    setKpiValues((prev) => ({
+                        ...prev,
+                        [key]: { ...(prev[key] || {}), [kpiSlot]: prevValue },
+                    }));
+                    saveKpiValue(activeTicker, period, quarter, kpiSlot, prevValue, tableScope).catch(console.error);
+                });
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("KPI値保存失敗:", err);
                 setKpiValues((prev) => ({
                     ...prev,
@@ -922,12 +816,12 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setErrorMsg(`KPI値保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, pushUndo]
+        [activeTicker, pushUndo, isCurrent]
     );
 
     const handleKpiBatchEdit = useCallback(async (edits: KpiEdit[]) => {
         const ticker = activeTicker;
-        if (!ticker) throw new Error("銘柄が選択されていません");
+        if (!isCurrent()) throw new Error("銘柄が選択されていません");
         await saveKpiValuesBatch(ticker, edits);
         const apply = (previous: KpiValueMap): KpiValueMap => {
             const next = { ...previous };
@@ -938,16 +832,17 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             return next;
         };
         // A completed save for the previous ticker must not mutate the new viewer.
-        if (kpiTickerRef.current === ticker) setKpiValues(previous => apply(previous));
-    }, [activeTicker]);
+        if (isCurrent()) setKpiValues(previous => apply(previous));
+    }, [activeTicker, isCurrent]);
 
     const handlePlMemoBatchEdit = useCallback(async (edits: PlMemoEdit[]) => {
         const ticker = activeTicker;
-        if (!ticker) throw new Error("銘柄が選択されていません");
+        if (!isCurrent()) throw new Error("銘柄が選択されていません");
         for (const tableType of ["pl_cum", "pl_q"] as const) {
             const subset = edits.filter(edit => edit.tableType === tableType);
+            if (!isCurrent()) return;
             if (!subset.length) continue;
-            const base = plMemoSaveCacheRef.current.get(ticker) ?? (kpiTickerRef.current === ticker ? manualTableMemosRef.current : EMPTY_MANUAL_MEMOS);
+            const base = plMemoSaveCacheRef.current.get(ticker) ?? (isCurrent() ? manualTableMemosRef.current : EMPTY_MANUAL_MEMOS);
             const grid = base[tableType].map(row => [...row]);
             for (const edit of subset) {
                 while (grid.length <= edit.rowIdx) grid.push([]);
@@ -955,105 +850,19 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 grid[edit.rowIdx][edit.colIdx] = edit.value;
             }
             await saveManualTableMemo(ticker, tableType, grid);
+            if (!isCurrent()) return;
             plMemoSaveCacheRef.current.set(ticker, { ...base, [tableType]: grid });
-            if (kpiTickerRef.current === ticker) {
+            if (isCurrent()) {
                 manualTableMemosRef.current = { ...manualTableMemosRef.current, [tableType]: grid };
                 setManualTableMemos(previous => ({ ...previous, [tableType]: grid }));
             }
         }
-    }, [activeTicker]);
+    }, [activeTicker, isCurrent]);
 
-    const handlePLMemoEdit = useCallback(
-        async (period: string, quarter: string, colIdx: number, value: string) => {
-            if (!activeTicker) return;
-            const curMemoMap = memoMapRef.current;
-            const memoKey = `${period}|${quarter}`;
-            const existingGrid = curMemoMap[memoKey]
-                ? curMemoMap[memoKey].map((row) => [...row])
-                : createEmptyGrid();
-            existingGrid[0][colIdx] = value;
-
-            const prevGrid = curMemoMap[memoKey];
-            const prevGridCopy = prevGrid ? prevGrid.map((row) => [...row]) : undefined;
-            pushUndo(`メモ ${memoKey} col${colIdx}`, () => {
-                if (prevGridCopy) {
-                    setMemoMap((prev) => ({ ...prev, [memoKey]: prevGridCopy }));
-                    saveGridMemo(activeTicker, period, quarter, prevGridCopy, user?.id).catch(console.error);
-                } else {
-                    setMemoMap((prev) => { const next = { ...prev }; delete next[memoKey]; return next; });
-                }
-            });
-
-            setMemoMap((prev) => ({ ...prev, [memoKey]: existingGrid }));
-
-            try {
-                await saveGridMemo(activeTicker, period, quarter, existingGrid, user?.id);
-            } catch (err) {
-                console.error("PLメモ保存失敗:", err);
-                setMemoMap((prev) => {
-                    const next = { ...prev };
-                    if (prevGrid) {
-                        next[memoKey] = prevGrid;
-                    } else {
-                        delete next[memoKey];
-                    }
-                    return next;
-                });
-                setErrorMsg(`メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
-            }
-        },
-        [activeTicker, user, pushUndo]
-    );
-
-    const handlePLMemoPaste = useCallback(
-        async (edits: { period: string; quarter: string; colIdx: number; value: string }[]) => {
-            if (!activeTicker || edits.length === 0) return;
-            const curMemoMap = memoMapRef.current;
-
-            const byRow = new Map<string, { period: string; quarter: string; updates: { colIdx: number; value: string }[] }>();
-            for (const edit of edits) {
-                const key = `${edit.period}|${edit.quarter}`;
-                if (!byRow.has(key)) byRow.set(key, { period: edit.period, quarter: edit.quarter, updates: [] });
-                byRow.get(key)!.updates.push({ colIdx: edit.colIdx, value: edit.value });
-            }
-
-            const prevMemoMapCopy: MemoMapType = {};
-            for (const key of Object.keys(curMemoMap)) {
-                prevMemoMapCopy[key] = curMemoMap[key].map((row) => [...row]);
-            }
-            pushUndo(`メモペースト ${edits.length}セル`, () => {
-                setMemoMap(prevMemoMapCopy);
-                for (const [key, { period, quarter }] of byRow) {
-                    const restoreGrid = prevMemoMapCopy[key] ?? createEmptyGrid();
-                    saveGridMemo(activeTicker, period, quarter, restoreGrid, user?.id).catch(console.error);
-                }
-            });
-
-            const newMemoMap = { ...curMemoMap };
-            const prevMemoMap = { ...curMemoMap };
-            for (const [key, { updates }] of byRow) {
-                const grid = newMemoMap[key] ? newMemoMap[key].map((row) => [...row]) : createEmptyGrid();
-                for (const { colIdx, value } of updates) grid[0][colIdx] = value;
-                newMemoMap[key] = grid;
-            }
-            setMemoMap(newMemoMap);
-
-            let hasErrors = false;
-            for (const [key, { period, quarter }] of byRow) {
-                try {
-                    await saveGridMemo(activeTicker, period, quarter, newMemoMap[key], user?.id);
-                } catch (err) {
-                    console.error(`PLメモ保存失敗 (${key}):`, err);
-                    hasErrors = true;
-                }
-            }
-            if (hasErrors) {
-                setMemoMap(prevMemoMap);
-                setErrorMsg("一部メモの保存に失敗しました。allowed_usersの登録を確認してください。");
-            }
-        },
-        [activeTicker, user, pushUndo]
-    );
+    const memoWriter = usePlMemoWriter({
+        userId: user?.id, ticker: activeTicker, generation, map: memoMapRef, show: setMemoMap,
+        current: isCurrent, pushUndo,
+    });
 
     // ============================================================
     // Segment Override — 1Q/3Q 欠損セル手入力
@@ -1298,6 +1107,24 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 onRequestMaster={handleRequestMaster}
             />
 
+            {memoWriter.pending.length > 0 && (
+                <div role="status" className="error-bar">
+                    {memoWriter.busy ? "メモ保存・照合中" : "一部メモの保存に失敗、または結果未確認"}
+                    {memoWriter.temporary && "（この画面のみ退避。再読込で消える可能性があります）"}
+                    {!memoWriter.busy && <>
+                        <details>
+                            <summary>未保存 {memoWriter.pending.length}行（競合時は上書きしません）</summary>
+                            {memoWriter.pending.map((r, i) => <div key={i}>
+                                {r.period} {r.quarter} {r.state} {r.cells.map(c => (c.col ? "B" : "A") + " " + c.value).join(" / ")}
+                                {r.state === "競合" && <button type="button"
+                                    onClick={() => memoWriter.discardConflict(r)}>保存先を採用してこの行の下書きを破棄</button>}
+                            </div>)}
+                        </details>
+                        <button type="button" disabled={dataLoading} onClick={memoWriter.retry}>未保存メモを再試行</button>
+                    </>}
+                </div>
+            )}
+
             {/* 同時閲覧ユーザー表示 */}
             {viewers.length > 0 && (
                 <div className="presence-bar">
@@ -1324,7 +1151,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                     <div className="company-page-wide-content">
                         <div className="viewer-main">
                             <FinancialsTable
-                                key={activeTicker}
+                                key={generation}
                                 data={financials}
                                 industry={companyInfo?.industry}
                                 loading={dataLoading}
@@ -1332,8 +1159,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                                 selectedQuarter={selectedQuarter}
                                 onRowClick={handlePLRowClick}
                                 memoMap={memoMap}
-                                onMemoEdit={handlePLMemoEdit}
-                                onMemoPaste={handlePLMemoPaste}
+                                onMemoEdit={memoWriter.edit}
+                                onMemoPaste={memoWriter.paste}
                                 segments={resolvedSegments}
                                 kpiDefs={kpiDefs}
                                 kpiValues={kpiValues}

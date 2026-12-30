@@ -1,4 +1,5 @@
-import { calculateValuation } from "./viewer-api";
+import { finite } from "./screener-parameters";
+import { calculateValuation } from "./valuation";
 import type { ScreenerRow } from "./screener";
 import type { CorporateActionRecord, MarketDataRecord, PerShareRecord } from "@/types/market-data";
 
@@ -21,12 +22,6 @@ export type CorporateActionSourceRow = {
     date: string;
     adj_factor: number | string | null;
 };
-
-function finite(value: string | null): number | null {
-    if (value === null || value.trim() === "") return null;
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-}
 
 export function parsePbrRange(params: URLSearchParams): PbrRange {
     const min = finite(params.get("pbr_min"));
@@ -128,4 +123,10 @@ export function sortRowsByPbr(rows: ScreenerRow[], ascending: boolean): Screener
             ? String(left.ticker).localeCompare(String(right.ticker))
             : (ascending ? comparison : -comparison);
     });
+}
+
+// Keep the established full-universe path for long lists or nonstandard codes.
+export function actionTickerFilter(tickers: string[], limit: number): string[] | null {
+    return tickers.length > 0 && tickers.length <= limit && tickers.every(t => /^[0-9A-Z]{4}$/.test(t))
+        ? tickers : null;
 }

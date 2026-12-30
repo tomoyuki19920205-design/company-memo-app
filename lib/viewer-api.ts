@@ -1,13 +1,10 @@
 import { loadFinancialsBatch } from "./financial-loader";
-import { applyPublicationWindow } from "./news-publication";
 import { createSupabaseBrowser } from "./supabase-browser";
 import { normalizeTicker } from "./memo-api";
 import type { FinancialRecord } from "@/types/financial";
 import type { ForecastRevision } from "@/types/forecast";
 import type { MonthlyRecord } from "@/types/monthly";
 import type { KpiRecord } from "@/types/kpi";
-import type { LatestNewsScanRun, NewsEvent, NewsQuery, NewsStreamItem } from "@/types/news";
-import { normalizeTicker as normalizeNewsTicker } from "./memo-api";
 
 // ============================================================
 // 会社情報
@@ -768,7 +765,6 @@ import type {
     CorporateActionRecord,
     MarketDataRecord,
     PerShareRecord,
-    ValuationMetrics,
 } from "@/types/market-data";
 
 /**
@@ -926,93 +922,8 @@ export async function loadPerShareData(
 }
 
 // ============================================================
-// Qualitative news monitor (Supabase read models only)
-// ============================================================
-
-export async function loadNewsStream(options: NewsQuery = {}): Promise<NewsStreamItem[]> {
-    const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
-    const offset = Math.max(options.offset ?? 0, 0);
-    const supabase = createSupabaseBrowser();
-    let query = supabase
-        .from("api_authorized_news_stream_with_precision")
-        .select("stream_id,report_type,title,sort_at,published_at,published_date,published_precision,checked_at,ticker,company_name,sector_code,sector_name,category,direction,importance,importance_rank,earnings_relevance,summary,summary_bullets,why_it_matters,evidence_excerpt,temporal_status,valid_until,tags,source_type,source_name,source_url,period_start,period_end,full_report_md,watchlist_companies,next_week_watchpoints,missed_candidates,sources,created_at,report_date_jst,market_session_date,market_status,report_markdown,index_moves,sector_moves,notable_gainers,notable_losers,top_gainers_20,earnings,after_hours_earnings,major_news,commodities")
-        .range(offset, offset + limit - 1);
-
-    const ticker = options.ticker ? normalizeNewsTicker(options.ticker) : "";
-    if (ticker) query = query.eq("ticker", ticker);
-    if (options.search?.trim()) {
-        const safe = options.search.trim().replace(/[(),.*%]/g, " ").slice(0, 100);
-        query = query.or(`ticker.ilike.%${safe}%,company_name.ilike.%${safe}%,title.ilike.%${safe}%,sector_name.ilike.%${safe}%`);
-    }
-    query = applyPublicationWindow(query, options);
-    if (options.reportType) query = query.eq("report_type", options.reportType);
-    if (options.direction) query = query.eq("direction", options.direction);
-    if (options.importance) query = query.eq("importance", options.importance);
-    if (options.category) query = query.eq("category", options.category);
-    if (options.earningsRelevance) query = query.eq("earnings_relevance", options.earningsRelevance);
-    if (options.sort === "importance") {
-        query = query.order("importance_rank", { ascending: true }).order("sort_at", { ascending: false });
-    } else if (options.sort === "published") {
-        query = query.order("publication_sort_day", { ascending: false }).order("published_at", { ascending: false, nullsFirst: false });
-    } else {
-        query = query.order("sort_at", { ascending: false });
-    }
-    query = query.order("stream_id", { ascending: true });
-    const { data, error } = await query;
-    if (error) throw new Error(`ニュース取得に失敗しました: ${error.message}`);
-    return (data ?? []) as NewsStreamItem[];
-}
-
-export async function loadNewsEvents(options: NewsQuery = {}): Promise<NewsEvent[]> {
-    const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
-    const offset = Math.max(options.offset ?? 0, 0);
-    const supabase = createSupabaseBrowser();
-    let query = supabase
-        .from("api_authorized_news_events_with_precision")
-        .select("event_id,ticker,company_name,headline,published_at,published_date,published_precision,checked_at,source_type,source_name,source_url,category,direction,importance,importance_rank,earnings_relevance,summary,why_it_matters,evidence_excerpt,temporal_status,valid_until,tags,created_at")
-        .range(offset, offset + limit - 1);
-
-    const ticker = options.ticker ? normalizeNewsTicker(options.ticker) : "";
-    if (ticker) query = query.eq("ticker", ticker);
-    if (options.search?.trim()) {
-        const safe = options.search.trim().replace(/[(),.*%]/g, " ").slice(0, 100);
-        query = query.or(`ticker.ilike.%${safe}%,company_name.ilike.%${safe}%,headline.ilike.%${safe}%`);
-    }
-    query = applyPublicationWindow(query, options);
-    if (options.direction) query = query.eq("direction", options.direction);
-    if (options.importance) query = query.eq("importance", options.importance);
-    if (options.category) query = query.eq("category", options.category);
-    if (options.earningsRelevance) query = query.eq("earnings_relevance", options.earningsRelevance);
-
-    if (options.sort === "importance") {
-        query = query.order("importance_rank", { ascending: true }).order("published_at", { ascending: false });
-    } else if (options.sort === "newest") {
-        query = query.order("created_at", { ascending: false });
-    } else {
-        query = query.order("publication_sort_day", { ascending: false }).order("published_at", { ascending: false, nullsFirst: false });
-    }
-    const { data, error } = await query;
-    if (error) {
-        throw new Error(`ニュース取得に失敗しました: ${error.message}`);
-    }
-    return (data ?? []) as NewsEvent[];
-}
-
-export function loadCompanyNews(ticker: string, limit = 15): Promise<NewsEvent[]> {
-    return loadNewsEvents({ ticker, limit, sort: "published" });
-}
-
-export async function loadLatestNewsScan(ticker: string): Promise<LatestNewsScanRun | null> {
-    const normalized = normalizeNewsTicker(ticker);
-    if (!normalized) return null;
-    const { data, error } = await createSupabaseBrowser()
-        .from("api_authorized_news_scan_runs")
-        .select("scan_run_id,ticker,checked_at,status,items_found,sources_checked_count")
-        .eq("ticker", normalized)
-        .maybeSingle();
-    if (error) return null;
-    return data as LatestNewsScanRun | null;
-}
+// Qualitative news monitor
+export { loadNewsStream, loadNewsEvents, loadCompanyNews, loadLatestNewsScan } from "./news-api";
 
 /** Load non-unit adjustment factors used after a per-share disclosure. */
 export async function loadCorporateActions(
@@ -1045,172 +956,7 @@ export async function loadCorporateActions(
 }
 
 // ============================================================
-// Valuation Metrics — API側で都度計算
-// 予想PER: market_data.close ÷ price-date basisへ正規化したforecast_eps
-// 実績EPSへのフォールバックは行わない（表示意味の統一）
-// ============================================================
-
-/**
- * バリュエーション指標を計算する。
- *
- * ルール:
- * - PER: 予想EPSのみ使用。forecast_eps <= 0 or null なら PER = null（"—" 表示）。
- *         実績EPSへのフォールバックは行わない。
- * - PER/配当利回り: 最新年度の最新開示を使用し、古い期初FY予想へ戻らない。
- * - PBR: 最新の非null実績BPS。bps <= 0 なら null。
- * - 株式分割等: 予想EPSが将来basisを先取りした係数と、開示日の翌日から
- *   株価基準日までの adj_factor を累積し、raw close と株式基準を揃える。
- * - 時価総額: market_data の値のみを使用 (price-date basisで算出済み)。
- *   shares の corporate-action basis をブラウザでは再現できないため、
- *   market_cap が null の場合に不正確な fallback 計算は行わない。
- */
-export function calculateValuation(
-    market: MarketDataRecord | null,
-    perShareRows: PerShareRecord[],
-    corporateActions: CorporateActionRecord[] = [],
-): ValuationMetrics {
-    const empty: ValuationMetrics = {
-        stock_price: null,
-        market_cap: null,
-        per: null,
-        pbr: null,
-        div_yield: null,
-        price_date: null,
-        price_source: null,
-        eps_used: null,
-        eps_basis: null,
-        raw_forecast_eps: null,
-        forecast_eps_basis_factor: null,
-        split_factor_applied: null,
-        bps_used: null,
-        dividend_used: null,
-        dividend_basis: null,
-        forecast_period: null,
-        forecast_disclosed_date: null,
-        bps_period: null,
-    };
-
-    if (!market || market.close === null) return empty;
-
-    const price = market.close;
-    const priceDate = market.date;
-
-    const rowDate = (row: PerShareRecord) => row.disclosed_date ?? "";
-    const newestFirst = (a: PerShareRecord, b: PerShareRecord) =>
-        rowDate(b).localeCompare(rowDate(a)) || b.period.localeCompare(a.period);
-    const latestPeriod = perShareRows.reduce<string | null>(
-        (latest, row) => latest === null || row.period > latest ? row.period : latest,
-        null,
-    );
-    // Forecasts are point-in-time facts.  A generated FY row is the initial
-    // forecast, not a reason to ignore a newer 1Q/2Q/3Q revision.
-    const primary = latestPeriod === null
-        ? null
-        : [...perShareRows]
-            .filter((row) => row.period === latestPeriod)
-            .sort(newestFirst)[0] ?? null;
-
-    if (!primary) {
-        return {
-            ...empty,
-            stock_price: price,
-            market_cap: market.market_cap,
-            price_date: priceDate,
-            price_source: market.source ?? null,
-        };
-    }
-
-    const adjustmentFor = (disclosedDate: string | null): number => {
-        if (!disclosedDate) return 1;
-        return corporateActions.reduce((factor, action) => {
-            if (action.date > disclosedDate && action.date <= priceDate) {
-                return factor * action.adj_factor;
-            }
-            return factor;
-        }, 1);
-    };
-
-    // EPS: 最新年度・最新開示の会社予想のみ（実績へのフォールバック禁止）
-    let epsUsed: number | null = null;
-    let epsBasis: "forecast" | null = null;
-    let epsNormalizationFactor: number | null = null;
-    if (primary.forecast_eps !== null && primary.forecast_eps > 0) {
-        const disclosedBasisFactor =
-            Number.isFinite(primary.forecast_eps_basis_factor) &&
-            primary.forecast_eps_basis_factor > 0
-                ? primary.forecast_eps_basis_factor
-                : 1;
-        epsNormalizationFactor =
-            disclosedBasisFactor * adjustmentFor(primary.disclosed_date);
-        epsUsed = primary.forecast_eps * epsNormalizationFactor;
-        epsBasis = "forecast";
-    }
-    // forecast_eps が null/0以下の場合 → PER = null → UI は "—" 表示
-
-    // BPS: 最新の利用可能な実績。予想専用FY行の null は使わない。
-    const bpsRow = [...perShareRows]
-        .filter((row) => row.bps !== null && row.bps > 0)
-        .sort(newestFirst)[0] ?? null;
-    const bpsUsed = bpsRow?.bps !== null && bpsRow?.bps !== undefined
-        ? bpsRow.bps * adjustmentFor(bpsRow.disclosed_date)
-        : null;
-
-    // 配当: 予想 → 実績
-    let dividendUsed: number | null = null;
-    let dividendBasis: "forecast" | "actual" | null = null;
-    if (
-        primary.forecast_dividend_annual !== null &&
-        primary.forecast_dividend_annual >= 0
-    ) {
-        dividendUsed = primary.forecast_dividend_annual * adjustmentFor(primary.disclosed_date);
-        dividendBasis = "forecast";
-    } else if (
-        primary.dividend_annual !== null &&
-        primary.dividend_annual >= 0
-    ) {
-        dividendUsed = primary.dividend_annual * adjustmentFor(primary.disclosed_date);
-        dividendBasis = "actual";
-    }
-
-    // PER
-    const per =
-        epsUsed !== null && epsUsed > 0
-            ? Math.round((price / epsUsed) * 100) / 100
-            : null;
-
-    // PBR
-    const pbr =
-        bpsUsed !== null && bpsUsed > 0
-            ? Math.round((price / bpsUsed) * 100) / 100
-            : null;
-
-    // 配当利回り
-    const divYield =
-        price > 0 && dividendUsed !== null && dividendUsed >= 0
-            ? Math.round((dividendUsed / price) * 100 * 100) / 100
-            : null;
-
-    return {
-        stock_price: price,
-        market_cap: market.market_cap,
-        per,
-        pbr,
-        div_yield: divYield,
-        price_date: priceDate,
-        price_source: market.source ?? null,
-        eps_used: epsUsed,
-        eps_basis: epsBasis,
-        raw_forecast_eps: primary.forecast_eps,
-        forecast_eps_basis_factor: primary.forecast_eps_basis_factor,
-        split_factor_applied: epsNormalizationFactor,
-        bps_used: bpsUsed,
-        dividend_used: dividendUsed,
-        dividend_basis: dividendBasis,
-        forecast_period: primary.period,
-        forecast_disclosed_date: primary.disclosed_date,
-        bps_period: bpsRow?.period ?? null,
-    };
-}
+export { calculateValuation } from "./valuation";
 
 // ============================================================
 // EDINET受注データ

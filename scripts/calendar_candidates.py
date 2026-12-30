@@ -8,22 +8,29 @@ from lxml import html
 def now():
     return datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")
 
+def fetch_page(url, dest):
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=35) as res:
+                body = res.read(16000001)
+            if not body or len(body) > 16000000:
+                raise ValueError("Invalid page size")
+            dest.write_bytes(body)
+            time.sleep(.4)
+            return
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def fetch(url, cache):
-    cache.mkdir(exist_ok=True,parents=True)
-    dest=cache/(hashlib.sha256(url.encode()).hexdigest()+'.html')
+    cache.mkdir(exist_ok=True, parents=True)
+    dest = cache / (hashlib.sha256(url.encode()).hexdigest() + '.html')
     if not dest.exists():
-        for attempt in range(3):
-            try:
-                with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'}), timeout=35) as res:
-                    body=res.read(16000001)
-                if not body or len(body)>16000000: raise ValueError("Invalid page size")
-                dest.write_bytes(body)
-                time.sleep(.4)
-                break
-            except OSError:
-                if attempt==2: raise
-                time.sleep(2**attempt)
-    return html.fromstring(dest.read_bytes()),datetime.fromtimestamp(dest.stat().st_mtime,timezone.utc).isoformat()
+        fetch_page(url, dest)
+    return html.fromstring(dest.read_bytes()), datetime.fromtimestamp(dest.stat().st_mtime, timezone.utc).isoformat()
+
 
 def compact(node):
     return ' '.join(node.text_content().split())
@@ -91,6 +98,32 @@ def candidate(row,master):
         date=row['date'],target=target,quarter=q,targetConfirmed=False,status='external' if exact else 'provisional',
         source=row['source'],updatedAt=row['updatedAt'],note='株予報　'+row['label']+'。企業発表・対象期は未照合。')
 
+def load_month(month, cache, *, offline, refresh):
+    from rolling_calendar import read, save
+    cached = cache / (month + '.json')
+    if offline or (not refresh and cached.exists() and time.time() - cached.stat().st_mtime < 86400):
+        return read(cached, None)
+    batch = collect(month, cache / str(time.time_ns()))
+    save(cached, batch)
+    return batch
+
+
+def merge_candidates(rows, batch, companies, start, end):
+    from rolling_calendar import key
+    for raw in batch:
+        if not start.isoformat() <= raw['date'] <= end.isoformat():
+            continue
+        row = candidate(raw, companies.get(raw['code'], {}))
+        identity = key(row)
+        old = rows.get(identity)
+        if old and old['status'] == 'official_ir':
+            continue
+        if old and old.get('forecastHold'):
+            row['forecastHold'] = old['forecastHold']
+        if not old or any(old.get(k) != v for k, v in row.items() if k != 'updatedAt'):
+            rows[identity] = row
+
+
 def update(store,cache,start,end,offline=False,refresh=False):
     from rolling_calendar import read,save,key
     if start>end:raise ValueError('期間が逆です')
@@ -100,21 +133,9 @@ def update(store,cache,start,end,offline=False,refresh=False):
     current=start.replace(day=1)
     while current<=end:
         month=current.isoformat()[:7]
-        cached=cache/(month+'.json')
-        if offline:
-            batch=read(cached,None)
-        elif refresh or not cached.exists() or time.time()-cached.stat().st_mtime>=86400:
-            batch=collect(month,cache/str(time.time_ns()))
-            save(cached,batch)
-        else:batch=read(cached,None)
+        batch = load_month(month, cache, offline=offline, refresh=refresh)
         if batch is not None:
-            for raw in batch:
-                if start.isoformat()<=raw['date']<=end.isoformat():
-                    row=candidate(raw,companies.get(raw['code'],{}))
-                    old=rows.get(key(row))
-                    if old and old['status']=='official_ir':continue
-                    if old and old.get('forecastHold'):row['forecastHold']=old['forecastHold']
-                    if not old or any(old.get(k)!=v for k,v in row.items() if k!='updatedAt'):rows[key(row)]=row
+            merge_candidates(rows, batch, companies, start, end)
             print(month,len(batch),'候補')
         current=(current.replace(day=28)+timedelta(days=4)).replace(day=1)
     save(file,sorted(rows.values(),key=key))
