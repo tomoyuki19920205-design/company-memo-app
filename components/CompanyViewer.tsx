@@ -491,67 +491,6 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             });
             setStatus("loaded");
             setDataLoading(false);
-
-            // 2. 編集可能データをバックグラウンドで fresh fetch
-            const [
-                kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
-            ] = await Promise.allSettled([
-                loadKpiData(ticker),
-                loadAllGridMemos(ticker),
-                loadSegmentData(ticker),
-                loadKpiDefinitions(ticker),
-                loadKpiValues(ticker),
-                loadOrderKpis(ticker),
-                loadManualTableMemos(ticker),
-                loadSegmentManualHeaders(ticker),
-            ]);
-
-            if (loadRequestIdRef.current !== currentRequestId) return;
-
-            setKpi(kpiResult.status === "fulfilled" ? kpiResult.value : []);
-            
-            const segData = segmentResult.status === "fulfilled" ? segmentResult.value : [];
-            setSegments(segData);
-
-            let overridesData: SegmentCellOverride[] = [];
-            if (segData.length > 0) {
-                const fiscalYears = extractFiscalYears(segData);
-                try {
-                    overridesData = await loadSegmentOverrides(ticker, fiscalYears);
-                } catch (err) {
-                    console.warn("[segment_cell_overrides] load failed:", err);
-                }
-            }
-            if (loadRequestIdRef.current !== currentRequestId) return;
-            setSegmentOverrides(overridesData);
-
-            const stubs = generateMissingQuarterStubs(segData);
-            const withStubs = [...segData, ...stubs];
-            const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
-            setResolvedSegments(resolved);
-
-            if (memosResult.status === "fulfilled") setMemoMap(buildMemoMap(memosResult.value));
-            if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
-            if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
-            setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
-            
-            if (manualMemosResult.status === "fulfilled") {
-                const loaded = buildManualTableMemos(manualMemosResult.value);
-                plMemoSaveCacheRef.current.set(ticker, loaded);
-                setManualTableMemos(loaded);
-            }
-            if (segManualHeadersResult.status === "fulfilled") {
-                setSegmentManualHeaders(segManualHeadersResult.value);
-            } else {
-                setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
-            }
-
-            loadRejectedOrderKpis(ticker)
-                .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
-                .catch(() => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis([]); });
-
-            if (navigation && navigationRef.current?.id === navigation.id) setNavigationReadyId(navigation.id);
-
         } else {
             // --- CACHE MISS ---
             const [
@@ -625,67 +564,67 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 perShareData: displayPerShare,
                 edinetOrders: newEdinetOrders,
             });
-
-            // --- 後追い fresh fetch ---
-            const [
-                kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
-            ] = await Promise.allSettled([
-                loadKpiData(ticker),
-                loadAllGridMemos(ticker),
-                loadSegmentData(ticker),
-                loadKpiDefinitions(ticker),
-                loadKpiValues(ticker),
-                loadOrderKpis(ticker),
-                loadManualTableMemos(ticker),
-                loadSegmentManualHeaders(ticker),
-            ]);
-
-            if (loadRequestIdRef.current !== currentRequestId) return;
-
-            setKpi(kpiResult.status === "fulfilled" ? kpiResult.value : []);
-            
-            const segData = segmentResult.status === "fulfilled" ? segmentResult.value : [];
-            setSegments(segData);
-
-            let overridesData: SegmentCellOverride[] = [];
-            if (segData.length > 0) {
-                const fiscalYears = extractFiscalYears(segData);
-                try {
-                    overridesData = await loadSegmentOverrides(ticker, fiscalYears);
-                } catch (err) {
-                    console.warn("[segment_cell_overrides] load failed:", err);
-                }
-            }
-            if (loadRequestIdRef.current !== currentRequestId) return;
-            setSegmentOverrides(overridesData);
-
-            const stubs = generateMissingQuarterStubs(segData);
-            const withStubs = [...segData, ...stubs];
-            const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
-            setResolvedSegments(resolved);
-
-            if (memosResult.status === "fulfilled") setMemoMap(buildMemoMap(memosResult.value));
-            if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
-            if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
-            setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
-            
-            if (manualMemosResult.status === "fulfilled") {
-                const loaded = buildManualTableMemos(manualMemosResult.value);
-                plMemoSaveCacheRef.current.set(ticker, loaded);
-                setManualTableMemos(loaded);
-            }
-            if (segManualHeadersResult.status === "fulfilled") {
-                setSegmentManualHeaders(segManualHeadersResult.value);
-            } else {
-                setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
-            }
-
-            loadRejectedOrderKpis(ticker)
-                .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
-                .catch(() => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis([]); });
-
-            if (navigation && navigationRef.current?.id === navigation.id) setNavigationReadyId(navigation.id);
         }
+
+        // Both paths refresh editable data with the same request guards.
+        const [
+            kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
+        ] = await Promise.allSettled([
+            loadKpiData(ticker),
+            loadAllGridMemos(ticker),
+            loadSegmentData(ticker),
+            loadKpiDefinitions(ticker),
+            loadKpiValues(ticker),
+            loadOrderKpis(ticker),
+            loadManualTableMemos(ticker),
+            loadSegmentManualHeaders(ticker),
+        ]);
+
+        if (loadRequestIdRef.current !== currentRequestId) return;
+
+        setKpi(kpiResult.status === "fulfilled" ? kpiResult.value : []);
+
+        const segData = segmentResult.status === "fulfilled" ? segmentResult.value : [];
+        setSegments(segData);
+
+        let overridesData: SegmentCellOverride[] = [];
+        if (segData.length > 0) {
+            const fiscalYears = extractFiscalYears(segData);
+            try {
+                overridesData = await loadSegmentOverrides(ticker, fiscalYears);
+            } catch (err) {
+                console.warn("[segment_cell_overrides] load failed:", err);
+            }
+        }
+        if (loadRequestIdRef.current !== currentRequestId) return;
+        setSegmentOverrides(overridesData);
+
+        const stubs = generateMissingQuarterStubs(segData);
+        const withStubs = [...segData, ...stubs];
+        const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
+        setResolvedSegments(resolved);
+
+        if (memosResult.status === "fulfilled") setMemoMap(buildMemoMap(memosResult.value));
+        if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
+        if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
+        setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
+
+        if (manualMemosResult.status === "fulfilled") {
+            const loaded = buildManualTableMemos(manualMemosResult.value);
+            plMemoSaveCacheRef.current.set(ticker, loaded);
+            setManualTableMemos(loaded);
+        }
+        if (segManualHeadersResult.status === "fulfilled") {
+            setSegmentManualHeaders(segManualHeadersResult.value);
+        } else {
+            setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
+        }
+
+        loadRejectedOrderKpis(ticker)
+            .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
+            .catch(() => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis([]); });
+
+        if (navigation && navigationRef.current?.id === navigation.id) setNavigationReadyId(navigation.id);
     }, [tickerInput, user]);
 
     // handleLoad の最新参照を ref で保持（外部呼び出し用）
