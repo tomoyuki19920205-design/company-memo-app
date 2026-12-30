@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 
 const options = [
   ['all', '全体'],
+  ['investor', '投資家'],
+  ['unread', '未読'],
   ['starred', '⭐ スター'],
   ['buyback', '📊 自社株買'],
   ['forecast_up', '📈 上方修正'],

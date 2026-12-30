@@ -1,4 +1,6 @@
 "use client";
+import { InvestorCard, InvestorManager, useInvestors } from "@/components/EdinetFeed";
+import type { InvestorAlert } from "@/lib/edinet/feed";
 
 import React, { useState, useEffect, useLayoutEffect, useCallback, useRef, useReducer, useMemo } from "react";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
@@ -1203,6 +1205,9 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
   });
   const [search, setSearch] = useState("");
   const [allPeriodTickerSearch, setAllPeriodTickerSearch] = useState(false);
+  const dayStart = selectedDate && !(allPeriodTickerSearch && search.trim()) ? Date.parse(selectedDate+"T00:00:00+09:00") : null;
+  const investors = useInvestors(!children && ["all","investor","unread","starred"].includes(filter),search,filter,
+    dayStart ? new Date(dayStart).toISOString() : undefined, dayStart ? new Date(dayStart+86400000).toISOString() : undefined,true);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -1325,7 +1330,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
         selectedDateParam: opts.selectedDate,
       });
 
-      const data = await fetchEvents(supabaseRef.current, opts);
+      const data = filter === "investor" ? [] : await fetchEvents(supabaseRef.current, opts);
       if (requestId !== eventsRequestIdRef.current) return;
       alertsCacheRef.current.delete(cacheKey);
       alertsCacheRef.current.set(cacheKey, { timestamp: Date.now(), events: data });
@@ -1428,7 +1433,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
 
   const handleFilterChange = (f: FilterType) => {
     setFilter(f);
-    if (f === "acceleration") setSelectedDate(null);
+    if (f === "acceleration" || f === "unread") setSelectedDate(null);
   };
 
   const handleTodayClick = () => {
@@ -1599,6 +1604,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
     window.location.href = "/login";
   };
 
+  const selectedInvestor = investors.items.find(i=>i.id===selectedId);
   const selectedEvent = events.find((e) => e.id === selectedId) || null;
 
   useEffect(() => {
@@ -1657,8 +1663,8 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
     }
 
 
-    return displayEvents;
-  }, [events, filter, discordSortMode]);
+    return investors.items.length ? sortAlertsByDisclosureTimeAndTicker<EnrichedEvent|InvestorAlert>([...displayEvents,...investors.items]) : displayEvents;
+  }, [events, filter, discordSortMode, investors.items]);
   const unreadCount = useMemo(() => displayEvents.filter(e => !e.is_read).length, [displayEvents]);
   const handleTogglePin = useCallback((id: string) => dispatchCardExpansion({ type: "togglePin", id }), []);
   const handleCloseReport = useCallback((id: string) => dispatchCardExpansion({ type: "closeReport", id }), []);
@@ -1666,12 +1672,20 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
     alertsCacheRef.current.clear();
     setEvents(previous => previous.map(e => e.acceleration?.logical_key === key ? { ...e, acceleration: { ...e.acceleration, read_version: version } } : e));
   }, []);
-  const renderCard = useCallback((event: EnrichedEvent) => <AlertCard event={event}
+  const openInvestor = useCallback((event:InvestorAlert)=>{
+    listScrollTargetRef.current=listPaneRef.current?.scrollTop??null;
+    dispatchCardExpansion({type:"select",id:event.id,allowCollapse:false});
+    setRightPaneTab("company");
+    setMobilePane("company");
+    viewerRef.current?.loadTicker(event.ticker);
+  },[]);
+  const renderCard = useCallback((event: EnrichedEvent|InvestorAlert) => "payload" in event ?
+    <InvestorCard item={event} flag={investors.flag} selected={selectedId===event.id} onOpen={()=>openInvestor(event)}/> : <AlertCard event={event}
     isSelected={selectedId === event.id} isPinned={pinnedIds.has(event.id)}
     isExpanded={expandedId === event.id || pinnedIds.has(event.id)} isDiscordTab={filter === "discord"}
     userId={userId} onSelect={handleSelectEvent} onToggleRead={handleToggleRead} onToggleStar={handleToggleStar}
     onTogglePin={handleTogglePin} onCloseReport={handleCloseReport} onReportRead={handleReportRead} />,
-    [selectedId, expandedId, pinnedIds, filter, userId, handleSelectEvent, handleToggleRead, handleToggleStar, handleTogglePin, handleCloseReport, handleReportRead]);
+    [openInvestor, investors.flag, selectedId, expandedId, pinnedIds, filter, userId, handleSelectEvent, handleToggleRead, handleToggleStar, handleTogglePin, handleCloseReport, handleReportRead]);
 
 
 
@@ -1680,6 +1694,8 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
 
   const filters: { key: FilterType; label: string }[] = [
     { key: "all", label: "全体" },
+    { key:"investor",label:"投資家" },
+    { key:"unread",label:"未読" },
     { key: "starred", label: "⭐ スター" },
     { key: "buyback", label: "📊 自社株買" },
     { key: "forecast_up", label: "📈 上方修正" },
@@ -1759,6 +1775,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
             viewerRef.current?.loadTicker(ticker, viewerDestinationForEvent("earnings"));
           }} />
           <div className="alerts-list-controls">
+            {investors.error && <div role="alert">{investors.error} <button onClick={investors.retry}>再取得</button></div>}
             {loadError && (
               <div role="alert" style={{ padding: "8px 16px", background: "#542b1c", color: "#fff" }}>
                 {loadError} {lastLoadedAt && `最終取得 ${lastLoadedAt} JST`}
@@ -1776,6 +1793,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
                   {filters.map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}
                 </select>
 
+                {investors.available && <InvestorManager/>}
                 {/* 日付ピッカー付き「今日」ボタン */}
                 {filter === "company_ir_undated" ? <span>全期間</span> : <>
                 <div className="date-filter-wrap">
@@ -1879,7 +1897,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
         {/* Detail Pane */}
         <div className="alerts-detail-pane">
           <button className="mobile-pane-button" onClick={() => setMobilePane("list")}>← 通知一覧</button>
-          {selectedEvent && (
+          {(selectedEvent || selectedInvestor) && (
               <div className="right-pane-tabs">
                 <button
                   id="right-tab-company"
@@ -1899,9 +1917,10 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
 
           )}
           {/* Keep one viewer mounted across selection and detail-tab changes. */}
-          <div className="cvs-body" style={{ flex: 1, overflow: "hidden", minHeight: 0, display: selectedEvent && rightPaneTab === "detail" ? "none" : "flex", flexDirection: "column" }}>
+          <div className="cvs-body" style={{ flex: 1, overflow: "hidden", minHeight: 0, display: (selectedEvent || selectedInvestor) && rightPaneTab === "detail" ? "none" : "flex", flexDirection: "column" }}>
             <MemoizedCompanyViewer ref={viewerRef} />
           </div>
+          {selectedInvestor && rightPaneTab === "detail" && <InvestorCard item={selectedInvestor} detail flag={investors.flag} onOpen={()=>openInvestor(selectedInvestor)}/>}
           {selectedEvent && rightPaneTab === "detail" && (
                 <AlertDetailPanel
                   event={selectedEvent}

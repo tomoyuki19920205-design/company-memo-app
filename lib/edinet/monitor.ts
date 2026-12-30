@@ -1,0 +1,285 @@
+import { randomUUID } from "node:crypto";
+import { EdinetClient, SourceError } from "./client";
+import {
+  activeAt,
+  capture,
+  dayJst,
+  derive,
+  type Filing,
+  type Meta,
+  type Period,
+  type Snapshot,
+} from "./model";
+import { database, scan } from "./server";
+
+type Db = ReturnType<typeof database>;
+type Document = Filing & { ticker: string | null; attempts: number; state: string };
+type Company = { ticker_code: string; edinet_code: string | null };
+const DAY = 86400000;
+const shift = (date: string, n: number) => new Date(Date.parse(date) + n * DAY).toISOString().slice(0, 10);
+export function nextDays(today: string, start: string, cursor: string | null) {
+  const next = cursor ? shift(cursor, 1) : start;
+  return [...new Set([today, shift(today, -1), ...(next < today ? [next] : [])])].filter((d) => d >= start);
+}
+export const backoff = (attempt: number) => Math.min(86400, 60 * 2 ** Math.min(12, attempt));
+export function resolveCompany(companies: Company[], meta: Meta, body?: string) {
+  const code = (body || meta.security || "").trim().toUpperCase();
+  const ticker = code.length === 5 && code.endsWith("0") ? code.slice(0, 4) : code;
+  const byId = meta.issuer && companies.filter((c) => c.edinet_code === meta.issuer);
+  const match = ticker
+    ? companies.find((c) => c.ticker_code === ticker)
+    : byId && byId.length === 1
+      ? byId[0]
+      : undefined;
+  if (
+    !match ||
+    !/^[0-9][0-9A-Z]{3}$/.test(match.ticker_code) ||
+    (meta.issuer && match.edinet_code && meta.issuer !== match.edinet_code) ||
+    (byId && byId.length && !byId.includes(match))
+  )
+    throw new SourceError("issuer");
+  return match.ticker_code;
+}
+async function readIssuer(db: Db, symbol: string) {
+  return scan<Document>((i) =>
+    db
+      .from("edinet_documents")
+      .select("meta,snapshot,state,ticker,attempts")
+      .eq("ticker", symbol)
+      .order("doc")
+      .range(i, i + 499),
+  );
+}
+
+async function processOne(
+  db: Db,
+  api: EdinetClient,
+  token: string,
+  revision: number,
+  periods: Period[],
+  companies: Company[],
+  item: Document,
+) {
+  const { meta } = item;
+  let symbol = item.ticker;
+  let snapshot: Snapshot | null = null;
+  let problem: string | null = null;
+  let outcome = "done";
+  if (meta.hidden) outcome = "hidden";
+  else {
+    if (["130", "170", "360"].includes(meta.type) && !meta.parent) throw new SourceError("parent");
+    const table = await api.table(meta);
+    let parent: Pick<Document, "ticker" | "state" | "snapshot" | "meta"> | null | undefined;
+    if (meta.parent) {
+      parent = (
+        await db
+          .from("edinet_documents")
+          .select("ticker,state,snapshot,meta")
+          .eq("doc", meta.parent)
+          .maybeSingle()
+          .throwOnError()
+      ).data;
+      if (!parent?.snapshot || parent.state === "hidden") throw new SourceError("parent");
+    }
+    symbol = resolveCompany(
+      companies,
+      meta,
+      table.security || (!meta.security ? (parent?.ticker ?? undefined) : undefined),
+    );
+    if (parent && parent.ticker !== symbol) throw new SourceError("issuer");
+    if (parent?.snapshot && parent.snapshot.class !== table.class) throw new SourceError("review");
+    // Historical rows are comparison-only. A paused period cannot receive a new event.
+    const selected = meta.historical ? periods.filter((p) => !p.until_at) : activeAt(periods, meta.submitted);
+    try {
+      snapshot = capture(table, selected);
+    } catch {
+      throw new SourceError("review");
+    }
+    if (Object.values(snapshot.matches).some((m) => m.pct === null)) {
+      outcome = "review";
+      problem = "ratio";
+    }
+  }
+  const related = symbol ? await readIssuer(db, symbol) : [];
+  const filings = related.filter((f) => f.meta.doc !== meta.doc && f.state !== "hidden");
+  filings.push({ ...item, meta, snapshot });
+  const cards = derive(filings, periods);
+  await db
+    .rpc("edinet_finish", {
+      token,
+      rev: revision,
+      target: meta.doc,
+      symbol,
+      data: snapshot,
+      outcome,
+      problem,
+      cards,
+    })
+    .throwOnError();
+}
+
+export async function runMonitor() {
+  const db = database(),
+    token = randomUUID();
+  const deadline = Date.now() + 49500;
+  const api = new EdinetClient(process.env.EDINET_API_KEY, undefined, 1100, deadline);
+  const { data } = await db.rpc("edinet_claim", { token }).throwOnError();
+  const run = data?.[0];
+  if (!run) return { skipped: true };
+  let processed = 0;
+  const release: Record<string, unknown> = {
+    lease: null,
+    expires: null,
+    failures: 0,
+    issue: null,
+    retry_at: null,
+  };
+  const today = dayJst(Date.now()),
+    start = dayJst(Date.parse(run.started));
+  const now = () => new Date().toISOString();
+  const enqueue = async (items: Meta[]) => {
+    for (let i = 0; i < items.length; i += 200)
+      await db.rpc("edinet_enqueue", { token, items: items.slice(i, i + 200) }).throwOnError();
+  };
+  try {
+    const days = nextDays(today, start, run.cursor_day);
+    const recent = await db
+      .from("edinet_days")
+      .select("checked")
+      .eq("day", shift(today, -1))
+      .maybeSingle()
+      .throwOnError();
+    if (
+      recent.data &&
+      dayJst(Date.parse(recent.data.checked)) === today &&
+      run.cursor_day === shift(today, -1)
+    ) {
+      days.splice(1, 1);
+    }
+    const old = (
+      await db
+        .from("edinet_days")
+        .select("day")
+        .lt("day", shift(today, -1))
+        .lt("checked", new Date(Date.now() - DAY).toISOString())
+        .order("checked")
+        .limit(1)
+        .throwOnError()
+    ).data?.[0];
+    if (old && !days.includes(old.day)) days.push(old.day);
+    for (const day of days) {
+      const docs = await api.list(day);
+      // Operation records can refer to a filing older than the installation itself.
+      await enqueue(
+        docs.map((m) => (Date.parse(m.submitted) < Date.parse(run.started) ? { ...m, historical: true } : m)),
+      );
+      await db.from("edinet_days").upsert({ day, checked: now() }).throwOnError();
+      if (day === today) release.last_list = now();
+      if (day === (run.cursor_day ? shift(run.cursor_day, 1) : start) && day < today)
+        release.cursor_day = day;
+    }
+    const queue = async (historical: boolean) =>
+      (
+        await db
+          .from("edinet_documents")
+          .select("meta,snapshot,ticker,state,attempts")
+          .eq("historical", historical)
+          .in("state", ["pending", "retry"])
+          .lte("due", now())
+          .order("submitted", { ascending: false })
+          .order("doc")
+          .limit(40)
+          .throwOnError()
+      ).data as Document[];
+    const live = await queue(false);
+    const waiting = live.length >= 30 ? live : [...live, ...(await queue(true))];
+    if (waiting.length) {
+      const periods = await scan<Period>((i) =>
+        db
+          .from("edinet_periods")
+          .select("id,since,until_at,identity_data")
+          .order("id")
+          .range(i, i + 499),
+      );
+      const companies = await scan<Company>((i) =>
+        db
+          .from("companies")
+          .select("ticker_code,edinet_code")
+          .order("ticker_code")
+          .range(i, i + 499),
+      );
+      for (const item of waiting) {
+        if (Date.now() + 14000 >= deadline) break;
+        try {
+          await processOne(db, api, token, run.revision, periods, companies, item);
+          processed++;
+        } catch (e) {
+          if (!(e instanceof SourceError) || e.kind === "auth" || e.kind === "rate") throw e;
+          if (e.kind === "timeout") break;
+          const attempts = item.attempts + 1;
+          await db
+            .from("edinet_documents")
+            .update({
+              attempts,
+              issue: e.kind,
+              state: attempts >= 5 ? "review" : "retry",
+              due: new Date(Date.now() + 1000 * backoff(attempts)).toISOString(),
+            })
+            .eq("doc", item.meta.doc)
+            .throwOnError();
+        }
+      }
+    }
+    // One low priority list per tick, narrowed to issuers still lacking comparison evidence.
+    if (live.length < 5 && Date.now() + 15000 < deadline) {
+      const oldest = run.history_day ?? start;
+      const day = shift(oldest, -1);
+      if (day >= shift(start, -245)) {
+        const missing = await db
+          .from("edinet_events")
+          .select("ticker,payload")
+          .eq("visible", true)
+          .is("previous_pct", null)
+          .is("payload->>basis", null)
+          .limit(500)
+          .throwOnError();
+        const unresolved = await db
+          .from("edinet_documents")
+          .select("meta")
+          .eq("issue", "parent")
+          .limit(100)
+          .throwOnError();
+        if (missing.data?.length || unresolved.data?.length) {
+          const symbols = new Set((missing.data ?? []).map((c) => c.ticker));
+          const issuers = new Set<string>((unresolved.data ?? []).map((d) => d.meta.issuer).filter(Boolean));
+          const parents = new Set((unresolved.data ?? []).map((d) => d.meta.parent).filter(Boolean));
+          if (symbols.size) {
+            const targets = await db
+              .from("edinet_documents")
+              .select("meta")
+              .in("ticker", [...symbols])
+              .limit(1000)
+              .throwOnError();
+            for (const d of targets.data ?? []) if (d.meta.issuer) issuers.add(d.meta.issuer);
+          }
+          const selected = (await api.list(day)).filter(
+            (m) => !m.hidden && (parents.has(m.doc) || (m.issuer && issuers.has(m.issuer))),
+          );
+          await enqueue(selected.map((m) => ({ ...m, historical: true })));
+          release.history_day = day;
+        }
+      }
+    }
+    return { processed };
+  } catch (e) {
+    const kind = e instanceof SourceError ? e.kind : "database";
+    release.issue = kind;
+    release.failures = run.failures + 1;
+    release.retry_at = new Date(
+      Date.now() + 1000 * (kind === "auth" ? 21600 : backoff(run.failures + 1)),
+    ).toISOString();
+    return { processed, issue: kind };
+  } finally {
+    await db.from("edinet_monitor").update(release).eq("lease", token).throwOnError();
+  }
+}

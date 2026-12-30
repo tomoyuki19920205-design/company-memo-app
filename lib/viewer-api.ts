@@ -957,6 +957,7 @@ export async function loadNewsStream(options: NewsQuery = {}): Promise<NewsStrea
     } else {
         query = query.order("sort_at", { ascending: false });
     }
+    query = query.order("stream_id", { ascending: true });
     const { data, error } = await query;
     if (error) throw new Error(`ニュース取得に失敗しました: ${error.message}`);
     return (data ?? []) as NewsStreamItem[];

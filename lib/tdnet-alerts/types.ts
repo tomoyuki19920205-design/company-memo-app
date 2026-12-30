@@ -110,6 +110,7 @@ export interface EnrichedEvent extends TdnetEvent {
 
 // Filter state
 export type FilterType =
+  | "investor"
   | "acceleration"
   | "all"
   | "unread"

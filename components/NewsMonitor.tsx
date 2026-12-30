@@ -1,4 +1,6 @@
 "use client";
+import { InvestorCard, useInvestors } from "./EdinetFeed";
+import { mergeNews } from "@/lib/edinet/feed";
 
 import Link from "next/link";
 import { publicationLabel, isDateOnlyNews } from "@/lib/news-publication";
@@ -23,7 +25,7 @@ export default function NewsMonitor() {
     const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
     const [search, setSearch] = useState(params?.get("ticker") ?? "");
     const [period, setPeriod] = useState<keyof typeof periods>("7d");
-    const [reportType, setReportType] = useState<"company_news" | "sector_weekly" | "ny_market_daily" | "">("");
+    const [reportType, setReportType] = useState<"company_news" | "sector_weekly" | "ny_market_daily" | "investor" | "">("");
     const [direction, setDirection] = useState<NewsDirection | "">("");
     const [importance, setImportance] = useState<NewsQuery["importance"] | "">("");
     const [category, setCategory] = useState("");
@@ -63,15 +65,24 @@ export default function NewsMonitor() {
     const splitRatioRef = useRef(DEFAULT_NEWS_SPLIT_RATIO);
 
     const since = useMemo(() => periods[period] ? new Date(Date.now() - periods[period] * 86400000).toISOString() : undefined, [period]);
+    const investors = useInvestors(reportType==="investor"||!reportType&&!direction&&!importance&&!category&&!relevance,search,"all",since);
+    const request = useRef(0);
+    const [more,setMore] = useState(false);
+    const merged = useMemo(()=>mergeNews(rows,investors.items,sort,more),[rows,investors.items,sort,more]);
     const fetchRows = useCallback(async (append = false) => {
+        const seq=++request.current;
         setLoading(true); setError("");
+        if(!append){setMore(false);setRows([]);}
+        if(reportType==="investor"){setLoading(false);return;}
         const nextOffset = append ? offset + 50 : 0;
         try {
             const data = await loadNewsStream({ search: search || undefined, since, reportType: reportType || undefined, direction: direction || undefined, importance: importance || undefined, category: category || undefined, earningsRelevance: relevance || undefined, sort, limit: 50, offset: nextOffset });
+            if(seq!==request.current)return;
+            setMore(data.length===50);
             setRows((current) => append ? [...current, ...data] : data);
             setOffset(nextOffset);
-        } catch (err) { setError(err instanceof Error ? err.message : "ニュース取得に失敗しました"); }
-        finally { setLoading(false); }
+        } catch (err) { if(seq===request.current)setError(err instanceof Error ? err.message : "ニュース取得に失敗しました"); }
+        finally { if(seq===request.current)setLoading(false); }
     }, [search, since, reportType, direction, importance, category, relevance, sort, offset]);
 
     useEffect(() => { const timer = setTimeout(() => { void fetchRows(false); }, 200); return () => clearTimeout(timer); }, [search, since, reportType, direction, importance, category, relevance, sort]);
@@ -140,20 +151,22 @@ export default function NewsMonitor() {
         <header className="news-monitor-header"><div><TopNavigation active="news" /><h1>News Monitor</h1><p>企業ニュース、東証33業種週次、NY市場モーニングレポートを新着順で確認</p></div></header>
         <div className="news-filters">
             <label>期間<select value={period} onChange={(e) => setPeriod(e.target.value as keyof typeof periods)}><option value="today">今日</option><option value="3d">3日</option><option value="7d">7日</option><option value="30d">30日</option><option value="all">全期間</option></select></label>
-            <label>銘柄 / 企業 / 業種 / レポート<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="7203 / 会社名 / 鉄鋼 / NY市場" /></label>
-            <label>種別<select value={reportType} onChange={(e) => setReportType(e.target.value as typeof reportType)}><option value="">すべて</option><option value="company_news">会社ニュース</option><option value="sector_weekly">業種レポート</option><option value="ny_market_daily">NY市場レポート</option></select></label>
+            <label>銘柄 / 企業 / 投資家 / 業種 / レポート<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="7203 / 会社名 / 鉄鋼 / NY市場" /></label>
+            <label>種別<select value={reportType} onChange={(e) => setReportType(e.target.value as typeof reportType)}><option value="">すべて</option><option value="investor">投資家</option><option value="company_news">会社ニュース</option><option value="sector_weekly">業種レポート</option><option value="ny_market_daily">NY市場レポート</option></select></label>
             <label>方向<select value={direction} onChange={(e) => setDirection(e.target.value as NewsDirection | "")}><option value="">すべて</option>{["positive","negative","mixed","neutral"].map((v) => <option key={v}>{v}</option>)}</select></label>
             <label>重要度<select value={importance} onChange={(e) => setImportance(e.target.value as NewsQuery["importance"] | "")}><option value="">すべて</option>{["A+","A","B","C","high","medium","low"].map((v) => <option key={v}>{v}</option>)}</select></label>
             <label>会社カテゴリ<input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="orders" disabled={reportType !== "" && reportType !== "company_news"} /></label>
             <label>決算関連<select value={relevance} onChange={(e) => setRelevance(e.target.value as EarningsRelevance | "")} disabled={reportType !== "" && reportType !== "company_news"}><option value="">すべて</option>{["direct","likely","general","context","unknown"].map((v) => <option key={v}>{v}</option>)}</select></label>
             <label>並び順<select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="newest">Newest</option><option value="importance">Importance</option><option value="published">Published date</option></select></label>
         </div>
+        {investors.error && <div className="error-bar">{investors.error} <button onClick={investors.retry}>再取得</button></div>}
         {error && <div className="error-bar">{error}</div>}
         <div ref={layoutRef} className={`news-monitor-layout${isResizing ? " is-resizing" : ""}`} style={layoutStyle}><section id="news-feed" className="news-feed" aria-live="polite">
             {(!reportType || reportType === "ny_market_daily") && !search.trim() && !direction && !importance && !category && !relevance && <MorningPdfCard lastSeen={lastSeen} />}
             {(!reportType || reportType === "sector_weekly") && !search.trim() && !direction && !importance && !category && !relevance && <WeeklyPdfCard lastSeen={lastSeen} />}
-            {!loading && rows.length === 0 && <p className="news-empty">条件に一致するニュースはありません</p>}
-            {rows.map((row) => {
+            {!loading && merged.length === 0 && <p className="news-empty">条件に一致するニュースはありません</p>}
+            {merged.map((row) => {
+                if("payload" in row)return <InvestorCard key={row.id} item={row} flag={investors.flag} isNew={!!lastSeen && Date.parse(row.detected)>Date.parse(lastSeen)}/>;
                 const sector = isSectorReport(row);
                 const nyMarket = isNYMarketReport(row);
                 const cardClass = sector ? "sector-report-card" : nyMarket ? "ny-market-report-card" : `temporal-${row.temporal_status}`;
@@ -165,7 +178,7 @@ export default function NewsMonitor() {
                 </article>;
             })}
             {loading && <p className="news-empty">読み込み中...</p>}
-            {!loading && rows.length > 0 && rows.length % 50 === 0 && <button className="btn btn-load" onClick={() => void fetchRows(true)}>さらに読み込む</button>}
+            {!loading && more && <button className="btn btn-load" onClick={() => void fetchRows(true)}>さらに読み込む</button>}
         </section>
         <div ref={splitterRef} className={`news-pane-splitter${isResizing ? " is-resizing" : ""}`} role="separator" aria-label="ニュース一覧と詳細の幅を変更" aria-orientation="vertical" aria-controls="news-feed news-detail" aria-valuemin={Math.round(splitBounds.minRatio * 100)} aria-valuemax={Math.round(splitBounds.maxRatio * 100)} aria-valuenow={Math.round(effectiveSplitRatio * 100)} tabIndex={0} data-testid="news-pane-splitter" onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={finishPointerResize} onPointerCancel={finishPointerResize} onKeyDown={handleSplitterKeyDown} onDoubleClick={resetSplitRatio} />
         <aside ref={detailRef} tabIndex={-1} id="news-detail" className="news-detail">{selected ? <><button className="mobile-pane-button" onClick={returnToNews}>← ニュース一覧</button><button className="news-detail-close" aria-label="ニュース詳細を閉じる" onClick={returnToNews}>×</button>{isNYMarketReport(selected) ? <NYMarketDetail row={selected} /> : isSectorReport(selected) ? <SectorDetail row={selected} /> : <CompanyDetail row={selected} names={names} />}</> : <p className="news-empty">ニュースを選択すると詳細を表示します</p>}</aside></div>

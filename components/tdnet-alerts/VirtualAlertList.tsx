@@ -4,10 +4,11 @@ import { memo, useCallback, useLayoutEffect, useRef, useState, type ReactNode, t
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { EnrichedEvent } from "@/lib/tdnet-alerts/types";
 
+type AlertRow = EnrichedEvent | import("@/lib/edinet/feed").InvestorAlert;
 interface Props {
-  events: EnrichedEvent[];
+  events: AlertRow[];
   scrollRef: RefObject<HTMLDivElement | null>;
-  renderCard: (event: EnrichedEvent) => ReactNode;
+  renderCard: (event: AlertRow) => ReactNode;
 }
 
 /** Only the window owns scroll updates; the page and PL never render on scroll. */
