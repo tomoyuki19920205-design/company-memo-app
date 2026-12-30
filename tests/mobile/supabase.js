@@ -93,7 +93,7 @@ export function emitPinFixtureInsert() {
 }
 // Explicitly enabled by the navigation regression suite only.
 const scenario = params.has('safety') ? window.viewerFixture = {
-  price: 3000, pause: '', release: null, requests: [], writes: [], failSave: false, failPl: false,
+  kpiWrites: [], attempts: [], reject: [], price: 3000, pause: '', release: null, requests: [], writes: [], failSave: false, failPl: false,
 } : null;
 if (scenario) tables.company_memo_grids = JSON.parse(sessionStorage.getItem('testGrids') || '[]');
 function query(table) {
@@ -110,12 +110,44 @@ function query(table) {
       if (scenario) {
         scenario.requests.push([table, target]);
         if (table === 'market_data') rows = [{ ...tables.market_data[0], ticker: target, close: scenario.price }];
-        if (table === 'company_memo_grids' && operation === 'upsert') {
-          if (scenario.failSave) return resolve({ data: null, error: { message: 'fixture rejected' } });
-          scenario.writes.push(payload.ticker);
-          tables[table] = [...rows.filter(r => r.ticker !== payload.ticker || r.period !== payload.period || r.quarter !== payload.quarter), payload];
-          sessionStorage.setItem('testGrids', JSON.stringify(tables[table]));
-          rows = [payload];
+        if (table === 'company_kpi_values' && operation === 'upsert') {
+          for (const row of [payload].flat()) scenario.kpiWrites.push(row.ticker);
+          return resolve({data:null,error:null});
+        }
+        if (table === 'company_memo_grids') {
+          if (!operation && scenario.offline) return resolve({data:null,error:{message:'offline'}});
+          if (operation) {
+            const same = r => r.ticker === payload.ticker && r.period === payload.period && r.quarter === payload.quarter;
+            const original = rows.find(r => operation === 'update' ? predicates.every(p => p(r)) : same(r));
+            const record = {...original, ...payload};
+            scenario.attempts.push([record.ticker, record.period, record.quarter]);
+            const n = scenario.attempts.length;
+            if (scenario.failSave || scenario.reject.includes(n))
+              return resolve({data:null, error:{message:'fixture rejected',code:'42501'}});
+            if (original && scenario.concurrent) {
+              original.grid_json[0][scenario.concurrent.col] = 'other';
+              original.updated_at = 'newer';
+              scenario.concurrent = null;
+              sessionStorage.setItem('testGrids',JSON.stringify(rows));
+            }
+            if (operation === 'update' && (!original || !predicates.every(p=>p(original))))
+              return resolve({data:null,error:null});
+            if (operation === 'insert' && original) return resolve({data:null,error:{code:'23505'}});
+            record.id ||= 'id-' + n;
+            record.updated_at = 'rev-' + n;
+            scenario.writes.push(record.ticker);
+            tables[table] = [...rows.filter(r => r !== original), record];
+            sessionStorage.setItem('testGrids', JSON.stringify(tables[table]));
+            if (scenario.delayWrite) {
+              scenario.releaseWrite = () => resolve({data:record,error:null});
+              return;
+            }
+            if (scenario.drop === n) {
+              scenario.offline = !!scenario.failRead;
+              return resolve({data:null,error:{message:'response lost'}});
+            }
+            return resolve({data:record,error:null});
+          }
         }
         if (table === 'api_latest_financials_canonical' && scenario.failPl)
           return resolve({ data: null, error: { message: 'fixture PL failure' } });
@@ -134,7 +166,8 @@ function query(table) {
       finish();
     };
     return (...args) => {
-      if (scenario && key === 'upsert') { operation = key; payload = args[0]; }
+      if (scenario && table === 'company_memo_grids' && key === 'eq' && args[0] !== 'ticker') predicates.push(row => row[args[0]] === args[1]);
+      if (scenario && ['upsert','insert','update'].includes(key)) { operation = key; payload = args[0]; }
       if (scenario && ['eq', 'in'].includes(key) && args[0] === 'ticker') target = key === 'in' ? args[1][0] : args[1];
       if (key === 'maybeSingle' || key === 'single') single = true;
       if (searchFixture && ['ticker', 'ticker_code'].includes(args[0])) {

@@ -5,6 +5,7 @@ import React, {
     forwardRef, useImperativeHandle,
 } from "react";
 import { BoundedCache } from "@/lib/bounded-cache";
+import { usePlMemoWriter } from "@/hooks/usePlMemoWriter";
 import { useViewerUndo } from "@/hooks/useViewerUndo";
 import { buildMemoMap, buildManualTableMemos, EMPTY_MANUAL_MEMOS, type ManualTableMemos, type MemoMapType } from "@/lib/viewer-memo-model";
 import TickerHeader from "@/components/TickerHeader";
@@ -21,16 +22,13 @@ import { normalizePerShareRowsForDisplay } from "@/lib/per-share-adjustment";
 import CompanyNewsSection from "@/components/CompanyNewsSection";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import {
-    saveGridMemo,
     loadAllGridMemos,
-    createEmptyGrid,
     normalizeTicker,
     saveManualTableMemo,
     loadManualTableMemos,
     saveSegmentManualHeaders,
     loadSegmentManualHeaders,
     DEFAULT_SEGMENT_MANUAL_HEADERS,
-    type GridData,
     type ManualTableType,
 } from "@/lib/memo-api";
 import {
@@ -143,7 +141,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [selectedQuarter, setSelectedQuarter] = useState<string>("");
     const [memoMap, setMemoMap] = useState<MemoMapType>({});
     const memoMapRef = useRef<MemoMapType>(memoMap);
-    useEffect(() => { memoMapRef.current = memoMap; }, [memoMap]);
+    useLayoutEffect(() => { memoMapRef.current = memoMap; }, [memoMap]);
     const [financials, setFinancials] = useState<FinancialRecord[]>([]);
     const [forecasts, setForecasts] = useState<ForecastRevision[]>([]);
     const [monthly, setMonthly] = useState<MonthlyRecord[]>([]);
@@ -371,6 +369,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setStatus("loading");
         setDataLoading(true);
         setErrorMsg("");
+        memoMapRef.current = {};
         setGeneration(currentRequestId);
         setActiveTicker(ticker);
         setSelectedPeriod("");
@@ -551,7 +550,10 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         const resolved = resolveSegmentsWithOverrides(withStubs, overridesData);
         setResolvedSegments(resolved);
 
-        if (memosResult.status === "fulfilled") setMemoMap(buildMemoMap(memosResult.value));
+        if (memosResult.status === "fulfilled") {
+            // Cached financials may become interactive before the initial memo request completes.
+            setMemoMap(previous => ({ ...buildMemoMap(memosResult.value), ...previous }));
+        }
         if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
         if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
         setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
@@ -857,98 +859,10 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         }
     }, [activeTicker, isCurrent]);
 
-    const handlePLMemoEdit = useCallback(
-        async (period: string, quarter: string, colIdx: number, value: string) => {
-            if (!activeTicker) return;
-            const curMemoMap = memoMapRef.current;
-            const memoKey = `${period}|${quarter}`;
-            const existingGrid = curMemoMap[memoKey]
-                ? curMemoMap[memoKey].map((row) => [...row])
-                : createEmptyGrid();
-            existingGrid[0][colIdx] = value;
-
-            const prevGrid = curMemoMap[memoKey];
-            const prevGridCopy = prevGrid ? prevGrid.map((row) => [...row]) : undefined;
-            pushUndo(`メモ ${memoKey} col${colIdx}`, () => {
-                if (prevGridCopy) {
-                    setMemoMap((prev) => ({ ...prev, [memoKey]: prevGridCopy }));
-                    saveGridMemo(activeTicker, period, quarter, prevGridCopy, user?.id).catch(console.error);
-                } else {
-                    setMemoMap((prev) => { const next = { ...prev }; delete next[memoKey]; return next; });
-                }
-            });
-
-            setMemoMap((prev) => ({ ...prev, [memoKey]: existingGrid }));
-
-            try {
-                await saveGridMemo(activeTicker, period, quarter, existingGrid, user?.id);
-            } catch (err) {
-                if (!isCurrent()) return;
-                console.error("PLメモ保存失敗:", err);
-                setMemoMap((prev) => {
-                    const next = { ...prev };
-                    if (prevGrid) {
-                        next[memoKey] = prevGrid;
-                    } else {
-                        delete next[memoKey];
-                    }
-                    return next;
-                });
-                setErrorMsg(`メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
-            }
-        },
-        [activeTicker, user, pushUndo, isCurrent]
-    );
-
-    const handlePLMemoPaste = useCallback(
-        async (edits: { period: string; quarter: string; colIdx: number; value: string }[]) => {
-            if (!isCurrent() || edits.length === 0) return;
-            const curMemoMap = memoMapRef.current;
-
-            const byRow = new Map<string, { period: string; quarter: string; updates: { colIdx: number; value: string }[] }>();
-            for (const edit of edits) {
-                const key = `${edit.period}|${edit.quarter}`;
-                if (!byRow.has(key)) byRow.set(key, { period: edit.period, quarter: edit.quarter, updates: [] });
-                byRow.get(key)!.updates.push({ colIdx: edit.colIdx, value: edit.value });
-            }
-
-            const prevMemoMapCopy: MemoMapType = {};
-            for (const key of Object.keys(curMemoMap)) {
-                prevMemoMapCopy[key] = curMemoMap[key].map((row) => [...row]);
-            }
-            pushUndo(`メモペースト ${edits.length}セル`, () => {
-                setMemoMap(prevMemoMapCopy);
-                for (const [key, { period, quarter }] of byRow) {
-                    const restoreGrid = prevMemoMapCopy[key] ?? createEmptyGrid();
-                    saveGridMemo(activeTicker, period, quarter, restoreGrid, user?.id).catch(console.error);
-                }
-            });
-
-            const newMemoMap = { ...curMemoMap };
-            const prevMemoMap = { ...curMemoMap };
-            for (const [key, { updates }] of byRow) {
-                const grid = newMemoMap[key] ? newMemoMap[key].map((row) => [...row]) : createEmptyGrid();
-                for (const { colIdx, value } of updates) grid[0][colIdx] = value;
-                newMemoMap[key] = grid;
-            }
-            setMemoMap(newMemoMap);
-
-            let hasErrors = false;
-            for (const [key, { period, quarter }] of byRow) {
-                try {
-                    await saveGridMemo(activeTicker, period, quarter, newMemoMap[key], user?.id);
-                } catch (err) {
-                    console.error(`PLメモ保存失敗 (${key}):`, err);
-                    hasErrors = true;
-                }
-            }
-            if (isCurrent() && hasErrors) {
-                setMemoMap(prevMemoMap);
-                setErrorMsg("一部メモの保存に失敗しました。allowed_usersの登録を確認してください。");
-            }
-        },
-        [activeTicker, user, pushUndo, isCurrent]
-    );
+    const memoWriter = usePlMemoWriter({
+        userId: user?.id, ticker: activeTicker, generation, map: memoMapRef, show: setMemoMap,
+        current: isCurrent, pushUndo,
+    });
 
     // ============================================================
     // Segment Override — 1Q/3Q 欠損セル手入力
@@ -1193,6 +1107,24 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 onRequestMaster={handleRequestMaster}
             />
 
+            {memoWriter.pending.length > 0 && (
+                <div role="status" className="error-bar">
+                    {memoWriter.busy ? "メモ保存・照合中" : "一部メモの保存に失敗、または結果未確認"}
+                    {memoWriter.temporary && "（この画面のみ退避。再読込で消える可能性があります）"}
+                    {!memoWriter.busy && <>
+                        <details>
+                            <summary>未保存 {memoWriter.pending.length}行（競合時は上書きしません）</summary>
+                            {memoWriter.pending.map((r, i) => <div key={i}>
+                                {r.period} {r.quarter} {r.state} {r.cells.map(c => (c.col ? "B" : "A") + " " + c.value).join(" / ")}
+                                {r.state === "競合" && <button type="button"
+                                    onClick={() => memoWriter.discardConflict(r)}>保存先を採用してこの行の下書きを破棄</button>}
+                            </div>)}
+                        </details>
+                        <button type="button" disabled={dataLoading} onClick={memoWriter.retry}>未保存メモを再試行</button>
+                    </>}
+                </div>
+            )}
+
             {/* 同時閲覧ユーザー表示 */}
             {viewers.length > 0 && (
                 <div className="presence-bar">
@@ -1227,8 +1159,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                                 selectedQuarter={selectedQuarter}
                                 onRowClick={handlePLRowClick}
                                 memoMap={memoMap}
-                                onMemoEdit={handlePLMemoEdit}
-                                onMemoPaste={handlePLMemoPaste}
+                                onMemoEdit={memoWriter.edit}
+                                onMemoPaste={memoWriter.paste}
                                 segments={resolvedSegments}
                                 kpiDefs={kpiDefs}
                                 kpiValues={kpiValues}
