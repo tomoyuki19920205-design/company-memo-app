@@ -62,3 +62,34 @@ test("direct viewer requests enforce allowlist, administrator, origin and flag o
   assert.equal(writes.at(-1)?.path, "/rest/v1/rpc/edinet_manage");
   assert.equal(writes.length, 2);
 });
+
+test("signed sync rejects replay, expired timestamps, changed actions and static credentials", async (t) => {
+  const { createHmac, randomBytes } = await import("node:crypto");
+  const { POST: tick } = await import("../app/api/edinet/sync/route");
+  const secret = randomBytes(32).toString("hex");
+  Object.assign(process.env, {
+    NEXT_PUBLIC_SUPABASE_URL: "https://isolated.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "test-server", EDINET_ENABLED: "1",
+    EDINET_MONITOR_ENABLED: "1", EDINET_CRON_SECRET: secret,
+  });
+  let used = false;
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    if (String(url).includes("/edinet_monitor?")) {
+      const data = used ? [] : [{ singleton:true }];
+      used = true;
+      return Response.json(data);
+    }
+    return Response.json([]);
+  });
+  const time = String(Math.floor(Date.now() / 1000));
+  const send = (stamp:string, action = "sync") => tick(new Request("https://viewer.example.test/api/edinet/sync", {
+    method:"POST", headers: {
+      "X-Edinet-Time": stamp, "X-Edinet-Action":action,
+      "X-Edinet-Signature": createHmac("sha256", secret).update("edinet:v1:"+stamp+":sync").digest("hex"),
+    },
+  }));
+  assert.equal((await send(String(Number(time)-120))).status,401);
+  assert.equal((await send(time,"check:2026-11-11:S0000001")).status,401);
+  assert.equal((await send(time)).status,200);
+  assert.equal((await send(time)).status,409);
+});

@@ -10,7 +10,7 @@ import {
   type Period,
   type Snapshot,
 } from "./model";
-import { database, scan } from "./server";
+import { database, permission, scan } from "./server";
 
 type Db = ReturnType<typeof database>;
 type Document = Filing & { ticker: string | null; attempts: number; state: string };
@@ -118,6 +118,33 @@ async function processOne(
     .throwOnError();
 }
 
+// Signed, non-publishing readiness check against a real document and current subscriptions.
+// No enqueue/finish calls. Never return identities, document text, user IDs or email addresses.
+export async function checkDocument(day: string, doc: string) {
+  const db = database();
+  const api = new EdinetClient();
+  const meta = (await api.list(day)).find(m => m.doc === doc && !m.hidden);
+  if (!meta) throw new SourceError("invalid");
+  const table = await api.table(meta);
+  const periods = await scan<Period>(i => db.from("edinet_periods")
+    .select("id,since,until_at,identity_data").is("until_at",null).order("id").range(i,i+499));
+  const companies = await scan<Company>(i => db.from("companies")
+    .select("ticker_code,edinet_code").order("ticker_code").range(i,i+499));
+  const ticker = resolveCompany(companies,meta,table.security);
+  const snapshot = capture(table, periods);
+  const cards = derive([{meta,snapshot}], periods.map(p=>({...p,since:meta.submitted})));
+  let admins = 0;
+  for (const id of (process.env.EDINET_ADMIN_USER_IDS ?? "").split(",").map(s=>s.trim()).filter(Boolean)) {
+    const {data:{user}} = await db.auth.admin.getUserById(id);
+    if (!user?.email) continue;
+    const {data} = await db.from("allowed_users").select("email").eq("email",user.email).maybeSingle().throwOnError();
+    const grant = permission(user,!!data);
+    if (typeof grant !== "number" && grant.admin) admins++;
+  }
+  return {mode:"check",ticker,active:periods.length,admins,
+    matches:cards.map(({kind,pct,previous,rank,shares})=>({kind,pct,previous,rank,shares}))};
+}
+
 export async function runMonitor() {
   const db = database(),
     token = randomUUID();
@@ -169,10 +196,20 @@ export async function runMonitor() {
     if (old && !days.includes(old.day)) days.push(old.day);
     for (const day of days) {
       const docs = await api.list(day);
-      // Operation records can refer to a filing older than the installation itself.
-      await enqueue(
-        docs.map((m) => (Date.parse(m.submitted) < Date.parse(run.started) ? { ...m, historical: true } : m)),
-      );
+      // Do not queue all of installation day's earlier filings. Revisit existing
+      // comparison documents only if there is an operation on them.
+      const earlier = docs.filter(m => Date.parse(m.submitted) < Date.parse(run.started));
+      const fresh = docs.filter(m => Date.parse(m.submitted) >= Date.parse(run.started));
+      if (earlier.length) {
+        const known = new Set<string>();
+        for (let i=0; i<earlier.length; i+=100) {
+          const {data} = await db.from("edinet_documents").select("doc")
+            .in("doc",earlier.slice(i,i+100).map(m=>m.doc)).throwOnError();
+          for (const row of data ?? []) known.add(row.doc);
+        }
+        fresh.push(...earlier.filter(m=>known.has(m.doc)).map(m=>({...m,historical:true})));
+      }
+      await enqueue(fresh);
       await db.from("edinet_days").upsert({ day, checked: now() }).throwOnError();
       if (day === today) release.last_list = now();
       if (day === (run.cursor_day ? shift(run.cursor_day, 1) : start) && day < today)
@@ -232,7 +269,7 @@ export async function runMonitor() {
     }
     // One low priority list per tick, narrowed to issuers still lacking comparison evidence.
     if (live.length < 5 && Date.now() + 15000 < deadline) {
-      const oldest = run.history_day ?? start;
+      const oldest = run.history_day ?? shift(start, 1);
       const day = shift(oldest, -1);
       if (day >= shift(start, -245)) {
         const missing = await db
@@ -263,7 +300,7 @@ export async function runMonitor() {
             for (const d of targets.data ?? []) if (d.meta.issuer) issuers.add(d.meta.issuer);
           }
           const selected = (await api.list(day)).filter(
-            (m) => !m.hidden && (parents.has(m.doc) || (m.issuer && issuers.has(m.issuer))),
+            (m) => !m.hidden && Date.parse(m.submitted) < Date.parse(run.started) && (parents.has(m.doc) || (m.issuer && issuers.has(m.issuer))),
           );
           await enqueue(selected.map((m) => ({ ...m, historical: true })));
           release.history_day = day;

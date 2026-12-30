@@ -29,13 +29,13 @@
 - `lib/edinet/client.ts` と `extract.ts` は EDINET API v2 の一覧、提出本文書 ZIP と CSV ZIP を読み取る。API キーはサーバーだけで使用。取得先は固定し、リダイレクトをたどらない。ZIP をディスクに展開せず、件数・サイズ・パス・CRC を検査する。DTD と外部実体を拒否する。生の HTML は表示しない。
 - `model.ts` と `monitor.ts` は監視期間別の照合結果と比較根拠を保持する。大株主の表は当期行に限定し、比較元が完全と判定できない場合は圏外や新登場と断定しない。株数が不明な単元、コードの矛盾、親を確認できない訂正、同時に複数の株式区分が含まれる曖昧な表は推測しない。本人分と共同保有合計は別表示。PDF は人が確認するリンクに限定する。
 - `app/api/edinet/route.ts` は Supabase Auth の getUser と既存の allowed_users を照合する。DB は全テーブルで RLS を有効化し、一般クライアントには直接権限を付与しない。管理操作はサーバーの管理者 ID に限定する。既読と星の所有者はセッションから決定する。
-- `app/api/edinet/sync/route.ts` は専用 Bearer トークン付き POST のみ。90秒の排他期限、1実行の作業目安49.5秒、関数上限60秒。EDINET への問い合わせは直列で開始間隔を1.1秒以上空ける。未処理は次回に続ける。新着を優先し、比較用の遡及は余裕のある回に1日ずつ、導入前245日まで。過去分には新着を発生させない。直近と未処理の日付、古い処理済みの日付も再照合する。
+- `app/api/edinet/sync/route.ts` はVault に保存した鍵を用いる HMAC 署名付き POST のみ。許容差は60秒で、前回以前の時刻は拒否する。署名対象の check モードは実書類を現在の設定でメモリ内だけで照合する。90秒の排他期限、1実行の作業目安49.5秒、関数上限60秒。EDINET への問い合わせは直列で開始間隔を1.1秒以上空ける。未処理は次回に続ける。新着を優先し、比較用の遡及は余裕のある回に1日ずつ、導入前245日まで。過去分には新着を発生させない。直近と未処理の日付、古い処理済みの日付も再照合する。
 - `components/EdinetFeed.tsx` を両画面で使用する。アクティブな画面で60秒ごと、復帰・再接続時に再取得する。仮想リストの識別子には edinet 接頭辞を付ける。NEWS は取得済みの最古のニュースより古い投資家カードを次ページまで保留し、重要度順では格付けのないカードを末尾に置く。TDnet のテーブル、受注情報、配信設定は変更しない。
 
 ## 導入順
 
 1. 対象は `tomoyuki19920205-design/company-memo-app`。本番前に [既存の手順](../DEPLOY_RUNBOOK.md) の統合先、必須履歴と Vercel プロジェクトを確認する。並行作業で `loadNewsStream` が `lib/news-api.ts` に移った場合は、既存ソートに加えた `stream_id` 昇順の指定もそちらへ移す。
-2. 検証用 Supabase で `migrations/20261230142800_edinet_investors.sql`、`migrations/20261230144654_edinet_watchlist_v2.sql` の順に適用する。旧版適用済みなら後者のみ。下記の確認 SQL で初期状態と既存設定を照合する。既存テーブルとして `allowed_users.email`、`companies.ticker_code/name_ja/edinet_code`、`auth.users.id` を使う。
+2. 検証用 Supabase で `migrations/20261230142800_edinet_investors.sql`、`migrations/20261230144654_edinet_watchlist_v2.sql`、`migrations/20261230145814_edinet_signed_ticks.sql` の順に未適用分を適用する。下記の確認 SQL で初期状態と既存設定を照合する。既存テーブルとして `allowed_users.email`、`companies.ticker_code/name_ja/edinet_code`、`auth.users.id` を使う。
 3. [設定例](../.env.edinet.example) を参照し、Vercel の company-memo-app → Settings → Environment Variables で対象環境ごとにサーバー設定を登録する。ローカル検証は Git 対象外の環境に限定する。秘密値をログ・コマンド引数・チャットに残さない。
 4. サーバーの `EDINET_API_KEY` を設定した隔離環境で `node --import tsx scripts/edinet-replay.ts` を実行する。指定の2書類だけを読み取り、DB に書き込まず実値を確認する。テストデータは本番に入れない。
 5. `EDINET_ENABLED=1`、`EDINET_MONITOR_ENABLED=0` で表示と権限を確認する。所有者アカウントで「管理者」表示を確認し、非管理者と未許可アカウントも検証する。運用承認後、本番でも移行・状態確認・実取得・表示確認を順に行い、本番反映には `npm run deploy:prod` のみを使う。
