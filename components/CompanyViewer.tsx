@@ -165,8 +165,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [kpiDefs, setKpiDefs] = useState<KpiDefMap>({ 1: "KPI 1", 2: "KPI 2", 3: "KPI 3" });
     const [kpiValues, setKpiValues] = useState<KpiValueMap>({});
     const kpiValuesRef = useRef<KpiValueMap>(kpiValues);
-    const kpiTickerRef = useRef(activeTicker);
-    kpiTickerRef.current = activeTicker;
+
     useEffect(() => { kpiValuesRef.current = kpiValues; }, [kpiValues]);
     const [manualTableMemos, setManualTableMemos] = useState<ManualTableMemos>(EMPTY_MANUAL_MEMOS);
     const manualTableMemosRef = useRef<ManualTableMemos>(manualTableMemos);
@@ -237,7 +236,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         };
     }, []);
 
-    const { pushUndo, handleUndo } = useViewerUndo();
+    const [generation, setGeneration] = useState(0);
+    const { pushUndo, handleUndo, isCurrent } = useViewerUndo(user?.id, activeTicker, generation, loadRequestIdRef);
 
     // フォントテーマ
     const [fontTheme, setFontTheme] = useState(() => {
@@ -273,10 +273,36 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             console.warn("[auth] getUser() timeout — forcing authLoading=false");
             setAuthLoading(false);
         }, 5000);
+        let sessionUser: string | undefined;
+        let receivedSession = false;
+        let mounted = true;
+        const accept = (next: User | null) => {
+            if (!mounted) return;
+            if (sessionUser && sessionUser !== next?.id) {
+                ++loadRequestIdRef.current;
+                navigationRef.current = null;
+                requestedTickerRef.current = "";
+                tickerCacheRef.current.clear();
+                plMemoSaveCacheRef.current.clear();
+                setRequestedNavigation(null);
+                setActiveTicker("");
+                setTickerInput("");
+                setCompanyInfo(null);
+                setFinancials([]);
+                setStatus("idle");
+                setDataLoading(false);
+                setErrorMsg("");
+                setMemoMap({});
+                setManualTableMemos(EMPTY_MANUAL_MEMOS);
+                setKpiValues({});
+            }
+            sessionUser = next?.id;
+            setUser(next);
+        };
         supabase.auth.getUser()
             .then(({ data: { user: u } }) => {
                 clearTimeout(timeout);
-                setUser(u);
+                if (!receivedSession) accept(u);
                 setAuthLoading(false);
             })
             .catch((err) => {
@@ -285,9 +311,10 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setAuthLoading(false);
             });
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-            setUser(session?.user ?? null);
+            receivedSession = true;
+            accept(session?.user ?? null);
         });
-        return () => { subscription.unsubscribe(); clearTimeout(timeout); };
+        return () => { mounted = false; subscription.unsubscribe(); clearTimeout(timeout); };
     }, []);
 
     // Keep an open PL current after a guidance revision or a 2Q actual filing.
@@ -344,6 +371,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setStatus("loading");
         setDataLoading(true);
         setErrorMsg("");
+        setGeneration(currentRequestId);
         setActiveTicker(ticker);
         setSelectedPeriod("");
         setSelectedQuarter("");
@@ -636,7 +664,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             colIdx: number,
             value: string,
         ) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const curMemos = manualTableMemosRef.current;
             const prevGrid = curMemos[tableType];
             const prevGridCopy = prevGrid.map((r) => [...r]);
@@ -646,22 +674,22 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             while (newGrid[rowIdx].length <= colIdx) newGrid[rowIdx].push("");
             newGrid[rowIdx][colIdx] = value;
 
-            pushUndo(`手入力メモ ${tableType} r${rowIdx}c${colIdx}`, () => {
-                setManualTableMemos((prev) => ({ ...prev, [tableType]: prevGridCopy }));
-                saveManualTableMemo(activeTicker, tableType, prevGridCopy).catch(console.error);
-            });
-
             setManualTableMemos((prev) => ({ ...prev, [tableType]: newGrid }));
 
             try {
                 await saveManualTableMemo(activeTicker, tableType, newGrid);
+                pushUndo(`手入力メモ ${tableType} r${rowIdx}c${colIdx}`, () => {
+                    setManualTableMemos((prev) => ({ ...prev, [tableType]: prevGridCopy }));
+                    saveManualTableMemo(activeTicker, tableType, prevGridCopy).catch(console.error);
+                });
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("手入力メモ保存失敗:", err);
                 setManualTableMemos((prev) => ({ ...prev, [tableType]: prevGridCopy }));
                 setErrorMsg(`手入力メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, pushUndo]
+        [activeTicker, pushUndo, isCurrent]
     );
 
     // ============================================================
@@ -669,7 +697,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // ============================================================
     const handleSegmentManualHeaderEdit = useCallback(
         async (colIdx: number, value: string) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const prevHeaders = [...segmentManualHeaders];
             const newHeaders = [...segmentManualHeaders];
             newHeaders[colIdx] = value;
@@ -677,18 +705,19 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             try {
                 await saveSegmentManualHeaders(activeTicker, newHeaders);
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("ヘッダー保存失敗:", err);
                 setSegmentManualHeaders(prevHeaders);
                 setErrorMsg(`ヘッダー保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, segmentManualHeaders]
+        [activeTicker, segmentManualHeaders, isCurrent]
     );
 
     /** segment_manual ペースト用バッチアップデート */
     const handleManualTableMemoGridUpdate = useCallback(
         async (tableType: ManualTableType, newGrid: string[][]) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
 
             const curMemos = manualTableMemosRef.current;
             const prevGrid = curMemos[tableType] ?? [];
@@ -697,12 +726,13 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             try {
                 await saveManualTableMemo(activeTicker, tableType, newGrid);
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("手入力メモ一括保存失敗:", err);
                 setManualTableMemos((prev) => ({ ...prev, [tableType]: prevCopy }));
                 setErrorMsg(`手入力メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker]
+        [activeTicker, isCurrent]
     );
 
     // ---- 企業マスタ lazy load ----
@@ -733,45 +763,49 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // KPIヘッダー名変更
     const handleKpiHeaderEdit = useCallback(
         async (kpiSlot: number, newName: string) => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const prev = kpiDefs[kpiSlot];
-            pushUndo(`KPIヘッダー ${kpiSlot}`, () => {
-                setKpiDefs((d) => ({ ...d, [kpiSlot]: prev }));
-                saveKpiDefinition(activeTicker, kpiSlot, prev ?? `KPI ${kpiSlot}`).catch(console.error);
-            });
+
             setKpiDefs((d) => ({ ...d, [kpiSlot]: newName }));
             try {
                 await saveKpiDefinition(activeTicker, kpiSlot, newName);
+                pushUndo(`KPIヘッダー ${kpiSlot}`, () => {
+                    setKpiDefs((d) => ({ ...d, [kpiSlot]: prev }));
+                    saveKpiDefinition(activeTicker, kpiSlot, prev ?? `KPI ${kpiSlot}`).catch(console.error);
+                });
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("KPIヘッダー保存失敗:", err);
                 setKpiDefs((d) => ({ ...d, [kpiSlot]: prev }));
                 setErrorMsg(`KPIヘッダー保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, kpiDefs, pushUndo]
+        [activeTicker, kpiDefs, pushUndo, isCurrent]
     );
 
     // KPI値変更
     const handleKpiValueEdit = useCallback(
         async (period: string, quarter: string, kpiSlot: number, value: string, tableScope: "cum" | "q" = "cum") => {
-            if (!activeTicker) return;
+            if (!isCurrent()) return;
             const curKpiValues = kpiValuesRef.current;
             const key = `${tableScope}|${period}|${quarter}`;
             const prevValue = curKpiValues[key]?.[kpiSlot] ?? "";
-            pushUndo(`KPI値 ${key} slot${kpiSlot}`, () => {
-                setKpiValues((prev) => ({
-                    ...prev,
-                    [key]: { ...(prev[key] || {}), [kpiSlot]: prevValue },
-                }));
-                saveKpiValue(activeTicker, period, quarter, kpiSlot, prevValue, tableScope).catch(console.error);
-            });
+
             setKpiValues((prev) => ({
                 ...prev,
                 [key]: { ...(prev[key] || {}), [kpiSlot]: value },
             }));
             try {
                 await saveKpiValue(activeTicker, period, quarter, kpiSlot, value, tableScope);
+                pushUndo(`KPI値 ${key} slot${kpiSlot}`, () => {
+                    setKpiValues((prev) => ({
+                        ...prev,
+                        [key]: { ...(prev[key] || {}), [kpiSlot]: prevValue },
+                    }));
+                    saveKpiValue(activeTicker, period, quarter, kpiSlot, prevValue, tableScope).catch(console.error);
+                });
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("KPI値保存失敗:", err);
                 setKpiValues((prev) => ({
                     ...prev,
@@ -780,12 +814,12 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setErrorMsg(`KPI値保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, pushUndo]
+        [activeTicker, pushUndo, isCurrent]
     );
 
     const handleKpiBatchEdit = useCallback(async (edits: KpiEdit[]) => {
         const ticker = activeTicker;
-        if (!ticker) throw new Error("銘柄が選択されていません");
+        if (!isCurrent()) throw new Error("銘柄が選択されていません");
         await saveKpiValuesBatch(ticker, edits);
         const apply = (previous: KpiValueMap): KpiValueMap => {
             const next = { ...previous };
@@ -796,16 +830,17 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             return next;
         };
         // A completed save for the previous ticker must not mutate the new viewer.
-        if (kpiTickerRef.current === ticker) setKpiValues(previous => apply(previous));
-    }, [activeTicker]);
+        if (isCurrent()) setKpiValues(previous => apply(previous));
+    }, [activeTicker, isCurrent]);
 
     const handlePlMemoBatchEdit = useCallback(async (edits: PlMemoEdit[]) => {
         const ticker = activeTicker;
-        if (!ticker) throw new Error("銘柄が選択されていません");
+        if (!isCurrent()) throw new Error("銘柄が選択されていません");
         for (const tableType of ["pl_cum", "pl_q"] as const) {
             const subset = edits.filter(edit => edit.tableType === tableType);
+            if (!isCurrent()) return;
             if (!subset.length) continue;
-            const base = plMemoSaveCacheRef.current.get(ticker) ?? (kpiTickerRef.current === ticker ? manualTableMemosRef.current : EMPTY_MANUAL_MEMOS);
+            const base = plMemoSaveCacheRef.current.get(ticker) ?? (isCurrent() ? manualTableMemosRef.current : EMPTY_MANUAL_MEMOS);
             const grid = base[tableType].map(row => [...row]);
             for (const edit of subset) {
                 while (grid.length <= edit.rowIdx) grid.push([]);
@@ -813,13 +848,14 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 grid[edit.rowIdx][edit.colIdx] = edit.value;
             }
             await saveManualTableMemo(ticker, tableType, grid);
+            if (!isCurrent()) return;
             plMemoSaveCacheRef.current.set(ticker, { ...base, [tableType]: grid });
-            if (kpiTickerRef.current === ticker) {
+            if (isCurrent()) {
                 manualTableMemosRef.current = { ...manualTableMemosRef.current, [tableType]: grid };
                 setManualTableMemos(previous => ({ ...previous, [tableType]: grid }));
             }
         }
-    }, [activeTicker]);
+    }, [activeTicker, isCurrent]);
 
     const handlePLMemoEdit = useCallback(
         async (period: string, quarter: string, colIdx: number, value: string) => {
@@ -847,6 +883,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             try {
                 await saveGridMemo(activeTicker, period, quarter, existingGrid, user?.id);
             } catch (err) {
+                if (!isCurrent()) return;
                 console.error("PLメモ保存失敗:", err);
                 setMemoMap((prev) => {
                     const next = { ...prev };
@@ -860,12 +897,12 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setErrorMsg(`メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, user, pushUndo]
+        [activeTicker, user, pushUndo, isCurrent]
     );
 
     const handlePLMemoPaste = useCallback(
         async (edits: { period: string; quarter: string; colIdx: number; value: string }[]) => {
-            if (!activeTicker || edits.length === 0) return;
+            if (!isCurrent() || edits.length === 0) return;
             const curMemoMap = memoMapRef.current;
 
             const byRow = new Map<string, { period: string; quarter: string; updates: { colIdx: number; value: string }[] }>();
@@ -905,12 +942,12 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                     hasErrors = true;
                 }
             }
-            if (hasErrors) {
+            if (isCurrent() && hasErrors) {
                 setMemoMap(prevMemoMap);
                 setErrorMsg("一部メモの保存に失敗しました。allowed_usersの登録を確認してください。");
             }
         },
-        [activeTicker, user, pushUndo]
+        [activeTicker, user, pushUndo, isCurrent]
     );
 
     // ============================================================
@@ -1182,7 +1219,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                     <div className="company-page-wide-content">
                         <div className="viewer-main">
                             <FinancialsTable
-                                key={activeTicker}
+                                key={generation}
                                 data={financials}
                                 industry={companyInfo?.industry}
                                 loading={dataLoading}

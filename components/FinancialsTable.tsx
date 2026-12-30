@@ -1653,7 +1653,9 @@ function FinancialsTable({
                 target.classList.contains("formula-bar-input") ||
                 !!target.closest?.(".formula-bar")
             );
-        if (isFormulaBarEditing) return;
+        if (isFormulaBarEditing || e.defaultPrevented) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" &&
+            (target?.isContentEditable || target?.closest("input,textarea,select,[role=textbox]"))) return;
 
         // IME変換中（文字確定中）は Arrow / Enter / Escape / Tab をグリッド操作に使わない
         const isComposing = e.nativeEvent.isComposing || e.key === "Process" || e.keyCode === 229;

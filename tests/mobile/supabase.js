@@ -175,5 +175,9 @@ const client = { from: query, rpc: () => query('empty'), channel: () => pinFixtu
   const delay = Number(new URLSearchParams(location.search).get('delayAuth') || 0);
   if (delay) await new Promise(resolve => setTimeout(resolve, delay));
   return { data: { user } };
-}, onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), getSession: async () => ({ data: { session: { user } } }) } };
+}, onAuthStateChange: callback => {
+  if (scenario) scenario.sign = id => callback(id ? 'SIGNED_IN' : 'SIGNED_OUT',
+    id ? {user: id === 'original' ? user : {...user,id}} : null);
+  return { data: { subscription: { unsubscribe() {} } } };
+}, getSession: async () => ({ data: { session: { user } } }) } };
 export const createSupabaseBrowser = () => client;

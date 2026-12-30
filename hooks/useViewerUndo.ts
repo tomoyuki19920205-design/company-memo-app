@@ -1,40 +1,43 @@
-import { useRef, useCallback, useEffect } from "react";
+import { useRef, useCallback, useEffect, useLayoutEffect, useMemo, type MutableRefObject } from "react";
 
-// One stack per mounted viewer. Restore callbacks retain their original save target.
-export function useViewerUndo() {
-    interface UndoEntry {
-        label: string;
-        restore: () => void;
-    }
-    const undoStackRef = useRef<UndoEntry[]>([]);
-    const MAX_UNDO = 50;
+export function useViewerUndo(userId: string | undefined, ticker: string, generation: number,
+                              request: MutableRefObject<number>) {
+    const scope = useMemo(() => ({ userId, ticker, generation }), [userId, ticker, generation]);
+    const active = useRef<typeof scope | null>(null);
+    const history = useRef<{ scope: typeof scope; label: string; restore: () => void }[]>([]);
+    useLayoutEffect(() => {
+        active.current = scope;
+        return () => { active.current = null; history.current = []; };
+    }, [scope]);
 
+    // A new request invalidates even closures still awaiting a network response.
+    const isCurrent = useCallback(() => !!scope.userId && !!scope.ticker &&
+        active.current === scope && request.current === scope.generation, [scope, request]);
     const pushUndo = useCallback((label: string, restore: () => void) => {
-        undoStackRef.current.push({ label, restore });
-        if (undoStackRef.current.length > MAX_UNDO) {
-            undoStackRef.current.shift();
-        }
-    }, []);
-
+        if (!isCurrent()) return;
+        history.current.push({ scope, label, restore });
+        if (history.current.length > 50) history.current.shift();
+    }, [scope, isCurrent]);
     const handleUndo = useCallback(() => {
-        const entry = undoStackRef.current.pop();
-        if (!entry) return;
-        entry.restore();
-    }, []);
+        if (!isCurrent()) return;
+        const entry = history.current.pop();
+        if (entry?.scope === scope && isCurrent()) entry.restore();
+    }, [scope, isCurrent]);
 
-    // グローバル Ctrl+Z ハンドラ
     useEffect(() => {
-        const handler = (e: KeyboardEvent) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.shiftKey) {
-                const tag = (e.target as HTMLElement)?.tagName;
-                if (tag === "INPUT" || tag === "TEXTAREA") return;
-                e.preventDefault();
-                handleUndo();
-            }
+        const handler = (event: KeyboardEvent) => {
+            if (event.defaultPrevented || event.isComposing || event.shiftKey ||
+                !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
+            const target = event.target;
+            if (target instanceof HTMLElement && (target.isContentEditable ||
+                target.closest("input,textarea,select,[role=textbox]"))) return;
+            if (!history.current.length || !isCurrent()) return;
+            event.preventDefault();
+            handleUndo();
         };
         document.addEventListener("keydown", handler);
         return () => document.removeEventListener("keydown", handler);
-    }, [handleUndo]);
+    }, [handleUndo, isCurrent]);
 
-    return { pushUndo, handleUndo };
+    return { pushUndo, handleUndo, isCurrent };
 }
