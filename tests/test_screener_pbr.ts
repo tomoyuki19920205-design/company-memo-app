@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
+    actionTickerFilter,
     attachAndFilterCanonicalPbr,
     canonicalPbrForScreenerRow,
     parsePbrRange,
@@ -175,4 +176,12 @@ test("API performs canonical PBR filtering before pagination and UI keeps explic
     assert.ok(routeSource.indexOf("attachAndFilterCanonicalPbr") < routeSource.lastIndexOf("rows.slice(from, from + pageSize)"));
     assert.match(componentSource, /snapshotFilterState\(draftFiltersRef\.current\)/);
     assert.match(componentSource, /setDraftFilters\(createInitialFilterState\(\)\)/);
+});
+
+test("action queries restrict short lists without truncating oversized or unusual universes", () => {
+    const codes = ["4180", "418A"];
+    assert.deepEqual(actionTickerFilter(codes, 2), codes);
+    assert.equal(actionTickerFilter(codes, 1), null);
+    assert.equal(actionTickerFilter(["4180", "other"], 200), null);
+    assert.equal(actionTickerFilter([], 200), null);
 });

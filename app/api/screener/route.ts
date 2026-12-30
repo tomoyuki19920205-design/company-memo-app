@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
     attachAndFilterCanonicalPbr,
     attachCanonicalPbr,
+    actionTickerFilter,
     canonicalPbrForScreenerRow,
     parsePbrRange,
     sortRowsByPbr,
@@ -140,13 +141,14 @@ export async function GET(request: NextRequest) {
                 ));
                 perShareRows.push(...batchResults.flat());
             }
+            const actionTickers = actionTickerFilter(missingTickers, PBR_SOURCE_BATCH_SIZE);
             const corporateActions = await collectAllPages<CorporateActionSourceRow>(async (from, to) => {
-                const { data, error } = await supabase
-                    .from("market_data")
+                let query = supabase.from("market_data")
                     .select("ticker,date,adj_factor")
                     .not("adj_factor", "is", null)
-                    .neq("adj_factor", 1)
-                    .range(from, to);
+                    .neq("adj_factor", 1);
+                if (actionTickers) query = query.in("ticker", actionTickers);
+                const { data, error } = await query.range(from, to);
                 if (error) throw new Error(error.message);
                 return (data ?? []) as CorporateActionSourceRow[];
             });

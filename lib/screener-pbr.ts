@@ -124,3 +124,9 @@ export function sortRowsByPbr(rows: ScreenerRow[], ascending: boolean): Screener
             : (ascending ? comparison : -comparison);
     });
 }
+
+// Keep the established full-universe path for long lists or nonstandard codes.
+export function actionTickerFilter(tickers: string[], limit: number): string[] | null {
+    return tickers.length > 0 && tickers.length <= limit && tickers.every(t => /^[0-9A-Z]{4}$/.test(t))
+        ? tickers : null;
+}
