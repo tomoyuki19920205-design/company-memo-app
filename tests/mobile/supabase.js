@@ -91,7 +91,14 @@ export function emitPinFixtureInsert() {
   tables.tdnet_events = [row, ...tables.tdnet_events.filter(item => item.id !== row.id)];
   for (const listener of pinListeners) if (listener.event === 'INSERT') listener.callback({ new: row });
 }
+// Explicitly enabled by the navigation regression suite only.
+const scenario = params.has('safety') ? window.viewerFixture = {
+  price: 3000, pause: '', release: null, requests: [], writes: [], failSave: false, failPl: false,
+} : null;
+if (scenario) tables.company_memo_grids = JSON.parse(sessionStorage.getItem('testGrids') || '[]');
 function query(table) {
+  let target = '';
+
   if (table === 'viewer_tdnet_events') table = 'tdnet_events';
   let single = false;
   const predicates = [];
@@ -100,15 +107,35 @@ function query(table) {
   const proxy = new Proxy({}, { get(_, key) {
     if (key === 'then') return (resolve) => {
       let rows = tables[table] ?? [];
+      if (scenario) {
+        scenario.requests.push([table, target]);
+        if (table === 'market_data') rows = [{ ...tables.market_data[0], ticker: target, close: scenario.price }];
+        if (table === 'company_memo_grids' && operation === 'upsert') {
+          if (scenario.failSave) return resolve({ data: null, error: { message: 'fixture rejected' } });
+          scenario.writes.push(payload.ticker);
+          tables[table] = [...rows.filter(r => r.ticker !== payload.ticker || r.period !== payload.period || r.quarter !== payload.quarter), payload];
+          sessionStorage.setItem('testGrids', JSON.stringify(tables[table]));
+          rows = [payload];
+        }
+        if (table === 'api_latest_financials_canonical' && scenario.failPl)
+          return resolve({ data: null, error: { message: 'fixture PL failure' } });
+      }
       if (searchFixture || table === 'edinet_order_data') rows = rows.filter(row => predicates.every(predicate => predicate(row)));
       if (pinFixture) {
         if (operation === 'upsert') tables[table] = rows = [...rows.filter(row => row.event_id !== payload.event_id), payload];
         if (operation === 'delete') tables[table] = rows = rows.filter(row => !predicates.every(predicate => predicate(row)));
         rows = rows.filter(row => predicates.every(predicate => predicate(row)));
       }
-      resolve({ data: single ? (rows[0] ?? null) : rows, error: null });
+      const finish = () => resolve({ data: single ? (rows[0] ?? null) : rows, error: null });
+      if (scenario && target && scenario.pause === target && table === 'api_latest_financials_canonical') {
+        scenario.release = finish;
+        return;
+      }
+      finish();
     };
     return (...args) => {
+      if (scenario && key === 'upsert') { operation = key; payload = args[0]; }
+      if (scenario && ['eq', 'in'].includes(key) && args[0] === 'ticker') target = key === 'in' ? args[1][0] : args[1];
       if (key === 'maybeSingle' || key === 'single') single = true;
       if (searchFixture && ['ticker', 'ticker_code'].includes(args[0])) {
         if (key === 'eq') predicates.push(row => row[args[0]] === args[1]);

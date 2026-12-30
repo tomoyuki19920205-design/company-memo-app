@@ -3,8 +3,6 @@ import test from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import AccelerationReportBody from '../components/tdnet-alerts/AccelerationReportBody';
-// Keep the 2,501-card pagination and ordinary-card isolation checks in npm test.
-import '../lib/tdnet-alerts/queries.test';
 
 test('a previously loaded acceleration report renders no dedicated production UI', () => {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

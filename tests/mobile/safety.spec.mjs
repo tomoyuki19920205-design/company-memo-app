@@ -1,0 +1,92 @@
+import { test, expect } from '@playwright/test';
+
+const search = async (page, ticker) => {
+  const input = page.locator('#ticker-input');
+  await input.fill(ticker);
+  await input.press('Enter');
+};
+const waitForPl = async (page, code, value) => {
+  await expect(page.locator('.ticker-badge')).toHaveText(code);
+  await expect(page.locator('tr[data-table="cumulative"]').last()
+    .locator('td[data-formula-ref$="|0"]')).toHaveText(value);
+};
+test.beforeEach(async ({ page }) => {
+  await page.goto('/?screen=viewer&searchFixture&safety');
+  await expect(page.locator('#ticker-input')).toBeEnabled();
+});
+
+test('a cached company reloads market, per-share and actions including the new price', async ({ page }) => {
+  await search(page, '4180');
+  await waitForPl(page, '4180', '43,737');
+  await expect(page.locator('#valuation-card')).toContainText('3,000');
+  await search(page, '4720');
+  await waitForPl(page, '4720', '5,621');
+  await page.evaluate(() => {
+    window.viewerFixture.price = 4321;
+    window.viewerFixture.requests = [];
+  });
+  await search(page, '4180');
+  await waitForPl(page, '4180', '43,737');
+  await expect(page.locator('#valuation-card')).toContainText('4,321');
+  const calls = await page.evaluate(() => window.viewerFixture.requests.filter(x => x[1] === '4180').map(x => x[0]));
+  expect(calls.filter(t => t === 'market_data')).toHaveLength(2);
+  expect(calls).toContain('per_share_data');
+});
+
+test('a delayed A response cannot replace B, including after the next render', async ({ page }) => {
+  await page.evaluate(() => { window.viewerFixture.pause = '4180'; });
+  await search(page, '4180');
+  await page.waitForFunction(() => !!window.viewerFixture.release);
+  await search(page, '4720');
+  await waitForPl(page, '4720', '5,621');
+  await page.evaluate(async () => {
+    window.viewerFixture.release();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await waitForPl(page, '4720', '5,621');
+  await expect(page.locator('.company-name')).toHaveText('検証企業 4720');
+});
+
+test('a failed cached PL refresh keeps the last PL but still refreshes the price', async ({ page }) => {
+  await search(page, '4180');
+  await waitForPl(page, '4180', '43,737');
+  await search(page, '4720');
+  await waitForPl(page, '4720', '5,621');
+  await page.evaluate(() => { window.viewerFixture.failPl = true; window.viewerFixture.price = 5432; });
+  await search(page, '4180');
+  await waitForPl(page, '4180', '43,737');
+  await expect(page.locator('#valuation-card')).toContainText('5,432');
+});
+
+test('memo paste is scoped by ticker, reloads and rolls back a rejected save', async ({ page }) => {
+  const first = page.locator('.pl-table-block').filter({ hasText: 'メモ欄・KPI欄' }).locator('td.memo-cell').first();
+  const paste = async text => {
+    await first.click();
+    // Exit text editing and paste into the selected grid cell.
+    await page.keyboard.press('Escape');
+    await expect(first).not.toHaveClass(/memo-cell-editing/);
+    await first.evaluate((el, value) => {
+      const data = new DataTransfer();
+      data.setData('text/plain', value);
+      const event = new Event('paste', { bubbles: true, cancelable: true });
+      Object.defineProperty(event, 'clipboardData', { value: data });
+      el.dispatchEvent(event);
+    }, text);
+  };
+  await search(page, '4180');
+  await waitForPl(page, '4180', '43,737');
+  await paste('test-first\ttest-second');
+  await expect.poll(() => page.evaluate(() => window.viewerFixture.writes)).toEqual(['4180']);
+  await expect(first).toContainText('test-first');
+  await search(page, '4720');
+  await waitForPl(page, '4720', '5,621');
+  await expect(first).not.toContainText('test-first');
+  await page.reload();
+  await search(page, '4180');
+  await expect(first).toContainText('test-first');
+  await page.evaluate(() => { window.viewerFixture.failSave = true; });
+  await paste('test-rejected');
+  await expect(page.getByText(/一部メモの保存に失敗/)).toBeVisible();
+  await expect(first).toContainText('test-first');
+  expect(await page.evaluate(() => window.viewerFixture.writes)).toEqual([]);
+});
