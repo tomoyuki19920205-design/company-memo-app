@@ -64,13 +64,15 @@ export async function GET(request:NextRequest) {
       const from=`${Math.min(...scheduled.map(s=>Number(s.target?.fiscalYearEnd.slice(0,4)??date.slice(0,4))))-2}-01-01`;
       // The common loader/calculation stays unchanged; only calendar request scheduling differs.
       provenance=[];
+      let missingStatus=false;
       const loaded=await loadCalendarBatches(codes,async group=>{
-          const [financials,meta,companies]=await Promise.all([loadFinancialsBatch(supabase,group),loadFinancialProvenance(supabase,group,from),supabase.from('companies').select('ticker_code,industry').in('ticker_code',group)]);
+          const [financials,meta,companies]=await Promise.all([loadFinancialsBatch(supabase,group,()=>{missingStatus=true;}),loadFinancialProvenance(supabase,group,from),supabase.from('companies').select('ticker_code,industry').in('ticker_code',group)]);
           if(companies.error)throw new Error('業種情報の取得に失敗しました');
           return {financials,meta,companies:companies.data??[]};
       });
       financialErrors=loaded.errors;
       if(financialErrors.size)financeError=`${financialErrors.size}社の財務取得が未了です。各社の比較条件を確認してください。`;
+      if(missingStatus)financeError=[financeError,"一部の2Q予想の公表状態を取得できませんでした。"].filter(Boolean).join(" ");
         for(const {value:result} of loaded.results) {
           for(const [ticker,records] of result.financials)data.set(ticker,records);
           provenance.push(...result.meta);

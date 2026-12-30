@@ -149,6 +149,8 @@ function query(table) {
             return resolve({data:record,error:null});
           }
         }
+        if (table === 'company_2q_forecast_status' && scenario.failStatus)
+          return resolve({data:null, error:{message:'fixture status failure'}});
         if (table === 'api_latest_financials_canonical' && scenario.failPl)
           return resolve({ data: null, error: { message: 'fixture PL failure' } });
       }

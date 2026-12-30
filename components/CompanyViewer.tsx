@@ -172,6 +172,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [segmentManualHeaders, setSegmentManualHeaders] = useState<string[]>([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
     const [status, setStatus] = useState<AppStatus>("idle");
     const [dataLoading, setDataLoading] = useState(false);
+    const [missingStatus, setMissingStatus] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
 
     const tickerCacheRef = useRef(new BoundedCache<string, CachedViewerData>(12));
@@ -285,6 +286,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setRequestedNavigation(null);
                 setActiveTicker("");
                 setTickerInput("");
+                setMissingStatus(false);
                 setCompanyInfo(null);
                 setFinancials([]);
                 setStatus("idle");
@@ -319,16 +321,18 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // Only the active, visible ticker is refreshed; ticker navigation also
     // performs its normal fresh fetch through handleLoad below.
     useEffect(() => {
-        if (!activeTicker || !user) return;
+        if (!activeTicker || !user || dataLoading) return;
         const ticker = activeTicker;
         let cancelled = false;
         let inFlight = false;
         const refresh = async () => {
-            if (document.visibilityState !== "visible" || inFlight) return;
+            if (!isCurrent() || document.visibilityState !== "visible" || inFlight) return;
             inFlight = true;
             try {
-                const current = await loadFinancials(ticker);
-                if (cancelled || requestedTickerRef.current !== ticker) return;
+                let missing = false;
+                const current = await loadFinancials(ticker, () => { missing = true; });
+                if (cancelled || !isCurrent() || requestedTickerRef.current !== ticker) return;
+                setMissingStatus(missing);
                 setFinancials(current);
                 const cached = tickerCacheRef.current.get(ticker);
                 if (cached) tickerCacheRef.current.set(ticker, { ...cached, financials: current });
@@ -348,7 +352,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             window.removeEventListener("focus", onVisible);
             document.removeEventListener("visibilitychange", onVisible);
         };
-    }, [activeTicker, user]);
+    }, [activeTicker, user, dataLoading, isCurrent]);
 
     const handleLoad = useCallback(async (targetTicker?: string, navigation?: ViewerNavigation) => {
         if (!user) return;
@@ -366,6 +370,10 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
 
         const currentRequestId = ++loadRequestIdRef.current;
 
+        setMissingStatus(false);
+        const markMissing = () => {
+            if (loadRequestIdRef.current === currentRequestId) setMissingStatus(true);
+        };
         setStatus("loading");
         setDataLoading(true);
         setErrorMsg("");
@@ -408,7 +416,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
 
             // market data はキャッシュヒット時も必ず Supabase から再取得する。
             const [financialsResult, marketResult, perShareResult, actionResult] = await Promise.allSettled([
-                loadFinancials(ticker),
+                loadFinancials(ticker, markMissing),
                 loadLatestMarketData(ticker),
                 loadPerShareData(ticker),
                 loadCorporateActions(ticker),
@@ -443,7 +451,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 companyResult, financialsResult, forecastResult, monthlyResult, marketResult, perShareResult, actionResult, edinetOrdersResult
             ] = await Promise.allSettled([
                 loadCompanyInfo(ticker),
-                loadFinancials(ticker),
+                loadFinancials(ticker, markMissing),
                 loadForecastRevision(ticker),
                 loadMonthlyData(ticker),
                 loadLatestMarketData(ticker),
@@ -1107,6 +1115,9 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 onRequestMaster={handleRequestMaster}
             />
 
+            {missingStatus && <div role="status" className="error-bar">
+                2Q予想の公表状態を取得できませんでした。再読み込みしてください。
+            </div>}
             {memoWriter.pending.length > 0 && (
                 <div role="status" className="error-bar">
                     {memoWriter.busy ? "メモ保存・照合中" : "一部メモの保存に失敗、または結果未確認"}

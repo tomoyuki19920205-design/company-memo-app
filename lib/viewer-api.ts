@@ -120,10 +120,10 @@ export async function loadCompanyMaster(): Promise<SearchCandidate[]> {
  * 四半期業績データを取得する (過去5年分表示のため十分な件数を取得)
  * DB は全件 unit='million_yen' 統一済みのため、値をそのまま返す。
  */
-export async function loadFinancials(ticker: string): Promise<FinancialRecord[]> {
+export async function loadFinancials(ticker: string, onMissingStatus?: () => void): Promise<FinancialRecord[]> {
     const t = normalizeTicker(ticker);
     if (!t) return [];
-    const data = await loadFinancialsBatch(createSupabaseBrowser(), [t]);
+    const data = await loadFinancialsBatch(createSupabaseBrowser(), [t], onMissingStatus);
     return data.get(t) ?? [];
 }
 // ============================================================

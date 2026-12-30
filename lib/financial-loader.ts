@@ -15,7 +15,7 @@ async function pages(query: any): Promise<{data: any[]; error: any}> {
   }
 }
 const missingView = (e: any) => e?.code === "PGRST200" || e?.message?.includes("not find");
-export async function loadFinancialsBatch(client: SupabaseClient, codes: string[]): Promise<Map<string, FinancialRecord[]>> {
+export async function loadFinancialsBatch(client: SupabaseClient, codes: string[], onMissingStatus?: () => void): Promise<Map<string, FinancialRecord[]>> {
   const result = new Map<string, FinancialRecord[]>();
   const unique = [...new Set(codes)];
   for (let offset = 0; offset < unique.length; offset += 40) {
@@ -35,6 +35,8 @@ export async function loadFinancialsBatch(client: SupabaseClient, codes: string[
     if (sga.error) throw new Error(`販管費取得に失敗しました: ${sga.error.message}`);
     if (actual.error && !missingView(actual.error)) throw new Error(`PL取得に失敗しました: ${actual.error.message}`);
     if (forecast.error && !missingView(forecast.error)) throw new Error(`予想PL取得に失敗しました: ${forecast.error.message}`);
+    // Status is supplemental. A failed request must not look like an empty disclosure history.
+    if (status.error) onMissingStatus?.();
     const sgaMap = new Map(sga.data.map(r => [`${r.period}:${r.quarter}`, r.value]));
     const combined = [
       ...actual.data.map(r => ({...r, selling_general_and_administrative_expenses: r.sga ?? (r.ticker === "1777" ? sgaMap.get(`${r.period}:${r.quarter}`) : null) ?? null})),

@@ -90,3 +90,31 @@ test('memo paste is scoped by ticker, reloads and rolls back a rejected save', a
   await expect(first).toContainText('test-first');
   expect(await page.evaluate(() => window.viewerFixture.writes)).toEqual([]);
 });
+
+test('a missing 2Q status response is distinct from a successful empty response', async ({ page }) => {
+  await page.evaluate(() => { window.viewerFixture.failStatus = true; });
+  await search(page,'4180');
+  await waitForPl(page,'4180','43,737');
+  await expect(page.getByText(/2Q予想の公表状態を取得できません/)).toBeVisible();
+  await page.evaluate(() => { window.viewerFixture.failStatus = false; });
+  await search(page,'4720');
+  await waitForPl(page,'4720','5,621');
+  await expect(page.getByText(/2Q予想の公表状態を取得できません/)).toHaveCount(0);
+});
+
+test('focus during a pending load cannot issue a parallel PL refresh',async ({page})=>{
+  await page.evaluate(()=>{window.viewerFixture.pause='4180'});
+  await search(page,'4180');
+  await page.waitForFunction(()=>!!window.viewerFixture.release && !!document.querySelector('.ticker-badge'));
+  await page.evaluate(async ()=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    window.dispatchEvent(new Event('focus'));
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+  });
+  const attempts=await page.evaluate(()=>window.viewerFixture.requests.filter(([t])=>t==='api_latest_financials_canonical').length);
+  expect(attempts).toBe(1);
+  await page.evaluate(()=>{window.viewerFixture.pause='';window.viewerFixture.release()});
+  await waitForPl(page,'4180','43,737');
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await expect.poll(()=>page.evaluate(()=>window.viewerFixture.requests.filter(([t])=>t==='api_latest_financials_canonical').length)).toBe(2);
+});
