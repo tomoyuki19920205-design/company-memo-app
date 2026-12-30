@@ -5,6 +5,8 @@ import React, {
     forwardRef, useImperativeHandle,
 } from "react";
 import { BoundedCache } from "@/lib/bounded-cache";
+import { useViewerUndo } from "@/hooks/useViewerUndo";
+import { buildMemoMap, buildManualTableMemos, EMPTY_MANUAL_MEMOS, type ManualTableMemos, type MemoMapType } from "@/lib/viewer-memo-model";
 import TickerHeader from "@/components/TickerHeader";
 import FinancialsTable from "@/components/FinancialsTable";
 import ForecastTable from "@/components/ForecastTable";
@@ -29,7 +31,6 @@ import {
     loadSegmentManualHeaders,
     DEFAULT_SEGMENT_MANUAL_HEADERS,
     type GridData,
-    type GridMemoRecord,
     type ManualTableType,
 } from "@/lib/memo-api";
 import {
@@ -89,7 +90,6 @@ import type { User } from "@supabase/supabase-js";
 import type { LatestNewsScanRun, NewsEvent } from "@/types/news";
 
 type AppStatus = "idle" | "loading" | "loaded" | "saving" | "saved" | "error";
-type MemoMapType = { [key: string]: GridData };
 
 interface CachedViewerData {
     companyInfo: CompanyInfo | null;
@@ -99,52 +99,6 @@ interface CachedViewerData {
     marketData: MarketDataRecord | null;
     perShareData: PerShareRecord[];
     edinetOrders: EdinetOrderRecord[];
-}
-
-/** 手入力メモ専用行 state 型 */
-type ManualTableMemos = {
-    pl_cum: string[][];
-    pl_q: string[][];
-    segment_cum: string[][];
-    segment_q: string[][];
-    segment_manual: string[][];
-};
-
-/** 手入力メモ初期値 */
-const MANUAL_ROW_COUNT = 4;
-
-const EMPTY_MANUAL_MEMOS: ManualTableMemos = {
-    pl_cum:         Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    pl_q:           Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    segment_cum:    Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    segment_q:      Array.from({ length: MANUAL_ROW_COUNT }, () => []),
-    segment_manual: [],  // 行数は cumRows.length に連動
-};
-
-function buildMemoMap(memos: Map<string, GridMemoRecord>): MemoMapType {
-    const map: MemoMapType = {};
-    memos.forEach((record, key) => {
-        map[key] = record.grid_json;
-    });
-    return map;
-}
-
-/** loadManualTableMemos の結果を ManualTableMemos 型に変換 */
-function buildManualTableMemos(
-    raw: Record<ManualTableType, string[][] | null>
-): ManualTableMemos {
-    const pad = (grid: string[][] | null, rows: number): string[][] => {
-        const base = (grid ?? []).map((r) => [...r]);
-        while (base.length < rows) base.push([]);
-        return base;
-    };
-    return {
-        pl_cum:         pad(raw.pl_cum,         MANUAL_ROW_COUNT),
-        pl_q:           pad(raw.pl_q,           MANUAL_ROW_COUNT),
-        segment_cum:    pad(raw.segment_cum,    MANUAL_ROW_COUNT),
-        segment_q:      pad(raw.segment_q,      MANUAL_ROW_COUNT),
-        segment_manual: (raw.segment_manual ?? []).map((r) => [...r]),
-    };
 }
 
 export type ViewerDestination = "pl" | "plWithForecast" | "order" | "edinet";
@@ -247,16 +201,6 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     }, []);
 
     // ============================================================
-    // Undo スタック (Ctrl+Z)
-    // ============================================================
-    interface UndoEntry {
-        label: string;
-        restore: () => void;
-    }
-    const undoStackRef = useRef<UndoEntry[]>([]);
-    const MAX_UNDO = 50;
-
-    // ============================================================
     // カスタム固定横スクロール操作バー
     // ============================================================
     const [xScrollMax, setXScrollMax] = useState(0);
@@ -293,32 +237,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         };
     }, []);
 
-    const pushUndo = useCallback((label: string, restore: () => void) => {
-        undoStackRef.current.push({ label, restore });
-        if (undoStackRef.current.length > MAX_UNDO) {
-            undoStackRef.current.shift();
-        }
-    }, []);
-
-    const handleUndo = useCallback(() => {
-        const entry = undoStackRef.current.pop();
-        if (!entry) return;
-        entry.restore();
-    }, []);
-
-    // グローバル Ctrl+Z ハンドラ
-    useEffect(() => {
-        const handler = (e: KeyboardEvent) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.shiftKey) {
-                const tag = (e.target as HTMLElement)?.tagName;
-                if (tag === "INPUT" || tag === "TEXTAREA") return;
-                e.preventDefault();
-                handleUndo();
-            }
-        };
-        document.addEventListener("keydown", handler);
-        return () => document.removeEventListener("keydown", handler);
-    }, [handleUndo]);
+    const { pushUndo, handleUndo } = useViewerUndo();
 
     // フォントテーマ
     const [fontTheme, setFontTheme] = useState(() => {
