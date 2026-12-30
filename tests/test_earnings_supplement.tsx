@@ -10,12 +10,18 @@ import EarningsReportMarkdown from "../components/EarningsReportMarkdown";
 
 test("January supplement keeps every issuer and separates totals, partial estimates and missing figures",async()=>{
   const rows=await readSchedules(),index=(await readForecastIndex()).filter(v=>!v.revised);
-  const jan=rows.filter(s=>s.date.startsWith("2027-01-"));
+  // Replay the original January snapshot, including the 18 provisional dates moved to February.
+  const januarySnapshot=rows.map(s=>{
+    const prior=s.history?.at(-1)?.before;
+    return s.date.startsWith("2027-02-") && prior?.date?.startsWith("2027-01-") && prior.status==="provisional"
+      ? {...s,...prior} : s;
+  });
+  const jan=januarySnapshot.filter(s=>s.date.startsWith("2027-01-"));
   assert.equal(jan.length,880);
   assert.equal(new Set(jan.map(s=>s.code)).size,880);
   const day="2027-01-29";
-  assert.equal(countMonth(rows,"2027-01")[day].count,347);
-  assert.equal(daySchedules(rows,day).length,347);
+  assert.equal(countMonth(januarySnapshot,"2027-01")[day].count,347);
+  assert.equal(daySchedules(januarySnapshot,day).length,347);
   assert.equal(rows.find(s=>s.code==="4507" && s.date==="2027-02-05")?.status,"official_ir");
   const displayed=new Set<string>();
   for(const current of jan) {
@@ -56,6 +62,26 @@ test("January supplement keeps every issuer and separates totals, partial estima
     const report=renderToStaticMarkup(<EarningsReportMarkdown markdown={doc!.markdown}/>);
     assert.match(report,/<table>/);
     assert.match(report,/弱気[\s\S]*基本[\s\S]*強気/);
+  }
+});
+
+test("February 1–15 displays one reviewed forecast per issuer after schedule changes",async()=>{
+  const rows=await readSchedules(),index=await readForecastIndex();
+  const jan=rows.filter(s=>s.date.startsWith("2027-01-"));
+  const feb=rows.filter(s=>s.date>="2027-02-01" && s.date<="2027-02-15");
+  assert.equal(jan.length,862);
+  assert.equal(daySchedules(rows,"2027-01-29").length,331);
+  assert.equal(feb.length,2326);
+  assert.equal(new Set([...jan,...feb].map(s=>s.code)).size,3188);
+  const added=feb.filter(s=>s.date>"2027-02-05");
+  assert.equal(added.length,1728);
+  assert.equal(added.filter(s=>s.status==="provisional").length,1525);
+  for (const s of feb) {
+    const v=representativeForecast(calendarForecasts(index,s));
+    assert.ok(v?.revised && v.reviewExecuted && v.preAnnouncement,s.code);
+    assert.equal(v.announcementDate,s.date,s.code);
+    assert.equal(v.companyName,s.companyName,s.code);
+    if(v.revised.halfYear)assert.ok(v.revised.dateOnly && !s.target,s.code);
   }
 });
 

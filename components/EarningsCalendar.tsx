@@ -152,7 +152,7 @@ export default function EarningsCalendar({initialDate}:{initialDate:string}) {
             {overview.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">取引所情報・原資料 ↗</a>)}
           </details>}
           <input aria-label="企業コード・企業名で絞り込み" value={search} onChange={e=>setSearch(e.target.value)} placeholder="企業コード・企業名で検索"/>
-          <div className="ec-list-note"><span>{filtered.some(r=>r.revisedForecast?.revised?.halfYear)?"単独四半期・投資法人は半期 / YoY":"単独四半期 / YoY"}</span><span>{filtered.length}社を表示</span></div>
+          <div className="ec-list-note"><span>{filtered.some(r=>r.revisedForecast?.revised?.halfYear || r.revisedForecast?.revised?.period.includes("4か月"))?"単独期間（半期・変則期を含む） / YoY":"単独四半期 / YoY"}</span><span>{filtered.length}社を表示</span></div>
           <p className="ec-schedule-note">{Object.entries(rows.reduce<Record<string,number>>((acc,r)=>{const label=scheduleLabels[r.status];acc[label]=(acc[label]??0)+1;return acc;},{})).map(([label,n])=>`${label} ${n}社`).join(' / ')||'この日は予定未登録・網羅確認前です'}</p>
         </div>
         <div className="ec-list-scroll" ref={listRef} data-testid="calendar-list-scroll">
