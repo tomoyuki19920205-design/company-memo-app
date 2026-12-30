@@ -14,7 +14,7 @@ import {
   type Filing,
 } from "../lib/edinet/model";
 import { extract, percent, register, xbrl, csvFacts, unpack, type Fact } from "../lib/edinet/extract";
-import { EdinetClient } from "../lib/edinet/client";
+import { EdinetClient, metadata } from "../lib/edinet/client";
 import { nextDays, backoff, resolveCompany } from "../lib/edinet/monitor";
 import { change, permission } from "../lib/edinet/server";
 import { filterInvestors, mergeNews } from "../lib/edinet/feed";
@@ -252,4 +252,20 @@ test("NEWS merged prefix, stable source IDs and search across older pages", () =
   assert.equal(full[68], item);
   assert.equal(filterInvestors([item], "検証 太郎", "all").length, 1);
   assert.equal(filterInvestors([item], "418a", "starred").length, 0);
+});
+
+test("regular change reports can point to earlier documents without being amendments", () => {
+  const base = {
+    docID:"S0000002", parentDocID:"S0000001", formCode:"010002", submitDateTime:"2026-11-09 16:44",
+    withdrawalStatus:"0", disclosureStatus:"0", legalStatus:"1", xbrlFlag:"1", docDescription:"変更報告書",
+  };
+  const change = metadata({...base,docTypeCode:"350"});
+  assert.equal(change.parent, undefined);
+  assert.equal(change.predecessor, base.parentDocID);
+  const snapshot = capture({...table,kind:"change",class:"株券等",rows:[{...holder,pct:"13.70",reported:"11.93"}]},[period]);
+  const [card] = derive([{meta:change,snapshot}],[period]);
+  assert.deepEqual([card.label,card.pct,card.previous,card.parent],["変更報告","13.70","11.93",undefined]);
+  const correction = metadata({...base,docTypeCode:"360"});
+  assert.equal(correction.parent, base.parentDocID);
+  assert.equal(derive([{meta:correction,snapshot}],[period]).length,0);
 });

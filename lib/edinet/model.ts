@@ -14,6 +14,7 @@ export type Meta = {
   title: string;
   end?: string;
   parent?: string;
+  predecessor?: string;
   issuer?: string;
   filer?: string;
   security?: string;

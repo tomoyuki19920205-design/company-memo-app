@@ -46,7 +46,10 @@ export function metadata(r: Record<string, string>): Meta {
     form: r.formCode,
     title: r.docDescription?.slice(0, 160) ?? "",
     end: r.periodEnd || undefined,
-    parent: r.parentDocID || undefined,
+    // Regular change reports also carry parentDocID. Only amendment types
+    // patch another filing. A 350 must publish even without its predecessor.
+    parent: ["130", "170", "360"].includes(r.docTypeCode) ? r.parentDocID || undefined : undefined,
+    predecessor: r.docTypeCode === "350" ? r.parentDocID || undefined : undefined,
     issuer: /^3/.test(r.docTypeCode) ? r.issuerEdinetCode : r.edinetCode,
     filer: r.edinetCode,
     security: /^3/.test(r.docTypeCode) ? undefined : r.secCode,

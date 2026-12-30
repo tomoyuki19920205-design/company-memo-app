@@ -1,5 +1,5 @@
 import { EdinetClient, SourceError } from "../lib/edinet/client";
-import { identify, points } from "../lib/edinet/model";
+import { capture, derive, identify, points } from "../lib/edinet/model";
 
 // Read-only probe. No database client, webhook or raw document output.
 async function main() {
@@ -17,6 +17,9 @@ async function main() {
       if (format === "1" ? !meta.xbrl : !meta.csv) continue;
       try {
         const table = await api.table(meta, format);
+        const periods = [{ id: "check", identity_data: person, since: meta.submitted, until_at: null }];
+        const cards = derive([{ meta, snapshot: capture(table, periods) }], periods);
+        if (cards.length !== 1 || cards[0].parent || cards[0].kind !== table.kind) throw Error("card");
         const row = table.rows.find((row) => identify(person, row));
         console.log(
           id,
