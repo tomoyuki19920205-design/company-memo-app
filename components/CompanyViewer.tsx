@@ -152,6 +152,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [edinetOrders, setEdinetOrders] = useState<EdinetOrderRecord[]>([]);
     const [companyNews, setCompanyNews] = useState<NewsEvent[]>([]);
     const [newsScan, setNewsScan] = useState<LatestNewsScanRun | null>(null);
+    const [newsFailures, setNewsFailures] = useState({ articles: false, scan: false });
     const [newsLoading, setNewsLoading] = useState(false);
     const [newsReadyTicker, setNewsReadyTicker] = useState<string | null>(null);
     const [orderKpiTab, setOrderKpiTab] = useState<"order" | "edinet">("edinet");
@@ -258,10 +259,15 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setNewsReadyTicker(null);
         setCompanyNews([]);
         setNewsScan(null);
-        Promise.all([loadCompanyNews(activeTicker, 15), loadLatestNewsScan(activeTicker)])
-            .then(([events, scan]) => { if (!cancelled) { setCompanyNews(events); setNewsScan(scan); } })
-            .catch((err) => console.warn("[company news] load failed:", err))
-            .finally(() => { if (!cancelled) { setNewsLoading(false); setNewsReadyTicker(activeTicker); } });
+        Promise.allSettled([loadCompanyNews(activeTicker, 15), loadLatestNewsScan(activeTicker)])
+            .then(([events, scan]) => {
+                if (cancelled) return;
+                if (events.status === "fulfilled") setCompanyNews(events.value);
+                if (scan.status === "fulfilled") setNewsScan(scan.value);
+                setNewsFailures({ articles: events.status === "rejected", scan: scan.status === "rejected" });
+                setNewsLoading(false);
+                setNewsReadyTicker(activeTicker);
+            });
         return () => { cancelled = true; };
     }, [activeTicker, user]);
 
@@ -1197,7 +1203,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                                 onSegmentManualHeaderEdit={handleSegmentManualHeaderEdit}
                             />
                             <PerShareTable data={perShareData} loading={dataLoading} />
-                            <CompanyNewsSection ticker={activeTicker} rows={companyNews} scan={newsScan} loading={newsLoading} />
+                            <CompanyNewsSection ticker={activeTicker} rows={companyNews} scan={newsScan}
+                                loading={newsLoading || newsReadyTicker !== activeTicker} failures={newsFailures} />
                             {/* 受注KPIセクション: ORDER KPI / EDINET受注 切替 */}
                             <div className="order-kpi-section">
                                 <div className="order-kpi-section-header">

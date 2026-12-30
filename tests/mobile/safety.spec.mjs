@@ -15,6 +15,35 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('#ticker-input')).toBeEnabled();
 });
 
+test('news retrieval failure is not an empty result and clears on navigation', async ({ page }) => {
+  const section = page.locator('.company-news-section');
+  await page.evaluate(() => Object.assign(window.viewerFixture, { failNews: true, scan: 'completed' }));
+  await search(page, '4180');
+  await expect(section).toContainText('ニュースを取得できません');
+  await expect(section).toContainText('最終ニュースチェック');
+  await expect(section).not.toContainText('ニュースはまだありません');
+  await page.evaluate(() => Object.assign(window.viewerFixture, { failNews: false, scan: null }));
+  await search(page, '4720');
+  await waitForPl(page, '4720', '5,621');
+  await expect(section).toContainText('ニュースはまだありません');
+  await expect(section).not.toContainText('取得できません');
+  await expect(section).not.toContainText('最終ニュースチェック');
+});
+
+test('scan failure and unavailable scan metadata preserve independent headlines', async ({ page }) => {
+  const section = page.locator('.company-news-section');
+  await page.evaluate(() => Object.assign(window.viewerFixture, { article: true, scan: 'failed' }));
+  await search(page, '4180');
+  await expect(section).toContainText('確認記事 4180');
+  await expect(section).toContainText('ニュースチェックに失敗');
+  await expect(section).not.toContainText('新規ニュース 0件');
+  await page.evaluate(() => { window.viewerFixture.failScan = true; });
+  await search(page, '4720');
+  await expect(section).toContainText('確認記事 4720');
+  await expect(section).toContainText('チェック状況を取得できません');
+  await expect(section).not.toContainText('確認記事 4180');
+});
+
 test('a cached company reloads market, per-share and actions including the new price', async ({ page }) => {
   await search(page, '4180');
   await waitForPl(page, '4180', '43,737');

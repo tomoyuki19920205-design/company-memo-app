@@ -84,6 +84,6 @@ export async function loadLatestNewsScan(ticker: string): Promise<LatestNewsScan
         .select("scan_run_id,ticker,checked_at,status,items_found,sources_checked_count")
         .eq("ticker", normalized)
         .maybeSingle();
-    if (error) return null;
+    if (error) throw new Error("ニュースのチェック状況を取得できませんでした");
     return data as LatestNewsScanRun | null;
 }

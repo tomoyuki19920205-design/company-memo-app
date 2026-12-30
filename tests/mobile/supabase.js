@@ -109,6 +109,14 @@ function query(table) {
       let rows = tables[table] ?? [];
       if (scenario) {
         scenario.requests.push([table, target]);
+        if (table === 'api_authorized_news_events_with_precision') {
+          if (scenario.failNews) return resolve({data:null, error:{message:'fixture news failure'}});
+          if (scenario.article) rows = [{ticker:target, event_id:'test', tags:[], headline:'確認記事 ' + target, published_at:date, source_url:null}];
+        }
+        if (table === 'api_authorized_news_scan_runs') {
+          if (scenario.failScan) return resolve({data:null, error:{message:'fixture scan failure'}});
+          if (scenario.scan) rows = [{ticker:target, checked_at:date, status:scenario.scan, items_found:0}];
+        }
         if (table === 'market_data') rows = [{ ...tables.market_data[0], ticker: target, close: scenario.price }];
         if (table === 'company_kpi_values' && operation === 'upsert') {
           for (const row of [payload].flat()) scenario.kpiWrites.push(row.ticker);
