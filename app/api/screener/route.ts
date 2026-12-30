@@ -1,3 +1,4 @@
+import { csv, finite } from "@/lib/screener-parameters";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
@@ -20,14 +21,6 @@ const PBR_CACHE_TTL_MS = 5 * 60 * 1000;
 type PbrCacheEntry = { sourceKey: string; pbr: number | null; expiresAt: number };
 const pbrCache = new Map<string, PbrCacheEntry>();
 
-function finite(value: string | null): number | null {
-    if (value === null || value.trim() === "") return null;
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-}
-function csv(value: string | null): string[] {
-    return (value ?? "").split(",").map((item) => item.trim()).filter(Boolean);
-}
 function chunks<T>(values: T[], size: number): T[][] {
     return Array.from({ length: Math.ceil(values.length / size) }, (_, index) =>
         values.slice(index * size, (index + 1) * size),
@@ -67,12 +60,10 @@ export async function GET(request: NextRequest) {
     const ascending = params.get("direction") === "asc";
     const pbrRange = parsePbrRange(params);
 
-    // Preserve the established database-paginated path when PBR is not requested.
-    // PBR is absent from the nightly snapshot, so only the opt-in branch below
-    // loads canonical Viewer inputs for every matching ticker.
-    const needsPbr = pbrRange.active || requested.includes("pbr") || sort === "pbr";
-    if (!needsPbr) {
-        let query = supabase.from("screener_metrics_current").select(selected.join(","), { count: "exact" });
+    // Keep filter order and inclusive bounds identical in both pagination paths.
+    const snapshotQuery = (withCount: boolean) => {
+        let query = supabase.from("screener_metrics_current")
+            .select(selected.join(","), withCount ? { count: "exact" } : {});
         for (const key of SNAPSHOT_METRIC_KEYS) {
             const minimum = finite(params.get(`${key}_min`));
             const maximum = finite(params.get(`${key}_max`));
@@ -85,6 +76,15 @@ export async function GET(request: NextRequest) {
         }
         for (const key of BOOLEAN_FILTERS) if (params.get(key) === "true") query = query.eq(key, true);
         if (params.get("exclude_stale") === "true") query = query.eq("price_status", "current");
+        return query;
+    };
+
+    // Preserve the established database-paginated path when PBR is not requested.
+    // PBR is absent from the nightly snapshot, so only the opt-in branch below
+    // loads canonical Viewer inputs for every matching ticker.
+    const needsPbr = pbrRange.active || requested.includes("pbr") || sort === "pbr";
+    if (!needsPbr) {
+        const query = snapshotQuery(true);
         const from = (page - 1) * pageSize;
         const { data, error, count } = await query.order(sort, { ascending, nullsFirst: false }).range(from, from + pageSize - 1);
         if (error) return NextResponse.json({ error: error.message }, { status: 500 });
@@ -94,19 +94,7 @@ export async function GET(request: NextRequest) {
     try {
         const dbSort = sort === "pbr" ? "market_cap" : sort;
         const candidateRows = await collectAllPages<ScreenerRow>(async (from, to) => {
-            let query = supabase.from("screener_metrics_current").select(selected.join(","));
-            for (const key of SNAPSHOT_METRIC_KEYS) {
-                const minimum = finite(params.get(`${key}_min`));
-                const maximum = finite(params.get(`${key}_max`));
-                if (minimum !== null) query = query.gte(key, minimum);
-                if (maximum !== null) query = query.lte(key, maximum);
-            }
-            for (const [parameter, column] of [["markets", "market_code"], ["sectors17", "sector17_code"], ["sectors33", "sector33_code"]] as const) {
-                const values = csv(params.get(parameter));
-                if (values.length) query = query.in(column, values);
-            }
-            for (const key of BOOLEAN_FILTERS) if (params.get(key) === "true") query = query.eq(key, true);
-            if (params.get("exclude_stale") === "true") query = query.eq("price_status", "current");
+            const query = snapshotQuery(false);
             const { data, error } = await query
                 .order(dbSort, { ascending: sort === "pbr" ? true : ascending, nullsFirst: false })
                 .order("ticker", { ascending: true })

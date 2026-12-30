@@ -1,3 +1,4 @@
+import { finite } from "./screener-parameters";
 import { calculateValuation } from "./valuation";
 import type { ScreenerRow } from "./screener";
 import type { CorporateActionRecord, MarketDataRecord, PerShareRecord } from "@/types/market-data";
@@ -21,12 +22,6 @@ export type CorporateActionSourceRow = {
     date: string;
     adj_factor: number | string | null;
 };
-
-function finite(value: string | null): number | null {
-    if (value === null || value.trim() === "") return null;
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-}
 
 export function parsePbrRange(params: URLSearchParams): PbrRange {
     const min = finite(params.get("pbr_min"));
