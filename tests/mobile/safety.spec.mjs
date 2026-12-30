@@ -118,3 +118,26 @@ test('focus during a pending load cannot issue a parallel PL refresh',async ({pa
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
   await expect.poll(()=>page.evaluate(()=>window.viewerFixture.requests.filter(([t])=>t==='api_latest_financials_canonical').length)).toBe(2);
 });
+
+test('one complete memo read preserves the wide manual table', async ({page})=>{
+  await page.evaluate(()=>sessionStorage.setItem('testGrids',JSON.stringify([
+    {ticker:'4180',period:'__manual_pl_cum__',quarter:'MANUAL',grid_json:[['1','2','343']]},
+    {ticker:'4180',period:'__manual_segment_manual_headers__',quarter:'MANUAL_HEADER',grid_json:[['first','second','third']]}
+  ])));
+  await page.reload();
+  await search(page,'4180');
+  await waitForPl(page,'4180','43,737');
+  await expect(page.locator('[data-formula-sheet="PCUM"][data-formula-row="0"][data-formula-col="2"]')).toHaveText('343');
+  expect(await page.evaluate(()=>window.viewerFixture.requests.filter(([t])=>t==='company_memo_grids').length)).toBe(1);
+});
+
+test('unavailable memo data is not an empty editable manual table', async ({page})=>{
+  await page.evaluate(()=>{window.viewerFixture.offline=true});
+  await search(page,'4180');
+  await waitForPl(page,'4180','43,737');
+  await expect(page.getByText(/メモを取得できません/)).toBeVisible();
+  await page.evaluate(()=>{window.viewerFixture.offline=false});
+  await search(page,'4720');
+  await waitForPl(page,'4720','5,621');
+  await expect(page.getByText(/メモを取得できません/)).toHaveCount(0);
+});

@@ -7,7 +7,7 @@ import React, {
 import { BoundedCache } from "@/lib/bounded-cache";
 import { usePlMemoWriter } from "@/hooks/usePlMemoWriter";
 import { useViewerUndo } from "@/hooks/useViewerUndo";
-import { buildMemoMap, buildManualTableMemos, EMPTY_MANUAL_MEMOS, type ManualTableMemos, type MemoMapType } from "@/lib/viewer-memo-model";
+import { buildManualTableMemos, EMPTY_MANUAL_MEMOS, type ManualTableMemos, type MemoMapType } from "@/lib/viewer-memo-model";
 import TickerHeader from "@/components/TickerHeader";
 import FinancialsTable from "@/components/FinancialsTable";
 import ForecastTable from "@/components/ForecastTable";
@@ -22,12 +22,10 @@ import { normalizePerShareRowsForDisplay } from "@/lib/per-share-adjustment";
 import CompanyNewsSection from "@/components/CompanyNewsSection";
 import { createSupabaseBrowser } from "@/lib/supabase-browser";
 import {
-    loadAllGridMemos,
+    loadViewerMemos,
     normalizeTicker,
     saveManualTableMemo,
-    loadManualTableMemos,
     saveSegmentManualHeaders,
-    loadSegmentManualHeaders,
     DEFAULT_SEGMENT_MANUAL_HEADERS,
     type ManualTableType,
 } from "@/lib/memo-api";
@@ -172,6 +170,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const [segmentManualHeaders, setSegmentManualHeaders] = useState<string[]>([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
     const [status, setStatus] = useState<AppStatus>("idle");
     const [dataLoading, setDataLoading] = useState(false);
+    const [memoRead, setMemoRead] = useState<"pending" | "ready" | "failed">("pending");
     const [missingStatus, setMissingStatus] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
 
@@ -320,7 +319,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // Keep an open PL current after a guidance revision or a 2Q actual filing.
     // Only the active, visible ticker is refreshed; ticker navigation also
     // performs its normal fresh fetch through handleLoad below.
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (!activeTicker || !user || dataLoading) return;
         const ticker = activeTicker;
         let cancelled = false;
@@ -379,6 +378,8 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setErrorMsg("");
         memoMapRef.current = {};
         setGeneration(currentRequestId);
+        setMemoRead("pending");
+        setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
         setActiveTicker(ticker);
         setSelectedPeriod("");
         setSelectedQuarter("");
@@ -522,16 +523,14 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
 
         // Both paths refresh editable data with the same request guards.
         const [
-            kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult, manualMemosResult, segManualHeadersResult
+            kpiResult, memosResult, segmentResult, kpiDefsResult, kpiValsResult, orderKpisResult
         ] = await Promise.allSettled([
             loadKpiData(ticker),
-            loadAllGridMemos(ticker),
+            loadViewerMemos(ticker),
             loadSegmentData(ticker),
             loadKpiDefinitions(ticker),
             loadKpiValues(ticker),
             loadOrderKpis(ticker),
-            loadManualTableMemos(ticker),
-            loadSegmentManualHeaders(ticker),
         ]);
 
         if (loadRequestIdRef.current !== currentRequestId) return;
@@ -559,23 +558,19 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
         setResolvedSegments(resolved);
 
         if (memosResult.status === "fulfilled") {
-            // Cached financials may become interactive before the initial memo request completes.
-            setMemoMap(previous => ({ ...buildMemoMap(memosResult.value), ...previous }));
+            const { grids, manual, headers } = memosResult.value;
+            setMemoMap(previous => ({ ...grids, ...previous }));
+            const loaded = buildManualTableMemos(manual);
+            plMemoSaveCacheRef.current.set(ticker, loaded);
+            setManualTableMemos(loaded);
+            setSegmentManualHeaders(headers);
+            setMemoRead("ready");
+        } else {
+            setMemoRead("failed");
         }
         if (kpiDefsResult.status === "fulfilled") setKpiDefs(kpiDefsResult.value);
         if (kpiValsResult.status === "fulfilled") setKpiValues(kpiValsResult.value);
         setOrderKpis(orderKpisResult.status === "fulfilled" ? orderKpisResult.value : []);
-
-        if (manualMemosResult.status === "fulfilled") {
-            const loaded = buildManualTableMemos(manualMemosResult.value);
-            plMemoSaveCacheRef.current.set(ticker, loaded);
-            setManualTableMemos(loaded);
-        }
-        if (segManualHeadersResult.status === "fulfilled") {
-            setSegmentManualHeaders(segManualHeadersResult.value);
-        } else {
-            setSegmentManualHeaders([...DEFAULT_SEGMENT_MANUAL_HEADERS]);
-        }
 
         loadRejectedOrderKpis(ticker)
             .then(res => { if (loadRequestIdRef.current === currentRequestId) setRejectedKpis(res); })
@@ -667,6 +662,13 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // ============================================================
     // 手入力メモ専用行 — 編集ハンドラ
     // ============================================================
+    const manualWritable = useCallback(() => {
+        if (!isCurrent()) return false;
+        if (memoRead === "ready") return true;
+        setErrorMsg("手入力メモの読込が完了していないため保存できません。再読み込みしてください。");
+        return false;
+    }, [isCurrent, memoRead]);
+
     const handleManualTableMemoEdit = useCallback(
         async (
             tableType: ManualTableType,
@@ -674,7 +676,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             colIdx: number,
             value: string,
         ) => {
-            if (!isCurrent()) return;
+            if (!manualWritable()) return;
             const curMemos = manualTableMemosRef.current;
             const prevGrid = curMemos[tableType];
             const prevGridCopy = prevGrid.map((r) => [...r]);
@@ -699,7 +701,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setErrorMsg(`手入力メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, pushUndo, isCurrent]
+        [activeTicker, pushUndo, isCurrent, manualWritable]
     );
 
     // ============================================================
@@ -707,7 +709,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     // ============================================================
     const handleSegmentManualHeaderEdit = useCallback(
         async (colIdx: number, value: string) => {
-            if (!isCurrent()) return;
+            if (!manualWritable()) return;
             const prevHeaders = [...segmentManualHeaders];
             const newHeaders = [...segmentManualHeaders];
             newHeaders[colIdx] = value;
@@ -721,13 +723,13 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setErrorMsg(`ヘッダー保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, segmentManualHeaders, isCurrent]
+        [activeTicker, segmentManualHeaders, isCurrent, manualWritable]
     );
 
     /** segment_manual ペースト用バッチアップデート */
     const handleManualTableMemoGridUpdate = useCallback(
         async (tableType: ManualTableType, newGrid: string[][]) => {
-            if (!isCurrent()) return;
+            if (!manualWritable()) return;
 
             const curMemos = manualTableMemosRef.current;
             const prevGrid = curMemos[tableType] ?? [];
@@ -742,7 +744,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setErrorMsg(`手入力メモ保存失敗: ${err instanceof Error ? err.message : String(err)}`);
             }
         },
-        [activeTicker, isCurrent]
+        [activeTicker, isCurrent, manualWritable]
     );
 
     // ---- 企業マスタ lazy load ----
@@ -846,6 +848,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
     const handlePlMemoBatchEdit = useCallback(async (edits: PlMemoEdit[]) => {
         const ticker = activeTicker;
         if (!isCurrent()) throw new Error("銘柄が選択されていません");
+        if (!manualWritable()) throw new Error("手入力メモの取得未完了");
         for (const tableType of ["pl_cum", "pl_q"] as const) {
             const subset = edits.filter(edit => edit.tableType === tableType);
             if (!isCurrent()) return;
@@ -865,7 +868,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 setManualTableMemos(previous => ({ ...previous, [tableType]: grid }));
             }
         }
-    }, [activeTicker, isCurrent]);
+    }, [activeTicker, isCurrent, manualWritable]);
 
     const memoWriter = usePlMemoWriter({
         userId: user?.id, ticker: activeTicker, generation, map: memoMapRef, show: setMemoMap,
@@ -1115,6 +1118,9 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                 onRequestMaster={handleRequestMaster}
             />
 
+            {memoRead === "failed" && activeTicker && <div role="status" className="error-bar">
+                メモを取得できませんでした。手入力表の保存を停止しました。再読み込みしてください。
+            </div>}
             {missingStatus && <div role="status" className="error-bar">
                 2Q予想の公表状態を取得できませんでした。再読み込みしてください。
             </div>}

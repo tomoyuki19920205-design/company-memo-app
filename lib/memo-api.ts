@@ -417,3 +417,44 @@ export async function loadSegmentManualHeaders(
         return [...DEFAULT_SEGMENT_MANUAL_HEADERS];
     }
 }
+
+// The three Viewer surfaces share the same ticker and must see the same snapshot.
+// Keep the legacy independent readers for callers outside CompanyViewer.
+export async function loadViewerMemos(ticker: string) {
+    const t = normalizeTicker(ticker);
+    if (!t) throw new Error("銘柄が選択されていません");
+    const client = createSupabaseBrowser();
+    const grids: Record<string, GridData> = {};
+    const manual: Record<ManualTableType, GridData | null> = {
+        pl_cum: null, pl_q: null, segment_cum: null, segment_q: null, segment_manual: null,
+    };
+    const headers = [...DEFAULT_SEGMENT_MANUAL_HEADERS];
+    const seen = new Set<string>();
+    let total: number | undefined;
+    do {
+        const start = seen.size;
+        const { data, count, error } = await client.from("company_memo_grids")
+            .select("period,quarter,grid_json", { count: "exact" }).eq("ticker", t)
+            .order("period").order("quarter").range(start, start + 499);
+        if (error || !data || count == null || (total !== undefined && total !== count) ||
+            (start < count && !data.length)) throw new Error("メモ取得未完了");
+        total = count;
+        for (const row of data) {
+            const key = row.period + "|" + row.quarter;
+            if (seen.has(key) || !Array.isArray(row.grid_json)) throw new Error("メモ形式不一致");
+            seen.add(key);
+            if (row.quarter === SEGMENT_MANUAL_HEADER_QUARTER && row.period === SEGMENT_MANUAL_HEADER_PERIOD) {
+                const names = row.grid_json[0];
+                if (Array.isArray(names)) headers.forEach((value, i) => { headers[i] = names[i] ?? value; });
+            } else if (row.quarter === "MANUAL") {
+                const type = (Object.keys(MANUAL_TABLE_KEYS) as ManualTableType[])
+                    .find(type => MANUAL_TABLE_KEYS[type].period === row.period);
+                if (type) manual[type] = row.grid_json;
+            } else {
+                grids[key] = resizeGrid(row.grid_json);
+            }
+        }
+    } while (seen.size < total);
+    if (seen.size !== total) throw new Error("メモ件数不一致");
+    return { grids, manual, headers };
+}

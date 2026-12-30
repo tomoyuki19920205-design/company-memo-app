@@ -160,7 +160,7 @@ function query(table) {
         if (operation === 'delete') tables[table] = rows = rows.filter(row => !predicates.every(predicate => predicate(row)));
         rows = rows.filter(row => predicates.every(predicate => predicate(row)));
       }
-      const finish = () => resolve({ data: single ? (rows[0] ?? null) : rows, error: null });
+      const finish = () => resolve({ count: rows.length, data: single ? (rows[0] ?? null) : rows, error: null });
       if (scenario && target && scenario.pause === target && table === 'api_latest_financials_canonical') {
         scenario.release = finish;
         return;
