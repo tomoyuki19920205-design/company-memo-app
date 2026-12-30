@@ -1,4 +1,4 @@
-import { calculateValuation } from "./viewer-api";
+import { calculateValuation } from "./valuation";
 import type { ScreenerRow } from "./screener";
 import type { CorporateActionRecord, MarketDataRecord, PerShareRecord } from "@/types/market-data";
 
