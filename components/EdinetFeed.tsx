@@ -243,6 +243,7 @@ type Health = {
   oldest?: string;
   pending: number;
   review: number;
+  conflicts?: string[];
   running: boolean;
   retry_at?: string;
 };
@@ -321,6 +322,11 @@ export function InvestorManager() {
             未処理 {h.pending}件 ・ 要確認 {h.review}件
             {h.oldest &&
               " ・ 最長 " + Math.max(0, Math.floor((Date.now() - Date.parse(h.oldest)) / 60000)) + "分待ち"}
+            {!!h.conflicts?.length && (
+              <div role="alert">
+                初期登録を保留しています。氏名・コード・履歴を確認してください（{h.conflicts.join("、")}）
+              </div>
+            )}
             {problem && (
               <div role="alert">
                 {reasons[problem] ?? "要確認"} {h.retry_at && "再試行 " + stamp(h.retry_at)}
@@ -392,7 +398,7 @@ export function InvestorManager() {
           .map((p) => (
             <div className="investor-line" key={p.id}>
               <span>
-                {p.name} {p.code} ・ {p.status === "active" ? "監視中" : "停止中"}
+                {p.name} {p.code ?? "氏名一致"} ・ {p.status === "active" ? "監視中" : "停止中"}
               </span>
               {state.admin && (
                 <>

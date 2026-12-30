@@ -6,7 +6,7 @@ const reply = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "private, no-store", Vary: "Cookie" } });
 const disabled = () => process.env.EDINET_ENABLED !== "1";
 async function management({ db, admin }: Access) {
-  const [people, monitor, pending, review, issue] = await Promise.all([
+  const [people, monitor, pending, review, issue, conflicts] = await Promise.all([
     scan<Investor>((i) =>
       db
         .from("edinet_investors")
@@ -39,6 +39,7 @@ async function management({ db, admin }: Access) {
       .order("submitted", { ascending: false })
       .limit(1)
       .throwOnError(),
+    db.from("edinet_seed_log").select("original_name").eq("disposition", "review").throwOnError(),
   ]);
   return reply({
     people,
@@ -46,7 +47,8 @@ async function management({ db, admin }: Access) {
     health: {
       ...monitor.data,
       pending: pending.count,
-      review: review.count,
+      review: (review.count ?? 0) + (conflicts.data?.length ?? 0),
+      conflicts: conflicts.data?.map((row) => row.original_name),
       oldest: pending.data?.[0]?.submitted,
       problem: issue.data?.[0]?.issue,
       running: process.env.EDINET_MONITOR_ENABLED === "1",

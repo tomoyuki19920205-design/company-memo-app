@@ -107,3 +107,58 @@ test("shared settings add, edit, pause, resume, delete and re-add", async ({ pag
   await act("追加");
   await expect(dialog).toContainText("監視中");
 });
+
+test("nine DB registrations and nine synthetic annual reports are shared by alerts and NEWS", async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  const { expected, legacy, people, report, v2, windows } = await import("../edinet-fixture.ts");
+  const db = await legacy();
+  try {
+    await db.exec(v2);
+    const investors = await people(db);
+    const periods = await windows(db);
+    const { lease, revision } = (await db.query("select * from edinet_claim(gen_random_uuid())")).rows[0];
+    for (const [index, name] of expected.entries()) {
+      const { meta, snapshot, cards } = report(periods, [name], index + 1);
+      await db.query("select edinet_enqueue($1,$2)", [lease, JSON.stringify([meta])]);
+      await db.query("select edinet_finish($1,$2,$3,$4,$5,'done',null,$6)", [
+        lease,
+        revision,
+        meta.doc,
+        String(9000 + index),
+        JSON.stringify(snapshot),
+        JSON.stringify(cards),
+      ]);
+    }
+    const items = (
+      await db.query(
+        "select 'edinet:'||id as id,ticker,submitted,detected,payload,false is_read,false is_starred,'架空企業' company from edinet_events where visible order by id",
+      )
+    ).rows;
+    expect(items).toHaveLength(9);
+    await page.route("**/api/edinet*", (route) =>
+      route.fulfill({
+        json: route.request().url().includes("manage")
+          ? { people: investors, admin: true, health: { running: false, review: 0, pending: 0 } }
+          : { items },
+      }),
+    );
+    await page.goto("/?screen=tdnet");
+    await page.getByRole("button", { name: "投資家管理" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText(/・ 監視中/)).toHaveCount(9);
+    for (const name of expected) await expect(dialog).toContainText(name);
+    await expect(dialog).toContainText("片山晃 E31109");
+    await dialog.getByRole("button", { name: "閉じる" }).click();
+    await page.getByRole("combobox", { name: "通知の分類" }).selectOption("investor");
+    for (const item of items)
+      await expect(page.locator('[data-investor-id="' + item.id + '"]')).toContainText(item.payload.name);
+    await page.goto("/?screen=news");
+    await expect(page.locator("[data-investor-id]")).toHaveCount(9);
+    for (const item of items)
+      await expect(page.locator('[data-investor-id="' + item.id + '"]')).toContainText(item.payload.name);
+  } finally {
+    await db.close();
+  }
+});
