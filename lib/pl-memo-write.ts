@@ -10,8 +10,23 @@ export type Draft = {
 };
 export const rowKey = (row: Pick<Draft, "period" | "quarter">) => row.period + "|" + row.quarter;
 
-export function groupEdits(edits: Edit[], map: MemoMapType): Draft[] {
-    const rows = new Map<string, Draft>();
+// The displayed draft is separate from the last verified server snapshot.
+export function previewEdits(map: MemoMapType, rows: Draft[]): MemoMapType {
+    if (!rows.length) return map;
+    const preview = { ...map };
+    for (const row of rows) {
+        const key = rowKey(row);
+        const grid = [...(preview[key] ?? [])];
+        grid[0] = [...(grid[0] ?? [])];
+        for (const cell of row.cells) grid[0][cell.col] = cell.value;
+        preview[key] = grid;
+    }
+    return preview;
+}
+
+export function groupEdits(edits: Edit[], map: MemoMapType, queued: Draft[] = []): Draft[] {
+    // Preserve the first observed value even if a different cell refreshes the row.
+    const rows = new Map(queued.map(row => [rowKey(row), row]));
     for (const { period, quarter, colIdx, value } of edits) {
         const key = rowKey({ period, quarter });
         const row: Draft = rows.get(key) ?? { period, quarter, cells: [], state: "未送信" };

@@ -70,6 +70,131 @@ test('same account re-login invalidates history', async ({page}) => {
 });
 const retry = page => page.getByRole('button',{name:'未保存メモを再試行'});
 const attempts = page => page.evaluate(()=>window.viewerFixture.attempts);
+const hold = page => page.evaluate(() => { window.viewerFixture.delayWrite = true; });
+const release = page => page.evaluate(() => {
+  window.viewerFixture.delayWrite = false;
+  window.viewerFixture.releaseWrite();
+});
+const saved = page => page.evaluate(() => JSON.parse(sessionStorage.testGrids || '[]').map(r => r.grid_json[0]));
+test('rapid memo edits drain automatically, including a revert and other rows', async ({page}) => {
+  await hold(page);
+  await paste(page,'first');
+  await page.waitForFunction(() => !!window.viewerFixture.releaseWrite);
+  await paste(page,'next\tB\nother');
+  await paste(page,'last');
+  await release(page);
+  await expect.poll(() => saved(page), {timeout:2500}).toEqual([['last','B'],['other','']]);
+  await expect(retry(page)).toHaveCount(0);
+  await page.evaluate(() => { window.viewerFixture.releaseWrite = null; });
+  await hold(page);
+  await paste(page,'temporary');
+  await page.waitForFunction(() => !!window.viewerFixture.releaseWrite);
+  await paste(page,'last');
+  await release(page);
+  await expect.poll(async () => (await saved(page)).at(-1)).toEqual(['last','B']);
+  await expect(retry(page)).toHaveCount(0);
+});
+test('rapid formula bar typing keeps the latest text through a slow response', async ({page}) => {
+  await hold(page);
+  await cells(page).first().click();
+  await page.keyboard.press('Escape');
+  const bar = page.locator('.pl-section .formula-bar-input');
+  await bar.fill('先');
+  await page.waitForFunction(() => !!window.viewerFixture.releaseWrite);
+  await bar.pressSequentially('abc');
+  await expect(bar).toHaveValue('先abc', {timeout:1500});
+  await release(page);
+  await expect.poll(() => saved(page)).toEqual([['先abc','']]);
+  await expect(bar).toHaveValue('先abc');
+  await expect(retry(page)).toHaveCount(0);
+  expect(await attempts(page)).toHaveLength(2);
+});
+test('IME preedit stays local until conversion ends and blur flushes the final draft', async ({page}) => {
+  await cells(page).first().click();
+  await page.keyboard.press('Escape');
+  const bar = page.locator('.pl-section .formula-bar-input');
+  await bar.focus();
+  await bar.evaluate(el => {
+    el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+    const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;
+    set.call(el,'かぶ');
+    el.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+  });
+  await expect(bar).toHaveValue('かぶ');
+  await page.waitForTimeout(600); // longer than the idle save interval
+  expect(await attempts(page)).toHaveLength(0);
+  await bar.evaluate(el => {
+    const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;
+    set.call(el,'株');
+    el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'株'}));
+    el.blur();
+  });
+  await expect.poll(() => saved(page)).toEqual([['株','']]);
+  expect(await attempts(page)).toHaveLength(1);
+});
+test('rapid saves, failure details and retry never move the table', async ({page}) => {
+  await page.setViewportSize({width:1424,height:971});
+  // The standalone fixture can scroll the document to focus the cell. Measure
+  // the table inside its viewer, as in the fixed-height alerts pane.
+  await page.locator('.company-viewer-panel').evaluate(el => { el.style.height = '100vh'; });
+  const top = () => page.locator('.company-viewer-scroll-body').evaluate(el =>
+    el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top);
+  const y = await top();
+  await hold(page);
+  await paste(page,'first');
+  await page.waitForFunction(() => !!window.viewerFixture.releaseWrite);
+  expect(await top()).toBe(y);
+  await release(page);
+  await expect(cells(page).first()).toHaveText('first');
+  await page.evaluate(() => { window.viewerFixture.reject = [2]; });
+  await paste(page,'second');
+  await expect(retry(page)).toBeEnabled();
+  expect(await top()).toBe(y);
+  await page.locator('summary').filter({hasText:'未保存'}).click();
+  expect(await top()).toBe(y);
+  await retry(page).click();
+  await expect(cells(page).first()).toHaveText('second');
+  expect(await top()).toBe(y);
+});
+test('rapid inline edit followed by a direct click into the other column', async ({page}) => {
+  await cells(page).first().click();
+  const editor = page.locator('.pl-section .memo-inline-textarea');
+  await editor.fill('左');
+  await cells(page).nth(1).click();
+  await expect(cells(page).nth(1).locator('textarea')).toBeFocused();
+  await editor.fill('右');
+  await editor.press('Enter');
+  await expect.poll(() => saved(page),{timeout:2000}).toEqual([['左','右']]);
+});
+test('prior session drafts survive reload without silently replacing newer text', async ({page}) => {
+  await page.evaluate(() => { window.viewerFixture.reject = [1]; });
+  await paste(page,'older draft');
+  await expect(retry(page)).toBeEnabled();
+  await paste(page,'verified');
+  await expect.poll(() => saved(page)).toEqual([['verified','']]);
+  await page.reload();
+  await select(page,'4180');
+  await retry(page).click();
+  await page.locator('summary').filter({hasText:'未保存'}).click();
+  await expect(page.locator('.memo-draft')).toContainText('older draft');
+  await expect(cells(page).first()).toHaveText('verified');
+  await page.getByRole('button',{name:'保存先を採用してこの行の下書きを破棄'}).click();
+  await expect(retry(page)).toHaveCount(0);
+  expect(await attempts(page)).toHaveLength(0);
+});
+test('rapid queued edits never overwrite a competing change', async ({page}) => {
+  await hold(page);
+  await paste(page,'one');
+  await page.waitForFunction(() => !!window.viewerFixture.releaseWrite);
+  await paste(page,'two');
+  await page.evaluate(() => { window.viewerFixture.concurrent = {col:0}; });
+  await release(page);
+  await expect(retry(page)).toBeEnabled();
+  await expect(cells(page).first()).toHaveText('other');
+  await page.locator('summary').filter({hasText:'未保存'}).click();
+  await expect(page.locator('.memo-draft')).toContainText('two');
+  await expect(page.locator('.memo-draft')).toContainText('競合');
+});
 for (const rejected of [[1],[2],[3],[1,2,3]]) {
   test('partial failure persists only unsaved rows ' + rejected.join(','), async ({page}) => {
     await page.evaluate(reject=>window.viewerFixture.reject=reject,rejected);

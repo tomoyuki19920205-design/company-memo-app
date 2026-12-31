@@ -115,7 +115,7 @@ test('memo paste is scoped by ticker, reloads and rolls back a rejected save', a
   await expect(first).toContainText('test-first');
   await page.evaluate(() => { window.viewerFixture.failSave = true; });
   await paste('test-rejected');
-  await expect(page.getByText(/一部メモの保存に失敗/)).toBeVisible();
+  await expect(page.getByText('メモ未保存 1件')).toBeVisible();
   await expect(first).toContainText('test-first');
   expect(await page.evaluate(() => window.viewerFixture.writes)).toEqual([]);
 });

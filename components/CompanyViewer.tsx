@@ -1130,24 +1130,6 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             {missingStatus && <div role="status" className="error-bar">
                 2Q予想の公表状態を取得できませんでした。再読み込みしてください。
             </div>}
-            {memoWriter.pending.length > 0 && (
-                <div role="status" className="error-bar">
-                    {memoWriter.busy ? "メモ保存・照合中" : "一部メモの保存に失敗、または結果未確認"}
-                    {memoWriter.temporary && "（この画面のみ退避。再読込で消える可能性があります）"}
-                    {!memoWriter.busy && <>
-                        <details>
-                            <summary>未保存 {memoWriter.pending.length}行（競合時は上書きしません）</summary>
-                            {memoWriter.pending.map((r, i) => <div key={i}>
-                                {r.period} {r.quarter} {r.state} {r.cells.map(c => (c.col ? "B" : "A") + " " + c.value).join(" / ")}
-                                {r.state === "競合" && <button type="button"
-                                    onClick={() => memoWriter.discardConflict(r)}>保存先を採用してこの行の下書きを破棄</button>}
-                            </div>)}
-                        </details>
-                        <button type="button" disabled={dataLoading} onClick={memoWriter.retry}>未保存メモを再試行</button>
-                    </>}
-                </div>
-            )}
-
             {/* 同時閲覧ユーザー表示 */}
             {viewers.length > 0 && (
                 <div className="presence-bar">
@@ -1164,6 +1146,24 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
             )}
             </div>
 
+            {memoWriter.busy ? (
+                <div className="memo-notice memo-saving">メモ保存中…</div>
+            ) : memoWriter.pending.length > 0 && (
+                <div className="memo-notice">
+                    <details>
+                        <summary><span role="status">メモ未保存 {memoWriter.pending.length}件</span></summary>
+                        <div>競合時は保存先を上書きしません。</div>
+                        {memoWriter.pending.map((r, i) => <div className="memo-draft" key={i}>
+                            <strong>{r.period} {r.quarter} · {r.state}</strong>
+                            {r.cells.map(c => <div key={c.col}>メモ{c.col ? "B" : "A"}　{c.value || "（空欄）"}</div>)}
+                            {r.state === "競合" && <button type="button"
+                                onClick={() => memoWriter.discardConflict(r)}>保存先を採用してこの行の下書きを破棄</button>}
+                        </div>)}
+                    </details>
+                    <button type="button" aria-label="未保存メモを再試行" disabled={dataLoading} onClick={memoWriter.retry}>再試行</button>
+                    {memoWriter.temporary && <div>この画面のみ退避。再読込で消える可能性があります。</div>}
+                </div>
+            )}
             <div className="company-viewer-scroll-body" ref={scrollBodyRef}>
             {!activeTicker && status === "idle" && (
                 <div className="placeholder">企業コードを入力して「読込」を押してください</div>
@@ -1181,8 +1181,9 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                                 selectedPeriod={selectedPeriod}
                                 selectedQuarter={selectedQuarter}
                                 onRowClick={handlePLRowClick}
-                                memoMap={memoMap}
+                                memoMap={memoWriter.preview(memoMap)}
                                 onMemoEdit={memoWriter.edit}
+                                onMemoBlur={memoWriter.flush}
                                 onMemoPaste={memoWriter.paste}
                                 segments={resolvedSegments}
                                 kpiDefs={kpiDefs}

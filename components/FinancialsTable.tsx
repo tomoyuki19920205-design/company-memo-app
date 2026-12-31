@@ -77,7 +77,8 @@ interface FinancialsTableProps {
     selectedQuarter?: string;
     onRowClick?: (period: string, quarter: string) => void;
     memoMap?: MemoMap;
-    onMemoEdit?: (period: string, quarter: string, colIdx: number, value: string) => void;
+    onMemoEdit?: (period: string, quarter: string, colIdx: number, value: string, mode?: "typing" | "composing") => void;
+    onMemoBlur?: () => void;
     onMemoPaste?: (
         rows: { period: string; quarter: string; colIdx: number; value: string }[]
     ) => void;
@@ -298,6 +299,7 @@ function FinancialsTable({
     onRowClick,
     memoMap,
     onMemoEdit,
+    onMemoBlur,
     onMemoPaste,
     segments,
     kpiDefs,
@@ -1588,7 +1590,7 @@ function FinancialsTable({
     }, []);
 
     // フォーミュラバーからの編集
-    const handleFormulaBarChange = useCallback((value: string) => {
+    const handleFormulaBarChange = useCallback((value: string, composing = false) => {
         if (activeCell) {
             if (activeCell.tableId === "pl_cum_manual") {
                 const colIdx = parseInt(activeCell.colKey.replace("col_", ""), 10);
@@ -1606,7 +1608,7 @@ function FinancialsTable({
             const key = activeCell.colKey;
             if ((key === "memo_a" || key === "memo_b") && onMemoEdit) {
                 const colIdx = key === "memo_a" ? 0 : 1;
-                onMemoEdit(row.period, row.quarter, colIdx, value);
+                onMemoEdit(row.period, row.quarter, colIdx, value, composing ? "composing" : "typing");
             } else if (key.startsWith("kpi_") && onKpiValueEdit) {
                 const slot = parseInt(key.split("_")[1]);
                 onKpiValueEdit(row.period, row.quarter, slot, value);
@@ -2728,6 +2730,12 @@ function FinancialsTable({
             onPaste={handleTablePaste}
             onMouseDownCapture={(e) => {
                 const element = e.target as HTMLElement;
+                // Memo cells prevent native mousedown focus. Commit the previous
+                // editor before the next cell starts its own selection.
+                if (e.button === 0 && editingPlMemoCellRef.current &&
+                    element.closest("td.memo-cell:not(.memo-cell-editing)")) {
+                    commitPlMemoEdit();
+                }
                 const reference = element.closest<HTMLElement>("[data-formula-ref]")?.dataset.formulaRef;
                 if (reference && !element.closest('[data-kpi-editor="input"]')) {
                     const [sheet, row, col] = reference.split("|");
@@ -2763,15 +2771,18 @@ function FinancialsTable({
                         className="formula-bar-input"
                         placeholder="セルを選択してください"
                         value={getFormulaBarValue()}
-                        onChange={(e) => handleFormulaBarChange(e.target.value)}
+                        onChange={(e) => handleFormulaBarChange(e.target.value, (e.nativeEvent as InputEvent).isComposing)}
+                        onCompositionEnd={(e) => {
+                            if (activeCell?.colKey === "memo_a" || activeCell?.colKey === "memo_b")
+                                handleFormulaBarChange(e.currentTarget.value);
+                        }}
                         onKeyDown={(e) => {
                             if (e.key === "Escape") {
                                 e.preventDefault();
                                 focusGrid();
                             }
                         }}
-                        onBlur={() => {
-                        }}
+                        onBlur={onMemoBlur}
                         style={{ height: formulaBarHeight }}
                         disabled={!!activeSegCell || (!isPlMemoEditableCell(activeCell) && !isFormulaBarManualCell)}
                     />}
@@ -3413,7 +3424,13 @@ function MemoCellExcelBase({
                                 requestAnimationFrame(() => { ta.selectionStart = ta.selectionEnd = start + 1; });
                                 return;
                             }
-                            if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); e.currentTarget.blur(); return; }
+                            if (e.key === "Enter") {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                // An explicit commit must not be ignored by the initial blur guard.
+                                onCommit();
+                                return;
+                            }
                             if (e.key === "Escape") { e.preventDefault(); onCancel(); return; }
                             e.stopPropagation();
                         }}

@@ -3976,11 +3976,52 @@ body:has(.alerts-layout) {
 
 /* Company Viewer Sticky Header */
 .company-viewer-panel {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
+
+.memo-notice {
+  position: fixed;
+  right: 12px;
+  bottom: 28px;
+  z-index: 55;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  max-width: min(440px, calc(100% - 24px));
+  max-height: 45%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--card-bg, #121820);
+  color: #ffcd75;
+  border: 1px solid #926832;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px #0005;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.alerts-layout .memo-notice { position: absolute; }
+.memo-notice summary { cursor: pointer; padding: 5px 0; }
+.memo-notice button {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+.memo-draft { white-space: pre-wrap; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+.memo-saving {
+  pointer-events: none;
+  color: var(--text-secondary, #b3bfce);
+  border-color: var(--border);
+  animation: memo-saving-delay 1s step-end;
+}
+@keyframes memo-saving-delay { from { opacity: 0; } to { opacity: 1; } }
 
 .company-viewer-sticky-header {
   flex: 0 0 auto;
