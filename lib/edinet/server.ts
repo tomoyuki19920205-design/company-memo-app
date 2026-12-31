@@ -80,8 +80,26 @@ export function change(body: Record<string, unknown>, user: Pick<Access, "id" | 
     (!body.id && body.status !== "active")
   )
     return 400;
+  const extended = body.category !== undefined;
+  if (
+    extended &&
+    (!["individual", "activist", "other"].includes(String(body.category)) ||
+      (body.priority != null && !["S", "A", "B"].includes(String(body.priority))) ||
+      (body.group_id != null && (typeof body.group_id !== "string" || !uuid.test(body.group_id))) ||
+      typeof body.is_group !== "boolean" ||
+      (body.is_group && (body.group_id || code || body.aliases.length)))
+  )
+    return 400;
   return {
     args: {
+      ...(extended
+        ? {
+            p_category: body.category,
+            p_priority: body.priority ?? null,
+            p_group: body.group_id ?? null,
+            p_is_group: body.is_group,
+          }
+        : {}),
       p_id: body.id ?? null,
       p_name: body.name.trim(),
       p_aliases: body.aliases,

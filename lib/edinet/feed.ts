@@ -5,16 +5,29 @@ export type InvestorAlert = FeedItem & {
   disclosed_at: string;
   detected_at: string;
 };
-export function filterInvestors(items: FeedItem[], search: string, filter: string): InvestorAlert[] {
+export type Criteria = { category?: string; priority?: string; signal?: string };
+export function filterInvestors(
+  items: FeedItem[],
+  search: string,
+  filter: string,
+  criteria: Criteria = {},
+): InvestorAlert[] {
   const key = normalize(search).toUpperCase();
   return items
     .filter(
       (i) =>
         (filter !== "unread" || !i.is_read) &&
         (filter !== "starred" || i.is_starred) &&
-        [i.ticker, i.company, i.payload.name, i.payload.title].some((s) =>
-          normalize(s).toUpperCase().includes(key),
-        ),
+        (!criteria.category || (i.payload.category ?? "individual") === criteria.category) &&
+        (!criteria.priority || i.payload.priority === criteria.priority) &&
+        (!criteria.signal || i.payload.signals?.includes(criteria.signal)) &&
+        [
+          i.ticker,
+          i.company,
+          i.payload.name,
+          i.payload.title,
+          ...(i.payload.members ?? []).flatMap((m) => [m.name, m.source ?? "", m.code ?? ""]),
+        ].some((s) => normalize(s).toUpperCase().includes(key)),
     )
     .map((i) => ({
       ...i,

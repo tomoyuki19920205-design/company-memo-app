@@ -1775,6 +1775,7 @@ export default function AlertsPage({ userId, userEmail, activePage = "company", 
             viewerRef.current?.loadTicker(ticker, viewerDestinationForEvent("earnings"));
           }} />
           <div className="alerts-list-controls">
+            {filter==="investor" && investors.filters}
             {investors.error && <div role="alert">{investors.error} <button onClick={investors.retry}>再取得</button></div>}
             {loadError && (
               <div role="alert" style={{ padding: "8px 16px", background: "#542b1c", color: "#fff" }}>

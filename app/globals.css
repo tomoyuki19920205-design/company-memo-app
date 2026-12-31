@@ -4647,6 +4647,11 @@ body:has(.alerts-layout) {
   padding:5px 8px; font:inherit; cursor:pointer; white-space:nowrap;
 }
 .investor-manage { font-size:12px; }
+.investor-filters { padding:4px 8px; flex-wrap:wrap; }
+.investor-dialog select,.investor-filters select { min-width:0; max-width:100%; padding:6px; border:1px solid #496685; color:#eef7ff; background:#0d1928; border-radius:6px; }
+.investor-reason,.investor-priority { color:#a9f4df; background:#163a3d; border-radius:4px; padding:2px 6px; }
+.investor-card section { padding:6px 0; border-top:1px solid #405570; overflow-wrap:anywhere; }
+.investor-dialog .investor-line { overflow-wrap:anywhere; }
 .investor-card .investor-company { color:#99d9ff; font-size:15px; font-weight:700; }
 .investor-card button[aria-pressed=true] { color:#ffc773; }
 .investor-card summary { cursor:pointer; margin-top:4px; }

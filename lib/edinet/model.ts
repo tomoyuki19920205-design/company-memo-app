@@ -1,4 +1,12 @@
+import { enrich, type Analysis, type Offer } from "./signals";
+export type Category = "individual" | "activist" | "other";
 export type Investor = {
+  category?: Category;
+  priority?: "S" | "A" | "B" | null;
+  group_id?: string | null;
+  is_group?: boolean;
+  target?: string;
+  display?: string;
   id: string;
   name: string;
   code: string | null;
@@ -31,6 +39,8 @@ export type Holding = {
   shares?: string;
   rank?: number;
   reported?: string;
+  purpose?: string;
+  proposal?: string;
 };
 export type Table = {
   kind: "major" | "large" | "change";
@@ -38,6 +48,8 @@ export type Table = {
   class: string;
   complete: boolean;
   rows: Holding[];
+  composition?: string;
+  reportingCode?: string;
   total?: string;
   reason?: string;
   security?: string;
@@ -45,7 +57,7 @@ export type Table = {
 type Match = Holding & { method: "氏名一致" | "EDINETコード一致" };
 export type Snapshot = Omit<Table, "rows"> & { matches: Record<string, Match>; checked: string[] };
 export type Filing = { meta: Meta; snapshot: Snapshot | null };
-export type Card = {
+export type Card = Analysis & {
   doc: string;
   title: string;
   date?: string;
@@ -109,7 +121,7 @@ export function capture({ rows, ...table }: Table, periods: Period[]): Snapshot 
 }
 
 export function activeAt(periods: Period[], submitted: string) {
-  const ms = Date.parse(submitted);
+  const ms = Math.floor(Date.parse(submitted) / 60000) * 60000;
   return periods.filter((p) => Date.parse(p.since) <= ms && (!p.until_at || ms < Date.parse(p.until_at)));
 }
 export function points(current: string, previous: string) {
@@ -122,7 +134,7 @@ export function points(current: string, previous: string) {
   );
 }
 
-type Version = { root: Meta; latest: Meta; table: Snapshot };
+export type Version = { root: Meta; latest: Meta; table: Snapshot };
 function patch(old: Snapshot, change: Snapshot): Snapshot {
   const matches = { ...old.matches };
   for (const id of change.checked) {
@@ -146,7 +158,7 @@ function patch(old: Snapshot, change: Snapshot): Snapshot {
 }
 
 // Rebuild one issuer in submission order. A correction updates a version, not a new reporting period.
-export function derive(filings: Filing[], periods: Period[]): Card[] {
+export function derive(filings: Filing[], periods: Period[], offers: Offer[] = [], days = 245): Card[] {
   const versions = new Map<string, Version>();
   const roots = new Map<string, Version>();
   const history: { version: Version; before?: Snapshot }[] = [];
@@ -183,12 +195,14 @@ export function derive(filings: Filing[], periods: Period[]): Card[] {
           major === (v.table.kind === "major") &&
           (major
             ? !!table.date && !!v.table.date && v.table.date < table.date
-            : Date.parse(v.root.submitted) < Date.parse(root.submitted)),
+            : Date.parse(v.root.submitted) < Date.parse(root.submitted) &&
+              (!table.date || !v.table.date || v.table.date <= table.date)),
       )
       .sort((a, b) =>
         major
           ? b.table.date!.localeCompare(a.table.date!)
-          : Date.parse(b.root.submitted) - Date.parse(a.root.submitted),
+          : (b.table.date ?? "").localeCompare(a.table.date ?? "") ||
+            Date.parse(b.root.submitted) - Date.parse(a.root.submitted),
       );
     for (const p of activeAt(periods, latest.submitted)) {
       const { id, name } = p.identity_data;
@@ -219,7 +233,8 @@ export function derive(filings: Filing[], periods: Period[]): Card[] {
       )
         prior = undefined;
       const old = prior?.table.matches[id];
-      if (!now && !(major && table.complete && old)) continue;
+      const removedByCorrection = major && before?.matches[id] && table.complete && !now;
+      if (!now && !(major && table.complete && old) && !removedByCorrection) continue;
       const fresh = prior?.table.complete && prior.table.checked.includes(id) && !old;
       const label = major
         ? !now
@@ -239,7 +254,7 @@ export function derive(filings: Filing[], periods: Period[]): Card[] {
         class: table.class,
         kind: table.kind,
         date: table.date,
-        method: (now ?? old!).method,
+        method: (now ?? old ?? before!.matches[id]).method,
         label,
         rank: now?.rank,
         shares: now?.shares,
@@ -253,5 +268,5 @@ export function derive(filings: Filing[], periods: Period[]): Card[] {
       });
     }
   }
-  return cards;
+  return enrich(cards, history, periods, offers, days);
 }

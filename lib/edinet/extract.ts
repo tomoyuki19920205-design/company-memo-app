@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { SaxesParser } from "saxes";
 import { Parser } from "htmlparser2";
 import { crc32 } from "node:zlib";
@@ -25,7 +26,7 @@ const validDate = (s?: string) =>
   Number.isFinite(Date.parse(s)) &&
   new Date(s).toISOString().startsWith(s);
 const relevant =
-  /^(NameMajorShareholders|ShareholdingRatio|NumberOfSharesHeld|MajorShareholdersTextBlock|DateWhenFilingRequirementAroseCoverPage|SecurityCodeOfIssuer|Name|TotalNumberOfStocksEtcHeld|HoldingRatioOfShareCertificatesEtc(?:PerLastReport)?|ReasonForFilingChangeReportCoverPage|NameCoverPage|DocumentTitleCoverPage)$/;
+  /^(NameMajorShareholders|ShareholdingRatio|NumberOfSharesHeld|MajorShareholdersTextBlock|DateWhenFilingRequirementAroseCoverPage|SecurityCodeOfIssuer|Name|TotalNumberOfStocksEtcHeld|HoldingRatioOfShareCertificatesEtc(?:PerLastReport)?|ReasonForFilingChangeReportCoverPage|PurposeOfHolding|ActOfMakingImportantProposalEtc|NameCoverPage|DocumentTitleCoverPage)$/;
 export function xbrl(xml: string): Fact[] {
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw Error("xml");
   const sax = new SaxesParser();
@@ -246,12 +247,22 @@ export function extract(facts: Fact[], meta: Meta): Table {
       shareClasses.add(dimensions.join("/") || "株式");
       if (rank) holder.rank = Number(rank[1]);
     } else {
+      const excerpt = (key: string) => {
+        const raw = g.get(key)?.value;
+        if (!raw || /[<>〒@]|電話|住所|連絡先|\d{2,4}[-ー]\d{2,4}[-ー]\d{4}/.test(raw.normalize("NFKC")))
+          return;
+        return raw.slice(0, 1200);
+      };
+      holder.purpose = excerpt("PurposeOfHolding");
+      holder.proposal = excerpt("ActOfMakingImportantProposalEtc");
       if (previous) holder.reported = percent(previous.value, previous.unit) ?? undefined;
       // Codes in the document list identify the filer, never all joint holders.
       if (
         meta.filer &&
         !/JointHolder/.test(member) &&
-        normalize(get("NameCoverPage") ?? "") === normalize(name.value)
+        (/FilerLargeVolumeHolder1Member/.test(member) ||
+          (!/LargeVolumeHolder\d+Member/.test(member) &&
+            normalize(get("NameCoverPage") ?? "") === normalize(name.value)))
       )
         holder.code = meta.filer;
     }
@@ -295,6 +306,14 @@ export function extract(facts: Fact[], meta: Meta): Table {
     date: validDate(date) ? date : undefined,
     security: get("SecurityCodeOfIssuer")?.normalize("NFKC"),
     total,
+    reportingCode: major ? undefined : meta.filer,
+    // Keep an opaque composition fingerprint, never the unmonitored register.
+    composition:
+      !major && rows.length > 1 && total != null
+        ? createHash("sha256")
+            .update(JSON.stringify(rows.map((r) => normalize(r.name)).sort()))
+            .digest("hex")
+        : undefined,
     reason:
       reason && !/〒|@|電話|住所|連絡先|\d{2,4}[-ー]\d{2,4}[-ー]\d{4}/.test(reason)
         ? reason.slice(0, 180)

@@ -2,7 +2,9 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { normalize, points, pdfUrl, type FeedItem, type Investor } from "@/lib/edinet/model";
-import { filterInvestors } from "@/lib/edinet/feed";
+import { conditions } from "@/lib/edinet/signals";
+import { official } from "@/lib/edinet/tob";
+import { filterInvestors, type Criteria } from "@/lib/edinet/feed";
 import { audioManager } from "@/lib/tdnet-alerts/audio";
 
 const stamp = (date?: string) =>
@@ -36,6 +38,7 @@ export function useInvestors(
   until?: string,
   sound = false,
 ) {
+  const [criteria, setCriteria] = useState<Criteria>({});
   const [data, setData] = useState<{ key: string; items: FeedItem[] }>({ key: "", items: [] });
   const [error, setError] = useState("");
   const [available, setAvailable] = useState(false);
@@ -100,10 +103,49 @@ export function useInvestors(
     }
   }, []);
   const items = useMemo(
-    () => (enabled && data.key === key ? filterInvestors(data.items, search, filter) : []),
-    [enabled, data, key, search, filter],
+    () =>
+      enabled && data.key === key
+        ? filterInvestors(data.items, search, filter, filter === "investor" ? criteria : {})
+        : [],
+    [enabled, data, key, search, filter, criteria],
   );
-  return { items, available, error: enabled ? error : "", flag, retry: () => reload((n) => n + 1) };
+  return {
+    items,
+    filters: <InvestorFilters value={criteria} change={setCriteria} />,
+    available,
+    error: enabled ? error : "",
+    flag,
+    retry: () => reload((n) => n + 1),
+  };
+}
+
+const categories = { individual: "個人", activist: "アクティビスト", other: "その他" };
+function InvestorFilters({ value, change }: { value: Criteria; change: (v: Criteria) => void }) {
+  return (
+    <div className="investor-line investor-filters">
+      {(
+        [
+          ["category", "区分", categories],
+          ["priority", "優先度", { S: "S", A: "A", B: "B" }],
+          ["signal", "条件", conditions],
+        ] as const
+      ).map(([key, label, options]) => (
+        <select
+          aria-label={"投資家の" + label}
+          key={key}
+          value={value[key] ?? ""}
+          onChange={(e) => change({ ...value, [key]: e.target.value })}
+        >
+          <option value="">{label}すべて</option>
+          {Object.entries(options).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        </select>
+      ))}
+    </div>
+  );
 }
 
 type Flag = ReturnType<typeof useInvestors>["flag"];
@@ -168,32 +210,83 @@ export function InvestorCard({
             {title}
           </a>
         )}
-        <span>{p.name}</span>
-        {p.label !== "大株主欄から外れる" && (
-          <b>
-            {p.pct == null ? (
-              "比率未確認"
-            ) : (
-              <>
-                {p.previous != null ? p.previous + "% → " : ""}
-                {p.pct}% {delta && "（" + delta + "）"}
-              </>
-            )}
-          </b>
-        )}
+        <span>
+          {p.priority && <b className="investor-priority">{p.priority}</b>} {p.name}
+        </span>
+        {(!p.members?.length || (p.members.length === 1 && p.members[0].name === p.name)) &&
+          p.label !== "大株主欄から外れる" && (
+            <b>
+              {p.pct == null ? (
+                "比率未確認"
+              ) : (
+                <>
+                  {p.previous != null ? p.previous + "% → " : ""}
+                  {p.pct}% {delta && "（" + delta + "）"}
+                </>
+              )}
+            </b>
+          )}
       </div>
       <div className="investor-line">
-        {p.rank != null && <span>第{p.rank}位</span>}
-        {p.shares != null && <span>{BigInt(p.shares).toLocaleString("ja-JP")}株</span>}
+        {(p.members ?? [])
+          .filter((m) => m.name !== p.name)
+          .map((m) => (
+            <span key={m.id}>
+              {m.name}{" "}
+              {m.off
+                ? "圏外"
+                : m.pct == null
+                  ? "比率未確認"
+                  : (m.previous != null ? m.previous + "% → " : "") +
+                    m.pct +
+                    "%" +
+                    (m.previous ? "（" + points(m.pct, m.previous) + "）" : "")}
+              {p.members!.length > 1 && m.shares && " ・ " + BigInt(m.shares).toLocaleString("ja-JP") + "株"}
+            </span>
+          ))}
+        {(p.members?.length ?? 0) < 2 && p.rank != null && <span>第{p.rank}位</span>}
+        {(p.members?.length ?? 0) < 2 && p.shares != null && (
+          <span>{BigInt(p.shares).toLocaleString("ja-JP")}株</span>
+        )}
         {p.date && (
           <span>
             {p.kind === "major" ? "基準日" : "報告義務発生日"} {p.date}
           </span>
         )}
-        {p.total != null && <span>共同保有合計 {p.total}%</span>}
+        {p.total != null && (
+          <span>
+            共同保有合計 {p.previousTotal && p.previousTotal + "% → "}
+            {p.total}% {p.previousTotal && points(p.total, p.previousTotal)}
+          </span>
+        )}
         <a target="_blank" rel="noopener noreferrer" href={pdfUrl(p.doc)}>
           原文 ↗
         </a>
+      </div>
+      <div className="investor-line">
+        {p.labels?.map((label) => (
+          <strong className="investor-reason" key={label}>
+            {label}
+          </strong>
+        ))}
+        {!!p.signals?.some((s) => ["mixed", "multi", "individuals"].includes(s)) &&
+          p.peers?.map((v) => (
+            <span key={v.id}>
+              {v.name} {v.pct == null ? "比率未確認" : v.pct + "%"} ・ {v.date}（
+              {v.date === p.date ? "同一基準日" : "異なる時点の開示"}）
+            </span>
+          ))}
+        {p.kind !== "major" &&
+          (!p.tob?.length ? (
+            <span>TOB公表確認なし</span>
+          ) : (
+            p.tob.map((o) => (
+              <span key={o.url}>
+                {o.buyer} ・ {o.label}
+                {o.later ? "（後日判明）" : ""}
+              </span>
+            ))
+          ))}
       </div>
       <details open={detail || undefined}>
         <summary>書類と照合根拠</summary>
@@ -211,6 +304,68 @@ export function InvestorCard({
             {p.pct != null ? p.pct + "%" : "未確認"}
           </p>
         )}
+        {p.members?.map((m) => (
+          <section key={m.id}>
+            <b>
+              {m.name} {m.code} ・ {m.method}
+            </b>{" "}
+            {m.source && m.source !== m.name && "原文 " + m.source}
+            {m.method === "氏名一致" && "（同姓同名の可能性あり）"}
+            <div>
+              {m.off
+                ? "大株主欄から外れる"
+                : m.pct == null
+                  ? "比率未確認"
+                  : (m.previous ? m.previous + "% → " : "") +
+                    m.pct +
+                    "% " +
+                    (m.previous ? points(m.pct, m.previous) : "")}
+              {m.shares && " ・ " + BigInt(m.shares).toLocaleString("ja-JP") + "株"}{" "}
+              {m.rank && "第" + m.rank + "位"}
+            </div>
+            {m.previousPurpose && (
+              <p>
+                前回 {m.previousDoc}　{m.previousPurpose}
+              </p>
+            )}
+            {(m.purpose || m.proposal) && (
+              <p>
+                今回 {p.doc}　{m.purpose} {m.proposal}
+              </p>
+            )}
+          </section>
+        ))}
+        {p.total && (
+          <p>
+            共同保有合計は書類記載値で、監視対象外の保有者を含む場合があります。
+            {p.totalBasis && "比較元 " + p.totalBasis}
+            {p.scopeChanged && "構成の変更または比較根拠不足"}
+          </p>
+        )}
+        {p.peers?.map((o) => (
+          <p key={o.id}>
+            {o.name} ・ {o.date === p.date ? "同一基準日" : "異なる時点の開示"} {o.date}{" "}
+            {o.pct == null ? "比率未確認" : o.pct + "%"}（{o.doc}）
+          </p>
+        ))}
+        {p.tob?.map((o) => (
+          <p key={o.url}>
+            {o.buyer} ・ {o.state}　{stamp(o.at)} JST　
+            {official(o.url) && (
+              <a target="_blank" rel="noopener noreferrer" href={official(o.url)}>
+                公表原文
+              </a>
+            )}
+            <br />
+            初回5%超の報告義務発生日 {p.entry ?? "不明"} {p.entryDoc} ・ {o.label}
+            {o.later &&
+              "　後日判明 " +
+                stamp(o.later) +
+                " JST（通知時 " +
+                (p.initialTob?.map((v) => v.label).join("、") || "TOB公表確認なし") +
+                "）"}
+          </p>
+        ))}
         {p.basis && <p>前回比較　{p.basis}</p>}
         {p.reason && <p>提出事由　{p.reason}</p>}
         <p>検出 {stamp(item.detected)} JST</p>
@@ -236,6 +391,8 @@ export function InvestorCard({
 }
 
 type Health = {
+  tob_checked?: string;
+  tob_issue?: string;
   last_list?: string;
   last_processed?: string;
   issue?: string;
@@ -256,9 +413,20 @@ const reasons: Record<string, string> = {
   issuer: "銘柄の特定不可",
   parent: "訂正元の確認待ち",
   ratio: "比率未確認",
+  purpose: "保有目的の原文を確認",
   database: "DB処理の失敗",
 };
-const blank = { id: "", name: "", code: "", aliases: "", status: "active" as Investor["status"] };
+const blank = {
+  category: "individual" as NonNullable<Investor["category"]>,
+  priority: null as Investor["priority"],
+  is_group: false,
+  group_id: null as string | null,
+  id: "",
+  name: "",
+  code: "",
+  aliases: "",
+  status: "active" as Investor["status"],
+};
 export function InvestorManager() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [state, setState] = useState<{ people: Investor[]; admin: boolean; health: Health }>();
@@ -289,6 +457,12 @@ export function InvestorManager() {
       setBusy(false);
     }
   }
+  const groups = state?.people.filter((i) => i.is_group) ?? [];
+  const targets = state?.people.filter((i) => !i.group_id) ?? [];
+  const enabled = (p: Investor) =>
+    p.status === "active" &&
+    (!p.group_id || groups.some((g) => g.id === p.group_id && g.status === "active"));
+  const identities = state?.people.filter((p) => !p.is_group && enabled(p)) ?? [];
   const h = state?.health;
   const problem = h?.issue || h?.problem;
   const age = h?.last_list ? Math.floor((Date.now() - Date.parse(h.last_list)) / 60000) : null;
@@ -313,6 +487,17 @@ export function InvestorManager() {
           <section>
             <div>
               {h.running ? "監視設定オン" : "監視停止中"} ／ {state?.admin ? "管理者" : "閲覧のみ"}
+            </div>
+            <div>
+              {
+                targets.filter(
+                  (p) => enabled(p) && (!p.is_group || identities.some((i) => i.group_id === p.id)),
+                ).length
+              }
+              対象 ・ {identities.length}名義を監視中
+            </div>
+            <div>
+              TOB照合 {stamp(h.tob_checked)} {h.tob_issue && "取得失敗・再試行待ち"}
             </div>
             一覧取得 {stamp(h.last_list)} ・ 本文成功 {stamp(h.last_processed)} JST
             <br />
@@ -351,8 +536,75 @@ export function InvestorManager() {
               });
             }}
           >
+            {!record.id && (
+              <label>
+                登録単位
+                <select
+                  value={record.is_group ? "group" : "member"}
+                  onChange={(e) =>
+                    setRecord({
+                      ...blank,
+                      is_group: e.target.value === "group",
+                      category: e.target.value === "group" ? "activist" : "individual",
+                    })
+                  }
+                >
+                  <option value="member">名義</option>
+                  <option value="group">グループ</option>
+                </select>
+              </label>
+            )}
+            {!record.is_group && (
+              <label>
+                所属グループ
+                <select
+                  value={record.group_id ?? ""}
+                  onChange={(e) => setRecord({ ...record, group_id: e.target.value || null })}
+                >
+                  <option value="">単独</option>
+                  {groups.map((g) => (
+                    <option key={g.id} value={g.id}>
+                      {g.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!record.group_id && (
+              <div className="investor-line">
+                <label>
+                  区分
+                  <select
+                    value={record.category}
+                    onChange={(e) =>
+                      setRecord({ ...record, category: e.target.value as typeof record.category })
+                    }
+                  >
+                    {Object.entries(categories).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  優先度
+                  <select
+                    value={record.priority ?? ""}
+                    onChange={(e) =>
+                      setRecord({ ...record, priority: (e.target.value as typeof record.priority) || null })
+                    }
+                  >
+                    <option value="">なし</option>
+                    {["S", "A", "B"].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            )}
             <label>
-              氏名・法人名
+              {record.is_group ? "グループ名" : "氏名・法人名"}
               <input
                 required
                 value={record.name}
@@ -360,21 +612,25 @@ export function InvestorManager() {
                 onChange={(e) => setRecord({ ...record, name: e.target.value })}
               />
             </label>
-            <label>
-              EDINETコード（任意）
-              <input
-                value={record.code}
-                placeholder="E00000"
-                onChange={(e) => setRecord({ ...record, code: e.target.value })}
-              />
-            </label>
-            <label>
-              別名（任意・読点区切り）
-              <input
-                value={record.aliases}
-                onChange={(e) => setRecord({ ...record, aliases: e.target.value })}
-              />
-            </label>
+            {!record.is_group && (
+              <>
+                <label>
+                  EDINETコード（任意）
+                  <input
+                    value={record.code}
+                    placeholder="E00000"
+                    onChange={(e) => setRecord({ ...record, code: e.target.value })}
+                  />
+                </label>
+                <label>
+                  別名（任意・読点区切り）
+                  <input
+                    value={record.aliases}
+                    onChange={(e) => setRecord({ ...record, aliases: e.target.value })}
+                  />
+                </label>
+              </>
+            )}
             <div>
               <button disabled={busy} type="submit">
                 {record.id ? "変更を保存" : "追加"}
@@ -391,46 +647,64 @@ export function InvestorManager() {
           登録済みの投資家を検索
           <input value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        {state?.people
-          .filter((p) =>
-            [p.name, p.code ?? "", ...p.aliases].some((v) => normalize(v).includes(normalize(query))),
-          )
-          .map((p) => (
-            <div className="investor-line" key={p.id}>
-              <span>
-                {p.name} {p.code ?? "氏名一致"} ・ {p.status === "active" ? "監視中" : "停止中"}
-              </span>
-              {state.admin && (
-                <>
-                  <button
-                    disabled={busy}
-                    onClick={() => setRecord({ ...p, code: p.code ?? "", aliases: p.aliases.join("、") })}
-                  >
-                    編集
-                  </button>
-                  <button
-                    disabled={busy}
-                    onClick={() => void save({ ...p, status: p.status === "active" ? "paused" : "active" })}
-                  >
-                    {p.status === "active" ? "停止" : "再開"}
-                  </button>
-                  <button
-                    disabled={busy}
-                    onClick={() => {
-                      if (
-                        confirm(
-                          p.name + " を全利用者の共有監視から削除しますか？ 過去の通知と既読履歴は残ります。",
+        {state &&
+          targets
+            .flatMap((t) => [t, ...state.people.filter((p) => p.group_id === t.id)])
+            .filter((p) =>
+              [p.name, p.code ?? "", ...p.aliases, groups.find((g) => g.id === p.group_id)?.name ?? ""].some(
+                (v) => normalize(v).toUpperCase().includes(normalize(query).toUpperCase()),
+              ),
+            )
+            .map((p) => (
+              <div className="investor-line" key={p.id}>
+                <span>
+                  {p.group_id ? "↳ " : p.priority ? p.priority + " ｜ " : ""}
+                  {p.name} {p.is_group ? "グループ" : (p.code ?? "氏名一致")} ・{" "}
+                  {enabled(p) ? "監視中" : p.status === "active" ? "グループ停止中" : "停止中"}{" "}
+                  {!p.group_id && categories[p.category ?? "individual"]}
+                </span>
+                {state.admin && (
+                  <>
+                    <button
+                      disabled={busy}
+                      onClick={() =>
+                        setRecord({
+                          ...blank,
+                          ...p,
+                          category: p.category ?? "individual",
+                          group_id: p.group_id ?? null,
+                          is_group: !!p.is_group,
+                          code: p.code ?? "",
+                          aliases: p.aliases.join("、"),
+                        })
+                      }
+                    >
+                      編集
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={() => void save({ ...p, status: p.status === "active" ? "paused" : "active" })}
+                    >
+                      {p.status === "active" ? "停止" : "再開"}
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        if (
+                          confirm(
+                            p.name +
+                              " を全利用者の共有監視から削除しますか？ 過去の通知と既読履歴は残ります。",
+                          )
                         )
-                      )
-                        void save({ ...p, status: "deleted" });
-                    }}
-                  >
-                    削除
-                  </button>
-                </>
-              )}
-            </div>
-          ))}
+                          void save({ ...p, status: "deleted" });
+                      }}
+                    >
+                      削除
+                    </button>
+                  </>
+                )}
+              </div>
+            ))}
       </dialog>
     </>
   );

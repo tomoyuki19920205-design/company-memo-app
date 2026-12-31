@@ -21,7 +21,8 @@ export default memo(function VirtualAlertList({ events, scrollRef, renderCard }:
     getScrollElement: () => scrollRef.current,
     getItemKey,
     estimateSize: () => 110,
-    overscan: 6,
+    // Keep short lists mounted while taller multi-holder cards are being measured.
+    overscan: events.length <= 12 ? events.length : 6,
     scrollMargin,
     directDomUpdates: true,
     // Hidden mobile panes report zero heights. Keep their valid size estimates.

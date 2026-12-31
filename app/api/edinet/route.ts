@@ -10,14 +10,14 @@ async function management({ db, admin }: Access) {
     scan<Investor>((i) =>
       db
         .from("edinet_investors")
-        .select("id,name,aliases,code,status")
+        .select("id,name,aliases,code,status,category,priority,is_group,group_id")
         .neq("status", "deleted")
         .order("id")
         .range(i, i + 499),
     ),
     db
       .from("edinet_monitor")
-      .select("last_list,last_processed,issue,retry_at,cursor_day")
+      .select("last_list,last_processed,tob_checked,tob_issue,issue,retry_at,cursor_day")
       .single()
       .throwOnError(),
     db
@@ -42,7 +42,7 @@ async function management({ db, admin }: Access) {
     db.from("edinet_seed_log").select("original_name").eq("disposition", "review").throwOnError(),
   ]);
   return reply({
-    people,
+    people: people.filter((p) => !p.group_id || people.some((g) => g.id === p.group_id && g.is_group)),
     admin,
     health: {
       ...monitor.data,
@@ -117,7 +117,7 @@ export async function POST(req: Request) {
     if (op.flag) {
       await user.db.from("edinet_flags").upsert(op.flag, { onConflict: "user_id,event_id" }).throwOnError();
     } else {
-      const { error } = await user.db.rpc("edinet_manage", op.args);
+      const { error } = await user.db.rpc("p_category" in op.args ? "edinet_save" : "edinet_manage", op.args);
       if (error) return reply({}, error.code === "23505" || error.message === "duplicate" ? 409 : 400);
     }
     return reply({ ok: true });

@@ -65,7 +65,7 @@ export default function NewsMonitor() {
     const splitRatioRef = useRef(DEFAULT_NEWS_SPLIT_RATIO);
 
     const since = useMemo(() => periods[period] ? new Date(Date.now() - periods[period] * 86400000).toISOString() : undefined, [period]);
-    const investors = useInvestors(reportType==="investor"||!reportType&&!direction&&!importance&&!category&&!relevance,search,"all",since);
+    const investors = useInvestors(reportType==="investor"||!reportType&&!direction&&!importance&&!category&&!relevance,search,reportType==="investor"?"investor":"all",since);
     const request = useRef(0);
     const [more,setMore] = useState(false);
     const merged = useMemo(()=>mergeNews(rows,investors.items,sort,more),[rows,investors.items,sort,more]);
@@ -159,6 +159,7 @@ export default function NewsMonitor() {
             <label>決算関連<select value={relevance} onChange={(e) => setRelevance(e.target.value as EarningsRelevance | "")} disabled={reportType !== "" && reportType !== "company_news"}><option value="">すべて</option>{["direct","likely","general","context","unknown"].map((v) => <option key={v}>{v}</option>)}</select></label>
             <label>並び順<select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}><option value="newest">Newest</option><option value="importance">Importance</option><option value="published">Published date</option></select></label>
         </div>
+        {reportType==="investor" && investors.filters}
         {investors.error && <div className="error-bar">{investors.error} <button onClick={investors.retry}>再取得</button></div>}
         {error && <div className="error-bar">{error}</div>}
         <div ref={layoutRef} className={`news-monitor-layout${isResizing ? " is-resizing" : ""}`} style={layoutStyle}><section id="news-feed" className="news-feed" aria-live="polite">
