@@ -60,7 +60,7 @@ export function historyDays() {
 }
 
 // Reconcile separately from EDINET. Retry a partially applied batch against the old cache.
-async function syncOffers(db: Db, token: string, prior: Offer[], deadline: number) {
+export async function syncOffers(db: Db, token: string, prior: Offer[], deadline: number) {
   const signal = AbortSignal.timeout(4500);
   const rows = await scan<Disclosure>((i) =>
     db
@@ -75,6 +75,7 @@ async function syncOffers(db: Db, token: string, prior: Offer[], deadline: numbe
   if (!rows.length && prior.length) throw Error("TDnet is empty");
   const current = offersFrom(rows);
   const symbols = new Set([...prior, ...current].map((o) => o.ticker));
+  const changed = new Map<string, Offer[]>();
   for (const ticker of symbols) {
     const group = current.filter((o) => o.ticker === ticker);
     if (
@@ -82,11 +83,16 @@ async function syncOffers(db: Db, token: string, prior: Offer[], deadline: numbe
       JSON.stringify(prior.filter((o) => o.ticker === ticker).map((o) => [o.url, o.state, o.at, o.buyer]))
     )
       continue;
-    const events = await scan<{ id: string; payload: Card }>((i) =>
+    changed.set(ticker, group);
+  }
+  // One request per batch, even on the first tick when every offer is new.
+  const tickers = [...changed.keys()];
+  for (let offset = 0; offset < tickers.length; offset += 100) {
+    const events = await scan<{ id: string; ticker: string; payload: Card }>((i) =>
       db
         .from("edinet_events")
-        .select("id,payload")
-        .eq("ticker", ticker)
+        .select("id,ticker,payload")
+        .in("ticker", tickers.slice(offset, offset + 100))
         .eq("visible", true)
         .order("id")
         .range(i, i + 499)
@@ -95,7 +101,7 @@ async function syncOffers(db: Db, token: string, prior: Offer[], deadline: numbe
     const changes = events
       .filter((e) => e.payload.kind !== "major")
       .map((e) => {
-        const { tob, signals } = reviseTob(e.payload, group, new Date().toISOString());
+        const { tob, signals } = reviseTob(e.payload, changed.get(e.ticker)!, new Date().toISOString());
         return { id: e.id, tob, signals };
       });
     for (let i = 0; i < changes.length; i += 100) {
