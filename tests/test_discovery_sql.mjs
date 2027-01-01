@@ -55,6 +55,13 @@ test("履歴・抽出・権限・差替え・同一入力・停止・成熟窓",
     assert.equal(tick.state, "ok", tick.reason);
     assert.equal(tick.stats.changed, 0);
     await db.exec(readFileSync("supabase/migrations/20270101134952_discovery_reader.sql", "utf8"));
+    await db.exec(readFileSync("supabase/migrations/20270101141406_discovery_followup.sql", "utf8"));
+    assert.equal((await rows("select * from cv_discovery.quarter_review_v1 where coverage='公開有無不明'")).length,52);
+    await db.exec("insert into cv_discovery.observations(version_id,quarter_count,due) select version_id,2,current_date from cv_discovery.events limit 1 on conflict do nothing");
+    assert.equal((await rows("select status from cv_discovery.review_due_v1 where due=current_date"))[0].status,"原典照合待ち");
+    assert.equal((await rows("select * from cv_discovery.observations where checked is not null")).length,0);
+    await assert.rejects(rows("update cv_discovery.review_due_v1 set earnings='test'"), /cannot update/);
+    await assert.rejects(rows("delete from cv_discovery.quarter_review_v1"), /cannot delete/);
     await db.exec(
       `insert into cv_discovery.documents(ticker,document_id,revision,url) select ticker,ticker,'first','https://www.release.tdnet.info/inbs/140120261126586801.pdf' from discovery_feed`,
     );
@@ -96,6 +103,37 @@ test("履歴・抽出・権限・差替え・同一入力・停止・成熟窓",
       "update cv_discovery.events set detected=now()-interval '21 days';select cv_discovery.evaluate()",
     );
     assert.equal((await rows("select * from discovery_results where horizon=20 and lag=0")).length, 4);
+    const preservation = readFileSync("maintenance/discovery-retention-proposal.sql", "utf8");
+    assert.doesNotMatch(preservation, /\b(?:delete|truncate|cascade|drop\s+(?:table|function|view|schema))\b/i);
+    const before = await rows("select id,ticker,body from discovery_versions order by id");
+    await db.exec(preservation);
+    assert.deepEqual(await rows("select id,ticker,body from discovery_versions order by id"),before);
+    // Ephemeral DB only. Simulate departure, repeated scan, re-entry and an aged position.
+    await db.exec("update screener_metrics_current set calculated_at=now()+interval '2 days' where ticker='100D'");
+    await rows("select cv_discovery.run()");
+    assert.equal((await rows("select * from discovery_feed")).length,4);
+    assert.equal((await rows("select * from cv_discovery.retirements")).length,0);
+    await db.exec(`alter table screener_metrics_current rename to mock_universe;
+      create view screener_metrics_current as select * from mock_universe where calculated_at<=now();
+      update mock_universe set batch_id='complete';
+      insert into screener_batches(batch_id,expected_row_count) values('complete',3);
+      update cv_discovery.control set next_try=null`);
+    await run();
+    assert.equal((await rows("select * from discovery_feed")).length,3);
+    assert.equal((await rows("select * from discovery_current")).length,4);
+    await run();
+    assert.equal((await rows("select * from cv_discovery.retirements")).length,1);
+    await db.exec("update mock_universe set calculated_at=now() where ticker='100D'; update screener_batches set expected_row_count=4");
+    await run();
+    assert.equal((await rows("select * from discovery_feed")).length,4);
+    assert.deepEqual(await rows("select id,ticker,body from discovery_versions order by id limit 5"),before);
+    assert.equal((await rows("select * from discovery_notes")).length,3);
+    await db.exec("update cv_discovery.events set visible=now()-interval '1 day';insert into cv_discovery.holdings(ticker,qty,start_day,age) values('100D',1,current_date-200,119)");
+    await rows("select cv_discovery.account()");
+    assert.equal((await rows("select * from cv_discovery.exits")).length,1);
+    assert.equal((await rows("select * from cv_discovery.holdings where closed_on is not null")).length,1);
+    await rows("select cv_discovery.account()");
+    assert.equal((await rows("select * from cv_discovery.exits")).length,1);
     await db.exec(
       "create or replace function cv_discovery.dispatch() returns int language plpgsql as $$begin raise exception 'synthetic fault';end$$;",
     );
