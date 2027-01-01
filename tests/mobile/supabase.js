@@ -22,6 +22,13 @@ const tables = {
   api_authorized_news_stream: Array.from({ length: 20 }, (_, i) => ({ stream_id: `news-${i}`, report_type: 'sector_weekly', title: `業種レポート ${i}`, sort_at: date, created_at: date, period_start: date, period_end: date, sector_code: '01', sector_name: '検証業種', category: 'weekly', direction: 'positive', importance: 'A', summary_bullets: ['一覧の概要'], full_report_md: '# 全文レポート\n\n' + '詳しいニュース本文です。\n\n'.repeat(50), sources: [], watchlist_companies: [], next_week_watchpoints: [], missed_candidates: [] })),
   tdnet_events: Array.from({ length: 20 }, (_, i) => ({ id: `event-${i}`, ticker: '418A', company_name: 'モバイル検証株式会社', event_type: 'dividend', event_subtype: 'increase', headline: `増配のお知らせ ${i}`, detected_at: date, disclosed_at: date, created_at: date, priority_rank: 10, status: 'active', notify_to_discord: true, raw_payload: { extracted: { previous_dividend_per_share: 5, revised_dividend_per_share: 10 } } })),
 };
+if (params.has('catalystFixture')) {
+  tables.company_catalysts = ['2027年3月期下期', '2027年3月完成予定、採用は翌年度以降を想定'].map((timing, i) => ({
+    ticker, event_key: String(i), timing, stage: '会社見通し', title: i ? '生産設備の稼働' : '新工場の着工',
+    note: '進捗を次の決算で確認', impact: i ? '＋3億円' : null, basis: i ? '年換算・会社公表' : '金額未定', rationale: '増産効果',
+    checked_on: '2026-12-27', review_after: '2099-03-31',
+  }));
+}
 const plFixture = params.get('plFixture');
 if (plFixture) {
   // Enough history to require scrolling even on a large desktop.
