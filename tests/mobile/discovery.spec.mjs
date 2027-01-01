@@ -55,3 +55,52 @@ test("探索の一覧から根拠・詳細を開き、再検索と列設定を�
   await page.getByRole("button", { name: "未取得", exact: true }).click();
   await expect(page.locator("body")).not.toContainText("取得できません");
 });
+
+test("日次抽出と原典精読を区別し、精読した企業の反証を開ける", async ({ page }) => {
+  const versions = process.env.DISCOVERY_AI_INPUT
+    ? JSON.parse(readFileSync(process.env.DISCOVERY_AI_INPUT, "utf8"))
+    : [
+        {
+          ticker: "100A",
+          id: 2,
+          tags: ["事業監視"],
+          stage: "継続監視",
+          review_on: "2027-02-01",
+          frozen: "2027-01-01",
+          first_seen: "2027-01-01",
+          body: {
+            sector: "化学",
+            name: "実験会社",
+            facts: [
+              {
+                key: "ai-case",
+                scope: "AI原典精読 1ページ。検証用",
+                change: "単価上昇を確認",
+                risk: "需要減で相殺される可能性",
+                sources: [],
+              },
+            ],
+          },
+        },
+      ];
+  const target = versions[0];
+  const rows = [
+    ...versions.map((v) => ({ ...v, ...v.body })),
+    { ticker: "999A", name: "抽出のみ", stage: "未確認", scanned: 3, tags: [], sector: "化学" },
+  ];
+  await page.route("**/api/discovery**", async (r) => {
+    const ticker = new URL(r.request().url()).searchParams.get("ticker");
+    await r.fulfill({
+      json: ticker
+        ? { versions: versions.filter((v) => v.ticker === ticker), peers: [] }
+        : { rows, runs: [{ state: "ok", stats: { total: rows.length } }], notes: [] },
+    });
+  });
+  await page.goto("/?screen=discovery");
+  await page.getByRole("button", { name: "AI精読あり", exact: true }).click();
+  await expect(page.getByText("抽出のみ", { exact: true })).toHaveCount(0);
+  await page.getByLabel("検索", { exact: true }).fill(target.ticker);
+  await page.getByRole("button", { name: /根拠.*継続監視/ }).click();
+  await expect(page.getByText(target.body.facts[0].risk, { exact: false })).toBeVisible();
+  await expect(page.getByText(/AI原典精読/).first()).toBeVisible();
+});

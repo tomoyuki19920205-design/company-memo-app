@@ -9,6 +9,7 @@ import DiscoveryDetail, { fmt, today, jst } from "./DiscoveryDetail";
 const tabs = [
   "総合",
   "資料確認あり",
+  "AI精読あり",
   "PDF抽出あり",
   "3年試算あり",
   "参考PEG3 < 0.8",
@@ -91,19 +92,18 @@ type Result = {
 const columns = Object.keys(labels) as (keyof typeof labels)[];
 const key = "discovery.columns.1";
 function Results() {
-  const [nav, setNav] =
-    useState<
-      {
-        day: string;
-        nav: number;
-        benchmark: number;
-        drawdown: number;
-        positions: number;
-        cash: number;
-        turnover: number;
-        missed: unknown[];
-      }[]
-    >();
+  const [nav, setNav] = useState<
+    {
+      day: string;
+      nav: number;
+      benchmark: number;
+      drawdown: number;
+      positions: number;
+      cash: number;
+      turnover: number;
+      missed: unknown[];
+    }[]
+  >();
   const [rows, set] = useState<Result[]>(),
     [failed, fail] = useState(false);
   useEffect(() => {
@@ -210,6 +210,10 @@ export default function Discovery() {
   const { runs, rows, notes, runtime, series } = data,
     last = runs.find((r) => r.state === "ok" && r.stats.total),
     s = last?.stats;
+  const aiReads = (r: Row) =>
+    r.facts?.filter((f) => f.key?.startsWith("ai-") && f.scope?.startsWith("AI原典精読")) ?? [];
+  const analysed = rows.filter((r) => aiReads(r).length);
+  const reports = analysed.flatMap(aiReads);
   function open(t: string) {
     choose(t);
     go(0);
@@ -238,19 +242,21 @@ export default function Discovery() {
   const list = rows
     .filter((r) => {
       if (
-        tab === "PDF抽出あり"
-          ? !r.scanned
-          : tab === "3年試算あり"
-            ? !r.supported
-            : tab === "参考PEG3 < 0.8"
-              ? !(finite(r.proxy) && r.proxy < 0.8)
-              : tab === "資料確認あり"
-                ? !r.facts
-                : tab === "未取得"
-                  ? r.r20 != null && r.facts
-                  : tab === "要確認"
-                    ? r.review_on >= today()
-                    : tab !== "総合" && tab !== r.stage && !r.tags.includes(tab)
+        tab === "AI精読あり"
+          ? !aiReads(r).length
+          : tab === "PDF抽出あり"
+            ? !r.scanned
+            : tab === "3年試算あり"
+              ? !r.supported
+              : tab === "参考PEG3 < 0.8"
+                ? !(finite(r.proxy) && r.proxy < 0.8)
+                : tab === "資料確認あり"
+                  ? !r.facts
+                  : tab === "未取得"
+                    ? r.r20 != null && r.facts
+                    : tab === "要確認"
+                      ? r.review_on >= today()
+                      : tab !== "総合" && tab !== r.stage && !r.tags.includes(tab)
       )
         return false;
       if (stage && r.stage !== stage) return false;
@@ -283,7 +289,8 @@ export default function Discovery() {
         <div>
           <strong>最終成功　{jst(last?.finished)}</strong>　次回予定{" "}
           {runtime?.state === "停止" ? "停止" : jst(runtime?.next_at ?? last?.next_at)}
-          　定期抽出 {runtime?.succeeded ? jst(runtime.succeeded) : "成功未確認"} ／ 自動精読は未接続
+          　定期抽出 {runtime?.succeeded ? jst(runtime.succeeded) : "成功未確認"}
+          　AI精読の反映 {fmt(analysed.length, 0)}社・{fmt(reports.length, 0)}件
         </div>
         {runtime && (
           <details>
@@ -291,8 +298,12 @@ export default function Discovery() {
               調査状況　基礎データ {fmt(runtime.stats.profiles, 0)} 社　3年試算{" "}
               {fmt(rows.filter((r) => r.supported).length, 0)} 社　PDF抽出 {fmt(runtime.stats.analysed, 0)} 件
             </summary>
-            直近3年の登録資料 {fmt(runtime.stats.documents, 0)} 件　未読 {fmt(runtime.stats.unread, 0)} 件　隔離{" "}
-            {fmt(runtime.stats.quarantined, 0)} 件　2・4・8四半期の追跡待ち {fmt(runtime.stats.followups, 0)} 件
+            <p>
+              AI精読は原典ごとの確認です。企業の全資料を読み終えたことを意味しません。以下の日次PDF抽出とは別に集計し、保存後の定期抽出で反映します。
+            </p>
+            日次処理の登録資料 {fmt(runtime.stats.documents, 0)} 件　日次処理で未抽出{" "}
+            {fmt(runtime.stats.unread, 0)} 件　隔離 {fmt(runtime.stats.quarantined, 0)} 件　2・4・8四半期の追跡待ち{" "}
+            {fmt(runtime.stats.followups, 0)} 件
             <div>
               日次取得　{runtime.reader?.state ?? "実行未確認"}　最終受信 {jst(runtime.reader?.completed)}　抽出{" "}
               {fmt(runtime.reader?.ok, 0)} 件　
@@ -504,7 +515,8 @@ export default function Discovery() {
                       <td>
                         {r.facts?.[0]?.change ?? (r.tags.join("・") || "資料確認待ち")}
                         <small>
-                          {r.facts ? "部分確認" : "未精読"}　{r.review_on < today() ? "期限超過" : ""}
+                          {aiReads(r).length ? "AI精読あり" : r.facts ? "部分確認" : "未精読"}　
+                          {r.review_on < today() ? "期限超過" : ""}
                         </small>
                       </td>
                       {order.map((k) => {
