@@ -11,7 +11,7 @@ const bundle = await build({ entryPoints: ['tests/mobile/entry.jsx'], bundle: tr
   b.onResolve({ filter: /^next\/(link|navigation)$/ }, ({ path }) => ({ path, namespace: 'next-mock' }));
   b.onLoad({ filter: /.*/, namespace: 'next-mock' }, ({ path }) => ({ contents: path.endsWith('link') ? 'import React from "react"; export default function Link(p) { return React.createElement("a", p); }' : 'export const useRouter = () => ({ replace() {}, push() {} }); export const useSearchParams = () => new URLSearchParams(location.search); export const usePathname = () => location.pathname;', resolveDir: root }));
 } }] });
-const css = readFileSync('app/globals.css');
+const css = Buffer.concat([readFileSync('app/globals.css'),readFileSync('app/screening/discovery/discovery.css')]);
 createServer((req, res) => {
   if (req.url.startsWith('/bundle.js')) { res.setHeader('Content-Type', 'text/javascript'); res.end(bundle.outputFiles[0].contents); }
   else if (req.url.startsWith('/style.css')) { res.setHeader('Content-Type', 'text/css'); res.end(css); }

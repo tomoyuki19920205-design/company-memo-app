@@ -12,6 +12,7 @@ import TickerHeader from "@/components/TickerHeader";
 import FinancialsTable from "@/components/FinancialsTable";
 import ForecastTable from "@/components/ForecastTable";
 import CompanyCatalysts from "@/components/CompanyCatalysts";
+import DiscoveryDetail from "@/components/DiscoveryDetail";
 import MonthlyTable from "@/components/MonthlyTable";
 import KpiTable from "@/components/KpiTable";
 import OrderKpiTable from "@/components/OrderKpiTable";
@@ -1239,6 +1240,7 @@ const CompanyViewer = forwardRef<CompanyViewerHandle, {}>((_, ref) => {
                             </div>
                             <ForecastTable data={forecasts} loading={dataLoading} />
                             {user && activeTicker && <CompanyCatalysts key={`catalysts-${activeTicker}`} ticker={activeTicker} />}
+                            {user && activeTicker && <DiscoveryDetail key={`discovery-${activeTicker}`} ticker={activeTicker} />}
                             <MonthlyTable data={monthly} loading={dataLoading} />
                             <KpiTable data={kpi} loading={dataLoading} />
                             {orderNavigationSpace && <div className="order-navigation-spacer" aria-hidden="true" />}

@@ -555,7 +555,7 @@ export default function ScreenerPage() {
 
     return <main className="screener-page">
         <header className="screener-titlebar">
-            <div><TopNavigation active="screening" /><h1>株式スクリーニング</h1><p>最新nightly snapshot</p></div>
+            <div><TopNavigation active="screening" /><h1>株式スクリーニング</h1><p>最新nightly snapshot　<Link href="/screening/discovery" style={{textDecoration:"underline"}}>自律探索 →</Link></p></div>
         </header>
 
         <div className="screener-workspace">
