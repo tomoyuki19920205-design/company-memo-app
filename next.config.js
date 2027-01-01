@@ -2,6 +2,11 @@
 const nextConfig = {
   serverExternalPackages: ["pdfjs-dist", "@napi-rs/canvas"],
   outputFileTracingIncludes: {
+    "/api/discovery/read": [
+      "./node_modules/pdfjs-dist/cmaps/**",
+      "./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",
+      "./node_modules/@napi-rs/canvas*/**/*",
+    ],
     "/api/monthly-sales": [
       "./node_modules/pdfjs-dist/cmaps/**",
       "./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs",

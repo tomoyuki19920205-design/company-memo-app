@@ -1,4 +1,4 @@
--- Offline integration test only. No cron registration or activation.
+-- Historical draft only. Do not install alongside the runtime_v2 and discovery_reader migrations.
 -- Keep source references and the reader's position private, including superseded documents.
 create table cv_discovery.documents(
  ticker text not null, document_id text not null, revision text not null, title text,

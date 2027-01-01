@@ -9,6 +9,9 @@ import { NextResponse, type NextRequest } from "next/server";
  * - セッションリフレッシュも実行
  */
 export async function middleware(request: NextRequest) {
+    // The daily reader requires Vercel cron authentication and an unclaimed queue item.
+    if (request.method === "GET" && request.nextUrl.pathname === "/api/discovery/read")
+        return NextResponse.next();
     // The worker verifies its own bearer token. The viewer route validates getUser even in dev.
     if (request.nextUrl.pathname === "/api/edinet/sync" || request.nextUrl.pathname === "/api/edinet")
         return NextResponse.next();

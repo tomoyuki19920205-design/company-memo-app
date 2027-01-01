@@ -40,11 +40,47 @@ test("履歴・抽出・権限・差替え・同一入力・停止・成熟窓",
     assert.equal((await rows("select cv_discovery.capture_basis() as n"))[0].n, 4);
     assert.equal((await rows("select cv_discovery.capture_basis() as n"))[0].n, 0);
     assert.equal((await run()).changed, 0);
-    await db.exec(readFileSync("maintenance/discovery-reader.sql", "utf8"));
-    await rows("select cv_discovery.tick()");
+    await db.exec(readFileSync("tests/fixtures/discovery-runtime.sql", "utf8"));
+    await db.exec("create view tdnet_events as select * from viewer_tdnet_events");
+    await db.exec(readFileSync("supabase/migrations/20270101133818_discovery_runtime_v2.sql", "utf8"));
+    const pulse = async () => (await rows("select cv_discovery.pulse(true) result"))[0].result;
+    assert.equal(await pulse(), "disabled");
+    await db.exec("update cv_discovery.control set scheduled=true,minute_utc=47");
+    assert.equal(await pulse(), "ok");
+    assert.equal(await pulse(), "rate limited");
+    await db.exec("update cv_discovery.control set last_check=now()-interval '1 hour'");
+    assert.equal(await pulse(), "ok");
+    assert.equal((await rows("select * from discovery_research")).length, 4);
     const tick = (await rows("select * from discovery_runs where mode='scheduled'"))[0];
     assert.equal(tick.state, "ok", tick.reason);
     assert.equal(tick.stats.changed, 0);
+    await db.exec(readFileSync("supabase/migrations/20270101134952_discovery_reader.sql", "utf8"));
+    await db.exec(
+      `insert into cv_discovery.documents(ticker,document_id,revision,url) select ticker,ticker,'first','https://www.release.tdnet.info/inbs/140120261126586801.pdf' from discovery_feed`,
+    );
+    const dispatch = async () => (await rows("select cv_discovery.dispatch() n"))[0].n;
+    assert.equal(await dispatch(), 0);
+    await db.exec("update cv_discovery.control set reader_enabled=true");
+    assert.equal(await dispatch(), 3);
+    assert.equal(await dispatch(), 0);
+    assert.equal(
+      (await rows("select has_table_privilege('authenticated','public.discovery_tickets','select') ok"))[0].ok,
+      false,
+    );
+    await db.exec(
+      `update discovery_tickets set finished=now(),result=jsonb_build_object('docs',(select jsonb_agg(jsonb_build_object('key',document_id,'revision',revision,'digest',repeat('b',64),'pages',array[1])) from cv_discovery.documents))`,
+    );
+    assert.equal((await rows("select cv_discovery.harvest() n"))[0].n, 3);
+    assert.equal((await rows("select cv_discovery.harvest() n"))[0].n, 0);
+    assert.equal((await rows("select * from discovery_research where reviewed is not null")).length, 3);
+    for (let i = 0; i < 3; i++) {
+      await db.exec(
+        "insert into discovery_tickets(id,issued,expires,work) values(gen_random_uuid()::text,now()-interval '28 hours',now()-interval '50 minutes','{}')",
+      );
+    }
+    await db.exec("update discovery_tickets set issued=now()-interval '2 days' where finished is not null");
+    assert.equal(await dispatch(), 0);
+    assert.equal((await rows("select reader_enabled e from cv_discovery.control"))[0].e, false);
     assert.equal((await rows("select (cv_discovery.claim(10,now()+interval '1 hour',1)).ticker t"))[0].t, null);
     const lease = (await rows("select * from cv_discovery.claim(90,now()+interval '1 hour',1)"))[0];
     assert.ok(lease.ticker);
@@ -60,7 +96,14 @@ test("履歴・抽出・権限・差替え・同一入力・停止・成熟窓",
       "update cv_discovery.events set detected=now()-interval '21 days';select cv_discovery.evaluate()",
     );
     assert.equal((await rows("select * from discovery_results where horizon=20 and lag=0")).length, 4);
-    await db.exec("update cv_discovery.control set enabled=false");
+    await db.exec(
+      "create or replace function cv_discovery.dispatch() returns int language plpgsql as $$begin raise exception 'synthetic fault';end$$;",
+    );
+    for (let i = 0; i < 4; i++) {
+      await db.exec("update cv_discovery.control set next_try=null,last_check=now()-interval '1 hour'");
+      assert.match(await pulse(), /synthetic fault/);
+      assert.equal(await pulse(), i === 3 ? "disabled" : "backoff");
+    }
     assert.equal((await rows("select cv_discovery.run() as id"))[0].id, null);
     await db.exec("set role anon");
     await assert.rejects(rows("select * from discovery_feed"), /permission/);

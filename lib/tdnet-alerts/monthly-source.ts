@@ -16,7 +16,7 @@ export function documentUrls(event: MonthlySource) {
   return ["https://www.release.tdnet.info/inbs/" + file, "https://www2.jpx.co.jp/disc/" + event.ticker + "0/" + file];
 }
 
-async function download(url: string) {
+export async function download(url: string) {
   const response = await fetch(url,{redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(4500)});
   const max = 6 * 1024 * 1024;
   if (response.status !== 200 || !response.body || Number(response.headers.get("content-length")) > max) {

@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { collectAllPages } from "@/lib/screener-options";
 import { bridge } from "@/lib/discovery/bridge";
+import { historyCases, type Profile, latestSeries, type Series } from "@/lib/discovery/profile";
 import type { Input } from "@/lib/discovery/research";
 
 export const dynamic = "force-dynamic";
@@ -70,7 +71,13 @@ async function route(req: Request) {
       .neq("ticker", ticker)
       .limit(1000)
       .throwOnError();
-    return reply({ versions, peers });
+    const { data: research } = await db
+      .from("discovery_research")
+      .select("*")
+      .eq("ticker", ticker)
+      .maybeSingle()
+      .throwOnError();
+    return reply({ versions, peers, research });
   }
   if (params.has("results")) {
     const { data: results } = await db
@@ -79,23 +86,50 @@ async function route(req: Request) {
       .order("end_day", { ascending: false })
       .limit(1000)
       .throwOnError();
-    return reply({ results });
+    const { data: nav } = await db
+      .from("discovery_nav")
+      .select("*")
+      .order("day", { ascending: false })
+      .limit(250)
+      .throwOnError();
+    return reply({ results, nav });
   }
-  const rows = await collectAllPages<Input & { id: number; down?: number; required?: number }>(
-    async (from, to) => {
-      const { data } = await db
-        .from("discovery_feed")
-        .select(
-          "ticker,id,tags,stage,review_on,first_seen,frozen,body->name,body->sector,body->cap,body->turnover,body->op,body->sales,body->per,body->yield,body->growth,body->r20,body->raw20,body->facts,body->plans,body->price",
-        )
-        .order("ticker")
-        .range(from, to)
-        .throwOnError();
-      return (data ?? []) as unknown as (Input & { id: number })[];
-    },
-  );
+  const rows = await collectAllPages<
+    Input & {
+      ticker: string;
+      id: number;
+      review_on?: string;
+      down?: number;
+      required?: number;
+      proxy?: number;
+      scanned?: number;
+      segments?: string[];
+      supported?: boolean;
+    }
+  >(async (from, to) => {
+    const { data } = await db
+      .from("discovery_feed")
+      .select(
+        "ticker,id,tags,stage,review_on,first_seen,frozen,body->name,body->sector,body->cap,body->turnover,body->op,body->sales,body->per,body->yield,body->growth,body->r20,body->raw20,body->facts,body->plans,body->price,body->price_as_of",
+      )
+      .order("ticker")
+      .range(from, to)
+      .throwOnError();
+    return (data ?? []) as unknown as (Input & { ticker: string; id: number })[];
+  });
   // Keep full revision records server-side until a user opens the evidence.
   const map = new Map(rows.map((row) => [row.id, row]));
+  const profiles = await collectAllPages<Profile & { ticker: string; parsed?: number }>(async (from, to) => {
+    const { data } = await db
+      .from("discovery_research")
+      .select("ticker,profile->history,profile->perShare,profile->segments,coverage->parsed")
+      .order("ticker")
+      .range(from, to)
+      .throwOnError();
+    return (data ?? []) as unknown as (Profile & { ticker: string; parsed?: number })[];
+  });
+  const byTicker = new Map(profiles.map((p) => [p.ticker, p]));
+  const day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const batches = Array.from({ length: Math.ceil(rows.length / 300) }, (_, i) =>
     rows.slice(i * 300, (i + 1) * 300).map((r) => r.id),
   );
@@ -110,6 +144,13 @@ async function route(req: Request) {
         for (const record of data ?? []) {
           const row = map.get(record.version_id);
           if (!row) continue;
+          const p = byTicker.get(row.ticker);
+          row.segments = p?.segments?.filter((s) => s.seq === 1).map((s) => s.name);
+          row.scanned = p?.parsed;
+          if (row.review_on && row.review_on < day) continue;
+          const cases = historyCases(row, record.inputs, p);
+          row.proxy = cases?.[1].peg?.peg;
+          row.supported = !!cases;
           const test = bridge(row, record.inputs);
           row.down = test?.cases[0]?.price?.pricePct;
           row.required = test?.required?.[0]?.growth;
@@ -130,7 +171,17 @@ async function route(req: Request) {
     .limit(1)
     .throwOnError();
   if (latest?.[0]?.id !== runs[0].id) return reply({}, 409);
-  return reply({ runs, rows, notes });
+  const { data: runtime } = await db.from("discovery_runtime").select("*").single().throwOnError();
+  const { data: points } = await db
+    .from("discovery_series")
+    .select("*")
+    .order("day", { ascending: false })
+    .limit(120)
+    .throwOnError();
+  const series = ["DEXJPUS", "WPU102502"]
+    .map((s) => latestSeries((points as Series[]).filter((x) => x.symbol === s)))
+    .filter(Boolean);
+  return reply({ runs, rows, notes, runtime, series });
 }
 async function handle(req: Request) {
   try {

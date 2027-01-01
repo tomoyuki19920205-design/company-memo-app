@@ -9,6 +9,9 @@ import DiscoveryDetail, { fmt, today, jst } from "./DiscoveryDetail";
 const tabs = [
   "総合",
   "資料確認あり",
+  "PDF抽出あり",
+  "3年試算あり",
+  "参考PEG3 < 0.8",
   "複合条件",
   "業績急変",
   "供給不足",
@@ -37,6 +40,8 @@ const labels = {
   cap: "時価総額 億円",
   turnover: "売買代金 億円",
   peg: "PEG3",
+  proxy: "参考PEG3（実績仮定）",
+  scanned: "PDF抽出数",
   down: "弱気試算 %",
   required: "株価維持に必要なEPS年成長 %",
   first_seen: "初回検出",
@@ -52,7 +57,29 @@ type Run = {
   reason: string;
   stats: Record<string, number>;
 };
-type Data = { runs: Run[]; rows: Row[]; notes: Note[] };
+type Data = {
+  runs: Run[];
+  rows: (Row & { scanned?: number; segments?: string[]; proxy?: number; supported?: boolean })[];
+  notes: Note[];
+  runtime?: {
+    succeeded?: string;
+    scheduled: boolean;
+    state: string;
+    reason?: string;
+    next_at?: string;
+    reader?: { last?: string; state?: string; completed?: string; ok?: number; series?: Record<string, string> };
+    stats: Record<string, number>;
+  };
+  series?: {
+    symbol: string;
+    unit: string;
+    day: string;
+    source: string;
+    value: number;
+    change: number | null;
+    yoy: number | null;
+  }[];
+};
 type Result = {
   origin: string;
   net_pct: number | null;
@@ -64,17 +91,50 @@ type Result = {
 const columns = Object.keys(labels) as (keyof typeof labels)[];
 const key = "discovery.columns.1";
 function Results() {
+  const [nav, setNav] =
+    useState<
+      {
+        day: string;
+        nav: number;
+        benchmark: number;
+        drawdown: number;
+        positions: number;
+        cash: number;
+        turnover: number;
+        missed: unknown[];
+      }[]
+    >();
   const [rows, set] = useState<Result[]>(),
     [failed, fail] = useState(false);
   useEffect(() => {
     fetch("/api/discovery?results=1")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((v) => set(v.results))
+      .then((v) => {
+        setNav(v.nav);
+        set(v.results);
+      })
       .catch(() => fail(true));
   }, []);
   if (!rows) return <p>{failed ? "成績の取得に失敗" : "成績を照合中…"}</p>;
   return (
     <section>
+      <h2>仮想口座</h2>
+      現金100で開始。1社5％、最大20社、120営業日保有。売買は行いません。
+      {nav?.length ? (
+        <details open>
+          <summary>
+            {nav[0].day}　純資産 {fmt(nav[0].nav)} ／ TOPIX {fmt(nav[0].benchmark)}
+          </summary>
+          {nav.slice(0, 20).map((n) => (
+            <div key={n.day}>
+              {n.day}　{fmt(n.nav)}　現金 {fmt(n.cash)}　{n.positions}社　高値比 {fmt(100 * n.drawdown)}
+              %　未約定・対象外 {n.missed.length}
+            </div>
+          ))}
+        </details>
+      ) : (
+        <p>取引日または価格の照合待ち</p>
+      )}
       <h2>検証成績</h2>価格同士・円建て。翌営業日始値から、往復0.20％控除。主期間120営業日。末尾1,000観測まで。
       {!rows.length ? (
         <p>評価期間が未経過、または照合待ちです。</p>
@@ -147,7 +207,7 @@ export default function Discovery() {
       </p>
     );
   if (!data) return <p>探索台帳を照合中…</p>;
-  const { runs, rows, notes } = data,
+  const { runs, rows, notes, runtime, series } = data,
     last = runs.find((r) => r.state === "ok" && r.stats.total),
     s = last?.stats;
   function open(t: string) {
@@ -178,20 +238,26 @@ export default function Discovery() {
   const list = rows
     .filter((r) => {
       if (
-        tab === "資料確認あり"
-          ? !r.facts
-          : tab === "未取得"
-            ? r.r20 != null && r.facts
-            : tab === "要確認"
-              ? r.review_on >= today()
-              : tab !== "総合" && tab !== r.stage && !r.tags.includes(tab)
+        tab === "PDF抽出あり"
+          ? !r.scanned
+          : tab === "3年試算あり"
+            ? !r.supported
+            : tab === "参考PEG3 < 0.8"
+              ? !(finite(r.proxy) && r.proxy < 0.8)
+              : tab === "資料確認あり"
+                ? !r.facts
+                : tab === "未取得"
+                  ? r.r20 != null && r.facts
+                  : tab === "要確認"
+                    ? r.review_on >= today()
+                    : tab !== "総合" && tab !== r.stage && !r.tags.includes(tab)
       )
         return false;
       if (stage && r.stage !== stage) return false;
       const k = business(r.sector);
       if (
         q &&
-        ![r.ticker, r.name, r.sector, k.demand, k.cost, ...r.tags, JSON.stringify(r.facts)]
+        ![r.ticker, r.name, r.sector, k.demand, k.cost, ...r.tags, ...(r.segments ?? []), JSON.stringify(r.facts)]
           .join(" ")
           .toLowerCase()
           .includes(q.toLowerCase())
@@ -215,10 +281,43 @@ export default function Discovery() {
     <>
       <section className="d-status">
         <div>
-          <strong>最終成功　{jst(last?.finished)}</strong>　次回予定 {last?.next_at ? jst(last.next_at) : "未登録"}
-          　{runs.some((r) => r.mode === "scheduled" && r.state === "ok") ? "定期抽出を確認" : "定期抽出未確認"} ／
-          自動精読は未接続
+          <strong>最終成功　{jst(last?.finished)}</strong>　次回予定{" "}
+          {runtime?.state === "停止" ? "停止" : jst(runtime?.next_at ?? last?.next_at)}
+          　定期抽出 {runtime?.succeeded ? jst(runtime.succeeded) : "成功未確認"} ／ 自動精読は未接続
         </div>
+        {runtime && (
+          <details>
+            <summary>
+              調査状況　基礎データ {fmt(runtime.stats.profiles, 0)} 社　3年試算{" "}
+              {fmt(rows.filter((r) => r.supported).length, 0)} 社　PDF抽出 {fmt(runtime.stats.analysed, 0)} 件
+            </summary>
+            直近3年の登録資料 {fmt(runtime.stats.documents, 0)} 件　未読 {fmt(runtime.stats.unread, 0)} 件　隔離{" "}
+            {fmt(runtime.stats.quarantined, 0)} 件　2・4・8四半期の追跡待ち {fmt(runtime.stats.followups, 0)} 件
+            <div>
+              日次取得　{runtime.reader?.state ?? "実行未確認"}　最終受信 {jst(runtime.reader?.completed)}　抽出{" "}
+              {fmt(runtime.reader?.ok, 0)} 件　
+              {Object.entries(runtime.reader?.series ?? {})
+                .map(([k, v]) => k + " " + v)
+                .join(" ／ ")}
+            </div>
+            参考PEG3は過去の売上伸び率と利益率を使った条件試算。特殊要因調整済みのPEG3は別欄です。未確認は「—」。
+            {series?.map((p) => (
+              <div key={p.symbol}>
+                <a href={p.source} target="_blank" rel="noopener noreferrer">
+                  {p.symbol === "DEXJPUS" ? "米連邦準備制度理事会" : "米労働統計局"} / FRED ↗
+                </a>
+                　{p.day}　{fmt(p.value)} {p.unit}　前回比 {fmt(p.change)}％　前年比 {fmt(p.yoy)}
+                ％（共通参考系列、各社の仕入値は未確認）
+              </div>
+            ))}
+          </details>
+        )}
+        {runtime &&
+          (runtime.state !== "ok" ||
+            runtime.reader?.state?.includes("停止") ||
+            (runtime.succeeded && Date.now() - Date.parse(runtime.succeeded) > 7200000)) && (
+            <p role="alert">定期更新を要確認　{runtime.reason ?? runtime.reader?.state}</p>
+          )}
         {runs[0]?.state !== "ok" && <p role="alert">更新失敗　{runs[0]?.reason}</p>}
         {s && (
           <>

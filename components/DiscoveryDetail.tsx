@@ -4,6 +4,7 @@ import Link from "next/link";
 import { safe, challenge, hypothesis, type Version } from "@/lib/discovery/research";
 import { finite } from "@/lib/discovery/math";
 import { bridge } from "@/lib/discovery/bridge";
+import { diagnostics, historyCases, type Research } from "@/lib/discovery/profile";
 export const fmt = (n: unknown, d = 2) =>
   finite(n) ? n.toLocaleString("ja-JP", { maximumFractionDigits: d }) : "—";
 export const jst = (t?: string) =>
@@ -19,7 +20,128 @@ export function Evidence({ href, label }: { href: string; label: string }) {
     <span>{label}（URL未確認）</span>
   );
 }
-export function Analysis({ row: v, peers = [] }: { row: Version; peers?: number[] }) {
+function Findings({ row, data, peers }: { row: Version; data: Research; peers: number[] }) {
+  const p = data.profile,
+    cases = row.review_on >= today() ? historyCases(row.body, row.body.basis, p) : null;
+  const d = diagnostics(row.body, p, peers);
+  return (
+    <>
+      <details open={!!data.evidence.length}>
+        <summary>資料の機械抽出　{data.coverage.parsed ?? 0} 件</summary>
+        原典の読解・表や図の照合は別途必要です。質問や否定も含むため、候補語だけでは判断しません。
+        {data.evidence.map((e) => (
+          <article key={e.report.digest + e.url}>
+            <Evidence href={e.report.url} label={jst(e.published) + " " + e.title} />　{e.state}　抽出{" "}
+            {e.report.pages.length} / {e.report.total}ページ
+            <div>
+              文字が少ない・文字化け　
+              {e.report.pages
+                .filter((p) => p.unclear)
+                .map((p) => p.page)
+                .join("、") || "検出なし"}
+            </div>
+            {e.report.pages
+              .filter((p) => p.topics.length)
+              .map((p) => (
+                <span key={p.page}>
+                  p.{p.page} {p.topics.join("・")}　
+                </span>
+              ))}
+            {e.report.sales.map((s, i) => (
+              <div key={i}>
+                月次売上指数候補 {s.period}　{fmt(s.ratio)}（p.{s.page}）
+              </div>
+            ))}
+          </article>
+        ))}
+      </details>
+      <details>
+        <summary>事業・年次実績・受注・信用残　{jst(data.captured)} 取得</summary>
+        最新取得分を表示。保存当時の判断には遡及しません。金額は百万円、受注は原典単位。利益区分・範囲の異なる行は単純合算できません。
+        {p.segments?.map((s, i) => (
+          <div key={i}>
+            {s.period} {s.quarter}　{s.name}　売上 {fmt(s.sales)} ／ 利益 {fmt(s.profit)}　{s.currency} {s.scope}{" "}
+            {s.basis} {s.source}
+          </div>
+        )) ?? <p>事業内訳未取得</p>}
+        {p.history?.map((h) => (
+          <div key={h.period}>
+            {h.period} 通期　売上 {fmt(h.sales)}　営業利益 {fmt(h.op)}　{h.source}
+          </div>
+        ))}
+        {p.perShare && (
+          <div>
+            1株指標 {p.perShare.date}　予想EPS {fmt(p.perShare.eps)} 円　配当予想 {fmt(p.perShare.dividend)}{" "}
+            円（普通・特別未分離）　BPS {fmt(p.perShare.bps)} 円　{p.perShare.source}
+          </div>
+        )}
+        {p.orders?.map((o, i) => (
+          <div key={i}>
+            {o.period} {o.segment_name}　受注 {fmt(o.orders_received)}　残高 {fmt(o.order_backlog)} {o.source_unit}
+            　EDINET {o.doc_id}
+          </div>
+        ))}
+        {p.credit?.map((c) => (
+          <div key={c.date}>
+            信用買残 {c.date}（公表 {c.published}） {fmt(c.shares)} 株　{fmt(c.yen)} 円
+          </div>
+        ))}
+      </details>
+      <details>
+        <summary>過去の実績を使った3年試算　{cases ? "参考PEG3 " + fmt(cases[1].peg?.peg) : "条件未充足"}</summary>
+        {cases ? (
+          <>
+            同一資料の会社予想を起点に、過去 {Math.min(p.history!.length, 5)}{" "}
+            期の営業利益率の中央値で今期を補正。各期の売上伸び率と3年後の利益率に実績の各四分位を置き、利益率は等幅で変化。純利益換算率と株数を固定。出口は同業の予想PER。特別損益・税・連結変更・普通配当・FCFを未検証のため参考値。
+            <br />
+            {cases.map((c) => (
+              <div key={c.name}>
+                <strong>
+                  {c.name}　売上年率 {fmt(100 * c.rate)}％　出口 {fmt(c.exit)}倍で {fmt(c.valuation?.target)}{" "}
+                  円　配当除外 {fmt(c.valuation?.pricePct)}％
+                </strong>
+                {c.years.map((y, k) => (
+                  <div key={y.end}>
+                    F{k} {y.end}　売上 {fmt(y.sales)}　営利 {fmt(y.op)}　純利 {fmt(y.net)} 億円　EPS {fmt(y.eps)}{" "}
+                    円
+                  </div>
+                ))}
+                EPS年率 {fmt(c.peg?.g)}％　参考PEG3 {fmt(c.peg?.peg)}　{c.peg?.band ?? "適用外"}　F1 PER{" "}
+                {fmt(c.peg?.per1)}倍　営業利益3期連続10％成長 {c.growth10 ? "仮定上該当" : "非該当"}
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            同一開示の予想4項目、価格とEPSの整合、同じ決算月の連続4期、利益率、確認期限を点検。確認できるまで保留。
+          </>
+        )}
+      </details>
+      {row.review_on >= today() && (
+        <details>
+          <summary>
+            7軸の比較　{fmt(d.points.points)} / 評価可能 {d.points.possible} 点
+          </summary>
+          {d.axes.map(([axis, r, why]) => (
+            <div key={axis}>
+              {axis}　{r == null ? "未評価" : r + " / 4"}　{why}
+            </div>
+          ))}
+          最新の補助指標を含む参考点。上昇確率への換算はしません。
+        </details>
+      )}
+    </>
+  );
+}
+export function Analysis({
+  row: v,
+  peers = [],
+  research,
+}: {
+  row: Version;
+  peers?: number[];
+  research?: Research;
+}) {
   const b = v.body,
     sensitivity = bridge(b, b.basis),
     h = hypothesis(v),
@@ -60,6 +182,7 @@ export function Analysis({ row: v, peers = [] }: { row: Version; peers?: number[
           ))}
         </article>
       ))}
+      {research?.ticker === v.ticker && <Findings row={v} data={research} peers={peers} />}
       <details open={!b.facts}>
         <summary>判断根拠と算定表</summary>
         <div>
@@ -132,7 +255,7 @@ export function Analysis({ row: v, peers = [] }: { row: Version; peers?: number[
           </div>
         )}
         <div>
-          比較点 {fmt(a.score.points)} / 評価可能 {a.score.possible} 点　全体 {fmt(a.score.points)}〜
+          財務・同業比較点 {fmt(a.score.points)} / 評価可能 {a.score.possible} 点　全体 {fmt(a.score.points)}〜
           {fmt(a.score.max)} 点。{a.reason.join("、") || "未採点"}
         </div>
         {a.peers.n > 0 && (
@@ -202,7 +325,9 @@ export function Analysis({ row: v, peers = [] }: { row: Version; peers?: number[
   );
 }
 export default function DiscoveryDetail({ ticker, expanded = false }: { ticker: string; expanded?: boolean }) {
-  const [data, set] = useState<{ versions: Version[]; peers: { per: number }[] } | null>(null),
+  const [data, set] = useState<{ versions: Version[]; peers: { per: number }[]; research?: Research } | null>(
+      null,
+    ),
     [error, fail] = useState(false),
     [open, toggle] = useState(expanded);
   useEffect(() => {
@@ -243,7 +368,12 @@ export default function DiscoveryDetail({ ticker, expanded = false }: { ticker: 
             ? "未登録"
             : versions.map((v, i) =>
                 i === 0 ? (
-                  <Analysis key={v.id} row={v} peers={data!.peers.map((p) => p.per).filter((p) => p > 0)} />
+                  <Analysis
+                    key={v.id}
+                    row={v}
+                    research={data!.research}
+                    peers={data!.peers.map((p) => p.per).filter((p) => p > 0)}
+                  />
                 ) : (
                   <details key={v.id}>
                     <summary>
