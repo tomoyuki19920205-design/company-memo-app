@@ -4,7 +4,7 @@ import { historyCases, latestSeries, diagnostics } from "../lib/discovery/profil
 import { parseSeries, signals, collect } from "../lib/discovery/reader";
 import type { Input } from "../lib/discovery/research";
 import { download } from "../lib/tdnet-alerts/monthly-source";
-import { aiReads, coverage, matchedFact } from "../lib/discovery/coverage";
+import { aiReads, coverage, matchedFact, seriesLead } from "../lib/discovery/coverage";
 import type { Fact } from "../lib/discovery/research";
 
 test("精読・その他の確認・未確認を排他的に数え、該当軸の最新の根拠を選ぶ", () => {
@@ -18,6 +18,14 @@ test("精読・その他の確認・未確認を排他的に数え、該当軸�
   assert.equal(matchedFact(row,"業績急変"),undefined);
   assert.deepEqual(coverage([row,{facts:[other]},{facts:null},{facts:[]}]),
     {companies:1,other:1,waiting:2,reports:2,pages:24,unknown:0});
+});
+
+test("共通KPIから事業や原典調査へ逆引きし、未確認や否定も残す", () => {
+  const row = {segments:["伸銅品"],facts:[{risk:"円安への感応度は未確認",sources:[]} as unknown as Fact]};
+  assert.equal(seriesLead(row,"WPU102502"),"伸銅品");
+  assert.equal(seriesLead(row,"DEXJPUS"),"円安への感応度は未確認");
+  assert.equal(seriesLead({facts:null},"DEXJPUS"),null);
+  assert.equal(seriesLead(row,"unknown"),null);
 });
 
 test("精読CLIの容量拡張を日次・月次へ波及させない。ヘッダーがなくても制限する", async (t) => {

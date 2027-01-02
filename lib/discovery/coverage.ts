@@ -32,3 +32,19 @@ export function matchedFact(row: Entry, tab: string) {
   if (tab === "AI精読あり") return newest(aiReads(row));
   return newest(row.facts?.filter((f) => f.axis === tab) ?? []);
 }
+
+// Match only disclosed segment labels and research text, never issuer names,
+// URLs or generic sector prompts. This is a lead, not evidence of pass-through.
+export function seriesLead(row: Entry & { segments?: string[] }, symbol: string) {
+  const pattern = symbol === "DEXJPUS" ? /米ドル|ドル円|円安|円高|為替|USD\/?JPY/i
+    : symbol === "WPU102502" ? /銅|黄銅|真鍮|しんちゅう|copper|brass/i : null;
+  if (!pattern) return null;
+  const fields = (row.facts ?? []).flatMap(f => [f.change, f.path, f.before, f.risk, f.next]);
+  for (const s of [...(row.segments ?? []), ...fields]) {
+    if (!s) continue;
+    const t = s.normalize("NFKC");
+    const match = pattern.exec(t);
+    if (match) return t.slice(Math.max(0, match.index - 20), match.index + 38);
+  }
+  return null;
+}

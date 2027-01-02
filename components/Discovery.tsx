@@ -3,7 +3,7 @@ import { useEffect, useState, Fragment } from "react";
 import Link from "next/link";
 import { normalizeColumnOrder, moveColumn } from "@/lib/screener-column-preferences";
 import { finite, distribution } from "@/lib/discovery/math";
-import { aiReads, coverage, matchedFact } from "@/lib/discovery/coverage";
+import { aiReads, coverage, matchedFact, seriesLead } from "@/lib/discovery/coverage";
 import { business, hypothesis, type Version } from "@/lib/discovery/research";
 import DiscoveryDetail, { fmt, today, jst } from "./DiscoveryDetail";
 
@@ -170,6 +170,7 @@ export default function Discovery() {
     [tab, choose] = useState("総合"),
     [q, search] = useState(""),
     [stage, select] = useState(""),
+    [indicator, selectIndicator] = useState(""),
     [page, go] = useState(0),
     [focus, show] = useState(""),
     [order, reorder] = useState<string[]>(columns),
@@ -215,6 +216,7 @@ export default function Discovery() {
   const reads = coverage(rows);
   function open(t: string) {
     choose(t);
+    selectIndicator("");
     go(0);
     show("");
   }
@@ -260,6 +262,7 @@ export default function Discovery() {
       )
         return false;
       if (stage && r.stage !== stage) return false;
+      if (indicator && !seriesLead(r, indicator)) return false;
       const k = business(r.sector);
       if (
         q &&
@@ -324,6 +327,17 @@ export default function Discovery() {
                 </a>
                 　{p.day}　{fmt(p.value)} {p.unit}　前回比 {fmt(p.change)}％　前年比 {fmt(p.yoy)}
                 ％（共通参考系列、各社の仕入値は未確認）
+                <button onClick={() => {
+                  open("総合");
+                  search("");
+                  select("");
+                  lower("");
+                  upper("");
+                  selectIndicator(p.symbol);
+                }}>
+                  {p.symbol === "DEXJPUS" ? "為替" : "銅・黄銅"}の関連候補
+                  {fmt(rows.filter(r => seriesLead(r, p.symbol)).length, 0)}社
+                </button>
               </div>
             ))}
           </details>
@@ -387,6 +401,13 @@ export default function Discovery() {
         <Results />
       ) : (
         <>
+          {indicator && (
+            <p role="status">
+              {indicator === "DEXJPUS" ? "ドル円" : "米国の銅・黄銅加工品指数"}の再調査候補。
+              事業名と調査メモの関連語で抽出しています。否定や要確認の記述も含み、調達通貨・契約単価・利益への影響は未確定です。　
+              <button onClick={() => { selectIndicator(""); go(0); }}>指標の絞り込みを解除</button>
+            </p>
+          )}
           <div className="d-tools">
             <input
               aria-label="検索"
@@ -518,7 +539,8 @@ export default function Discovery() {
                         </button>
                       </td>
                       <td>
-                        {matchedFact(r, tab)?.change ?? r.facts?.[0]?.change ?? (r.tags.join("・") || "資料確認待ち")}
+                        {indicator ? seriesLead(r, indicator) :
+                          matchedFact(r, tab)?.change ?? r.facts?.[0]?.change ?? (r.tags.join("・") || "資料確認待ち")}
                         <small>
                           {aiReads(r).length ? "AI精読あり" : r.facts?.length ? "部分確認" : "未精読"}　
                           {r.review_on < today() ? "期限超過" : ""}

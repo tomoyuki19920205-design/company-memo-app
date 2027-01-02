@@ -108,3 +108,21 @@ test("日次抽出と原典精読を区別し、精読した企業の反証を�
   await expect(page.getByRole("link", {name:/999A.*抽出のみ/})).toBeVisible();
   await expect(page.getByRole("link", {name:new RegExp(target.ticker)})).toHaveCount(0);
 });
+
+test("日次の指標から関連事業に絞り込み、解除して全社に戻る", async ({page}) => {
+  const rows = ["伸銅品","食品"].map((segment, i) => ({
+    ticker: "900"+i, name: segment+"テスト", sector:"その他", segments:[segment], stage:"未確認", tags:[],
+  }));
+  await page.route("**/api/discovery**", r => r.fulfill({json:{
+    rows, notes:[], runs:[{state:"ok",stats:{total:2}}],
+    runtime:{state:"ok",stats:{profiles:2}},
+    series:[{symbol:"WPU102502", source:"https://fred.stlouisfed.org/series/WPU102502"}],
+  }}));
+  await page.goto("/?screen=discovery");
+  await page.getByText(/調査状況　基礎データ/).click();
+  await page.getByRole("button",{name:/銅・黄銅の関連候補1社/}).click();
+  await expect(page.getByRole("link",{name:/伸銅品テスト/})).toBeVisible();
+  await expect(page.getByRole("link",{name:/食品テスト/})).toHaveCount(0);
+  await page.getByRole("button",{name:/指標の絞り込みを解除/}).click();
+  await expect(page.getByRole("link",{name:/食品テスト/})).toBeVisible();
+});
