@@ -117,6 +117,73 @@ test("履歴・抽出・権限・差替え・同一入力・停止・成熟窓",
     );
     assert.equal(await save(next.ticket, report), "同一銘柄の先行調査あり");
     assert.equal((await rows("select * from discovery_facts")).length, 1);
+    await db.exec("savepoint parallel_test");
+    const sqlParallel = readFileSync("supabase/migrations/20270102012655_discovery_parallel_v1.sql", "utf8");
+    assert.doesNotMatch(sqlParallel, /\b(delete|truncate|drop|update|replace|definer)\b/i);
+    await db.exec(sqlParallel);
+    const start = async (lane,pct=90) => (await rows(
+      `select cv_discovery.parallel_start_v1('${lane}',${pct},now()+interval '2 days',now(),now()) r`))[0].r;
+    // The old read precedes the simulated new scheduler invocation (isolated, rolled back).
+    await db.exec("update discovery_facts set received=now()-interval '1 second'; update cv_discovery.ai_journal set at_time=now()-interval '1 second'; update cv_discovery.documents set captured=now()-interval '2 seconds'");
+    const finish = async (ticket, body) => (await rows(
+      `select cv_discovery.parallel_finish_v1('${ticket}',90,now()+interval '2 days',now(),$x$${JSON.stringify(body)}$x$) r`))[0].r;
+    assert.equal((await start("source")).state,"disabled");
+    assert.equal((await start("baseline")).initial.length,1);
+    assert.equal((await start("baseline")).state,"exists");
+    assert.equal((await start("summary")).state,"summary");
+    assert.equal((await start("review",15)).state,"quota");
+    assert.equal((await start("plan")).state,"plan");
+    const crew = await start("review");
+    assert.equal(crew.ticker,pick.ticker, JSON.stringify(crew));
+    assert.equal((await start("deep")).state,"busy");
+    assert.equal(await finish(crew.ticket,{ticker:crew.ticker,status:"done",evidence:[]}),"comparison");
+    await db.exec("savepoint simulation");
+    await db.exec("rollback to parallel_test");
+    await db.exec(sqlParallel);
+    await db.exec(`update discovery_facts set received=now()-interval '2 days',payload=payload||'{"axis":"経営転換"}'::jsonb;
+      update cv_discovery.ai_journal set at_time=now()-interval '2 days';
+      insert into cv_discovery.documents(ticker,document_id,revision,title,published,detected,captured,url)
+      values('${pick.ticker}','other','r2','2026年3月期 第２四半期決算短信',now()-interval '1 month',now(),now(),'https://www.release.tdnet.info/inbs/140120260101123456.pdf')`);
+    await start("baseline");
+    const deep = await start("deep");
+    assert.equal(deep.ticker,pick.ticker);
+    const proof = {url:pick.url,digest:"a".repeat(64),page:1,total:1,finding:"当時の会社資料を再確認"};
+    const review = {ticker:deep.ticker,status:"done",decision:"判断保留",due:new Date(Date.now()+86400000).toISOString().slice(0,10),
+      before:"従来の商品方針",delta:"新方針の検証中",risk:"新製品の需要不足",next:"次期の数量を点検",driver:"顧客数と契約単価",
+      uncertain:"取引数量未確認",check:"比較年度を確認",
+      evidence:[proof,{...proof,url:"https://www.release.tdnet.info/inbs/140120260101123456.pdf",digest:"b".repeat(64)}],
+      model:{mode:"threshold",rationale:"現段階では前提条件を特定できない",breakEven:"増分費用を粗利率で割る",peer:"同業他社",timing:"来期の予想"}};
+    assert.equal(await finish(deep.ticket,{...review,evidence:[proof,proof]}),"distinct");
+    assert.equal(await finish(deep.ticket,{...review,evidence:[{...proof,digest:"c".repeat(64)},review.evidence[1]]}),"revision");
+    assert.equal(await finish(deep.ticket,review),"done");
+    assert.equal(await finish(deep.ticket,review),"already recorded");
+    assert.equal((await rows("select progress from cv_discovery.parallel_targets_v1"))[0].progress,"再調査済み");
+    assert.equal((await rows("select fiscal::text from cv_discovery.parallel_docs_v1 where document_id='other'"))[0].fiscal,"2025-09-01");
+    await db.exec("rollback to parallel_test");
+    await db.exec(sqlParallel);
+    await db.exec("update discovery_facts set received=now()-interval '1 second'; update cv_discovery.ai_journal set at_time=now()-interval '1 second'");
+    await start("baseline");
+    const retry = await start("review");
+    const pending = {ticker:crew.ticker,status:"補完待ち",reason:"比較資料がないため補完待ち"};
+    assert.equal(await finish(retry.ticket,pending),"補完待ち");
+    assert.equal(await finish(retry.ticket,pending),"already recorded");
+    assert.equal((await rows("select progress from cv_discovery.parallel_targets_v1"))[0].progress,"補完待ち");
+    const src = await start("source");
+    assert.equal(src.state,"start");
+    assert.equal(await finish(src.ticket,{ticker:src.ticker,status:"done",docs:[{},{},{}]}),"limit");
+    const ref = {ticker:src.ticker,status:"done",docs:[{url:"https://www2.jpx.co.jp/disc/"+src.ticker+"0/140120260101123456.pdf",
+      day:new Date(Date.now()-86400000*20).toISOString().slice(0,10),total:9,issuer:src.ticker,
+      company:src.company,digest:"c".repeat(64),bytes:2048,title:"通期決算短信",verified:true}]};
+    assert.equal(await finish(src.ticket,ref),"done");
+    assert.equal((await start("source")).state,"paced");
+    assert.equal((await rows("select has_table_privilege('anon','public.discovery_parallel','select') ok"))[0].ok,false);
+    assert.equal((await rows("select has_table_privilege('authenticated','public.discovery_parallel','insert') ok"))[0].ok,false);
+    await db.exec("set local role authenticated; set local app.allowed='no'");
+    assert.equal((await rows("select * from public.discovery_parallel")).length,0);
+    await db.exec("set local app.allowed='yes'");
+    assert.equal((await rows("select * from public.discovery_parallel where kind='start'")).length,0);
+    assert.equal((await rows("select * from public.discovery_parallel where kind='result'")).length,2);
+    await db.exec("reset role; rollback to parallel_test");
     await db.exec("rollback");
     await db.exec(readFileSync("supabase/migrations/20270101134952_discovery_reader.sql", "utf8"));
     await db.exec(readFileSync("supabase/migrations/20270101141406_discovery_followup.sql", "utf8"));

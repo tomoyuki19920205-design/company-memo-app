@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { Comparison } from "./DiscoveryParallel";
 import { safe, challenge, hypothesis, type Version } from "@/lib/discovery/research";
 import { finite } from "@/lib/discovery/math";
 import { bridge } from "@/lib/discovery/bridge";
@@ -360,6 +361,7 @@ export default function DiscoveryDetail({ ticker, expanded = false }: { ticker: 
       }}
     >
       <summary style={{ cursor: "pointer" }}>自律探索　仮説と判断履歴</summary>
+      {open&&!!versions?.length&&<Comparison ticker={ticker}/>}
       {error
         ? "探索データを取得できません"
         : !versions

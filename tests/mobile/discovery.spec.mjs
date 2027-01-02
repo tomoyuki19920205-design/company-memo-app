@@ -28,6 +28,8 @@ test("探索の一覧から根拠・詳細を開き、再検索と列設定を�
       ];
   const target = versions.find((v) => v.stage === "優先調査");
   await page.route("**/api/discovery**", async (r) => {
+    if (new URL(r.request().url()).searchParams.has("parallel"))
+      return r.fulfill({json:{history:[],cards:{},initial:[],cut:"2027-01-01"}});
     const t = new URL(r.request().url()).searchParams.get("ticker");
     await r.fulfill({
       json: t

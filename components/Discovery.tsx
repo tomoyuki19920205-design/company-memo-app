@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useState, Fragment } from "react";
+import { useEffect, useState, useMemo, Fragment } from "react";
+import { extraTabs, progress, type Parallel } from "@/lib/discovery/parallel";
+import { ProgressPanel, Levels, Updates } from "./DiscoveryParallel";
 import Link from "next/link";
 import { normalizeColumnOrder, moveColumn } from "@/lib/screener-column-preferences";
 import { finite, distribution } from "@/lib/discovery/math";
@@ -11,6 +13,7 @@ const tabs = [
   "総合",
   "資料確認あり",
   "AI精読あり",
+  ...extraTabs,
   "資料確認待ち",
   "PDF抽出あり",
   "3年試算あり",
@@ -165,6 +168,7 @@ function Results() {
   );
 }
 export default function Discovery() {
+  const [parallel, saveParallel] = useState<Parallel|null>();
   const [data, set] = useState<Data>(),
     [failed, fail] = useState(false),
     [tab, choose] = useState("総合"),
@@ -187,6 +191,10 @@ export default function Discovery() {
     } catch {}
     const ac = new AbortController();
     fail(false);
+    fetch("/api/discovery?parallel=1",{signal:ac.signal,cache:"no-store"})
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{if(!ac.signal.aborted)saveParallel(d?.cards && d?.initial && d?.history?d:null);})
+      .catch(()=>{if(!ac.signal.aborted)saveParallel(null);});
     fetch("/api/discovery", { cache: "no-store", signal: ac.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d: Data) => {
@@ -203,6 +211,7 @@ export default function Discovery() {
       });
     return () => ac.abort();
   }, [reload]);
+  const points=useMemo(()=>parallel&&data?progress(data.rows,parallel,today()):null,[parallel,data]);
   if (failed)
     return (
       <p role="alert">
@@ -244,7 +253,8 @@ export default function Discovery() {
     .filter((r) => {
       if (tab === "資料確認待ち" && r.facts?.length) return false;
       if (
-        tab === "AI精読あり"
+        extraTabs.includes(tab) ? !points?.get(r.ticker)?.tabs.includes(tab)
+        : tab === "AI精読あり"
           ? !aiReads(r).length
           : tab === "PDF抽出あり"
             ? !r.scanned
@@ -378,7 +388,12 @@ export default function Discovery() {
         )}
       </section>
       <section>
+        {parallel&&points?<ProgressPanel data={parallel} points={points} read={reads.companies}/>:
+          parallel===null?<p>再調査の集計を取得できません。初回調査の一覧を表示しています。</p>:<p>再調査を照合中…</p>}
         <h2>探索の通知</h2>
+        {parallel&&<Updates data={parallel} open={ticker=>{
+          open("総合");search(ticker);select("");lower("");upper("");show(ticker);
+        }}/>}
         {notes.slice(0, 6).map((n) => (
           <span key={n.id} className="d-note">
             <Link href={"/?ticker=" + n.ticker}>
@@ -545,6 +560,7 @@ export default function Discovery() {
                           {aiReads(r).length ? "AI精読あり" : r.facts?.length ? "部分確認" : "未精読"}　
                           {r.review_on < today() ? "期限超過" : ""}
                         </small>
+                        {points?.has(r.ticker)&&<Levels point={points.get(r.ticker)!}/>}
                       </td>
                       {order.map((k) => {
                         const v = metric(r, k);

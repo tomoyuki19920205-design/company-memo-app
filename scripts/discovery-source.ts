@@ -98,7 +98,7 @@ async function run(args: string[]) {
     }
   }
 }
-run(process.argv.slice(2)).catch(() => {
+if (path.basename(process.argv[1] ?? "") === "discovery-source.ts") run(process.argv.slice(2)).catch(() => {
   console.error("原典を照合できません");
   process.exitCode = 1;
 });

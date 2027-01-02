@@ -4,6 +4,7 @@ import { collectAllPages } from "@/lib/screener-options";
 import { bridge } from "@/lib/discovery/bridge";
 import { historyCases, type Profile, latestSeries, type Series } from "@/lib/discovery/profile";
 import type { Input } from "@/lib/discovery/research";
+import type { Event,RecordBody } from "@/lib/discovery/parallel";
 
 export const dynamic = "force-dynamic";
 function reply(value: unknown, status = 200) {
@@ -44,6 +45,41 @@ async function route(req: Request) {
   }
   const params = new URL(req.url).searchParams,
     ticker = params.get("ticker");
+  if (params.has("parallel")) {
+    // Read through the same user's RLS session, independently of the main feed.
+    if (ticker !== null) {
+      if (!/^[A-Z0-9]{4}$/.test(ticker)) return reply({}, 400);
+      const { data } = await db.from("discovery_parallel").select("id,ticker,at_time,lane,basis,body")
+        .eq("kind","result").eq("ticker",ticker).order("at_time",{ascending:false}).limit(100).throwOnError();
+      // Use only event metadata already visible to the caller. Never forward raw payloads or redirect URLs.
+      const [events,snapshot]=await Promise.all([
+        db.from("viewer_tdnet_events").select("headline,disclosed_at,detected_at,pdf_url")
+          .eq("ticker",ticker).eq("status","active").lte("disclosed_at",new Date().toISOString())
+          .order("disclosed_at",{ascending:false}).limit(300),
+        db.from("discovery_parallel").select("body->cut,card:body->cards->"+ticker)
+          .eq("kind","snapshot").eq("lane","summary").order("at_time",{ascending:false}).limit(1),
+      ]);
+      const summary=snapshot.data?.[0] as unknown as {cut:string;card:unknown[]}|undefined;
+      const files=events.data?.map(d=>({headline:d.headline,disclosed_at:d.disclosed_at,detected_at:d.detected_at,
+        pdf_url:d.pdf_url?.match(/\d{18}\.pdf$/)?.[0]}));
+      return reply({history:data,files,cut:summary?.cut,card:summary?.card});
+    }
+    const [base,summary,history] = await Promise.all([
+      db.from("discovery_parallel").select("body").eq("kind","snapshot").eq("lane","baseline").single().throwOnError(),
+      db.from("discovery_parallel").select("at_time,body").eq("kind","snapshot").eq("lane","summary")
+        .order("at_time",{ascending:false}).limit(1).single().throwOnError(),
+      collectAllPages(async (from,to) => {
+        const {data} = await db.from("discovery_parallel")
+          .select("id,ticker,at_time,lane,basis,body->status,body->decision,body->due,body->previousKey,body->model,body->price,body->priceDay,body->docs,body->evidence")
+          .eq("kind","result").order("at_time",{ascending:false}).order("id").range(from,to).throwOnError();
+        return ((data??[]) as unknown as (Event&RecordBody)[]).map(({evidence,...brief})=>({
+          ...brief, comparedMonths:evidence?.filter(e=>e.family==="earnings"&&e.complete===true&&e.fiscal)
+            .map(e=>e.fiscal!.slice(0,7))??[],
+        }));
+      }),
+    ]);
+    return reply({initial:base.data?.body.initial, ...summary.data?.body, captured:summary.data?.at_time,history});
+  }
   if (ticker !== null) {
     if (!/^[A-Z0-9]{4}$/.test(ticker)) return reply({}, 400);
     const { data: versions } = await db
