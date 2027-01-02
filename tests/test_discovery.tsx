@@ -16,6 +16,10 @@ test("会社予想の同一開示・株式基準・3年感応度", () => {
   assert.equal(bridge(body, a)?.cases[0].years[3].eps, 80);
   assert.equal(bridge(body, a)?.required?.[0].growth, 0);
   assert.equal(bridge({ ...body, price: 3000 }, a), null);
+  assert.equal(bridge({ ...body, price_as_of: "2026-11-30" }, a), null);
+  assert.equal(bridge(body, { ...a, quartiles: [7, 10] }), null);
+  assert.equal(bridge(body, { ...a, quartiles: [12, 10, 8] }), null);
+  assert.equal(bridge(body, { ...a, entries: { ...a.entries, eps: { ...rev, split: true } } }), null);
   assert.equal(bridge(body, { ...a, entries: { ...a.entries, sales: { ...rev, id: "other" } } })?.cases.length, 0);
 });
 import { renderToStaticMarkup } from "react-dom/server";
@@ -193,4 +197,23 @@ test("検証・見送り・配当・TOPIX・未成熟・仮想口座", () => {
   assert.equal(outcome(tape, p, 5, 0, true).net?.toFixed(3), "0.018");
   assert.equal(evaluate(tape, [p]).rows[0].excess, 0);
   assert.equal(portfolio(tape, [p, p]).missed[0].reason, "重複");
+});
+
+test("配当区分の一致、途中の現金化、対照欠損、二重調整の排除", () => {
+  const days = ["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08"];
+  const p = { day:"2027-01-01",ticker:"A",rank:1,group:"優先調査",control:"C",sector:"X" };
+  const bar = {open:100,close:100,factor:1,dividend:0};
+  const tape: import("../lib/discovery/evaluate").Tape = { days, bars: {
+    A: { [days[0]]:bar,[days[1]]:{...bar,dividend:2,cashout:110,close:null} },
+    C: Object.fromEntries(days.map(d=>[d,{...bar,close:105}])),
+    TOPIX: Object.fromEntries(days.map(d=>[d,{...bar,dividend:undefined}]))
+  }};
+  const r = evaluate(tape,[p]).rows[0];
+  assert.equal(r.excess?.toFixed(2),"0.10");
+  assert.equal(r.withDividends.excess,null);
+  assert.equal(r.withDividends.controlExcess?.toFixed(2),"0.07");
+  assert.equal(r.sectorExcess,null);
+  tape.bars.C[days[3]].totalReturn = true;
+  assert.equal(evaluate(tape,[p]).rows[0].controlExcess,null);
+  assert.equal(portfolio(tape,[p]).status,"確定");
 });

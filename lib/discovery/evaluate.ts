@@ -30,7 +30,7 @@ export function outcome(t: Tape, p: Picked, horizon: number, lag = 0, dividends 
     last = 0;
   for (const [k, day] of days.entries()) {
     const b = series[day];
-    if (!b || !usable(b.factor) || (dividends && (!finite(b.dividend) || b.totalReturn)))
+    if (!b || !usable(b.factor) || b.totalReturn || (dividends && !finite(b.dividend)))
       return { status: "権利・価格未確認" };
     if (k) {
       shares /= b.factor;
@@ -68,6 +68,7 @@ export function portfolio(t: Tape, picks: Picked[]) {
       cash += h.qty * b.dividend;
       if (usable(b.cashout)) {
         cash += h.qty * b.cashout * (1 - rule.cost / 2);
+        traded += h.qty * b.cashout;
         held.delete(ticker);
       }
     }
@@ -83,7 +84,7 @@ export function portfolio(t: Tape, picks: Picked[]) {
           ? "上限"
           : cash < budget
             ? "余力不足"
-            : !b || b.halt || !usable(b.open)
+            : !b || b.halt || b.totalReturn || usable(b.cashout) || !usable(b.open)
               ? "未約定"
               : null;
       if (reason) {
@@ -119,9 +120,16 @@ export function evaluate(t: Tape, picks: Picked[]) {
   const rows = picks.flatMap((p) =>
     rule.windows.flatMap((h) =>
       [0, 1].map((lag) => {
-        const r = outcome(t, p, h, lag),
-          index = outcome(t, { ...p, ticker: "TOPIX" }, h, lag);
-        return { ...p, h, lag, ...r, excess: finite(r.net) && finite(index.net) ? r.net - index.net : null };
+        const comparison = (dividends: boolean) => {
+          const r = outcome(t, p, h, lag, dividends);
+          const excess = (ticker?: string) => {
+            if (!ticker || ticker === p.ticker || !finite(r.net)) return null;
+            const benchmark = outcome(t, { ...p, ticker }, h, lag, dividends);
+            return finite(benchmark.net) ? r.net - benchmark.net : null;
+          };
+          return { ...r, excess: excess("TOPIX"), controlExcess: excess(p.control), sectorExcess: excess(p.sector) };
+        };
+        return { ...p, h, lag, ...comparison(false), withDividends: comparison(true) };
       }),
     ),
   );
@@ -131,6 +139,10 @@ export function evaluate(t: Tape, picks: Picked[]) {
       group,
       returns: distribution(a.map((r) => r.net).filter(finite)),
       excess: distribution(a.map((r) => r.excess).filter(finite)),
+      withDividends: distribution(a.map((r) => r.withDividends.net).filter(finite)),
+      excessWithDividends: distribution(a.map((r) => r.withDividends.excess).filter(finite)),
+      controlExcess: distribution(a.map((r) => r.controlExcess).filter(finite)),
+      sectorExcess: distribution(a.map((r) => r.sectorExcess).filter(finite)),
     };
   });
   return {

@@ -3,6 +3,40 @@ import assert from "node:assert/strict";
 import { historyCases, latestSeries, diagnostics } from "../lib/discovery/profile";
 import { parseSeries, signals, collect } from "../lib/discovery/reader";
 import type { Input } from "../lib/discovery/research";
+import { download } from "../lib/tdnet-alerts/monthly-source";
+import { aiReads, coverage, matchedFact } from "../lib/discovery/coverage";
+import type { Fact } from "../lib/discovery/research";
+
+test("精読・その他の確認・未確認を排他的に数え、該当軸の最新の根拠を選ぶ", () => {
+  const f = { key: "ai-x", axis: "経営転換", scope: "AI原典精読 12ページ。", sources: [{date:"2026-10-01"}] } as Fact;
+  const other = { ...f, key: "manual" };
+  const g = { ...f, key: "ai-y", axis: "還元予兆", sources: [{...f.sources[0], date:"2026-11-10"}] };
+  const row = { facts: [other, f, g] };
+  assert.equal(aiReads(row).length, 2);
+  assert.equal(matchedFact(row,"AI精読あり"),g);
+  assert.equal(matchedFact(row,"還元予兆"),g);
+  assert.equal(matchedFact(row,"業績急変"),undefined);
+  assert.deepEqual(coverage([row,{facts:[other]},{facts:null},{facts:[]}]),
+    {companies:1,other:1,waiting:2,reports:2,pages:24,unknown:0});
+});
+
+test("精読CLIの容量拡張を日次・月次へ波及させない。ヘッダーがなくても制限する", async (t) => {
+  let size = 7304716;
+  let mime = "%PDF-";
+  t.mock.method(globalThis, "fetch", async () => {
+    const bytes = new Uint8Array(size);
+    bytes.set(new TextEncoder().encode(mime));
+    return new Response(bytes);
+  });
+  const url = "https://www2.jpx.co.jp/disc/61860/140120261225503602.pdf";
+  await assert.rejects(download(url), /too large/);
+  assert.equal((await download(url, "local-discovery")).length, size);
+  size = 12 * 1024 * 1024 + 1;
+  await assert.rejects(download(url, "local-discovery"), /too large/);
+  size = 128;
+  mime = "<html>";
+  await assert.rejects(download(url, "local-discovery"), /Invalid/);
+});
 
 test("一次統計の改定・異常値・基準日・単位", () => {
   const raw = "observation_date,DEXJPUS\n2026-12-28,150\n2026-12-29,153\n2026-12-30,.";

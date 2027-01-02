@@ -13,7 +13,7 @@ export async function capture(ticker: string, url: string) {
     actual = "";
   for (const u of urls) {
     try {
-      data = await download(u);
+      data = await download(u, "local-discovery");
       actual = u;
       break;
     } catch {
@@ -77,11 +77,14 @@ async function run(args: string[]) {
     try {
       const data = await capture(ticker, url);
       const { pages, ...source } = data;
-      await writeFile(path.join(dir, source.digest + ".json"), JSON.stringify({ pages }), { flag: "wx" }).catch(
+      const cache = path.join(dir, source.digest + ".json");
+      const serialized = JSON.stringify({ pages });
+      await writeFile(cache, serialized, { flag: "wx" }).catch(
         (e) => {
           if (e.code !== "EEXIST") throw e;
         },
       );
+      if ((await readFile(cache, "utf8")) !== serialized) throw Error("cache mismatch");
       console.log(
         JSON.stringify({
           ...source,

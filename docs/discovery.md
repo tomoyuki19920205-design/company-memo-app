@@ -1,4 +1,7 @@
 # 自律探索の進捗
+## 2027-01-02 稼働照合
+
+現在の定期実行は毎時のDB抽出、日次取得、端末の[Codex精読](discovery-ai.md)の3系統。以下に残る初回の未登録・保留記録は当時の状態。[管理者用集計](../maintenance/discovery-health.sql)と[資料の母数](../maintenance/discovery-throughput.sql)は読み取り専用。AIの開始・保存・反映件数と日次の開始・完了・回収を別々に照合する。予約前の拒否はDBに残らないため、直近の自動実行結果も確認する。失敗・期限切れは精読完了に含めない。既存ジョブを再登録しない。
 ## 2027-01-01 再開版
 
 - 専用処理のみを対象に、初期版の定期化保留を解除。Supabase pg_cron の company-viewer-discovery-bounded-v2 は毎時56分。初回は22時56分18秒 JST に成功。実行台帳 4fa00494-067f-467e-a088-833f3cebb504。関数は cv_discovery.pulse(true)。手動再照合は pulse(false)。失敗は一覧内で通知する。既存タスクや有料モデルを利用しない。手動再実行は定期成功日時を変更しない。

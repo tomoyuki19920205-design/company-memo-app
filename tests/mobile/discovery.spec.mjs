@@ -103,4 +103,8 @@ test("日次抽出と原典精読を区別し、精読した企業の反証を�
   await page.getByRole("button", { name: /根拠.*継続監視/ }).click();
   await expect(page.getByText(target.body.facts[0].risk, { exact: false })).toBeVisible();
   await expect(page.getByText(/AI原典精読/).first()).toBeVisible();
+  await page.getByLabel("検索", { exact: true }).fill("");
+  await page.getByRole("button", {name:"資料確認待ち", exact:true}).click();
+  await expect(page.getByRole("link", {name:/999A.*抽出のみ/})).toBeVisible();
+  await expect(page.getByRole("link", {name:new RegExp(target.ticker)})).toHaveCount(0);
 });

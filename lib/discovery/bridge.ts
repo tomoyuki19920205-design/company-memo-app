@@ -32,10 +32,13 @@ export function bridge(b: Input, a?: Basis) {
     !finite(per) ||
     per <= 0 ||
     Math.abs(eps * per - price) > 0.05 ||
-    !a.quartiles?.length ||
+    a.quartiles?.length !== 3 ||
     !a.count ||
     a.count < 10 ||
-    a.quartiles.some((p) => !(p > 0))
+    a.quartiles.some((p, i, v) => !finite(p) || p <= 0 || (i > 0 && p < v[i - 1])) ||
+    !e.eps || e.eps.split || !e.eps.date || !e.eps.id ||
+    (b.price_as_of && e.eps.date > b.price_as_of) ||
+    (b.price_as_of && a.period < b.price_as_of)
   )
     return null;
   const [low, median, high] = a.quartiles;
