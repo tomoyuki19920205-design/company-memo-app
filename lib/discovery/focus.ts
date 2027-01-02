@@ -1,3 +1,5 @@
+import {bridge,type Basis} from "./bridge";
+import type {Input} from "./research";
 import {forecasts, type Event,type RecordBody} from "./parallel";
 import {inspect} from "./audit";
 import {monthOffset} from "./periods";
@@ -25,6 +27,24 @@ export function transitions(seed:Seed[],versions:Stamp[]){
  }
  const last=sorted.at(-1);
  return {events,cursor:last?[last.frozen,last.id]:null,unique:known.size};
+}
+// A conditional screen based on verified disclosures. Never counted as an AI forecast.
+export function reversePlan(row:Input,basis:Basis,units?:{period:string;date:string;eps:number|null;shares?:number;treasury?:number}|null){
+ const plan=bridge(row,basis),p=row.price,entries=basis?.entries;
+ if(!plan||!p||p<=0||!row.per||!units||!entries||!basis.period||units.period!==basis.period||
+    units.date!==entries.eps?.date||!Number.isFinite(units.eps)||!units.eps||Math.abs(units.eps-plan.eps)>.01||
+    !row.price_as_of||row.price_as_of<units.date||!Number.isSafeInteger(units.shares)||!Number.isSafeInteger(units.treasury)||
+    !(units.shares!>units.treasury!&&units.treasury!>=0)||/銀行|証券|保険|その他金融/.test(row.sector))return;
+ const op=entries.operating_profit,net=entries.net_income,sales=entries.sales;
+ if(!op?.value||!net?.value||!sales?.value||[op,net,sales].some(e=>!Number.isFinite(e.value)||e.split||e.id!==entries.eps!.id||e.date!==units.date||!(e.value!>0)))return;
+ const shares=units.shares!-units.treasury!,ratio=net.value/op.value,margin=op.value/sales.value;
+ if(Math.abs(plan.eps*shares/net.value-1)>.02||ratio>1.5||margin>1)return;
+ const choices=[row.per,plan.median].map(per=>{
+  const eps=p/per,need=eps*shares/1e6;
+  return {per,eps,net:need,op:need/ratio,sales:need/ratio/margin,growth:100*(Math.cbrt(eps/plan.eps)-1),
+   doubleGrowth:100*(Math.cbrt(2*eps/plan.eps)-1)};
+ });
+ return {shares,margin,ratio,count:basis.count,date:units.date,period:basis.period,day:row.price_as_of,price:p,eps:plan.eps,guide:op.value/1e6,choices};
 }
 export function analyze(b?:FocusReport,history:FocusReport[]=[]){
  const m=b?.model,focus=m?.focus,price=Number(b?.price);

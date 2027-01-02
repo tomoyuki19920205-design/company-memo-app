@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {analyze,transitions,type FocusReport} from "../lib/discovery/focus";
+import {analyze,reversePlan,transitions,type FocusReport} from "../lib/discovery/focus";
 import seed from "../lib/discovery/priority-seed.json";
 test("45 fixed identities, repeated labels, delayed and intrahour transitions",()=>{
  assert.equal(seed.length,45);assert.equal(new Set(seed.map(x=>x.ticker)).size,45);
@@ -23,4 +23,21 @@ test("3 annual cases, required EPS and net income with dilution and distinct ret
  assert.equal(a.rows[1].summary!.peg,null);
  r.model!.splitChecked=false;assert.equal(analyze(r).rows[0].reverse.length,0);
  r.model!.mode="threshold";assert.equal(analyze(r).complete,false);
+});
+test("price conditions need matching fiscal period, revisions and share basis",()=>{
+ const date="2026-11-01",period="2027-03-31";
+ const entry=(value:number)=>({value,id:"report",date,old:null,source:"test",split:false});
+ const basis={period,asOf:date,entries:{eps:entry(10),net_income:entry(10e6),operating_profit:entry(20e6),sales:entry(100e6)},count:10,quartiles:[10,20,30]};
+ const units={period,date,eps:10,shares:1100000,treasury:100000};
+ const row={price:100,per:10,sector:"機械",price_as_of:"2026-12-30"} as import("../lib/discovery/research").Input;
+ const result=reversePlan(row,basis,units)!;
+ assert.equal(result.choices[0].op,20);
+ assert.equal(result.choices[1].sales*2,100);
+ assert.equal(result.shares,1000000);
+ assert.equal(reversePlan(row,basis,{...units,period:"2028-03-31"}),undefined);
+ assert.equal(reversePlan(row,basis,{...units,treasury:0}),undefined);
+ assert.equal(reversePlan(row,basis,{...units,treasury:undefined}),undefined);
+ assert.equal(reversePlan(row,basis,{...units,eps:NaN}),undefined);
+ basis.entries.sales.id="mixed";
+ assert.equal(reversePlan(row,basis,units),undefined);
 });

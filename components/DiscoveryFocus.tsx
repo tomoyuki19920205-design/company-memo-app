@@ -1,6 +1,6 @@
 "use client";
 import {useState} from "react";
-import {analyze,type FocusReport,type Stamp} from "@/lib/discovery/focus";
+import {analyze,type reversePlan,type FocusReport,type Stamp} from "@/lib/discovery/focus";
 import {aiReads} from "@/lib/discovery/coverage";
 import {safe,type Input} from "@/lib/discovery/research";
 const num=(x:number|null|undefined)=>x!=null&&Number.isFinite(x)?x.toLocaleString("ja-JP",{maximumFractionDigits:2}):"—";
@@ -8,7 +8,7 @@ const pct=(x:number|null|undefined)=>x!=null&&Number.isFinite(x)?num(x)+"%":"—
 const time=(s:string)=>new Date(s).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",dateStyle:"short",timeStyle:"short"});
 type Trigger=Omit<Stamp,"stage">&{initial:boolean;reentry:boolean;company:string};
 type Payload={events:Trigger[];history:FocusReport[];verified:number;unique:number;cut:string};
-type Firm={ticker:string;name?:string|null;stage:string;tags:string[];facts?:Input["facts"]};
+type Firm={ticker:string;reverse?:ReturnType<typeof reversePlan>;name?:string|null;stage:string;tags:string[];facts?:Input["facts"]};
 const labels=["初期45社","新規昇格","再昇格","現在の優先調査"];
 const states=["未着手","進行中","暫定・補完待ち","分析完了","理由付き対象外"];
 export function FocusTable({rows,open}:{rows:Firm[];open:(t:string)=>void}){
@@ -33,9 +33,9 @@ export function FocusTable({rows,open}:{rows:Firm[];open:(t:string)=>void}){
   const reads=firm?aiReads({facts:firm.facts??null}):[];
   const a=analyze(entry,h),latest=h[0],why=latest?.reason??latest?.uncertain;
   const current=entry&&ev&&Date.parse(entry.at_time)>=Date.parse(ev.frozen)&&(!entry.focusEvent||entry.focusEvent===ev.id);
-  const state=latest?.status==="対象外"&&latest.reason?4:a.complete&&current&&entry===latest?3:h.length?2:reads.length?1:0;
+  const state=latest?.status==="対象外"&&latest.reason&&ev&&Date.parse(latest.at_time)>=Date.parse(ev.frozen)?4:a.complete&&current&&entry===latest?3:h.length?2:reads.length?1:0;
   const start=h.filter(x=>ev&&Date.parse(x.at_time)>=Date.parse(ev.frozen)).at(-1)?.at_time;
-  const wait=ev&&!start&&!reads.length?(Date.parse(data!.cut)-Date.parse(ev.frozen))/3600000:null;
+  const wait=ev&&!start&&(!reads.length||!ev.initial)?(Date.parse(data!.cut)-Date.parse(ev.frozen))/3600000:null;
   const base=a.rows[1],weak=a.rows[0];
   const up=base?.reverse.find(r=>r.h===3)?.priceReturn,down=weak?.reverse.find(r=>r.h===3)?.priceReturn;
   return {t,firm,ev,events,entry,reads,a,state,wait,up,down,base,why,latest};
@@ -58,11 +58,15 @@ export function FocusTable({rows,open}:{rows:Firm[];open:(t:string)=>void}){
      return <tr key={t}>
       <td><button onClick={()=>open(t)}>{t} {firm?.name??events[0]?.company}</button><br/>{firm?.stage??"現行版未確認"} {entry?.decision}</td>
       <td>{ev?time(ev.frozen):"履歴待ち"}<br/>{wait==null?"—":num(wait)+"時間"+(wait>24?" 超過":"")}<br/>判定版 {events.map(x=>x.id).join(" → ")}</td>
-      <td>{states[state]}<br/>累計照合 {a.consecutive}/8期<br/>9項目中 {a.checks.filter(x=>x.ok).length} 確認</td>
+      <td>{states[state]}<br/>累計照合 {a.consecutive}/8期<details><summary>9項目中 {a.checks.filter(x=>x.ok).length} 確認</summary>{a.checks.map(c=><p key={c.name}>{c.name}　{c.label} {c.details}</p>)}</details></td>
       <td>{firm?.tags.join("・")}</td>
       <td>{fact?.sources?.[0]?.title??"精読結果未反映"}<br/>{entry?.evidence?.length??0}箇所</td>
       <td>{pct(up)} ／ {pct(down)}</td><td>{base?num(base.years[0].op)+" ／ "+num(base.guideGap)+" 百万円":"—"}</td>
-      <td>{rev?num(rev.flat.eps)+" ／ "+num(rev.double.eps)+" 円":"—"}</td>
+      <td>{rev?num(rev.flat.eps)+" ／ "+num(rev.double.eps)+" 円":firm?.reverse?<details>
+       <summary>条件試算　{num(firm.reverse.choices[0].eps)} ／ {num(2*firm.reverse.choices[0].eps)} 円</summary>
+       株価 {num(firm.reverse.price)}円（{firm.reverse.day}）　{firm.reverse.period}の営業益計画 {num(firm.reverse.guide)}百万円（{firm.reverse.date}）。自己株控除後 {num(firm.reverse.shares)}株、営業利益率 {pct(100*firm.reverse.margin)}、純利益／営業益 {pct(100*firm.reverse.ratio)}を固定。希薄化・配当を除外。独自予想は未反映。
+       {firm.reverse.choices.map((x,i)=><p key={i}>{i?"同業中央値（"+firm.reverse!.count+"社）":"予想PER据置"} {num(x.per)}倍　維持に必要なEPS {num(x.eps)}円、営業益 {num(x.op)}百万円（計画差 {num(x.op-firm.reverse!.guide)}百万円）。1年後・3年後とも2倍にはEPS {num(2*x.eps)}円、純利益 {num(2*x.net)}百万円、営業益 {num(2*x.op)}百万円、売上 {num(2*x.sales)}百万円。計画EPSからの3年年率 {pct(x.doubleGrowth)}</p>)}
+      </details>:"—"}</td>
       <td>{entry?.model?.timing??fact?.path??"—"}</td>
       <td>{latest?.risk??entry?.risk??fact?.risk??"—"} {latest?.due??fact?.review}</td>
       <td>{why??(!firm?"発行体の継続要確認":state===0?"原典確認待ち":state===3?"—":"追加照合")}</td>

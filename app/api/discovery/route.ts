@@ -4,7 +4,7 @@ import { collectAllPages } from "@/lib/screener-options";
 import {loadFinancialProvenance} from "@/lib/financial-loader";
 import {financialGrid} from "@/lib/discovery/quarter-check";
 import focusSeed from "@/lib/discovery/priority-seed.json";
-import { transitions,type Stamp } from "@/lib/discovery/focus";
+import { transitions,reversePlan,type Stamp } from "@/lib/discovery/focus";
 import { bridge } from "@/lib/discovery/bridge";
 import { historyCases, type Profile, latestSeries, type Series } from "@/lib/discovery/profile";
 import type { Input } from "@/lib/discovery/research";
@@ -58,13 +58,17 @@ async function route(req: Request) {
       return (data??[]) as Stamp[];
     });
     const {events,cursor,unique}=transitions(focusSeed,stamps);
-    const tracked=new Set(events.map(e=>e.ticker));
-    const history=await collectAllPages(async(from,to)=>{
+    const tracked=[...new Set(events.map(e=>e.ticker))];
+    const history=[];
+    for(let i=0;i<tracked.length;i+=200){
+      const block=await collectAllPages(async(from,to)=>{
       const {data}=await db.from("discovery_parallel").select("id,ticker,at_time,lane,basis,body")
-        .eq("kind","result").in("lane",["deep","review"]).lte("at_time",cut)
+        .eq("kind","result").in("lane",["deep","review"]).in("ticker",tracked.slice(i,i+200)).lte("at_time",cut)
         .order("at_time",{ascending:false}).order("id").range(from,to).throwOnError();
-      return (data??[]).map(({body,...v})=>({...body,...v})).filter(x=>tracked.has(x.ticker));
-    });
+      return (data??[]).map(({body,...v})=>({...body,...v}));
+      });
+      history.push(...block);
+    }
     const verified=focusSeed.filter(s=>stamps.some(v=>s.id===v.id&&s.ticker===v.ticker&&v.stage==="優先調査")).length;
     return reply({events,cursor,unique,verified,history,cut});
   }
@@ -170,6 +174,8 @@ async function route(req: Request) {
       review_on?: string;
       down?: number;
       required?: number;
+      stage?: string;
+      reverse?:ReturnType<typeof reversePlan>;
       proxy?: number;
       scanned?: number;
       segments?: string[];
@@ -223,6 +229,8 @@ async function route(req: Request) {
           const test = bridge(row, record.inputs);
           row.down = test?.cases[0]?.price?.pricePct;
           row.required = test?.required?.[0]?.growth;
+          if(test&&(row.stage==="優先調査"||focusSeed.some(s=>s.ticker===row.ticker)))
+             row.reverse=reversePlan(row,record.inputs,p?.perShare);
         }
       }),
     );
