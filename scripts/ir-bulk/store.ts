@@ -1,3 +1,5 @@
+import {readPages,compressPages,hasPages} from "../../lib/discovery/archive";
+import {measure,feature} from "./quota";
 import {DatabaseSync} from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,8 +22,7 @@ export function size(dir:string):number{
  },0);
 }
 export function capacity(){
- const disk=fs.statfsSync(root), free=disk.bavail*disk.bsize, used=size(root)+size(reading);
- return {used,free,allowed:Math.min(4*1024*MiB-used-512*MiB,free-2048*MiB)-3*(MAX+12*MiB)};
+ return measure();
 }
 export function openDB(){
  for(const dir of ["objects","reports","tmp","handoff"])fs.mkdirSync(dir,{recursive:true});
@@ -43,7 +44,18 @@ export function openDB(){
 }
 export function readRows(name:string){
  const file=path.join(input,name+".ndjson");
- return fs.existsSync(file)?fs.readFileSync(file,"utf8").trim().split(/\r?\n/).filter(Boolean).map(s=>JSON.parse(s)):[];
+ const rows=fs.existsSync(file)?fs.readFileSync(file,"utf8").trim().split(/\r?\n/).filter(Boolean).map(s=>JSON.parse(s)):[];
+ if(!["readlog","research"].includes(name)||!fs.existsSync(input))return rows;
+ const seen=new Set(rows.map(x=>x.ticket));
+ for(const f of fs.readdirSync(input).sort().filter(s=>s.startsWith(name+"-")&&/^\w+-\d+\.ndjson$/.test(s))){
+  try{
+   for(const s of fs.readFileSync(path.join(input,f),"utf8").split(/\r?\n/).filter(Boolean)){
+    const x=JSON.parse(s);
+    if(x.ticket&&!seen.has(x.ticket)){seen.add(x.ticket);rows.push(x)}
+   }
+  }catch{continue}
+ }
+ return rows;
 }
 export function localDb(file:string){
  const src=path.join(archive,file);
@@ -58,7 +70,7 @@ export function add(db:DatabaseSync,t:string,title:string,url:string,day:string,
  .run(id,t,kind,title,url,day,period(title),origin,rv,Date.now(),kind==="correction"?-5:rank);
 }
 export function inventory(db:DatabaseSync){
- const sources=["firms","old","queue","ledger","fiscal"].map(n=>path.join(input,n+".ndjson")).concat(["company_ir_monitor.db","disclosure_resume.sqlite3"].map(n=>path.join(archive,n)));
+ const sources=["firms","old","queue","ledger","fiscal","focus-docs","focus-promoted"].map(n=>path.join(input,n+".ndjson")).concat(["company_ir_monitor.db","disclosure_resume.sqlite3"].map(n=>path.join(archive,n)));
  const key="sources4:"+sources.map(p=>fs.existsSync(p)?fs.statSync(p).mtimeMs:0).join(":");
  if(one(db,"select val from inventory where key='stamp'")?.val===key)return;
  const roster=readRows("firms"),codes=new Set(roster.map(x=>x.ticker));
@@ -78,7 +90,7 @@ export function inventory(db:DatabaseSync){
  for(const x of readRows("ledger"))for(const code of x.files.split(","))ledger.run(x.t,code);
  const queue=new Set<string>();
  let seq=0;
- for(const r of readRows("queue")){
+ for(const r of [...readRows("queue"),...readRows("focus-docs"),...readRows("focus-promoted")]){
   if(!codes.has(r.ticker)||!documentUrls({ticker:r.ticker,pdf_url:r.url,source_url:null,headline:"",disclosed_at:""}).length)continue;
   queue.add(r.url.slice(-22));
   const day=new Date(Date.parse(r.published)+32400000).toISOString().slice(0,10);
@@ -144,8 +156,11 @@ export async function record(db:DatabaseSync,row:any,data:Uint8Array,run:string,
  const file=existing&&fs.existsSync(existing.file)?existing.file:local||dest+".pdf";
  if(!fs.existsSync(file)&&file===dest+".pdf")atomic(file,data);
  if(hash(fs.readFileSync(file))!==digest)throw Error("corrupt");
- if(!fs.existsSync(dest+".json"))atomic(dest+".json",char);
- if(fs.readFileSync(dest+".json","utf8")!==char)throw Error("extract-mismatch");
+ if(!hasPages(dest+".json")){
+  if(feature("gzip"))atomic(dest+".json.gz",compressPages(char));
+  else atomic(dest+".json",char);
+ }
+ if(readPages(dest+".json")!==char)throw Error("extract-mismatch");
  const now=Date.now(),previous=row.digest??null;
  db.exec("begin immediate");
  try{

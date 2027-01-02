@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import {IRLead} from "./DiscoveryIR";
 import { Comparison } from "./DiscoveryParallel";
 import { safe, challenge, hypothesis, type Version } from "@/lib/discovery/research";
 import { finite } from "@/lib/discovery/math";
@@ -176,6 +177,7 @@ export function Analysis({
           <div>
             次回　{f.next}（仮見直し日 {f.review}）
           </div>
+          <IRLead facts={[f]}/>
           {f.sources.map((s) => (
             <div key={s.url}>
               <Evidence href={s.url} label={s.date + " " + s.title + " " + s.at + " " + s.speaker} />
@@ -361,7 +363,7 @@ export default function DiscoveryDetail({ ticker, expanded = false }: { ticker: 
       }}
     >
       <summary style={{ cursor: "pointer" }}>自律探索　仮説と判断履歴</summary>
-      {open&&!!versions?.length&&<Comparison ticker={ticker}/>}
+      {open&&!!versions?.length&&<Comparison ticker={ticker} inputs={versions[0]?.body}/>}
       {error
         ? "探索データを取得できません"
         : !versions

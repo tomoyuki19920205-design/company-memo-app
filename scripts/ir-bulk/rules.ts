@@ -23,7 +23,9 @@ export function dayOf(text:string){
 export function period(text:string){
  const s=norm(text),m=s.match(/(20\d{2})年(0?[1-9]|1[0-2])月期/);
  if(!m||/変則|決算期変更|上場廃止となった子会社/.test(s))return "";
- const q=/第?1四半期|1Q|Q1/.test(s)?1:/第?2四半期|中間|上期|2Q|Q2/.test(s)?2:/第?3四半期|3Q|Q3/.test(s)?3:/通期|4Q|月期(?:連結)?決算(短信|説明|補足|資料)/.test(s)?4:0;
+ // Dividend schedules later on the first page mention every quarter.
+ const heading=s.match(/.{0,8}20\d{2}年\d{1,2}月期.{0,24}?決算短信/)?.[0]??s;
+ const q=/第?1四半期|1Q|Q1/.test(heading)?1:/第?2四半期|中間|上期|2Q|Q2/.test(heading)?2:/第?3四半期|3Q|Q3/.test(heading)?3:/通期|第?4四半期|4Q|Q4|月期(?:連結)?決算(短信|説明|補足|資料)/.test(heading)?4:0;
  return q?monthOffset(m[1]+"-"+m[2].padStart(2,"0"),(q-4)*3):"";
 }
 export function checkCover(ticker:string,company:string,title:string,date:string,pages:{text:string;check:boolean;page:number}[],trusted:boolean){

@@ -1,5 +1,6 @@
 // Revalidate an already captured PDF against the hash and page count fixed at the initial read.
 // No network, credentials, catalyst files, database writes or mutable sidecar trust.
+import {readPages} from "../lib/discovery/archive";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -20,7 +21,7 @@ async function verify([ticker,url,digest,count,...extra]:string[]) {
   try {
     const pdf=await task.promise;
     if(pdf.numPages!==total)throw Error();
-    const json=JSON.parse(await readFile(path.join(root,digest+".json"),"utf8"));
+    const json=JSON.parse(readPages(path.join(root,digest+".json")));
     if(json.pages?.length!==total)throw Error();
     const needsVisual=[];
     for(let i=1;i<=total;i++){

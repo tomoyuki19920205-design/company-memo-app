@@ -1,3 +1,4 @@
+import manifest from "./manifest.json";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -13,12 +14,13 @@ export async function borrow(ticker:string,url:string,revision?:string){
     const {DatabaseSync}=await import("node:sqlite");
     const db=new DatabaseSync(file,{readOnly:true});
     try {
-      const row=db.prepare("select v.digest,v.bytes,v.file,v.pages,w.checked from work w join versions v on w.id=v.id and w.digest=v.digest where w.t=? and w.url=? and w.rv=? and w.state='ready' and w.origin='viewer' and w.lease is null").get(ticker,url,revision);
+      const issuer=manifest.find(x=>x.ticker===ticker&&x.url===url&&x.digest===revision);
+      const row=db.prepare("select v.digest,v.bytes,v.file,v.pages,w.checked from work w join versions v on w.id=v.id and w.digest=v.digest where w.t=? and w.url=? and ((w.rv=? and w.origin='viewer') or (w.origin=? and w.digest=? and v.pages=?)) and w.state='ready' and w.lease is null").get(ticker,url,revision,issuer?.origin??"-",issuer?.digest??"-",issuer?.pages??0);
       if(!row||!row.checked||Number(row.checked)>Date.now()||Number(row.checked)<Date.now()-7*86400000)return;
       const digest=String(row.digest);
       if(!/^[a-f0-9]{64}$/.test(digest)||(/^[a-f0-9]{64}$/.test(revision)&&digest!==revision))return;
       const src=String(row.file);
-      if(!/^\d{18}\.pdf$/.test(url.slice(-22))||![path.join(dir,"objects",digest+".pdf"),path.join(os.homedir(),"tdnet-production","state","data","docs",url.slice(-22))].includes(src))return;
+      if(issuer?src!==path.join(dir,"objects",digest+".pdf"):!/^\d{18}\.pdf$/.test(url.slice(-22))||![path.join(dir,"objects",digest+".pdf"),path.join(os.homedir(),"tdnet-production","state","data","docs",url.slice(-22))].includes(src))return;
       if(!fs.lstatSync(src).isFile()||fs.statSync(src).size>MAX)return;
       const data=new Uint8Array(fs.readFileSync(src));
       if(hash(data)!==digest||data.length!==row.bytes)return;

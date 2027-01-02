@@ -1,4 +1,8 @@
 "use client";
+import {FocusDetail} from "./DiscoveryFocus";
+import {AuditIR,CompareIR} from "./DiscoveryIR";
+import type {FinancialGrid} from "@/lib/discovery/quarter-check";
+import type {Input} from "@/lib/discovery/research";
 import { useEffect, useState } from "react";
 import { alerts, forecasts, kinds, type Point, type Parallel, type RecordBody, type Event } from "@/lib/discovery/parallel";
 import { safe } from "@/lib/discovery/research";
@@ -74,9 +78,9 @@ function Estimate({b}:{b:RecordBody}){
       </details>)}
   </>;
 }
-export function Comparison({ticker}:{ticker:string}) {
+export function Comparison({ticker,inputs}:{ticker:string;inputs?:Input}) {
   const [records,set]=useState<(Event&{body:RecordBody})[]>([]);
-  const [info,load]=useState<{ticker:string;files:Filing[];cut:string;card?:Card}>();
+  const [info,load]=useState<{ticker:string;files:Filing[];cut:string;card?:Card;financial?:FinancialGrid}>();
   useEffect(()=>{
     const ac=new AbortController();
     fetch("/api/discovery?parallel=1&ticker="+encodeURIComponent(ticker),{signal:ac.signal,cache:"no-store"})
@@ -92,6 +96,7 @@ export function Comparison({ticker}:{ticker:string}) {
   ],Date.now()):[];
   if(!list.length&&!periods.length)return null;
   return <section>
+  {info?.ticker===ticker&&<CompareIR code={ticker} inputs={inputs} financial={info.financial??[]} files={info.files} records={list.map(x=>x.body)}/>}
   {!!periods.length&&<details>
     <summary>8期の公表資料・決算対象期の照合</summary>
     <p>開示一覧の直近300件と補完資料。左は公表四半期、右は決算対象月を独立に並べています。未検出には上場前や未公表を含みます。</p>
@@ -112,6 +117,8 @@ export function Comparison({ticker}:{ticker:string}) {
       <p>利益要因　{b.driver}</p><p>未確認　{b.uncertain}　訂正・照合　{b.check}</p>
       {b.evidence?.map((e,k)=><p key={k}><a href={safe(e.url)?e.url+"#page="+e.page:undefined} target="_blank" rel="noopener noreferrer">原典 p.{e.page}/{e.total} ↗</a>　{e.finding}　版 {e.digest.slice(0,12)}</p>)}
       <Estimate b={b}/>
+      <FocusDetail report={{...list[i],...b}} history={list.map(x=>({...x,...x.body}))}/>
+      <AuditIR b={b} at={at_time}/>
       <p>反証条件　{b.risk}</p><p>次回 {b.due}　{b.next}</p>
       <small>基準版 {b.version} ／ 旧仮説 {b.previousKey} ／ 受領 {date(b.priority?.since)}　{b.priority?.early?"早期候補":""}　{b.priority?.correction?"直近修正あり":""}　20日騰落 {b.priority?.r20??"—"}％</small>
     </>}

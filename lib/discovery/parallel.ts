@@ -7,6 +7,7 @@ type Rate = number | (number|null)[] | null;
 type Year = {sales:number;op:number;net:number;eps:number;ordinary:number|null;fcf:number|null};
 type Assumptions = {name:string; salesGrowth:Rate; margin:Rate; netRatio:Rate; shares:Rate; payout:Rate; exit:number; fcfMargin:Rate};
 export type Model = {
+  focus?:import("./focus").Focus;
   mode:"threshold"|"range"; base?:Year; scenarios?:Assumptions[]; splitChecked?:boolean; pegEligible?:boolean;
   normalEPS?:number; peer:string; timing:string; rationale:string; breakEven:string;
   competitor?:{url:string;page:number;finding:string}; sensitivity?:string;

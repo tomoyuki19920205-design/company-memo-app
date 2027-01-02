@@ -1,9 +1,13 @@
+import seeds from "../../lib/discovery/priority-seed.json";
+import {audit} from "./audit";
+import {brief,issuerBatch,runSelection} from "./rank";
+import {feature} from "./quota";
 import fs from "node:fs";
 import {DatabaseSync} from "node:sqlite";
 import {monthOffset} from "../../lib/discovery/periods";
 import os from "node:os";
 import {randomUUID} from "node:crypto";
-import {openDB,inventory,fiscalAnchors,one,all,priorFile,record,capacity,atomic,reading} from "./store";
+import {openDB,inventory,readRows,fiscalAnchors,one,all,priorFile,record,capacity,atomic,reading} from "./store";
 import {MAX,MiB,delay} from "./rules";
 import {netJob} from "./network";
 import {report,lookup} from "./report";
@@ -14,7 +18,7 @@ function num(name:string,fallback:number,max:number){
  if(!Number.isInteger(x)||x<1||x>max)throw Error(name);
  return x;
 }
-const run=randomUUID(),started=Date.now(),db=cmd==="lookup"?new DatabaseSync("catalog.sqlite",{readOnly:true}):openDB();
+const run=randomUUID(),started=Date.now(),db=["brief","batch","lookup"].includes(cmd)?new DatabaseSync("catalog.sqlite",{readOnly:true}):openDB();
 const RESERVE=MAX+5*MiB;
 if(opt("id")){
  const ids=opt("id").split(",");
@@ -34,8 +38,9 @@ function busy(){
  return os.freemem()<1024*MiB||recent;
 }
 const lock=(ms:number)=>db.prepare("insert into locks values('runner',?,?) on conflict(key) do update set token=excluded.token,expires=excluded.expires where locks.expires<?").run(run,Date.now()+ms,Date.now()).changes;
-const stats={checked:0,reused:0,newPDF:0,briefings:0,bytes:0,readBytes:0,pages:0,hit:0,failed:0,discovered:0,reason:"complete",cpu:0,peakRSS:0};
+const stats={indexMs:0,pdfMs:0,waitMs:0,parseAndStoreMs:0,planMs:0,checked:0,reused:0,newPDF:0,briefings:0,bytes:0,readBytes:0,pages:0,hit:0,failed:0,discovered:0,reason:"complete",cpu:0,peakRSS:0};
 async function collect(){
+ const faster=opt("mode")==="scheduled"&&feature("speed");
  const seconds=num("seconds",150,600),count=num("count",25,200),limit=num("mib",120,500)*MiB;
  const deadline=started+seconds*1000;
  if(!lock(seconds*1000+120000))return emit({state:"busy"});
@@ -56,7 +61,7 @@ async function collect(){
  const latest=fiscalAnchors(db);
  db.prepare("update work set lease=null,expires=null where lease is not null and expires<?").run(Date.now());
  const take=db.prepare("update work set lease=?,expires=? where id=? and lease is null");
- const pool=all(db,"select w.*,f.name,f.stage,f.short,coalesce(h.next,0) hold,h.until policyUntil from work w join firms f on w.t=f.t left join hosts h on h.host=substr(w.url,9,instr(substr(w.url,9),'/')-1) where w.lease is null and w.state in ('pending','retry','ready','indexed') and w.next<=? and "+where.join(" and ")+
+ const pool=all(db,"select w.*,f.name,f.stage,f.short,coalesce(h.next,0) hold,h.until policyUntil from work w join firms f on w.t=f.t left join hosts h on h.host=substr(w.url,9,instr(substr(w.url,9),'/')-1) where w.lease is null and (w.state in ('pending','retry','ready','indexed')"+(opt("recheck")==="local-cover"&&opt("network")===""&&opt("ticker")?" or (w.state='held' and w.issue='cover' and w.kind='earnings' and w.origin='viewer')":"")+") and w.next<=? and "+where.join(" and ")+
   " order by w.rank, f.short desc, (f.stage='優先調査') desc,coalesce(nullif(w.period,''),w.day) desc,w.rowid",Date.now(),...params);
  const visited=new Set<string>(),hosts=new Set<string>();
  let startedCount=0,claimedBytes=0,processed=0;
@@ -79,7 +84,9 @@ async function collect(){
    if(local)stats.readBytes+=bytes;
    const job=serial.then(async()=>{
     if(Date.now()>=deadline||fs.existsSync("paused"))throw Error("stop");
+    const parseAt=Date.now();
     const result=await record(db,w,x.data,run,local,x.etag,x.modified);
+    stats.parseAndStoreMs+=Date.now()-parseAt;
     if(result.duplicate)stats.hit++;
     else{
      if(local)stats.reused++;else stats.newPDF++;
@@ -119,13 +126,20 @@ async function collect(){
   const picked=new Set<string>();
   return xs.filter(x=>!picked.has(x.w.t)&&picked.size<n&&picked.add(x.w.t));
  };
- const priorityDecks=distinct([...distinct(paired,Math.ceil(count/5)),...decks],Math.ceil(count/3));
+ const preferred=paired.sort((a,b)=>priority(a)-priority(b)||b.w.period.localeCompare(a.w.period));
+ const priorityDecks=distinct([...distinct(preferred,Math.ceil(count*(faster?.55:.2))),...decks],Math.ceil(count*(faster?.65:1/3)));
  const due=todo.filter(x=>x.w.kind==="index").slice(0,Math.ceil(count/4));
  const wide=todo.filter(x=>x.w.kind!=="index"&&x.w.stage!=="優先調査"&&!x.w.short).slice(0,Math.ceil(count/5));
  const front=todo.filter(x=>x.local&&x.w.rank<=1).slice(0,Math.min(6,Math.ceil(count/4)));
  const retriable=distinct(todo.filter(x=>x.w.state==="retry"),Math.ceil(count/10));
  const behind=distinct(todo.filter(x=>x.w.kind==="qa"||x.w.kind==="plan"),Math.floor(count/12));
- const order=[...new Set([...front,...priorityDecks,...retriable,...due,...behind,...wide,...todo])];
+ const focused=new Set([...seeds,...readRows("focus-promoted")].map(s=>s.ticker));
+ const focus=faster&&feature("focus")?distinct(todo.filter(x=>(focused.has(x.w.t)||x.w.stage==="優先調査")&&
+    ["earnings","briefing","correction","plan","qa","index"].includes(x.w.kind)).sort((a,b)=>
+    Number(!!b.local)-Number(!!a.local)||Number(b.w.kind==="briefing")-Number(a.w.kind==="briefing")||
+    b.w.day.localeCompare(a.w.day)),Math.ceil(count/4)):[];
+ const order=[...new Set([...focus,...front,...priorityDecks.slice(0,12),...retriable,...behind,...due.slice(0,3),...priorityDecks.slice(12),...due,...wide,...todo])];
+ stats.planMs=Date.now()-started;
  const active=new Set<Promise<void>>();
  for(const {w,local} of order){
   if(startedCount>=count||Date.now()+5000>=deadline||fs.existsSync("paused"))break;
@@ -135,7 +149,10 @@ async function collect(){
     if(load()>0.87){stats.reason="cpu";break}
     lastSample=Date.now();
   }
-  if(busy()){stats.reason="reader-or-memory";break}
+  if(busy()&&faster&&!startedCount){
+   for(let i=0;i<12&&busy()&&Date.now()+9000<deadline&&!fs.existsSync("paused");i++)await new Promise(r=>setTimeout(r,2000));
+  }
+  if(busy()||fs.existsSync("paused")){stats.reason="reader-or-memory";break}
   if(cap.allowed<processed+claimedBytes+RESERVE+active.size*10*MiB+11*MiB&&w.kind!=="index"){stats.reason="capacity";continue}
   if(!local&&(usage24.n+startedCount*4+4>2400||stats.bytes+claimedBytes+RESERVE>networkBudget)){stats.reason="network-budget";continue}
   if(stats.bytes+stats.readBytes+claimedBytes+RESERVE>limit){stats.reason="budget";break}
@@ -151,11 +168,19 @@ async function collect(){
  const result={...stats,run,started,ms:Date.now()-started,attempted:startedCount,eligible:todo.length,free:cap.free,used:cap.used};
  db.prepare("update runs set ended=?,report=? where run=?").run(Date.now(),JSON.stringify(result),run);
  if(startedCount)report(db,true);
+ if(opt("mode")==="scheduled"&&!busy()&&Date.now()+5000<deadline){try{runSelection(db,deadline);if(Date.now()+6000<deadline&&!busy())audit()}catch{atomic("reports/selection-error-"+started+".txt","選別を保留、従来順を維持")}}
  emit(result);
  }finally{db.prepare("delete from locks where key='runner' and token=?").run(run)}
 }
 if(cmd==="pause"){atomic("paused",String(Date.now()));emit({paused:true})}
 else if(cmd==="run"||cmd==="resume")await collect();
+else if(cmd==="select"){
+ if(!lock(240000))emit({state:"busy"});
+ else try{emit(runSelection(db,Date.now()+150000))}finally{db.prepare("delete from locks where token=?").run(run)}
+}
+else if(cmd==="audit")emit(audit());
+else if(cmd==="brief")emit(brief(opt("ticker"),opt("digest")));
+else if(cmd==="batch")emit(issuerBatch(db));
 else if(cmd==="lookup")emit(lookup(db,opt("ticker"),opt("kind"),opt("period"),num("count",3,5)));
 else if(["status","plan","inventory","verify","export"].includes(cmd)){
  if(cmd==="inventory"||cmd==="plan"){if(capacity().allowed<32*MiB)throw Error("disk-safety");if(!lock(120000))throw Error("busy");try{inventory(db)}finally{db.prepare("delete from locks where token=?").run(run)}}

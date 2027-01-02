@@ -5,6 +5,7 @@ import path from 'node:path';
 const root = process.cwd();
 const bundle = await build({ entryPoints: ['tests/mobile/entry.jsx'], bundle: true, write: false, jsx: 'automatic', platform: 'browser', define: {
   'process.env.NODE_ENV': '"test"',
+  'process.env.NEXT_PUBLIC_DISCOVERY_IR_DISABLED': '"0"',
   'process.env.NEXT_PUBLIC_OPACC_V2_DISPLAY_ENABLED': '"0"',
 }, plugins: [{ name: 'test-boundaries', setup(b) {
   b.onResolve({ filter: /supabase-browser$/ }, () => ({ path: path.join(root, 'tests/mobile/supabase.js') }));

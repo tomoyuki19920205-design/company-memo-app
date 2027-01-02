@@ -1,0 +1,42 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {compare,differences,signal,guidanceTable} from "../scripts/ir-bulk/select";
+import {budget} from "../scripts/ir-bulk/quota";
+import {compressPages} from "../lib/discovery/archive";
+import {gunzipSync} from "node:zlib";
+const p=(text:string,page=1,check=false)=>({text,page,check});
+test("IR amounts, schedule, restatement, negation and movement",()=>{
+ const old=p("設備投資計画20億円、稼働開始2027年4月。");
+ const next=p("設備投資計画30億円、稼働開始2027年10月。");
+ const d=compare([next],[old],"briefing").pages[0];
+ assert.equal(d.diffs[0].delta,10);assert.equal(d.months,6);assert.equal(d.diffs[0].rate,50);
+ assert.equal(signal("増配を検討していない").up,false);
+ assert.equal(signal("質問者から増配の提案").up,false);
+ assert.equal(signal("昨年増配を実施した").up,false);
+ assert.equal(compare([p(old.text,5)],[old],"briefing").missing.length,0);
+ assert.ok(compare([p("",3,true)],[old],"briefing").visual.includes(3));
+ assert.equal(compare([old],[],"correction").urgent,true);
+ assert.equal(differences("売上実績1億円","売上計画2億円").length,0);
+ assert.equal(differences("売上実績1億円","売上実績2百万円").length,0);
+ assert.equal(differences("営業利益率10%","営業利益率12%")[0].points,2);
+ assert.equal(differences("売上0億円","売上1億円")[0].rate,null);
+ assert.equal(differences("営業利益▲5億円","営業利益3億円")[0].rate,null);
+});
+import {period} from "../scripts/ir-bulk/rules";
+test("Disclosure period and guidance in one table, excluding YoY",()=>{
+ assert.equal(period("2027年３月期 第２四半期（中間期）決算短信〔日本基準〕  年間配当金 第１四半期末 第２四半期末"),"2026-09");
+ assert.equal(period("2027年３月期 決算短信 第１四半期末"),"2027-03");
+ assert.equal(period("2025年3月期 第４四半期決算説明資料"),"2025-03");
+ const table="単位：億円 2027年3月期予想 増減 増減率％ 2027年3月期予想（4月28日公表値） 営業利益 2,287 (4.5) 2,150 (4.1) ▲137 ▲6.0 2,350 (4.5) 税引前利益";
+ assert.equal(guidanceTable(table)[0].delta,-200);
+ assert.equal(guidanceTable(table.replace("▲137","+137")).length,0);
+ assert.equal(guidanceTable(table.replace("公表値","実績")).length,0);
+ assert.equal(compare([p(table,9),p("増配を決議",2)],[],"briefing").pages[0].page,9);
+});
+test("Capacity floors and lossless archive",()=>{
+ const g=1024**3;
+ assert.ok(budget(100*g,3*g,0,50).allowed<0);
+ assert.ok(budget(1000*g,90*g,0,50).allowed<0);
+ assert.equal(budget(1000*g,300*g,0,200).gb,4);
+ assert.equal(gunzipSync(compressPages("圧縮")).toString(),"圧縮");
+});

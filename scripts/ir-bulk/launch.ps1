@@ -16,7 +16,13 @@ foreach($key in @('SystemRoot','USERPROFILE','TEMP','TMP','WINDIR')){$start.Envi
 $start.Environment['PATH']='C:\Windows\System32'
 $start.ArgumentList.Add('--max-old-space-size=640')
 $start.ArgumentList.Add('--disable-warning=ExperimentalWarning')
-$start.ArgumentList.Add('runtime/main.mjs')
+$version='main.mjs'
+$pointer=Join-Path $PSScriptRoot 'active.txt'
+if((Test-Path -LiteralPath $pointer) -and -not (Test-Path -LiteralPath (Join-Path $root 'disable-upgrade'))){
+ $v=(Get-Content -LiteralPath $pointer -Raw).Trim()
+ if($v -match '^ir-\d{13}\.mjs$' -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot $v))){$version=$v}
+}
+$start.ArgumentList.Add("runtime/$version")
 foreach($value in $Arguments){$start.ArgumentList.Add($value)}
 $proc=[System.Diagnostics.Process]::Start($start)
 $out=$proc.StandardOutput.ReadToEndAsync()

@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState, useMemo, Fragment } from "react";
 import { extraTabs, progress, type Parallel } from "@/lib/discovery/parallel";
+import {FocusTable} from "./DiscoveryFocus";
+import { IRLead } from "./DiscoveryIR";
 import { ProgressPanel, Levels, Updates } from "./DiscoveryParallel";
 import Link from "next/link";
 import { normalizeColumnOrder, moveColumn } from "@/lib/screener-column-preferences";
@@ -388,6 +390,7 @@ export default function Discovery() {
         )}
       </section>
       <section>
+        <FocusTable rows={data.rows} open={ticker=>{open("総合");search(ticker);select("");lower("");upper("");show(ticker)}}/>
         {parallel&&points?<ProgressPanel data={parallel} points={points} read={reads.companies}/>:
           parallel===null?<p>再調査の集計を取得できません。初回調査の一覧を表示しています。</p>:<p>再調査を照合中…</p>}
         <h2>探索の通知</h2>
@@ -560,6 +563,7 @@ export default function Discovery() {
                           {aiReads(r).length ? "AI精読あり" : r.facts?.length ? "部分確認" : "未精読"}　
                           {r.review_on < today() ? "期限超過" : ""}
                         </small>
+                        <IRLead facts={r.facts} small/>
                         {points?.has(r.ticker)&&<Levels point={points.get(r.ticker)!}/>}
                       </td>
                       {order.map((k) => {

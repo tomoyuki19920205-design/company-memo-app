@@ -1,3 +1,4 @@
+import {hasPages} from "../../lib/discovery/archive";
 import {request} from "node:https";
 import {lookup} from "node:dns/promises";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -64,7 +65,7 @@ export async function netJob(db:DatabaseSync,w:any,run:string,deadline:number,st
  async function get(url:string,max:number,allow404=false,conditional=false){
   if(!official(url,site)||!robots(policy,new URL(url).pathname))throw Error("robots");
   const wait=one(db,"select next from hosts where host=?",host)?.next??0;
-  if(wait>Date.now())await sleep(Math.max(0,wait-Date.now()));
+  if(wait>Date.now()){const start=Date.now();await sleep(Math.max(0,wait-start));stats.waitMs+=Date.now()-start}
   if(Date.now()+3000>=deadline||fs.existsSync("paused")||Date.now()-fs.statSync(reading).mtimeMs<20000)throw Error("stop");
   if(stats.bytes+stats.readBytes+max>budget)throw Error("stop");
   db.prepare("insert into hosts(host,next) values(?,?) on conflict(host) do update set next=excluded.next").run(host,Date.now()+3200);
@@ -75,6 +76,7 @@ export async function netJob(db:DatabaseSync,w:any,run:string,deadline:number,st
   let r:Reply;
   try{r=await fetchBounded(url,ips[0],max,headers,deadline)}
   catch(e){db.prepare("insert into requests values(?,?,?,?,0,?)").run(start,run,host,url,max);stats.bytes+=max;throw e}
+  stats[max===MAX?"pdfMs":"indexMs"]+=Date.now()-start;
   db.prepare("insert into requests values(?,?,?,?,?,?)").run(start,run,host,url,r.status,r.data.length);
   stats.bytes+=r.data.length;
   if([401,403,451].includes(r.status))return blocked("denied-"+r.status);
@@ -106,7 +108,7 @@ export async function netJob(db:DatabaseSync,w:any,run:string,deadline:number,st
  if(response?.status===304){
   if(!index){
    const v=one(db,"select file from versions where id=? and digest=?",w.id,w.digest);
-   if(!v||!fs.existsSync(v.file)||fs.statSync(v.file).size>MAX||hash(fs.readFileSync(v.file))!==w.digest||!fs.existsSync("objects/"+w.digest+".json")){
+   if(!v||!fs.existsSync(v.file)||fs.statSync(v.file).size>MAX||hash(fs.readFileSync(v.file))!==w.digest||!hasPages("objects/"+w.digest+".json")){
     db.prepare("update work set etag='',modified='',state='retry',next=?,issue='cache-missing' where id=?").run(Date.now()+60000,w.id);
     return;
    }

@@ -1,6 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { collectAllPages } from "@/lib/screener-options";
+import {loadFinancialProvenance} from "@/lib/financial-loader";
+import {financialGrid} from "@/lib/discovery/quarter-check";
+import focusSeed from "@/lib/discovery/priority-seed.json";
+import { transitions,type Stamp } from "@/lib/discovery/focus";
 import { bridge } from "@/lib/discovery/bridge";
 import { historyCases, type Profile, latestSeries, type Series } from "@/lib/discovery/profile";
 import type { Input } from "@/lib/discovery/research";
@@ -45,6 +49,25 @@ async function route(req: Request) {
   }
   const params = new URL(req.url).searchParams,
     ticker = params.get("ticker");
+  if(params.has("focus")){
+    if(process.env.DISCOVERY_FOCUS_DISABLED==="1")return reply({},503);
+    const cut=new Date().toISOString();
+    const stamps=await collectAllPages<Stamp>(async(from,to)=>{
+      const {data}=await db.from("discovery_versions").select("id,ticker,frozen,stage")
+        .lte("frozen",cut).order("frozen").order("id").range(from,to).throwOnError();
+      return (data??[]) as Stamp[];
+    });
+    const {events,cursor,unique}=transitions(focusSeed,stamps);
+    const tracked=new Set(events.map(e=>e.ticker));
+    const history=await collectAllPages(async(from,to)=>{
+      const {data}=await db.from("discovery_parallel").select("id,ticker,at_time,lane,basis,body")
+        .eq("kind","result").in("lane",["deep","review"]).lte("at_time",cut)
+        .order("at_time",{ascending:false}).order("id").range(from,to).throwOnError();
+      return (data??[]).map(({body,...v})=>({...body,...v})).filter(x=>tracked.has(x.ticker));
+    });
+    const verified=focusSeed.filter(s=>stamps.some(v=>s.id===v.id&&s.ticker===v.ticker&&v.stage==="優先調査")).length;
+    return reply({events,cursor,unique,verified,history,cut});
+  }
   if (params.has("parallel")) {
     // Read through the same user's RLS session, independently of the main feed.
     if (ticker !== null) {
@@ -62,7 +85,17 @@ async function route(req: Request) {
       const summary=snapshot.data?.[0] as unknown as {cut:string;card:unknown[]}|undefined;
       const files=events.data?.map(d=>({headline:d.headline,disclosed_at:d.disclosed_at,detected_at:d.detected_at,
         pdf_url:d.pdf_url?.match(/\d{18}\.pdf$/)?.[0]}));
-      return reply({history:data,files,cut:summary?.cut,card:summary?.card});
+      let financial:ReturnType<typeof financialGrid>=[];
+      if(process.env.DISCOVERY_IR_DISABLED!=="1")try{
+        const cut=new Date(Date.now()+32400000).toISOString().slice(0,7);
+        const from=String(Number(cut.slice(0,4))-4)+"-01-01";
+        const [{data:actual},meta]=await Promise.all([
+          db.from("api_latest_financials_canonical").select("period,quarter,sales,operating_profit,source").eq("ticker",ticker).gte("period",from).order("period",{ascending:false}).limit(28).throwOnError(),
+          loadFinancialProvenance(db,[ticker],from)
+        ]);
+        financial=financialGrid(actual??[],meta,cut);
+      }catch{ /* The legacy comparison remains available independently. */ }
+      return reply({history:data,files,cut:summary?.cut,card:summary?.card,financial});
     }
     const [base,summary,history] = await Promise.all([
       db.from("discovery_parallel").select("body").eq("kind","snapshot").eq("lane","baseline").single().throwOnError(),

@@ -40,10 +40,14 @@ select cv_discovery.ai_store_v1('ticket'::uuid,R,to_timestamp(T),'M'::timestampt
 
 ```sql
 select cv_discovery.ai_meter_v1('ticket'::uuid,R,to_timestamp(T),'M'::timestamptz);
-select j.at_time,j.ticker,j.kind,j.measured_remaining,j.detail->>'seconds' seconds,
+select j.id,j.at_time,j.ticker,j.kind,j.measured_remaining,j.detail->>'seconds' seconds,
+ j.detail->>'digest' digest,j.detail->>'case_key' hypothesis,j.detail->>'total' total,
+ length(j.detail->>'risk')>0 has_risk,jsonb_array_length(j.detail->'pages') reported,
  f.payload->>'change' as finding from cv_discovery.ai_journal j
  left join public.discovery_facts f on f.ticker=j.ticker and f.case_key=j.detail->>'case_key'
  where j.ticket='ticket'::uuid order by j.id;
 ```
+
+readの行、仮説のfinding、has_risk、totalとreportedの一致、meterを読戻せた場合だけ、時間内で既存の非公開端末に監査用の識別子を追記できる。node_modules/.bin/tsx scripts/ir-bulk/receipt.ts 行id 予約UUID 銘柄 SHA256 仮説キー 保存UTC時刻 全頁数。時刻はISO8601の単一引数。書式不正、容量不足、失敗は省略し、本番を再送せず次の既存手順を優先する。原文や分析は引数に含めない。
 
 追加APIは使用しない。テキスト検出や代理指標だけを精読としない。中断時はローカル scratch/discovery/reading/ に理由と次回位置のみを保存する。既存会社のカタリスト調査の作業権は取得しない。予約は20分で失効、未完了の同じ資料は待機期間を設け最大3回。最終報告は実際の処理社数・コード・ページ数・残量・未処理理由に絞る。

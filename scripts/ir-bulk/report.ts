@@ -1,7 +1,8 @@
+import {readPages} from "../../lib/discovery/archive";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
 import type {DatabaseSync} from "node:sqlite";
-import {all,one,atomic,capacity,today,fiscalAnchors} from "./store";
+import {all,one,atomic,capacity,today,fiscalAnchors,readRows} from "./store";
 import {hash,MAX} from "./rules";
 import {monthOffset} from "../../lib/discovery/periods";
 
@@ -27,13 +28,18 @@ export function report(db:DatabaseSync,write=false,verify=false){
  matchLedger(db);
  const cap=capacity(),now=Date.now(),month=today().slice(0,7),cut=monthOffset(month,-((Number(month.slice(5))-1)%3));
  const rows=all(db,`select ${fields} ${join} where w.kind!='index'`),firms=all(db,"select t from firms");
+ const registrations=readRows("ir-registered");
+ for(const r of rows)if(registrations.some(m=>m.ticker===r.t&&m.url===r.url&&m.digest===r.digest&&m.document_id==="ir2-"+r.digest))r.registered=1;
+ const knownCopies=new Set(rows.filter(r=>r.registered&&r.digest).map(r=>r.t+"|"+r.digest));
+ for(const r of rows)if(!r.registered&&r.digest&&knownCopies.has(r.t+"|"+r.digest))r.registered=1;
  const last=fiscalAnchors(db),groups=new Map<string,Set<string>>(),pairs=new Set<string>(),found=new Set<string>(),ready=new Set<string>();
  const known=new Set(all(db,"select key from inventory where key like 'read:%'").map(x=>x.key.slice(5)));
+ for(const r of readRows("readlog"))if(r.hypothesis&&r.pages===r.reported)known.add(r.digest);
  const proofMap=new Map(all(db,"select digest,extracted from proofs").map(x=>[x.digest,x.extracted]));
  const bad:string[]=[],sized=all(db,"select digest,max(bytes) bytes,pages,file from versions group by digest order by bytes");
  if(verify)for(const v of sized){
   try{
-   const raw=fs.readFileSync("objects/"+v.digest+".json","utf8");
+   const raw=readPages("objects/"+v.digest+".json");
    if(proofMap.has(v.digest)&&proofMap.get(v.digest)!==hash(raw))throw Error("extract");
    const text=JSON.parse(raw);
    if(text.pages.length!==v.pages||fs.statSync(v.file).size>MAX||hash(fs.readFileSync(v.file))!==v.digest)throw Error();

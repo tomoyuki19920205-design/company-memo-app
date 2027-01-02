@@ -1,3 +1,4 @@
+import {readPages} from "../lib/discovery/archive";
 import { extractPages } from "../lib/discovery/extract-pdf";
 import { documentUrls, download } from "../lib/tdnet-alerts/monthly-source";
 import { hash } from "../lib/discovery/reader";
@@ -9,8 +10,9 @@ const dir = "scratch/discovery/reading";
 // Capture each PDF once. No server credentials, AI API or database access.
 export async function capture(ticker: string, url: string, revision?: string) {
   const urls = documentUrls({ ticker, pdf_url: url, source_url: null, headline: "", disclosed_at: "" });
-  if (!urls.length) throw Error("unsupported URL");
+
   const local = revision ? await import("./ir-bulk/borrow").then(m => m.borrow(ticker,url,revision)).catch(()=>undefined) : undefined;
+  if (!urls.length && !local) throw Error("unsupported URL");
   let data: Uint8Array | undefined = local?.data,
     actual = local ? url : "";
   for (const u of local ? [] : urls) {
@@ -43,7 +45,7 @@ async function run(args: string[]) {
       !(Number(start) > 0 && Number(end) >= Number(start) && Number(end) - Number(start) < 10)
     )
       throw Error("range");
-    const data = JSON.parse(await readFile(path.join(dir, digest + ".json"), "utf8"));
+    const data = JSON.parse(readPages(path.join(dir, digest + ".json")));
     console.log(JSON.stringify(data.pages.slice(Number(start) - 1, Number(end))));
     return;
   }
@@ -68,6 +70,7 @@ async function run(args: string[]) {
       console.log(
         JSON.stringify({
           ...source,
+          selection:await import("./ir-bulk/hint").then(m=>m.hint(ticker,source.digest)).catch(()=>undefined),
           needsVisual: pages.filter((p) => p.check).map((p) => p.page),
           characters: pages.reduce((a, p) => a + p.chars, 0),
         }),
