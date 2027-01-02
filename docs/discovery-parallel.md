@@ -31,7 +31,18 @@ node_modules/.bin/tsx scripts/discovery-parallel.ts 銘柄コード '会社名' 
 
 ## review と deep
 
-旧仮説 previous.hypothesis と sources[0].url の原典を必ず再取得。previous.hash があれば一致必須。documents に含まれる別の決算短信を少なくとも1つ取得し、直近・前期・前年同期、説明会、訂正、方針変更を確認。discovery-source.ts と pages を使い旧引用箇所と追加資料の比較該当ページを実読。画像や表の確認は旧手順。全頁未確認の資料を読了にしない。8期未満は部分比較。priorWork があれば前回の検証日・予想と実績も照合。訂正は前後の版を分ける。単なる社長交代、質問者の要望、書式変更、回顧発言を強い変化にしない。取得・消却や普通・記念配当を分離。既存の発言と異なる予算・人員・価格・撤退条件、新規・消失した目標を調べる。
+前回メモの「停止」は拒否された回の終了。次の定期起動は別銘柄の初回精読から継続する。システムの拒否対象（2027年1月2日の1813深掘りを含む）は解除の確認まで再送しない。別経路やキャッシュで拒否された処理を代替しない。該当する追加予約だけなら未処理で失効させ、他の作業は従来の枠内で継続する。
+
+新たな追加調査では予約後、原典を開く直前にも予約と同じ競合除外を確認する。下記は新規予約ticketの読戻しだけで、カタリストの作業権は取得しない。false・不明なら追加調査を見送る。競合確認が通っても自動承認の拒否は解除されない。
+
+```sql
+select exists(select from public.discovery_parallel s where s.ticket='ticket'::uuid and s.kind='start'
+ and s.at_time>now()-interval '12 minutes'
+ and not exists(select from public.discovery_parallel r where r.ticket=s.ticket and r.kind='result')
+ and not exists(select from cv_discovery.ai_busy_v1 v where v.ticker=s.ticker)) as available;
+```
+
+旧仮説 previous.hypothesis と sources[0].url の旧原典を再照合する。新たな対象で previous.hash、pageCount があるときは、まず端末の固定版を node_modules/.bin/tsx scripts/discovery-cache.ts 銘柄 旧原典URL previous.hash pageCount で照合する。ハッシュ、頁数、全頁再抽出が一致した場合は同じ原本を再ダウンロードせず、pages と必要な画像で引用ページを実読する。結果を新版の確認とは扱わない。版不一致なら保留。未保有の場合は許可範囲内の原典CLIで取得し、旧版のハッシュがあれば一致必須。documents に含まれる別の決算短信を少なくとも1つ取得し、直近・前期・前年同期、説明会、訂正、方針変更を確認。discovery-source.ts と pages を使い追加資料の比較該当ページを実読。画像や表の確認は旧手順。全頁未確認の資料を読了にしない。8期未満は部分比較。priorWork があれば前回の検証日・予想と実績も照合。訂正は前後の版を分ける。単なる社長交代、質問者の要望、書式変更、回顧発言を強い変化にしない。取得・消却や普通・記念配当を分離。既存の発言と異なる予算・人員・価格・撤退条件、新規・消失した目標を調べる。
 
 成功JSONは ticker、status="done"、decision（維持、強化、弱化、撤回、判断保留）、due（次回判定YYYY-MM-DD、当日〜370日後）、evidence 配列（2〜16項目、各 {url,digest,page,total,finding}、実ページ整数、実測64桁ハッシュ、要点6〜450字。旧原典と別資料が必須）。加えて次の各文字列を必ず6〜700字。before 旧仮説と引用ページの再確認、delta 実質的変化と変わらない点、risk 最大の反証・撤回基準、next 次の比較期とKPI、driver 主要製品の数量×単価・原価や費用感応度と利益寄与、uncertain 不明点、check 新着訂正の照合と旧説の誤り。数値には期、単位、実績・会社計画・独自推計の区別を付ける。
 
