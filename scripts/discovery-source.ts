@@ -1,3 +1,4 @@
+import { extractPages } from "../lib/discovery/extract-pdf";
 import { documentUrls, download } from "../lib/tdnet-alerts/monthly-source";
 import { hash } from "../lib/discovery/reader";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
@@ -6,12 +7,13 @@ import path from "node:path";
 const dir = "scratch/discovery/reading";
 // The only inputs are a public ticker and a URL returned by the Viewer queue.
 // Capture each PDF once. No server credentials, AI API or database access.
-export async function capture(ticker: string, url: string) {
+export async function capture(ticker: string, url: string, revision?: string) {
   const urls = documentUrls({ ticker, pdf_url: url, source_url: null, headline: "", disclosed_at: "" });
   if (!urls.length) throw Error("unsupported URL");
-  let data: Uint8Array | undefined,
-    actual = "";
-  for (const u of urls) {
+  const local = revision ? await import("./ir-bulk/borrow").then(m => m.borrow(ticker,url,revision)).catch(()=>undefined) : undefined;
+  let data: Uint8Array | undefined = local?.data,
+    actual = local ? url : "";
+  for (const u of local ? [] : urls) {
     try {
       data = await download(u, "local-discovery");
       actual = u;
@@ -26,36 +28,12 @@ export async function capture(ticker: string, url: string) {
     if (e.code !== "EEXIST") throw e;
   });
   if (hash(await readFile(path.join(dir, digest + ".pdf"))) !== digest) throw Error("cache mismatch");
-  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const task = getDocument({
-    data,
-    isEvalSupported: false,
-    useSystemFonts: false,
-    disableFontFace: true,
-    cMapUrl: path.join(process.cwd(), "node_modules", "pdfjs-dist", "cmaps") + "/",
-    cMapPacked: true,
-    verbosity: 0,
-  });
-  try {
-    const pdf = await task.promise;
-    if (!pdf.numPages || pdf.numPages > 80) throw Error("scope");
-    const pages = [];
-    for (let page = 1; page <= pdf.numPages; page++) {
-      const p = await pdf.getPage(page);
-      const data = await p.getTextContent();
-      const text = data.items
-        .flatMap((i) => ("str" in i ? [i.str + (i.hasEOL ? "\n" : " ")] : []))
-        .join("")
-        .replace(/[ \t]+/g, " ")
-        .replace(/\n +/g, "\n")
-        .trim();
-      pages.push({ page, chars: text.length, check: text.length < 40 || text.includes("�"), text });
-      p.cleanup();
-    }
-    return { ticker, url: actual, digest, total: pdf.numPages, pages };
-  } finally {
-    await task.destroy();
+  const parsed = await extractPages(data);
+  if (local) {
+    if (parsed.total !== local.total) throw Error("cache mismatch");
+    local.receipt();
   }
+  return { ticker, url: actual, digest, ...parsed, ...(local ? {localVerified:true} : {}) };
 }
 async function run(args: string[]) {
   if (args[0] === "pages") {
@@ -69,13 +47,15 @@ async function run(args: string[]) {
     console.log(JSON.stringify(data.pages.slice(Number(start) - 1, Number(end))));
     return;
   }
+  const revision = args.length===4 && args[2]==="--revision" ? args[3] : undefined;
+  if (revision) args=args.slice(0,2);
   if (args.length < 2 || args.length > 8 || args.length % 2) throw Error("one to four public ticker URL pairs");
   await mkdir(dir, { recursive: true });
   for (let i = 0; i < args.length; i += 2) {
     const ticker = args[i],
       url = args[i + 1];
     try {
-      const data = await capture(ticker, url);
+      const data = await capture(ticker, url, revision);
       const { pages, ...source } = data;
       const cache = path.join(dir, source.digest + ".json");
       const serialized = JSON.stringify({ pages });

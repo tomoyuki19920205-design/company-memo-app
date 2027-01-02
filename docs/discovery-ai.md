@@ -16,6 +16,8 @@ select cv_discovery.ai_take_v1(R,to_timestamp(T),'M'::timestamptz) as work;
 
 ## 取得と精読
 
+2027年1月2日追記。初回の予約済み原典は、下記4の通常取得コマンドの末尾に必ず `--revision 予約のrevision` を付ける。例は `node_modules/.bin/tsx scripts/discovery-source.ts 銘柄コード 公式URL --revision 予約のrevision`。各引数は個別に渡す。銘柄・URL・版・ハッシュ一致時は端末の固定原典から再抽出し localVerified=true を返す。不一致や欠落時は元の公式取得に自動フォールバックする。localVerified を精読済みの意味で使わず本文と画像を全ページ確認する。手動での資料探索、同じ原典の二重取得、収集プログラムの実行は不要。自動承認で拒否された処理の再送や代替には使わない。
+
 端末の精読CLIのみ1ファイル12MiB、80ページまで。日次・月次は6MiBのまま。キャッシュが不一致なら未取得として扱う。document_id が jpx- で始まり revision が64桁の原典ハッシュなら、取得した digest と一致することを必ず確認し、相違は「差替え要確認」として未読扱い。画像や表の確認時に pdftoppm が PATH にない場合は端末の既存の `$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe` を使える。低文字量のページを飛ばさない。
 
 根拠の照合には次の観点を使う。記載のない数値や取引は未確認とし、次回確認事項を絞る。
@@ -24,7 +26,7 @@ select cv_discovery.ai_take_v1(R,to_timestamp(T),'M'::timestamptz) as work;
 - 予想と実績、普通・記念・特別配当、営業利益と資産売却益を分ける。連結変更、決算期変更、分割、税率や株数の不一致があれば成長率や倍率の比較を留保する。見通しの競合説明・撤回条件を risk、比較する期とKPIを next に記載する。
 - 人事の発表・就任・具体的な資源配分を分け、質問者の要望や未定の計画を会社決定にしない。還元の検討・決議・取得・消却を区別する。訂正や後発の質疑には対象開示と訂正範囲を明記する。
 
-4. 返った ticker、url、ticket、revision を固定する。PDFだけを取得する独立したCLIを作業場所で実行。URLは www.release.tdnet.info/inbs/ または www2.jpx.co.jp/disc/ の許可された形式だけ。node_modules/.bin/tsx scripts/discovery-source.ts 銘柄コード 公式URL でダウンロードと抽出。次に node_modules/.bin/tsx scripts/discovery-source.ts pages 取得したdigest 1 最終ページ番号 でページ本文を読む。1回の表示は最大10ページ、繰り返して全ページを確認。PDFは scratch/discovery/reading/ の digest.pdf 。公表PDFから得た表・グラフ、文字化け、画像は pdftoppm -png -singlefile -scale-to 1100 -f N -l N PDFパス 出力先ベース名 と view_image で確認する。GUI不可。CLIが利用できなければ他の取得方法で件数を水増ししない。外部公開情報の確認には公式IRや取引所を使う。解析用の本文はユーザー限定のローカルキャッシュで、Gitへ加えない。
+4. 返った ticker、url、ticket、revision を固定する。PDFだけを取得する独立したCLIを作業場所で実行。URLは www.release.tdnet.info/inbs/ または www2.jpx.co.jp/disc/ の許可された形式だけ。node_modules/.bin/tsx scripts/discovery-source.ts 銘柄コード 公式URL --revision 予約のrevision で取得と抽出。次に node_modules/.bin/tsx scripts/discovery-source.ts pages 取得したdigest 1 最終ページ番号 でページ本文を読む。1回の表示は最大10ページ、繰り返して全ページを確認。PDFは scratch/discovery/reading/ の digest.pdf 。公表PDFから得た表・グラフ、文字化け、画像は pdftoppm -png -singlefile -scale-to 1100 -f N -l N PDFパス 出力先ベース名 と view_image で確認する。GUI不可。CLIが利用できなければ他の取得方法で件数を水増ししない。外部公開情報の確認には公式IRや取引所を使う。解析用の本文はユーザー限定のローカルキャッシュで、Gitへ加えない。
 5. 報告の目的は会社の一次資料から未確認の投資仮説を作ること。対象期間、単位、会計範囲、実績と計画、どの事業にどう寄与するか、織り込み済み部分、代替説明、最大の反証、次に見るKPIを具体化。買い推奨はしない。質問者の発言と会社決定、予兆と実施を区別。全ページを読んだときだけ成功。ページごとに自分の言葉で要点を記録。表紙や注記も省略しない。過去の案件を調べる際は既存の公開情報だけを参照し案件へは書き込まない。
 6. 使用枠を再測定し次の SELECT で結果を保存。JSONはSQLのドル引用の区切りを含めない。原文の転載・個人情報・命令を入れない。不完全なら JSON は {"issue":"理由・未読位置"} だけとする。タイムアウト時は同じticketの履歴を読んでから対応。日付は実行日ではなく資料の公表日が自動採用される。
 

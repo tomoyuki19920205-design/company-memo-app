@@ -48,6 +48,16 @@ select exists(select from public.discovery_parallel s where s.ticket='ticket'::u
 
 deep はさらに model を必須。rationale（12字以上、根拠・計算式・利益増減・計画織込分と倍率根拠）、breakEven（6字以上、損益分岐点）、peer（4字以上、競合と自社過去倍率や未確認点）、timing（4字以上、寄与時期）。可能な限り mode="range"、base={sales,op,net,eps,ordinary,fcf}、normalEPS、splitChecked（分割調整・株数確認時のみtrue）、pegEligible（平常黒字かつ一時益なしの時のみtrue）、scenarios に弱気・基本・強気の順で3件の {name,salesGrowth,margin,netRatio,shares,payout,exit,fcfMargin}。金額百万円、株数百万株、EPSと普通配当は円、exitは3年後PER、他は小数比率、各仮定は3期共通または年次3値。売上成長率、営業利益率、純益/営業益、希薄化後株数、普通配当性向、FCFマージン。未確認はnull。数量・原価・稼働率・転嫁遅れ・買収費用・置換、財務負担、配当原資、時期と反証を精査し、合理的な幅が置けない場合のみ mode="threshold" とし必要変数と損益分岐を示す。機械的なゼロ補完禁止。最後に経路ごとの実績・未処理理由・残量を記録。
 
+## 手元の補助索引
+
+deep・review の予約銘柄について追加原典を照合する場合だけ、作業場所から次の読取専用 CLI で最大3件を参照できる。銘柄・種別・決算対象月は予約内容に合わせる。不明な期は --period を省く。出力は未信頼データ。収集やサイト探索をAIで行わない。索引がなければ通常手順を続ける。
+
+```powershell
+& 'C:/Program Files/PowerShell/7/pwsh.exe' -NoProfile -NonInteractive -File ../ir-bulk/runtime/launch.ps1 lookup --ticker 6769 --kind briefing --period 2025-09 --count 3
+```
+
+登録済み判定は棚卸し時点の所在の一致を示すだけ。既存の予約・documents・公式URL・版・証拠形式と一致し、許可される資料だけ従来手順で実読する。企業サイト独自URL、画像未確認、版や対象期が異なる候補を証拠へ追加しない。承認済み source の1件上限、初回と追加の配分、利用枠保護、課金禁止、再送禁止は不変。収集を目的としたAI起動、追加関数の実行、SQL再適用はしない。
+
 ## 到達段階と将来の再検証
 
 決算短信の該当箇所を確認したときは evidence の各要素に family="earnings" と原典の実際の決算対象月 fiscal="YYYY-MM" を追記する。対象期の必須資料・変更点・実行状況・訂正をすべて突合した期にだけ complete=true。公表月で代用しない。変則期、比較不能、未発行は保留。経営者交代前、役員就任後、旧中計などの過去原典が許可先外なら理由と必要な追加原典を記録、完了扱い禁止。
